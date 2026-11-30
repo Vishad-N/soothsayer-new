@@ -15,7 +15,7 @@ in [`vercel.json`](vercel.json) go to the `.com` site, for two pages that are no
 | Foundation | `/philanthropy` | `app/philanthropy/page.tsx` |
 | Guides and session pages | `/<slug>` (9 webinar session pages and the guides), `/uae/*` (4) | `data/site-pages.json`, `components/flow/` |
 | Case studies | `/case-studies/<slug>` (18) | `data/site-pages.json`, `components/flow/` |
-| Other | `/digital-twin-and-genai-a-manager-guide`, `/genai-adoption-strategies-for-leaders`, `/responsible-ai`, `/soothgpt` | `app/` |
+| Other | `/digital-twin-and-genai-a-manager-guide`, `/genai-adoption-strategies-for-leaders`, `/digital-competency`, `/responsible-ai`, `/soothgpt` | `app/` |
 | Search engines | `/robots.txt`, `/sitemap.xml` | `app/robots.ts`, `app/sitemap.ts` (the sitemap lists every page under `app/` plus the data-driven ones) |
 | Forms | `POST /api/webinar-request` | `app/api/webinar-request/route.ts` |
 
@@ -28,7 +28,7 @@ in [`vercel.json`](vercel.json) go to the `.com` site, for two pages that are no
 
 ## Redirects (`next.config.ts`)
 
-- **301, Services:** nine retired pages (`/strategy-blueprint`, `/digital-competency`, `/corporate-training`, `/research-and-development`, ...) go to their `/services/...` replacement.
+- **301, Services:** eight retired pages (`/strategy-blueprint`, `/corporate-training`, `/research-and-development`, ...) go to their `/services/...` replacement.
 - **301, Webinars:** the three old stand-alone landing pages (`/responsible-ai-webinar`, `/building-digital-competency-webinar`, `/ai-driven-digital-transformation-in-manufacturing-webinar`) go to their recap page under `/webinars/`.
 - **307:** `/about` goes to `soothsayeranalytics.com/about-us` until an About page is built here.
 

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
 import { CompetencyScene } from "@/components/illustrations/CompetencyScene";
 import { LINKS } from "@/data/links";
-import { Lottie, ReadMore } from "@/components/page/Client";
+import { ReadMore } from "@/components/page/Client";
+import { ApproachPath } from "@/components/competency/ApproachPath";
+import { SelfReliance } from "@/components/competency/SelfReliance";
 import { ContactBand, Cta, GlobalPresence, Heading, PageHero, Paras, Section, WF_BASE } from "@/components/page/Shared";
 
 const TITLE = "Digital Competency & AI Readiness for Enterprise Growth";
@@ -18,16 +20,10 @@ export const metadata: Metadata = {
   twitter: { title: TITLE, description: DESC, images: [OG] },
 };
 
-const LOTTIE = {
-  approachH: `${WF_BASE}6846a1817dbf9e1d9d0829e9_Our%20Approach%20-%20Horizontal_v2.lottie`,
-  approachV: `${WF_BASE}6846a19c7078cf845a74087c_Our%20Approach%20-%20Vertical_v2.lottie`,
-  self: `${WF_BASE}68469e43a4127af06ce19df5_Self%20Reliance_v2.lottie`,
-};
-
 const HERO_VIDEO = `${WF_BASE}68389ca9adba036750c448db_background-circle-light-technology-transcode.mp4`;
 const HERO_POSTER = `${WF_BASE}68389ca9adba036750c448db_background-circle-light-technology-poster-00001.jpg`;
 
-/** Small label that introduces the animated lists (their text lives inside the animation artwork). */
+/** Small label that introduces each diagram. */
 function ListLabel({ children }: { children: string }) {
   return (
     <p className="inline-flex items-center gap-3 rounded-full border border-brand/30 bg-brand-50 px-5 py-2 text-[15px] font-semibold text-ink">
@@ -93,9 +89,8 @@ export default function DigitalCompetencyPage() {
           <Paras lead>{["Every engagement with Soothsayer is designed to build internal strength. Our work transforms isolated digital efforts into a coherent, future-ready operating model."]}</Paras>
           <div className="mt-6"><ListLabel>Here is how we do it:</ListLabel></div>
         </div>
-        <div id="the-framework" className="mt-8 overflow-hidden rounded-[16px] border border-line bg-white p-4 shadow-lift sm:p-8">
-          <Lottie src={LOTTIE.approachH} ratio={1290 / 375} className="hidden lg:block" />
-          <Lottie src={LOTTIE.approachV} ratio={279 / 555} className="mx-auto max-w-[300px] sm:max-w-[380px] lg:hidden" />
+        <div id="the-framework" className="mt-8 rounded-[16px] border border-line bg-white p-5 shadow-lift sm:p-8 lg:px-4 lg:py-6">
+          <ApproachPath />
         </div>
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start">
           <div className="rounded-[14px] border border-line bg-white p-6 text-ink-soft shadow-card sm:p-7">
@@ -112,21 +107,20 @@ export default function DigitalCompetencyPage() {
       </Section>
 
       <Section id="building-self-reliance">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <Heading index="03" sub="Building Competency, Not Dependence">Building Self-Reliance Since 2014</Heading>
-            <div className="mt-8 text-ink-soft">
-              <Paras lead>{[
-                "Soothsayer’s mission is to leave your organization stronger, not reliant. We hand over not just solutions, but the capability to grow and lead independently. Our work ends when your momentum does not.",
-              ]}</Paras>
-              <Paras className="mt-5">{["We focus on internal enablement from day one."]}</Paras>
-              <div className="mt-6"><ListLabel>This includes:</ListLabel></div>
-            </div>
-          </div>
-          <div className="rounded-[16px] border border-line bg-white p-4 shadow-lift sm:p-8">
-            <Lottie src={LOTTIE.self} ratio={729 / 678} className="mx-auto max-w-[560px]" />
-          </div>
-        </div>
+        <SelfReliance
+          intro={
+            <>
+              <Heading index="03" sub="Building Competency, Not Dependence">Building Self-Reliance Since 2014</Heading>
+              <div className="mt-8 text-ink-soft">
+                <Paras lead>{[
+                  "Soothsayer’s mission is to leave your organization stronger, not reliant. We hand over not just solutions, but the capability to grow and lead independently. Our work ends when your momentum does not.",
+                ]}</Paras>
+                <Paras className="mt-5">{["We focus on internal enablement from day one."]}</Paras>
+                <div className="mt-6"><ListLabel>This includes:</ListLabel></div>
+              </div>
+            </>
+          }
+        />
       </Section>
 
       <GlobalPresence

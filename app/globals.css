@@ -221,6 +221,42 @@
 @keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 .animate-travel { animation: travel 7s ease-in-out infinite alternate; }
 
+/*
+ * Digital Competency diagrams. Played once, when scrolled into view (see <Seen>).
+ * --i is the item's position: the path draws step by step and each node and its
+ * copy arrive as the line reaches them.
+ */
+.dc-track { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.dc-node, .dc-seg { opacity: 0; transform: scale(0.92); transform-box: fill-box; transform-origin: center; }
+.dc-seg { transform-box: view-box; }
+.dc-fade { opacity: 0; transform: translateY(8px); }
+.seen .dc-track {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 260ms linear calc(var(--i) * 180ms);
+}
+.seen .dc-node, .seen .dc-fade, .seen .dc-seg {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 450ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i) * 180ms + 80ms),
+    transform 450ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i) * 180ms + 80ms);
+}
+.seen .dc-seg { transition-delay: calc(var(--i) * 70ms); }
+@media (hover: hover) and (pointer: fine) {
+  .dc-lift, .dc-shadow {
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .dc-step:hover .dc-lift { transform: translateY(-5px); }
+  .dc-step:hover .dc-shadow { transform: scaleX(0.86); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-node, .dc-fade, .dc-seg { transform: none; }
+  .dc-track, .dc-node, .dc-fade, .dc-seg { transition-delay: 0ms !important; }
+  .dc-step:hover .dc-lift, .dc-step:hover .dc-shadow { transform: none; }
+}
+
 /* Card corner rings: quiet at rest, they swell outward when the card is hovered or focused. */
 .corner-rings { opacity: 0.2; transition: opacity 0.5s ease; }
 .corner-rings circle {
