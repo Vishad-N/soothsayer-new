@@ -52,6 +52,7 @@ export const NAV: (NavGroup | NavItem)[] = [
     label: "Solutions",
     items: [
       { label: "AuGENT™", href: LINKS.augent },
+      { label: "AvantiQ", href: "/solutions/avantiq" },
       { label: "ESG Analytics", href: LINKS.esgAnalytics },
       { label: "GenAI for Business Transformation", href: LINKS.genAIBusiness },
       { label: "Multilingual Virtual Assistant", href: LINKS.multilingualVA },
@@ -83,8 +84,9 @@ export const HERO = {
   // Bottom ticker. Each entry links to the page that covers it.
   pillars: [
     { label: "AI Strategy and Roadmaps", href: "/services/ai-strategy-roadmap" },
-    { label: "Fractional AI Leadership", href: "/services/ai-leadership" },
-    { label: "Build and Run AI in Production", href: "/services/proof-of-value" },
+    { label: "Predictive Procurement", href: "/procurement" },
+    // jumps to the "Capabilities we build and run" section further down this page
+    { label: "Production AI Capabilities", href: "#capabilities" },
   ],
 };
 
@@ -427,7 +429,7 @@ export const CTA = {
   pill: "Let's Talk",
   title: "The easiest way to power up your business with AI",
   body: "Discover where AI can create measurable value for your enterprise. Tell us about your challenge and our team will map a practical path from opportunity to production.",
-  cta: { label: "Schedule a Consultation", href: LINKS.contact },
+  cta: { label: "Schedule a Consultation", href: "#cta-form" },
 };
 
 /* -------------------------------------------------------------- Footer --- */

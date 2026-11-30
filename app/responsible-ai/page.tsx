@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
 import { JourneyPath } from "@/components/illustrations/JourneyPath";
-import { LINKS } from "@/data/links";
 import { PillarTabs } from "@/components/page/Client";
 import { ContactBand, Cta, GlobalPresence, Glyph, Heading, IconChip, PageHero, Paras, Section, WF_BASE } from "@/components/page/Shared";
 
@@ -74,7 +73,7 @@ export default function ResponsibleAIPage() {
         art={<JourneyPath variant="trust" className="w-full" />}
         title={<>Reliable by Design.<br />Responsible by Default.</>}
         sub="Turn AI risk into resilience with systems that explain, adapt, and perform."
-        cta={{ label: "Talk to Our Team", href: LINKS.contact }}
+        cta={{ label: "Talk to Our Team", href: "#cta-form" }}
         video={BANNER}
       />
 
@@ -96,7 +95,7 @@ export default function ResponsibleAIPage() {
                 "Soothsayer Analytics enables organizations to operationalize Responsible AI through the strategic development of internal capabilities. We go beyond point solutions to embed the practices, structures, and thinking necessary for AI to succeed at enterprise scale.",
               ]}</Paras>
             </div>
-            <div className="mt-8"><Cta href={LINKS.contact}>Talk to Our Team</Cta></div>
+            <div className="mt-8"><Cta href="#cta-form">Talk to Our Team</Cta></div>
           </div>
         </div>
       </Section>
@@ -115,7 +114,7 @@ export default function ResponsibleAIPage() {
                 <Paras className="text-[16px] text-ink">{["For enterprises, this means designing AI that is explainable to regulators, interpretable by users, resilient under changing conditions, and efficient across cost & energy use. The reputational, legal, and financial stakes demand no less."]}</Paras>
               </div>
             </div>
-            <div className="mt-8"><Cta href={LINKS.contact}>Discuss Your AI Governance</Cta></div>
+            <div className="mt-8"><Cta href="#cta-form">Discuss Your AI Governance</Cta></div>
           </div>
         </div>
       </Section>
@@ -135,7 +134,7 @@ export default function ResponsibleAIPage() {
             <Paras className="mt-3 text-ink-soft">{["We help enterprises move beyond experimentation and toward maturity. Through embedded advisory, co-creation, and capacity building, we ensure that Responsible AI is not a checklist, but an operating model."]}</Paras>
           </div>
         </div>
-        <div className="mt-8"><Cta href={LINKS.contact}>Build Your Operating Model</Cta></div>
+        <div className="mt-8"><Cta href="#cta-form">Build Your Operating Model</Cta></div>
       </Section>
 
       {/* Pillars */}
@@ -152,7 +151,7 @@ export default function ResponsibleAIPage() {
               <Paras lead>{["In a competitive, regulated, and interconnected world, Responsible AI is not a luxury. It is a source of resilience. Systems built without transparency or foresight break under scrutiny, strain budgets, and undermine trust. In contrast, systems designed responsibly earn adoption, adapt to change, and generate lasting value."]}</Paras>
               <p className="mt-6 border-l-4 border-brand pl-5 font-display text-xl font-semibold leading-snug text-ink sm:text-2xl">Soothsayer equips organizations with the frameworks, tools, and internal fluency to lead responsibly – not just deploy rapidly.</p>
             </div>
-            <div className="mt-8"><Cta href={LINKS.contact}>Explore Responsible AI With Us</Cta></div>
+            <div className="mt-8"><Cta href="#cta-form">Explore Responsible AI With Us</Cta></div>
           </div>
           <Video src={VIDEO("53d759_e3ef32f725f341fc9f5618ac23ab7cdb")} />
         </div>
@@ -170,7 +169,7 @@ export default function ResponsibleAIPage() {
             </div>
             <div className="mt-8 flex flex-col items-start gap-4 rounded-[14px] border border-brand/25 bg-white p-6 shadow-card sm:flex-row sm:items-center sm:justify-between">
               <p className="font-display text-xl font-semibold text-ink">Contact us to begin a conversation</p>
-              <Cta href={LINKS.contact}>Start the Conversation</Cta>
+              <Cta href="#cta-form">Start the Conversation</Cta>
             </div>
           </div>
         </div>
@@ -181,7 +180,7 @@ export default function ResponsibleAIPage() {
         title="Our global presence"
         paras={["Soothsayer Analytics has a global presence, providing advanced Data Science & AI solutions to Fortune 1000 & Global 2000 companies in over a dozen countries."]}
       />
-      <ContactBand title="Schedule a consultation" />
+      <ContactBand title="Schedule a consultation" form={{ form: "Responsible AI enquiry" }} />
     </PageShell>
   );
 }

@@ -12,7 +12,7 @@ import { BeadCloth } from "./ui/BeadCloth";
 const ROTATE_MS = 5000;
 const ease = [0.22, 1, 0.36, 1] as const;
 // Figma pillar column widths (labels wrap to two lines, so each is sized to its text).
-const PILLAR_W = ["sm:w-[112px]", "sm:w-[98px]", "sm:w-[134px]"];
+const PILLAR_W = ["sm:w-[112px]", "sm:w-[108px]", "sm:w-[134px]"];
 
 export function Hero() {
   const reduce = useReducedMotion();

@@ -1,0 +1,2120 @@
+{
+ "cta": "Discover where AI can create measurable value for your enterprise.",
+ "pages": {
+  "about": {
+   "title": "About",
+   "crumb": "Company",
+   "mission": [
+    {
+     "title": "Our Mission",
+     "text": "We help enterprises turn complex AI opportunities into solutions that create lasting business value."
+    },
+    {
+     "title": "Our Vision",
+     "text": "We envision AI that is trusted, scalable, and embedded into how organisations operate, decide, and grow."
+    }
+   ],
+   "about": {
+    "eyebrow": "About Soothsayer Analytics",
+    "title": "Pioneering Enterprise AI Since 2014",
+    "text": [
+     "Since 2014, Soothsayer Analytics has helped enterprises turn complex data and AI opportunities into measurable business outcomes. From strategy and intelligent automation to generative and agentic AI, we build solutions designed for real-world enterprise environments."
+    ],
+    "stats": [
+     {
+      "value": "11+ Years",
+      "label": "Building Enterprise AI"
+     },
+     {
+      "value": "100+",
+      "label": "AI Solutions Deployed"
+     },
+     {
+      "value": "120+",
+      "label": "AI Engineers & Scientists"
+     },
+     {
+      "value": "75+",
+      "label": "Enterprise Clients"
+     }
+    ]
+   },
+   "tabLabels": [
+    "Team",
+    "Clients",
+    "Partners",
+    "Testimonials"
+   ],
+   "team": {
+    "title": "Meet the team",
+    "groups": [
+     {
+      "label": "All",
+      "people": [
+       {
+        "name": "Ritu Agrawal",
+        "role": "President",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Gaurav Agrawal",
+        "role": "CEO",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr Dakshinamurthy Kolluru",
+        "role": "Chief Scientist",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Akshay Deshpande",
+        "role": "Senior Director, Artificial Intelligence",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Shravan Adapa",
+        "role": "Director, Artificial Intelligence",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Anuj Bhargava",
+        "role": "Director of Data Science",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Jeevan Sreerama",
+        "role": "Principal AI Architect, Soothsayer Analytics",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Srikanth Bojja",
+        "role": "HR Manager",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Raghav Malik",
+        "role": "HR Manager",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Phani",
+        "role": "HR Lead",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Anand Jayaraman",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Anand Narasimhamurthy",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Gnana Bharathy",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Haritima Chauhan",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Manoj Duse",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Ravi Sankar",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Srinivasa Varadharajan",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Thejus R Kartha",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Venkat Sunkad",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Ali Alkhatib",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Amit Singhi",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Andrew Tasker",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Ashok Faujdar",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Dong Li",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Alan Demers",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Jay Aho",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "John Willis",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Dr. Lloyd Colegrove",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Mark Goodmanson",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Matt Pulliam",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Ryan DeShazer",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Sumit Fogla",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       },
+       {
+        "name": "Zain Khandwala",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d8fe55acc47663603bf_Team-image.png"
+       }
+      ]
+     },
+     {
+      "label": "Core Team",
+      "people": [
+       {
+        "name": "Ritu Agrawal",
+        "role": "President",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Gaurav Agrawal",
+        "role": "CEO",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr Dakshinamurthy Kolluru",
+        "role": "Chief Scientist",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Akshay Deshpande",
+        "role": "Senior Director, Artificial Intelligence",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Shravan Adapa",
+        "role": "Director, Artificial Intelligence",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Anuj Bhargava",
+        "role": "Director of Data Science",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Jeevan Sreerama",
+        "role": "Principal AI Architect, Soothsayer Analytics",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Srikanth Bojja",
+        "role": "HR Manager",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Raghav Malik",
+        "role": "HR Manager",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Phani",
+        "role": "HR Lead",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       }
+      ]
+     },
+     {
+      "label": "Mentors",
+      "people": [
+       {
+        "name": "Dr. Anand Jayaraman",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr. Anand Narasimhamurthy",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr. Gnana Bharathy",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr. Haritima Chauhan",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr. Manoj Duse",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr. Ravi Sankar",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr. Srinivasa Varadharajan",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr. Thejus R Kartha",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr. Venkat Sunkad",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       }
+      ]
+     },
+     {
+      "label": "Advisors",
+      "people": [
+       {
+        "name": "Ali Alkhatib",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Amit Singhi",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Andrew Tasker",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Ashok Faujdar",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr. Dong Li",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Alan Demers",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Jay Aho",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "John Willis",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Dr. Lloyd Colegrove",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Mark Goodmanson",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Matt Pulliam",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Ryan DeShazer",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Sumit Fogla",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       },
+       {
+        "name": "Zain Khandwala",
+        "role": "",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg"
+       }
+      ]
+     }
+    ]
+   },
+   "logoTabs": [
+    {
+     "title": "Companies we have helped",
+     "logos": [
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5a1f88178e2b9146684b2c_Abercrombie%20%26%20Fitch%20(1).svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5a1ff499ab77d0d0b5bc67_Adient.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5a20ce1c3047c4edc78f51_Advanced%20RPO.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5a20fa054c3107e9c5cfd6_Alliance%20Data.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbe5f5210fea67e4c7fbe_Allied%20mineral.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbed0f17f9bc100b7a4ec_American%20electric%20power.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbef362117e5760602c97_American%20Signature%20Furniture.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbf0ccf5561baa2172148_Autoliv.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbf2565f790f9c10bfc1f_Bellarmine%20University.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbf3c63ed6fd0dfb8897c_Brose.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbf91d035020513c9c3eb_Fan.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbfab5ac4b1774d658028_Covetrus.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbfc0e3ebb7d58755ff48_Crown.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbfda70aaa092e079684a_DHL.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbfed70221493ca37ad22_Dow.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc1583a372fa8a107f85d_dun%20%26%20bradstreet.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc16f6ed529cc0d87eb29_DTE%20Energy.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc19b4caadab06332b5b9_Ford.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc1bad035020513caa3fc_GEA.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc1cfff21db3894597bab_Grange.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc1e44c16d0eedfe619be_Express.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc1f7e92795dac51c4f07_Gulftainer.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc20963ed6fd0dfb9868e_IGS%20Energy.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc223c48d3b5872f5e178_Indorama.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc29f220cd9bd5a1adf71_Kids%20read%20now.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc506ebaaeddbecbb4478_Link.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc524734f0e053ec89764_Medical%20mutual.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc5adc149ca67380038b8_Motorists%20insurance.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc5bc4d55dca3a4bb339d_MRM.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc5d486cf13ef3e8586a5_Nationwide%20children.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc5f405e50bc41d955a4e_Nisource.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc60b86cf13ef3e859e63_Owens.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc61fc48d3b5872f7cdf3_Preferred%20meals.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc635781dae66fe80dc2b_Quicken%20Loans.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc648c665c6e5499c9635_Rite%20Aid.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc65770221493ca3b33b7_Sabic.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc66cc0a6a42dbf39bdbe_Safelite.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc68e4c16d0eedfe8851b_Solidarity.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc6a301420e36da3edfdf_Spot.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc6b1fc56c8c930001e23_Stanley.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc6dcc149ca673800b3db_Steelcase.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc6ee220cd9bd5a1ce795_Timken.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc7001dbe3179dcda091c_United%20states%20steel.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc728c48d3b5872f83c3d_Vallourec.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc7361dbe3179dcda2282_Visteon.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc7504dbbbca082d9cd2b_Wendys.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc766a1bc2e0e52521bfe_Whirlpool.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc80486cf13ef3e8689f5_Worthington.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc7874db14d9418711f0e_York.svg"
+     ]
+    },
+    {
+     "title": "Partners",
+     "logos": [
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5a1f88178e2b9146684b2c_Abercrombie%20%26%20Fitch%20(1).svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5a1ff499ab77d0d0b5bc67_Adient.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5a20ce1c3047c4edc78f51_Advanced%20RPO.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5a20fa054c3107e9c5cfd6_Alliance%20Data.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbe5f5210fea67e4c7fbe_Allied%20mineral.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbed0f17f9bc100b7a4ec_American%20electric%20power.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbef362117e5760602c97_American%20Signature%20Furniture.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbf0ccf5561baa2172148_Autoliv.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbf2565f790f9c10bfc1f_Bellarmine%20University.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbf3c63ed6fd0dfb8897c_Brose.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbf91d035020513c9c3eb_Fan.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbfab5ac4b1774d658028_Covetrus.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbfc0e3ebb7d58755ff48_Crown.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbfda70aaa092e079684a_DHL.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dbfed70221493ca37ad22_Dow.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc1583a372fa8a107f85d_dun%20%26%20bradstreet.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc16f6ed529cc0d87eb29_DTE%20Energy.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc19b4caadab06332b5b9_Ford.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc1bad035020513caa3fc_GEA.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc1cfff21db3894597bab_Grange.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc1e44c16d0eedfe619be_Express.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc1f7e92795dac51c4f07_Gulftainer.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc20963ed6fd0dfb9868e_IGS%20Energy.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc223c48d3b5872f5e178_Indorama.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc29f220cd9bd5a1adf71_Kids%20read%20now.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc506ebaaeddbecbb4478_Link.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc524734f0e053ec89764_Medical%20mutual.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc5adc149ca67380038b8_Motorists%20insurance.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc5bc4d55dca3a4bb339d_MRM.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc5d486cf13ef3e8586a5_Nationwide%20children.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc5f405e50bc41d955a4e_Nisource.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc60b86cf13ef3e859e63_Owens.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc61fc48d3b5872f7cdf3_Preferred%20meals.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc635781dae66fe80dc2b_Quicken%20Loans.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc648c665c6e5499c9635_Rite%20Aid.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc65770221493ca3b33b7_Sabic.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc66cc0a6a42dbf39bdbe_Safelite.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc68e4c16d0eedfe8851b_Solidarity.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc6a301420e36da3edfdf_Spot.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc6b1fc56c8c930001e23_Stanley.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc6dcc149ca673800b3db_Steelcase.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc6ee220cd9bd5a1ce795_Timken.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc7001dbe3179dcda091c_United%20states%20steel.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc728c48d3b5872f83c3d_Vallourec.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc7361dbe3179dcda2282_Visteon.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc7504dbbbca082d9cd2b_Wendys.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc766a1bc2e0e52521bfe_Whirlpool.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc80486cf13ef3e8689f5_Worthington.svg",
+      "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5dc7874db14d9418711f0e_York.svg"
+     ]
+    }
+   ],
+   "testimonials": {
+    "title": "Testimonials",
+    "items": [
+     {
+      "quote": "Sometimes it’s the little things that make one partner stand out among the crowd. It’s been fun watching Soothsayer Analytics grow over the years. When I first met Christopher Dole, they were just a small startup among many in the data analytics and artificial intelligence space; now they are over 100+ people. But something drew me to them: possibly it was the sizable group of Ph.D. pioneers they’d assembled that crafted actual, and not just theoretical, solutions. Perhaps it was the customization of each of those solutions, and the willingness to adjust and be flexible, as my innovation roles have often demanded. But I think mostly it was the way they build relationships. I’ve never felt pressured to buy NOW, and it feels like they trust me. I really appreciate that; trust is so important in a partner relationship.",
+      "role": "Sr. Architect, Innovation & Strategy",
+      "company": "Grange Insurance"
+     }
+    ]
+   }
+  },
+  "ai-services": {
+   "title": "AI Services",
+   "crumb": "Services",
+   "intro": {
+    "eyebrow": "About Soothsayer Analytics",
+    "title": "AI Services",
+    "text": "We help enterprises move beyond experimentation and deliver measurable outcomes through intelligent automation, predictive decision-making, and scalable AI transformation.",
+    "button": {
+     "label": "Know More",
+     "href": "/soothsayer-new/bespoke-ai-capabilities"
+    }
+   },
+   "services": [
+    {
+     "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a4b99ad46a62e0b7070e605_AI%20Consulting.png",
+     "title": "AI Consulting",
+     "text": "Lorem Ipsumis simply dummy text of the printing and typesetting industry. Lorem Ipsum has"
+    },
+    {
+     "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a4b9a45924a815a0b0b688e_Strategy%20%26%20Blueprint.png",
+     "title": "Strategy & Blueprint",
+     "text": "Lorem Ipsumis simply dummy text of the printing and typesetting industry. Lorem Ipsum has"
+    },
+    {
+     "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a4b9a6de3f24f89d96413c9_Research%20%26%20Development.png",
+     "title": "Research & Development",
+     "text": "Lorem Ipsumis simply dummy text of the printing and typesetting industry. Lorem Ipsum has"
+    },
+    {
+     "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a4b9a820d2969ea83289fea_Corporate%20Training.png",
+     "title": "Corporate Training",
+     "text": "Lorem Ipsumis simply dummy text of the printing and typesetting industry. Lorem Ipsum has"
+    }
+   ],
+   "demos": {
+    "eyebrow": "Knowledge Centre",
+    "title": "AI in Action",
+    "text": "Explore how Soothsayer applies AI in the real world through case studies, demos, podcasts, webinars, and conversations with industry experts.",
+    "tabs": [
+     {
+      "label": "All",
+      "items": [
+       {
+        "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+        "category": "AuGENT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1bfeac3c5d8015ddea6f_Frame%2026%20(1).png",
+        "href": ""
+       },
+       {
+        "title": "Transforming Insurance Document Operations with GenAI",
+        "category": "SoothGPT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1bdc55355886b7e31a2f_Frame%2026.png",
+        "href": ""
+       },
+       {
+        "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+        "category": "Demo",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1c2cc60f0c67ba918a3e_Frame%2026%20(2).png",
+        "href": ""
+       }
+      ]
+     },
+     {
+      "label": "AuGENT",
+      "items": [
+       {
+        "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+        "category": "AuGENT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Transforming Insurance Document Operations with GenAI",
+        "category": "SoothGPT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+        "category": "Demo",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       }
+      ]
+     },
+     {
+      "label": "Case Studies",
+      "items": [
+       {
+        "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+        "category": "AuGENT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Transforming Insurance Document Operations with GenAI",
+        "category": "SoothGPT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+        "category": "Demo",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       }
+      ]
+     },
+     {
+      "label": "Demos",
+      "items": [
+       {
+        "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+        "category": "AuGENT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Transforming Insurance Document Operations with GenAI",
+        "category": "SoothGPT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+        "category": "Demo",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       }
+      ]
+     },
+     {
+      "label": "Podcasts",
+      "items": [
+       {
+        "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+        "category": "AuGENT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Transforming Insurance Document Operations with GenAI",
+        "category": "SoothGPT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+        "category": "Demo",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       }
+      ]
+     }
+    ],
+    "more": "/soothsayer-new/demos"
+   },
+   "cases": {
+    "eyebrow": "See how AI moves from strategy to measurable business impact",
+    "title": "Enterprise AI Case Studies",
+    "text": "",
+    "items": [
+     {
+      "title": "Predicting Key Process Parameters Case Study",
+      "category": "Manufacturing & Automotive",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d00e37b4e45a59ae05d_Case-studies-thumbnail-1.png"
+     },
+     {
+      "title": "Understanding Internal Plant Processes",
+      "category": "Insurance",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1cf3034ab3254bda25f8_Case-studies-thumbnail-2.png"
+     },
+     {
+      "title": "Deep Learning Vision Based Quality Inspection",
+      "category": "Healthcare",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1ce14e3c92c9ffe25ef3_Case-studies-thumbnail-3.png"
+     }
+    ],
+    "more": "/soothsayer-new/case-studies"
+   }
+  },
+  "ai-services-inner": {
+   "title": "AI Services Inner",
+   "crumb": "Services",
+   "intro": {
+    "title": "Strategy & Blueprint",
+    "text": "Historically, most decisions made by an organization were the result of domain knowledge and intuitive understanding by senior executives. Modern organizations are much more complex and exhibit previously unseen levels of uncertainly. As such, adopting a data-driven process is critical to future success, as it allows stakeholders to make scientifically supported decisions rather than relying solely on domain expertise or intuition."
+   },
+   "detail": {
+    "title": "A.I. Strategy & Solutions for Data-Driven Transformation",
+    "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat.",
+    "points": [
+     "Identify, Prioritize, and Detail Business Problems",
+     "Translate Objectives into a Data Science Context",
+     "Define How Models Will Scale & Deploy",
+     "Advise on Strategies to Source, Store, Manage, and Label Data",
+     "Architect Solutions, Teams, Timeline, Efforts, Algorithms, and Methods",
+     "Build Custom Algorithms & Artificial Intelligence-Driven Solutions"
+    ],
+    "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1885b982f074e5f53cf3_Mask%20group%20(2).png"
+   },
+   "closing": [
+    "Soothsayer helps with everything from developing custom, multi-year roadmaps to designing extremely detailed solution architectures to the most challenging business problems. We will demystify Artificial Intelligence, help your stakeholders understand where and how it can be applied, then identify and prioritize use cases based on “pain vs. gain”. Once problems have been identified and defined, the next step is to develop the solution architecture. Soothsayer can be leveraged for the design and development of any of your Data Science initiatives. This involves forming a deep understanding of selected business problems, identifying pertinent data, defining objectives, determining timelines, and quantifying ROI. Each aspect of the process will be rigorously captured in a Data Science Blueprint that will drive your strategies for years to come."
+   ]
+  },
+  "bespoke-ai-capabilities": {
+   "title": "Bespoke AI Capabilities",
+   "crumb": "AI Services",
+   "intro": {
+    "eyebrow": "Built Around Your Enterprise Needs",
+    "title": "Bespoke AI Capabilities",
+    "text": "We design and implement AI systems specifically customized to address your business’s unique challenges and opportunities. Our solutions are crafted to deliver significant returns on investment and ensure effective operation."
+   },
+   "items": [
+    {
+     "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+     "number": "01",
+     "title": "Generative AI",
+     "text": "We deploy custom-tuned GenAI solutions with Agentic AI, Advanced RAG, and autonomous agents that automate workflows, boost productivity, and deliver intelligent, context-rich experiences & dynamic decision making."
+    },
+    {
+     "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+     "number": "02",
+     "title": "Pattern Recognition",
+     "text": "Identify & analyze patterns within data to uncover insights, trends, and anomalies—enhancing decision-making and strategic planning."
+    },
+    {
+     "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+     "number": "03",
+     "title": "Predictive Analytics",
+     "text": "Leverage historical data and machine learning to forecast future outcomes and trends, enabling proactive strategies and risk management."
+    },
+    {
+     "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+     "number": "04",
+     "title": "Optimization",
+     "text": "Maximize efficiency and performance by applying AI algorithms to improve processes, resource allocation, and overall operational effectiveness."
+    },
+    {
+     "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+     "number": "05",
+     "title": "Unstructured Data",
+     "text": "Extract meaningful insights from unstructured data sources such as text, images, and videos, turning raw information into valuable business intelligence."
+    },
+    {
+     "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+     "number": "06",
+     "title": "Text Analytics & NLP",
+     "text": "Analyze and interpret textual data using natural language processing to gain insights, understand sentiment, and automate language-based tasks."
+    },
+    {
+     "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+     "number": "07",
+     "title": "Computer Vision",
+     "text": "Utilize AI to interpret and analyze visual information from images and videos, supporting applications like object recognition, quality control, and more."
+    },
+    {
+     "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+     "number": "08",
+     "title": "IoT & Big Data",
+     "text": "Harness the power of IoT devices and big data analytics to monitor, analyze, and optimize operations across connected systems and vast data sets."
+    }
+   ]
+  },
+  "blogs": {
+   "title": "Blogs",
+   "crumb": "Blogs",
+   "featured": {
+    "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+    "category": "Auto Encoders",
+    "date": "20th May, 2025",
+    "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7f7_Frame%201597884179%20(1).png"
+   },
+   "tabs": [
+    {
+     "label": "All",
+     "items": [
+      {
+       "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Transforming Insurance Document Operations with GenAI",
+       "category": "SoothGPT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      }
+     ]
+    },
+    {
+     "label": "Deep Learning",
+     "items": [
+      {
+       "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Transforming Insurance Document Operations with GenAI",
+       "category": "SoothGPT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      }
+     ]
+    },
+    {
+     "label": "Auto Encoders",
+     "items": [
+      {
+       "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Transforming Insurance Document Operations with GenAI",
+       "category": "SoothGPT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      }
+     ]
+    }
+   ]
+  },
+  "blog-inner": {
+   "title": "Blog Inner",
+   "crumb": "Blog Inner",
+   "post": {
+    "title": "Soothsayer Analytics acquires a stake in GoProdigii to take ESG Performance Analysis to the next level",
+    "byline": "By Gaurav | July 12 2026",
+    "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6687ddb419d5eb739e01b482_placeholder-image.svg",
+    "share": "Share this article",
+    "body": [
+     "Soothsayer Analytics has taken a 25% stake in GoProdigii LLC - a leading ESG Software as a Service (SaaS) company that, together with Soothsayer, provides the ESG Solution Accelerators needed by corporations, investors, and universities to optimize their impact by promoting human dignity, prosperity, and peace on a healthier planet.",
+     "Soothsayer Analytics is a privately held Data Science firm that provides bespoke A.I./Machine Learning solutions and Advanced Analytics advisory, architecture, and training services across various industries. goProdigii is a fast-emerging and leading ESG Software as a Service (SaaS) company that provides the ESG Solution Accelerators needed by universities, manufacturers, and investors to forge their approach to ESG, leading to new sources of value for both investors and other stakeholders.",
+     "According to Andrew Tasker, co-founder of goProdigii, “Formalizing the working relationship goProdigii has had with Soothsayer from day one is a big deal. goProdigii’s approach to the ESG market is to apply many of the same methods and analytics used by wall street to unlock the secrets of ESG that can then be used by corporates to optimize their sustainable impacts for the benefit of their investors and stakeholders. As a strategic partner, Soothsayer guarantees GoProdigii’s clients with access to the cutting edge of AI and data science, up to and including the ability to design and implement solutions to some of the most complex and pressing environmental, social and governance problems facing the world today."
+    ]
+   },
+   "others": {
+    "title": "Other Articles",
+    "items": [
+     {
+      "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+      "category": "AuGENT",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+      "href": ""
+     },
+     {
+      "title": "Transforming Insurance Document Operations with GenAI",
+      "category": "SoothGPT",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+      "href": ""
+     },
+     {
+      "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+      "category": "Demo",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+      "href": ""
+     }
+    ],
+    "more": "/soothsayer-new/demos"
+   }
+  },
+  "case-studies": {
+   "title": "Case Studies",
+   "crumb": "Case Studies",
+   "items": [
+    {
+     "title": "Ship from Store Optimization for a Leading Retailer",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/66aa7defb9d23aaf95a1c990_Avoiding-Major-Investment.jpg"
+    },
+    {
+     "title": "Demand Forecasting for a Large Distributor of School Meals",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668eb943b0097811752606c4_RETAIL_04_033_people.jpg"
+    },
+    {
+     "title": "Artificial Intelligence (AI) Driven Multivariate Revenue Forecasting for a Very Large Fiber Composites Manufacturer",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/66aa7e30dd6db937d670dd6c_Empowering-Decision.jpg"
+    },
+    {
+     "title": "AI Driven Electricity and Gas Price Forecasting for Predictive Procurement",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/66aa7e6b988b0ca4969351f7_Precision-forecasting-and-comprehensive.jpg"
+    },
+    {
+     "title": "AI Driven Demand and Price Prediction for Raw Materials for a Global Chemical Manufacturer",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/66aa7e81f3ac15116bd70976_Revolutionizing-procurement.jpg"
+    },
+    {
+     "title": "AI Based Inventory Optimization for an Animal Health Distribution Company",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/66aa7e961feab1726b5756fa_AI-Driven-Optimization-Saves.jpg"
+    },
+    {
+     "title": "Enterprise ChatGPT for largest system supplier for food, beverage and pharmaceutical sectors",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8e62a230f7d65342688c_Enterprise-ChatGPT-for-Worlds-Largest-System-Supplier.png"
+    },
+    {
+     "title": "Multilingual Legal Assistance Chatbot for largest system supplier for food, beverage and pharmaceutical sectors",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8e7230dd022d83fdb334_Multilingual-Legal-Assistance-Chatbot-for-Worlds-Largest-System-supplier-new.png"
+    },
+    {
+     "title": "Fine Tuned LLM based Information Extractor for FinTech Company",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8e8a330799edcada1b91_fine-tuned-llm-based.png"
+    },
+    {
+     "title": "Cognitive Automation Of Resume Assessment & Candidate Review For A Recruitment Process Outsourcing Service Provider",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8e9c936fc27c295ab13b_Cognitive-Automation-of-Resume-assessment.png"
+    },
+    {
+     "title": "Investigating The Nature And Measuring The Degree Of Presence Of Confounding Characteristics Of Text Data",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8ec51ed93c70c49c3573_Investigating-the-nature.png"
+    },
+    {
+     "title": "MRO Spare Parts Deduplication For A Multinational Chemical Manufacturer",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/66aa7f45e21597998eb58d6c_Approvel-how-our-model-saves.jpg"
+    },
+    {
+     "title": "Taking Action To Reduce Incurred Claims & Handling Costs For A Major Insurance Co.",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8f378027a8f3f52daacf_Auto_Claim_Payout.jpg"
+    },
+    {
+     "title": "Fake Proof Of Purchase Detection For A Large Auto Service Provider",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8ef52fd2fee2f20783b6_Fake_PoP_Detection.jpg"
+    },
+    {
+     "title": "AI Chatbot For Customer Representatives For A Medical Insurance Provider",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8f01a3377c3689562778_AI_Chatbot1.jpg"
+    },
+    {
+     "title": "Understanding Emergency Call Specifics Using Technician Notes For A Leading Utility Company",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8f15e18e604c50ddd40e_Case_Studies_0006_Layer_10.jpg"
+    },
+    {
+     "title": "Market Intelligence – Mining Emails And Finding Actual Customer Sentiment For A Large Manufacturing Firm",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8f0c380b9c2227f88869_case-study-thumbnail.jpg"
+    },
+    {
+     "title": "Unstructured Report Analysis For A Leading Chemical Manufacturer",
+     "category": "Manufacturing & Automotive",
+     "image": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/668b8f24f0e722aa9ad9c848_Case_Studies_0008_Layer_8.jpg"
+    }
+   ]
+  },
+  "case-studies-inner": {
+   "title": "Case Studies Inner",
+   "crumb": "Case Study Inner",
+   "study": {
+    "title": "Predicting Key Process Parameters Case Study",
+    "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ef_Frame%201597884450.png",
+    "share": "Share this case study",
+    "heading": "The Background",
+    "body": [
+     "A global leader in trailer axle and chassis manufacturing faced a persistent challenge. Their accounts payable team was manually processing over 1,500 supplier invoices every week. These documents contained critical information such as part names, quantities, pricing, supplier data, branch-level routing instructions, and shipping details. Despite the operational importance of these documents, the team relied on manual review and data entry, resulting in:",
+     "Delayed invoice cycles and slow payments",
+     "Frequent data entry errors and inconsistencies",
+     "Operational bottlenecks and mounting overhead",
+     "The company partnered with Soothsayer Analytics to modernize its invoice processing function with a scalable, AI-powered framework built for accuracy, speed, and enterprise integration."
+    ]
+   }
+  },
+  "contact": {
+   "title": "Contact",
+   "crumb": "Contact Us",
+   "heading": "Discover where your highest-value AI opportunities sit.",
+   "join": {
+    "title": "Join Us",
+    "link": "See Open Positions"
+   },
+   "offices": [
+    {
+     "logo": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/66910cbf28dbd9271f51cc04_SA%20Logo-01.png",
+     "phone": "+966 13 890 3019",
+     "email": "info_ME@SoothsayerAnalytics.com"
+    },
+    {
+     "logo": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5dd0f5f17f9bc100c10733_Axis%20Logo.svg",
+     "phone": "+966 13 890 3019",
+     "email": "k info@axis-inspection.com"
+    },
+    {
+     "logo": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5dd107cf5561baa221bd3d_MES-logo%202.svg",
+     "phone": "+971 2 513 9000",
+     "email": "info@mazruiinternational.ae"
+    }
+   ],
+   "locations": {
+    "title": "Soothsayer Locations",
+    "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5dd1dbf17f9bc100c19ace_Map-box.png",
+    "items": [
+     {
+      "region": "Michigan - USA",
+      "address": "(Global HQ) 20361 Middlebelt Rd, Livonia, MI, 48152"
+     },
+     {
+      "region": "Ohio - USA",
+      "address": "565 Metro Place South, Dublin, Ohio, 43017"
+     },
+     {
+      "region": "Canada",
+      "address": "3475 Wheelton Dr., Windsor, Ontario, N8W 0A6"
+     },
+     {
+      "region": "Kingdom of Bahrain",
+      "address": "Office 41, Mandarine, Business Suites, Bahrain"
+     },
+     {
+      "region": "Hyderabad - India",
+      "address": "2nd Floor, Jyothi Imperial, Above South India Shopping Mall, Gachibowli, Hyderabad, Telangana 500032"
+     }
+    ]
+   }
+  },
+  "demos": {
+   "title": "Demos",
+   "crumb": "Videos",
+   "tabs": [
+    {
+     "label": "All",
+     "items": [
+      {
+       "title": "Agentic AI for Intelligent Document Processing in Procurement",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e21f482369421ef5308208_QuDKczSEUsw-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=QuDKczSEUsw"
+      },
+      {
+       "title": "Agentic AI for Intelligent Document Processing in Procurement",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e21f482369421ef5308208_QuDKczSEUsw-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=QuDKczSEUsw"
+      },
+      {
+       "title": "GenAI for Vehicle Breakdown",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6799dad458d3135c17e80d93_-pCfRcqhjqI-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=-pCfRcqhjqI"
+      },
+      {
+       "title": "GenAI for Vehicle Breakdown",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6799dad458d3135c17e80d93_-pCfRcqhjqI-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=-pCfRcqhjqI"
+      },
+      {
+       "title": "GenAI-Driven State Governance",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6799db67e9704c5e19ce1868_N1ycBITD-jU-HD.jpg",
+       "href": "https://youtu.be/N1ycBITD-jU"
+      },
+      {
+       "title": "GenAI-Driven State Governance",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6799db67e9704c5e19ce1868_N1ycBITD-jU-HD.jpg",
+       "href": "https://youtu.be/N1ycBITD-jU"
+      },
+      {
+       "title": "Accelerating Material Development via Knowledge Mining & Hypothesis Generation",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6799dba16b5080068242f81d_MTF9JbDwPsk-HD.jpg",
+       "href": "https://youtu.be/MTF9JbDwPsk"
+      },
+      {
+       "title": "Accelerating Material Development via Knowledge Mining & Hypothesis Generation",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6799dba16b5080068242f81d_MTF9JbDwPsk-HD.jpg",
+       "href": "https://youtu.be/MTF9JbDwPsk"
+      },
+      {
+       "title": "Optimizing Renewal Energy with GenAI",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6799dc1900832d1abff735c4_m0Ahc3ubF6A-HD.jpg",
+       "href": "https://youtu.be/m0Ahc3ubF6A"
+      },
+      {
+       "title": "Optimizing Renewal Energy with GenAI",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6799dc1900832d1abff735c4_m0Ahc3ubF6A-HD.jpg",
+       "href": "https://youtu.be/m0Ahc3ubF6A"
+      },
+      {
+       "title": "Simplifying Regulatory Processes with GenAI",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6799dc5163ca0d4d6414ab50_Os_R-0tR5lc-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=Os_R-0tR5lc"
+      },
+      {
+       "title": "Simplifying Regulatory Processes with GenAI",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6799dc5163ca0d4d6414ab50_Os_R-0tR5lc-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=Os_R-0tR5lc"
+      },
+      {
+       "title": "GenAI-Driven Optimization for Oil & Gas Operations",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6769a30d6fae5420b05474e1_jzWu3Urzdh0-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=jzWu3Urzdh0&t=1s"
+      },
+      {
+       "title": "GenAI-Driven Optimization for Oil & Gas Operations",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6769a30d6fae5420b05474e1_jzWu3Urzdh0-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=jzWu3Urzdh0&t=1s"
+      },
+      {
+       "title": "GenAI-Powered Customer Data Hub",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6769a28385219e07a9591af3_AYDwOOoGtm8-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=AYDwOOoGtm8&t=1s"
+      },
+      {
+       "title": "GenAI-Powered Customer Data Hub",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6769a28385219e07a9591af3_AYDwOOoGtm8-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=AYDwOOoGtm8&t=1s"
+      },
+      {
+       "title": "GenAI-Driven RFP Response & Budget Estimate Generation",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645f57a0735a99c9dcebea_DqDNKAnVmNM-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=DqDNKAnVmNM&t=41s"
+      },
+      {
+       "title": "GenAI-Driven RFP Response & Budget Estimate Generation",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645f57a0735a99c9dcebea_DqDNKAnVmNM-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=DqDNKAnVmNM&t=41s"
+      },
+      {
+       "title": "Aftermarket Assistance",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645d4c0cfdbffdce8278a4_b8aqvvzUsqY-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=b8aqvvzUsqY&t=1s"
+      },
+      {
+       "title": "Aftermarket Assistance",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645d4c0cfdbffdce8278a4_b8aqvvzUsqY-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=b8aqvvzUsqY&t=1s"
+      },
+      {
+       "title": "GenAI-Powered Claims Analysis",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645de45ca2ed4eff3d3734_imEW-RJLxBI-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=imEW-RJLxBI&t=1s"
+      },
+      {
+       "title": "GenAI-Powered Claims Analysis",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645de45ca2ed4eff3d3734_imEW-RJLxBI-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=imEW-RJLxBI&t=1s"
+      },
+      {
+       "title": "Optimizing Industrial Energy Usage via GenAI",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645e28fc122d70d5071303_uO20fQmnh6s-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=uO20fQmnh6s&t=1s"
+      },
+      {
+       "title": "Optimizing Industrial Energy Usage via GenAI",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645e28fc122d70d5071303_uO20fQmnh6s-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=uO20fQmnh6s&t=1s"
+      },
+      {
+       "title": "Transforming Cardiovascular Data into Actionable Health Insights",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645e65359d2e156f39e130_mZQlYeCKp8I-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=mZQlYeCKp8I&t=1s"
+      },
+      {
+       "title": "Transforming Cardiovascular Data into Actionable Health Insights",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645e65359d2e156f39e130_mZQlYeCKp8I-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=mZQlYeCKp8I&t=1s"
+      },
+      {
+       "title": "Enhancing Supplier Management with GenAI",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645eaae61451a07be699e0_ICcDM1Y9FL0-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=ICcDM1Y9FL0&t=1s"
+      },
+      {
+       "title": "Enhancing Supplier Management with GenAI",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/67645eaae61451a07be699e0_ICcDM1Y9FL0-HD.jpg",
+       "href": "https://www.youtube.com/watch?v=ICcDM1Y9FL0&t=1s"
+      },
+      {
+       "title": "AI-Driven Electricity and Gas Price Forecasting for predictive procurement",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e366925dd2bac47a3e9a4d_idYG-IxHNms-HD.jpg",
+       "href": ""
+      },
+      {
+       "title": "AI-Driven Electricity and Gas Price Forecasting for predictive procurement",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e366925dd2bac47a3e9a4d_idYG-IxHNms-HD.jpg",
+       "href": ""
+      },
+      {
+       "title": "Digitally enabled savings tracker for procurement",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e3662f6393cda2084396eb_Screenshot%202025-10-06%20121746.png",
+       "href": ""
+      },
+      {
+       "title": "Digitally enabled savings tracker for procurement",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e3662f6393cda2084396eb_Screenshot%202025-10-06%20121746.png",
+       "href": ""
+      },
+      {
+       "title": "MRO Spare Deduplication via AI & Natural Language Processing",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e365c65f4d57ffa5cd5d05_Screenshot%202025-10-06%20121619.png",
+       "href": ""
+      },
+      {
+       "title": "MRO Spare Deduplication via AI & Natural Language Processing",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e365c65f4d57ffa5cd5d05_Screenshot%202025-10-06%20121619.png",
+       "href": ""
+      },
+      {
+       "title": "AI Based Supplier Management for one of the largest Global Chemical Manufacturing Companies",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e365569afe06e6d25a9165_Screenshot%202025-10-06%20121422.png",
+       "href": ""
+      },
+      {
+       "title": "AI Based Supplier Management for one of the largest Global Chemical Manufacturing Companies",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e365569afe06e6d25a9165_Screenshot%202025-10-06%20121422.png",
+       "href": ""
+      },
+      {
+       "title": "Demand & Price Prediction using Artificial Intelligence",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e364294966bd93557afd5b_Screenshot%202025-10-06%20120910.png",
+       "href": ""
+      },
+      {
+       "title": "Demand & Price Prediction using Artificial Intelligence",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e364294966bd93557afd5b_Screenshot%202025-10-06%20120910.png",
+       "href": ""
+      }
+     ]
+    },
+    {
+     "label": "AuGENT",
+     "items": [
+      {
+       "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Transforming Insurance Document Operations with GenAI",
+       "category": "SoothGPT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      }
+     ]
+    },
+    {
+     "label": "SoothGPT",
+     "items": [
+      {
+       "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Transforming Insurance Document Operations with GenAI",
+       "category": "SoothGPT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      }
+     ]
+    },
+    {
+     "label": "Case Studies",
+     "items": [
+      {
+       "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Transforming Insurance Document Operations with GenAI",
+       "category": "SoothGPT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      }
+     ]
+    },
+    {
+     "label": "Podcasts",
+     "items": [
+      {
+       "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+       "category": "AuGENT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Transforming Insurance Document Operations with GenAI",
+       "category": "SoothGPT",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      },
+      {
+       "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+       "category": "Demo",
+       "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+       "href": ""
+      }
+     ]
+    }
+   ]
+  },
+  "industries": {
+   "title": "Industries",
+   "crumb": "Industries",
+   "text": "Soothsayer has deep expertise in Data Science, cross-industry experience, and an understanding of best practices that enables us to solve problems at the cutting-edge in almost any commercial enterprise.",
+   "items": [
+    {
+     "title": "Manufacturing & Automotive",
+     "text": "With the drastic increase of data being collected from production, process, supply chain, and business systems, modern manufacturers are...",
+     "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5effcefc772ee17a444c52_Supply%20Chain%20and%20Retail.png",
+     "cta": "Know More",
+     "href": "/soothsayer-new/industries-inner"
+    },
+    {
+     "title": "Supply Chain & Retail",
+     "text": "In the highly competitive retail landscape, it is vital to stay ahead of the competition by deepening customer relationships and overhauling supply chain...",
+     "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5efe28c258efe4533ae904_1dd8ebab87dc8bfc75d8eb7609dcfc4d_image%20109.png",
+     "cta": "Know More",
+     "href": "/soothsayer-new/industries-inner"
+    },
+    {
+     "title": "Insurance",
+     "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,",
+     "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5effa0c1fb264e32eba2f9_Insurance.png",
+     "cta": "Know More",
+     "href": "/soothsayer-new/industries-inner"
+    },
+    {
+     "title": "Utilities",
+     "text": "With the drastic increase of data being collected from production, process, supply chain, and business systems, modern manufacturers are ....",
+     "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5eff8d551c8baaa3bce6a9_Utilities.png",
+     "cta": "Know More",
+     "href": "/soothsayer-new/industries-inner"
+    },
+    {
+     "title": "Heathcare",
+     "text": "With lives on the line, healthcare providers need the ability to both analyze tremendous amounts of data and make it actionable at the individual patient level...",
+     "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5eff74c79728b9ccba803d_Healthcare.png",
+     "cta": "Know More",
+     "href": "/soothsayer-new/industries-inner"
+    }
+   ]
+  },
+  "industries-inner": {
+   "title": "Industries Inner",
+   "crumb": "Industry Inner",
+   "hero": {
+    "title": "Lorem Ipsum is simply dummy text of the printing",
+    "text": "Lorem Ipsumis simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took.",
+    "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/69d3c3e7367ca5276e05c71b_Frame%20125.png"
+   },
+   "solutions": {
+    "title": "Soothsayer has helped dozens of Fortune 1000 & Midsize companies capture ROI via custom A.I. solutions",
+    "items": [
+     "Duplicate & Fraudulent Claims Detection",
+     "Group & Member Claims Forecasting for Quoting Policy Renewals",
+     "Computer Vision & NLP Fraud Detection",
+     "Predicting Claims Cost, Duration, and Litigation",
+     "Predicted Lost Customer Churn",
+     "Underwriting Data Collection Automation",
+     "Chatbot for Call Center Service Reps",
+     "Agency, Underwriter, & Policyholder Segmentation",
+     "Proactive Recommendation Engine",
+     "Predicted Patient Adherence to Prescriptions"
+    ]
+   },
+   "uses": {
+    "title": "Key uses of Artificial Intelligence in insurance",
+    "items": [
+     {
+      "title": "Presence of counsel in auto claims",
+      "text": "Predict not only the payout amount, but also the likelihood of litigation in an auto claim in case of property damage or bodily harm"
+     },
+     {
+      "title": "Presence of counsel in auto claims",
+      "text": "Predict not only the payout amount, but also the likelihood of litigation in an auto claim in case of property damage or bodily harm"
+     },
+     {
+      "title": "Presence of counsel in auto claims",
+      "text": "Predict not only the payout amount, but also the likelihood of litigation in an auto claim in case of property damage or bodily harm"
+     },
+     {
+      "title": "Presence of counsel in auto claims",
+      "text": "Predict not only the payout amount, but also the likelihood of litigation in an auto claim in case of property damage or bodily harm"
+     },
+     {
+      "title": "Presence of counsel in auto claims",
+      "text": "Predict not only the payout amount, but also the likelihood of litigation in an auto claim in case of property damage or bodily harm"
+     },
+     {
+      "title": "Presence of counsel in auto claims",
+      "text": "Predict not only the payout amount, but also the likelihood of litigation in an auto claim in case of property damage or bodily harm"
+     }
+    ]
+   },
+   "cases": {
+    "eyebrow": "Proven Architectures. Measurable Triumphs",
+    "title": "Case Studies",
+    "text": "",
+    "items": [
+     {
+      "title": "Predicting Key Process Parameters Case Study",
+      "category": "Manufacturing & Automotive",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ef_Frame%201597884450.png"
+     },
+     {
+      "title": "Understanding Internal Plant Processes",
+      "category": "Insurance",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ef_Frame%201597884450.png"
+     },
+     {
+      "title": "Deep Learning Vision Based Quality Inspection",
+      "category": "Healthcare",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ef_Frame%201597884450.png"
+     }
+    ],
+    "more": "/soothsayer-new/demos"
+   }
+  },
+  "home": {
+   "title": "Home",
+   "crumb": "",
+   "hero": {
+    "title": "Enterprise AI built to move from strategy to production.",
+    "slides": [
+     {
+      "title": "Strategy & AI Roadmaps",
+      "text": "Identify high-impact opportunities and build clear AI roadmaps."
+     },
+     {
+      "title": "Build & Deploy",
+      "text": "Build and deploy production-ready AI systems."
+     },
+     {
+      "title": "Building Digital Competency",
+      "text": "Build the capabilities needed to scale AI effectively."
+     }
+    ]
+   },
+   "clients": {
+    "title": "Trusted By Enterprises",
+    "logos": [
+     "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e2249f5f5241a3d339cbd8_Abercrombie%20Fitch%20Dark.png",
+     "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e2249f5f5241a3d339cbd5_Frame%2022.svg",
+     "https://cdn.prod.website-files.com/6866b1d280bd0335ad8ab61f/6866b1d280bd0335ad8ab78d_DHL.png",
+     "https://cdn.prod.website-files.com/6866b1d280bd0335ad8ab61f/6866b1d280bd0335ad8ab790_dow.png",
+     "https://cdn.prod.website-files.com/6866b1d280bd0335ad8ab61f/6866b1d280bd0335ad8ab78e_dun-%26-bradstreet.png",
+     "https://cdn.prod.website-files.com/6866b1d280bd0335ad8ab61f/6866b1d280bd0335ad8ab78f_Ford.png",
+     "https://cdn.prod.website-files.com/6866b1d280bd0335ad8ab61f/6866b1d280bd0335ad8ab78c_gea.png",
+     "https://cdn.prod.website-files.com/6866b1d280bd0335ad8ab61f/6866b1d280bd0335ad8ab789_sabic.png",
+     "https://cdn.prod.website-files.com/6866b1d280bd0335ad8ab61f/6866b1d280bd0335ad8ab78b_wendy%27s.png",
+     "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/68e2249f5f5241a3d339cbd6_Whirlpool.png"
+    ]
+   },
+   "capabilities": {
+    "eyebrow": "Built Around Your Enterprise Needs",
+    "title": "Bespoke AI Capabilities",
+    "text": "We design and implement AI systems specifically customized to address your business’s unique challenges and opportunities. Our solutions are crafted to deliver significant returns on investment and ensure effective operation.",
+    "button": {
+     "label": "Know More",
+     "href": "/soothsayer-new/bespoke-ai-capabilities"
+    },
+    "items": [
+     {
+      "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+      "number": "01",
+      "title": "Generative AI",
+      "text": "We deploy custom-tuned GenAI solutions with Agentic AI, Advanced RAG, and autonomous agents that automate workflows, boost productivity, and deliver intelligent, context-rich experiences & dynamic decision making."
+     },
+     {
+      "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+      "number": "02",
+      "title": "Pattern Recognition",
+      "text": "Identify & analyze patterns within data to uncover insights, trends, and anomalies—enhancing decision-making and strategic planning."
+     },
+     {
+      "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+      "number": "03",
+      "title": "Predictive Analytics",
+      "text": "Leverage historical data and machine learning to forecast future outcomes and trends, enabling proactive strategies and risk management."
+     },
+     {
+      "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+      "number": "04",
+      "title": "Optimization",
+      "text": "Maximize efficiency and performance by applying AI algorithms to improve processes, resource allocation, and overall operational effectiveness."
+     },
+     {
+      "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+      "number": "05",
+      "title": "Unstructured Data",
+      "text": "Extract meaningful insights from unstructured data sources such as text, images, and videos, turning raw information into valuable business intelligence."
+     },
+     {
+      "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+      "number": "06",
+      "title": "Text Analytics & NLP",
+      "text": "Analyze and interpret textual data using natural language processing to gain insights, understand sentiment, and automate language-based tasks."
+     },
+     {
+      "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+      "number": "07",
+      "title": "Computer Vision",
+      "text": "Utilize AI to interpret and analyze visual information from images and videos, supporting applications like object recognition, quality control, and more."
+     },
+     {
+      "icon": "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/6a5f00a4cabe50b0326ac231_image%20147.svg",
+      "number": "08",
+      "title": "IoT & Big Data",
+      "text": "Harness the power of IoT devices and big data analytics to monitor, analyze, and optimize operations across connected systems and vast data sets."
+     }
+    ]
+   },
+   "competency": [
+    {
+     "tab": "Responsible AI",
+     "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1885b982f074e5f53cf3_Mask%20group%20(2).png",
+     "title": "Build AI you can trust.",
+     "text": "Embed accountability, transparency, and responsible decision-making into every stage of AI development.",
+     "points": [
+      "Data quality and bias awareness",
+      "Human-centred AI systems",
+      "Responsible AI frameworks",
+      "Risk and failure management",
+      "Clear ownership and oversight",
+      "Governance and compliance"
+     ],
+     "cta": "Know More"
+    },
+    {
+     "tab": "Strategy & Blueprint",
+     "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1885b982f074e5f53cf3_Mask%20group%20(2).png",
+     "title": "Turn AI ambition into an actionable blueprint.",
+     "text": "Define where AI creates value, how to build it, and what it takes to move from opportunity to execution.",
+     "points": [
+      "AI opportunity assessment",
+      "Target architecture",
+      "Use case prioritisation",
+      "Implementation roadmaps",
+      "AI readiness assessment",
+      "AI governance models"
+     ],
+     "cta": "Know More"
+    },
+    {
+     "tab": "Building Digital Competency",
+     "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1885b982f074e5f53cf3_Mask%20group%20(2).png",
+     "title": "Build the capability to scale AI.",
+     "text": "Develop the people, processes, and infrastructure required to adopt, govern, and evolve AI across the enterprise.",
+     "points": [
+      "Executive AI alignment",
+      "MLOps and operational capability",
+      "Data and infrastructure readiness",
+      "AI governance practices",
+      "AI skills and enablement",
+      "Continuous measurement and improvement"
+     ],
+     "cta": "Know More"
+    }
+   ],
+   "journey": {
+    "eyebrow": "Our AI Services",
+    "title": "Enterprise AI. From Strategy to Scale.",
+    "text": "We help enterprises build the foundations, deploy intelligent solutions, Automate operations, and govern AI responsibly.",
+    "steps": [
+     {
+      "number": "01",
+      "stage": "Discover",
+      "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7db_fi_484136.svg",
+      "title": "AI Strategy & Transformation",
+      "text": "Define strategy, identify high-value opportunities, and build roadmaps for AI-driven business transformation.",
+      "points": [
+       "AI Strategy",
+       "Roadmaps",
+       "Use Case Prioritization",
+       "Change & Adoption"
+      ]
+     },
+     {
+      "number": "02",
+      "stage": "Build",
+      "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7d6_Frame%201597884513.svg",
+      "title": "Data & AI Foundations",
+      "text": "Build robust data, knowledge, and platform foundations that power trusted enterprise AI.",
+      "points": [
+       "Data Engineering",
+       "RAG Pipelines",
+       "Knowledge Graphs",
+       "Use Case Prioritization"
+      ]
+     },
+     {
+      "number": "03",
+      "stage": "Deploy",
+      "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7da_fi_10888165.svg",
+      "title": "Generative AI Solutions",
+      "text": "Deploy copilots, assistants, and intelligent applications that enhance productivity and customer experience.",
+      "points": [
+       "Enterprise Copilots",
+       "Document Intelligence",
+       "Knowledge Assistants",
+       "Workflow Automation"
+      ]
+     },
+     {
+      "number": "04",
+      "stage": "Automate",
+      "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7d9_fi_7020085.svg",
+      "title": "Agentic AI & Multi- Agent Systems",
+      "text": "Build autonomous AI agents that collaborate and execute complex business processes end-to-end.",
+      "points": [
+       "AI Agents",
+       "Multi-Agent Orchestration",
+       "Process Automation",
+       "Decision Support"
+      ]
+     },
+     {
+      "number": "05",
+      "stage": "Scale",
+      "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7d8_fi_1723716.svg",
+      "title": "AI Reliability Engineering & LLMOps",
+      "text": "Operate AI systems reliably with observability, evaluation, and continuous optimization at scale.",
+      "points": [
+       "Monitoring & Observability",
+       "Evaluation & Testing",
+       "LLMOps & CI/CD",
+       "Cost & Performance"
+      ]
+     },
+     {
+      "number": "06",
+      "stage": "Govern",
+      "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7d7_fi_1161439.svg",
+      "title": "Responsible AI & Governance",
+      "text": "Ensure AI systems are safe, compliant, secure, and aligned with enterprise policies and regulations.",
+      "points": [
+       "AI Governance",
+       "Security & Privacy",
+       "Risk Management",
+       "Compliance & Auditability"
+      ]
+     }
+    ],
+    "footnote": "End-to-end partner for your enterprise AI journey — from ideation to implementation and continuous value realization."
+   },
+   "stats": {
+    "title": "Results that survive scrutiny",
+    "items": [
+     {
+      "value": "40,000+",
+      "label": "Hours automated annually through a single deployed agentic workflow"
+     },
+     {
+      "value": "$14M+",
+      "label": "Annual cost saved by one enterprise document processing deployment"
+     },
+     {
+      "value": "99%",
+      "label": "Extraction accuracy in production document processing"
+     },
+     {
+      "value": "90%",
+      "label": "Reduction in processing cycle time"
+     }
+    ]
+   },
+   "impact": {
+    "eyebrow": "From AI investment to measurable outcomes",
+    "title": "AI built for business impact",
+    "text": "We help enterprises turn AI from experimentation into measurable operational, financial, and strategic value.",
+    "tabs": [
+     {
+      "label": "Operational Efficiency",
+      "title": "Operational Efficiency",
+      "points": [
+       {
+        "value": "40,000+",
+        "text": "Hours automated annually through a deployed agentic AI workflow."
+       },
+       {
+        "value": "90%",
+        "text": "Reduction in processing cycle time through AI-powered document processing."
+       },
+       {
+        "value": "Production-ready AI",
+        "text": "AI systems integrated into enterprise workflows, with MLOps and observability built in."
+       }
+      ]
+     },
+     {
+      "label": "Cost Optimization",
+      "title": "Cost Optimization",
+      "points": [
+       {
+        "value": "$14M+",
+        "text": "Annual cost savings from a single enterprise document processing deployment."
+       },
+       {
+        "value": "Less manual work",
+        "text": "Automate repetitive processes while reducing operational overhead."
+       },
+       {
+        "value": "Smarter resource allocation",
+        "text": "Use AI to optimise processes, capacity, and enterprise resources."
+       }
+      ]
+     },
+     {
+      "label": "Faster Decision-Making",
+      "title": "Faster Decision-Making",
+      "points": [
+       {
+        "value": "70%",
+        "text": "Give decision-makers faster access to insights across structured and unstructured enterprise data."
+       },
+       {
+        "value": "Predictive analytics",
+        "text": "Forecast trends and surface insights before they become operational problems."
+       },
+       {
+        "value": "AI-powered recommendations",
+        "text": "Enable faster, better-informed decisions through intelligent analysis and automation."
+       }
+      ]
+     },
+     {
+      "label": "Intelligent Automation",
+      "title": "Intelligent Automation",
+      "points": [
+       {
+        "value": "40,000+ hours",
+        "text": "Automated annually through a single deployed agentic workflow."
+       },
+       {
+        "value": "Agentic workflows",
+        "text": "AI agents plan, execute, and coordinate complex enterprise tasks."
+       },
+       {
+        "value": "End-to-end integration",
+        "text": "Connect AI with existing enterprise systems, data, and workflows."
+       }
+      ]
+     },
+     {
+      "label": "Scalable AI Adoption",
+      "title": "Scalable AI Adoption",
+      "points": [
+       {
+        "value": "100+",
+        "text": "AI solutions deployed across enterprise environments."
+       },
+       {
+        "value": "Enterprise-ready architecture",
+        "text": "Deploy across cloud, on-premise, or existing enterprise infrastructure."
+       },
+       {
+        "value": "Built to evolve",
+        "text": "MLOps, observability, feedback loops, and continuous measurement support long-term AI adoption."
+       }
+      ]
+     },
+     {
+      "label": "Enterprise Intelligence",
+      "title": "Enterprise Intelligence",
+      "points": [
+       {
+        "value": "99%",
+        "text": "Extraction accuracy achieved in production document processing."
+       },
+       {
+        "value": "Unified enterprise data",
+        "text": "Connect structured and unstructured data through RAG and natural-language analytics."
+       },
+       {
+        "value": "Actionable intelligence",
+        "text": "Turn enterprise data into insights, recommendations, and automated decisions."
+       }
+      ]
+     }
+    ],
+    "button": "Know More"
+   },
+   "services": {
+    "eyebrow": "Our AI Services",
+    "title": "Enterprise AI, From Strategy to Scale",
+    "text": "We help enterprises identify AI opportunities, develop intelligent solutions, and build the capabilities required to turn AI into measurable business value.",
+    "button": {
+     "label": "Know More",
+     "href": "/soothsayer-new/ai-services"
+    },
+    "items": [
+     {
+      "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a4b99ad46a62e0b7070e605_AI%20Consulting.png",
+      "title": "AI Consulting",
+      "text": "Transform business challenges into practical AI strategies, use cases, and solutions built around measurable outcomes."
+     },
+     {
+      "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a4b9a45924a815a0b0b688e_Strategy%20%26%20Blueprint.png",
+      "title": "Strategy & Blueprint",
+      "text": "Define your AI priorities, target architecture, roadmap, and governance model for a clear path from opportunity to execution."
+     },
+     {
+      "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7e9_Research.svg",
+      "title": "Research & Development",
+      "text": "Explore and develop advanced AI capabilities across generative AI, agentic systems, computer vision, forecasting, and optimisation."
+     },
+     {
+      "icon": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a4b9a820d2969ea83289fea_Corporate%20Training.png",
+      "title": "Corporate Training",
+      "text": "Build enterprise AI capabilities through executive alignment, role-based enablement, and practical AI skills development."
+     }
+    ]
+   },
+   "augent": {
+    "kicker": "Meet",
+    "logo": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a79c9db5bf2abbaa6f61680_Augent%20Logo.svg",
+    "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a79cba992802fa7acc3ff7c_Placeholder%20Image.png",
+    "badge": ", Built for Your Environment",
+    "badgeStrong": "Enterprise Agentic AI",
+    "text": [
+     "A platform for deploying, orchestrating, and governing agentic AI within enterprise boundaries.",
+     "AuGENT brings together multiple AI models, enterprise data, intelligent workflows, and governance in a production-ready platform designed for real business environments."
+    ],
+    "cta": "See AuGENT in Action"
+   },
+   "demos": {
+    "eyebrow": "Knowledge Centre",
+    "title": "AI in Action",
+    "text": "Explore how Soothsayer applies AI in the real world through case studies, demos, podcasts, webinars, and conversations with industry experts.",
+    "tabs": [
+     {
+      "label": "All",
+      "items": [
+       {
+        "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+        "category": "AuGENT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1bfeac3c5d8015ddea6f_Frame%2026%20(1).png",
+        "href": ""
+       },
+       {
+        "title": "Transforming Insurance Document Operations with GenAI",
+        "category": "SoothGPT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1bdc55355886b7e31a2f_Frame%2026.png",
+        "href": ""
+       },
+       {
+        "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+        "category": "Demo",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1c2cc60f0c67ba918a3e_Frame%2026%20(2).png",
+        "href": ""
+       }
+      ]
+     },
+     {
+      "label": "AuGENT",
+      "items": [
+       {
+        "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+        "category": "AuGENT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Transforming Insurance Document Operations with GenAI",
+        "category": "SoothGPT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+        "category": "Demo",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       }
+      ]
+     },
+     {
+      "label": "Case Studies",
+      "items": [
+       {
+        "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+        "category": "AuGENT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Transforming Insurance Document Operations with GenAI",
+        "category": "SoothGPT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+        "category": "Demo",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       }
+      ]
+     },
+     {
+      "label": "Demos",
+      "items": [
+       {
+        "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+        "category": "AuGENT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Transforming Insurance Document Operations with GenAI",
+        "category": "SoothGPT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+        "category": "Demo",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       }
+      ]
+     },
+     {
+      "label": "Podcasts",
+      "items": [
+       {
+        "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
+        "category": "AuGENT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Transforming Insurance Document Operations with GenAI",
+        "category": "SoothGPT",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       },
+       {
+        "title": "Automating Supplier Documentation and QA in Manufacturing | AuGENT",
+        "category": "Demo",
+        "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a44ab1e0001c21c3147e7ed_Frame%201597884179.png",
+        "href": ""
+       }
+      ]
+     }
+    ],
+    "more": "/soothsayer-new/demos"
+   },
+   "cases": {
+    "eyebrow": "See how AI moves from strategy to measurable business impact",
+    "title": "Enterprise AI Case Studies",
+    "text": "",
+    "items": [
+     {
+      "title": "Predicting Key Process Parameters Case Study",
+      "category": "Manufacturing & Automotive",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1d00e37b4e45a59ae05d_Case-studies-thumbnail-1.png"
+     },
+     {
+      "title": "Understanding Internal Plant Processes",
+      "category": "Insurance",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1cf3034ab3254bda25f8_Case-studies-thumbnail-2.png"
+     },
+     {
+      "title": "Deep Learning Vision Based Quality Inspection",
+      "category": "Healthcare",
+      "image": "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/6a5a1ce14e3c92c9ffe25ef3_Case-studies-thumbnail-3.png"
+     }
+    ],
+    "more": "/soothsayer-new/case-studies"
+   },
+   "testimonials": [
+    {
+     "quote": "Sometimes it’s the little things that make one partner stand out among the crowd. It’s been fun watching Soothsayer Analytics grow over the years. When I first met Christopher Dole, they were just a small startup among many in the data analytics and artificial intelligence space; now they are over 100+ people. But something drew me to them: possibly it was the sizable group of Ph.D. pioneers they’d assembled that crafted actual, and not just theoretical, solutions. Perhaps it was the customization of each of those solutions, and the willingness to adjust and be flexible, as my innovation roles have often demanded. But I think mostly it was the way they build relationships. I’ve never felt pressured to buy NOW, and it feels like they trust me. I really appreciate that; trust is so important in a partner relationship.",
+     "role": "Sr. Architect, Innovation & Strategy",
+     "company": "Grange Insurance"
+    }
+   ]
+  }
+ }
+}

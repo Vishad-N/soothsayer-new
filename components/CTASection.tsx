@@ -1,5 +1,5 @@
 import { CTA } from "@/data/content";
-import { KeycapButton } from "./ui/KeycapButton";
+import { LeadDialog } from "./forms/LeadDialog";
 import { HelixField } from "./ui/HelixField";
 import { PixelEdge } from "./ui/PixelEdge";
 import { Reveal } from "./ui/Reveal";
@@ -7,7 +7,7 @@ import { Reveal } from "./ui/Reveal";
 /** "Let's Talk" panel: horizon glow with a slow-drifting glyph helix. */
 export function CTASection() {
   return (
-    <section aria-labelledby="cta-title" className="relative bg-coal px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28">
+    <section id="cta-form" aria-labelledby="cta-title" className="relative bg-coal px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28">
       <PixelEdge color="var(--color-coal)" />
       <Reveal data-helix-host className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[12px] border border-white/5 bg-[#071419] px-6 py-16 text-center text-white sm:py-20 lg:py-24">
         <div aria-hidden className="absolute inset-0 -z-10">
@@ -24,7 +24,7 @@ export function CTASection() {
         </span>
         <h2 id="cta-title" className="h-section mx-auto mt-5 max-w-[640px]">{CTA.title}</h2>
         <p className="mx-auto mt-5 max-w-[640px] text-base leading-[1.65] text-white/80 lg:text-[15px]">{CTA.body}</p>
-        <KeycapButton href={CTA.cta.href} fullWidthMobile className="mt-9">{CTA.cta.label}</KeycapButton>
+        <LeadDialog title={CTA.title} trigger={CTA.cta.label} form={{ form: "Homepage enquiry", submitLabel: CTA.cta.label }} />
       </Reveal>
     </section>
   );

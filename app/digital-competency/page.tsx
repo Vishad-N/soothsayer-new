@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
 import { CompetencyScene } from "@/components/illustrations/CompetencyScene";
-import { LINKS } from "@/data/links";
 import { ReadMore } from "@/components/page/Client";
 import { ApproachPath } from "@/components/competency/ApproachPath";
 import { SelfReliance } from "@/components/competency/SelfReliance";
@@ -39,7 +38,7 @@ export default function DigitalCompetencyPage() {
       <PageHero
         art={<CompetencyScene className="w-full" />}
         split
-        cta={{ label: "Contact Us", href: LINKS.contact }}
+        cta={{ label: "Contact Us", href: "#cta-form" }}
         title={<>They Build the Deck.<br />We Build Your Capability.</>}
         sub="Beyond Advisory: Sustain, Scale, and Lead in AI & Digital Competency"
         video={HERO_VIDEO}
@@ -63,7 +62,7 @@ export default function DigitalCompetencyPage() {
                 <p className="border-l-4 border-brand pl-5 font-display text-2xl font-semibold leading-snug text-ink">Competency is what makes transformation permanent.</p>
               </ReadMore>
             </div>
-            <div className="mt-8"><span className="block [&>a]:h-auto [&>a]:min-h-11 [&>a]:whitespace-normal! [&>a]:py-2.5 [&>a]:text-left"><Cta href={LINKS.contact}>Start Building the Right Foundation</Cta></span></div>
+            <div className="mt-8"><span className="block [&>a]:h-auto [&>a]:min-h-11 [&>a]:whitespace-normal! [&>a]:py-2.5 [&>a]:text-left"><Cta href="#cta-form">Start Building the Right Foundation</Cta></span></div>
           </div>
         </div>
       </Section>
@@ -79,7 +78,7 @@ export default function DigitalCompetencyPage() {
               <li key={w} className="rounded-full border border-brand-300/30 bg-brand-300/10 px-5 py-2 text-base font-medium text-brand-100">{w}</li>
             ))}
           </ul>
-          <div className="relative mt-10"><Cta href={LINKS.contact} dark>Contact Us</Cta></div>
+          <div className="relative mt-10"><Cta href="#cta-form" dark>Contact Us</Cta></div>
         </div>
       </Section>
 
@@ -102,7 +101,7 @@ export default function DigitalCompetencyPage() {
               ]}</Paras>
             </ReadMore>
           </div>
-          <div className="lg:pt-2"><span className="block [&>a]:h-auto [&>a]:min-h-11 [&>a]:whitespace-normal! [&>a]:py-2.5 [&>a]:text-left"><Cta href={LINKS.contact}>Discover How We Drive Real Transformation</Cta></span></div>
+          <div className="lg:pt-2"><span className="block [&>a]:h-auto [&>a]:min-h-11 [&>a]:whitespace-normal! [&>a]:py-2.5 [&>a]:text-left"><Cta href="#cta-form">Discover How We Drive Real Transformation</Cta></span></div>
         </div>
       </Section>
 
@@ -130,7 +129,7 @@ export default function DigitalCompetencyPage() {
           "Our track record includes 100s of successful AI implementations & strategic engagements as well as 10,000+ professionals trained (from the C-suite to Citizen Data Scientists) in over a dozen countries.",
         ]}
       />
-      <ContactBand title="Build the AI & Digital Competency Your Organization Deserves" />
+      <ContactBand title="Build the AI & Digital Competency Your Organization Deserves" form={{ form: "Digital Competency enquiry" }} />
     </PageShell>
   );
 }

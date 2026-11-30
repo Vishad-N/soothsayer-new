@@ -28,6 +28,7 @@
 /digital-twin-and-genai-a-manager-guide
 /genai-adoption-strategies-for-leaders
 /how-to-make-ai-transformation-work
+/procurement
 /responsible-ai
 /responsible-ai-webinar
 /soothgpt

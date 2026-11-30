@@ -10,7 +10,7 @@ import { KeycapButton } from "../ui/KeycapButton";
 import { Reveal } from "../ui/Reveal";
 import { ADVISORY, CASES, FORM, QA, neighbours, webinarHref, type Webinar } from "@/data/webinars";
 import { LINKS } from "@/data/links";
-import { PresentationForm } from "./PresentationForm";
+import { LeadForm } from "../forms/LeadForm";
 import { QuickAnswers } from "./QuickAnswers";
 import { WebinarCover } from "./WebinarCover";
 
@@ -256,7 +256,7 @@ export function WebinarPageView({ w }: { w: Webinar }) {
               </div>
             )}
           </div>
-          <PresentationForm webinar={w.title} />
+          <LeadForm form="Webinar presentation request" variant="event" topic={w.title} heading={FORM.formTitle} submitLabel="Request the presentation" />
         </div>
 
         <div id="clips" className="mt-24 scroll-mt-24 border-t border-white/10 pt-20">
@@ -275,8 +275,7 @@ export function WebinarPageView({ w }: { w: Webinar }) {
       <ContactBand
         title={ADVISORY.title}
         text={ADVISORY.text}
-        cta={ADVISORY.button}
-        href={LINKS.booking}
+        form={{ form: "1-hour AI advisory request", variant: "event", topic: w.title, submitLabel: ADVISORY.button }}
         secondary={{ label: "Prefer to write to us?", href: LINKS.contact }}
       />
     </PageShell>

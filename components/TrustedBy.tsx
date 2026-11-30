@@ -28,7 +28,7 @@ function Logo({ logo, decorative = false }: { logo: ClientLogo; decorative?: boo
  * Spacing is padding on each item (not flex gap) for the same reason.
  * Hovering pauses it; the duplicate is hidden from assistive tech.
  */
-export function TrustedBy({ title = "Trusted By Enterprises" }: { title?: string }) {
+export function TrustedBy({ title = "Trusted By Enterprises", logos = CLIENT_LOGOS }: { title?: string; logos?: ClientLogo[] }) {
   return (
     <section
       id="trusted"
@@ -42,10 +42,10 @@ export function TrustedBy({ title = "Trusted By Enterprises" }: { title?: string
       <div className="group mt-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)] lg:mt-8">
         <div className="animate-marquee flex w-max group-hover:[animation-play-state:paused]">
           <ul className="flex shrink-0 items-center">
-            {CLIENT_LOGOS.map((l) => <Logo key={l.name} logo={l} />)}
+            {logos.map((l) => <Logo key={l.name} logo={l} />)}
           </ul>
           <ul aria-hidden className="flex shrink-0 items-center">
-            {CLIENT_LOGOS.map((l) => <Logo key={l.name} logo={l} decorative />)}
+            {logos.map((l) => <Logo key={l.name} logo={l} decorative />)}
           </ul>
         </div>
       </div>

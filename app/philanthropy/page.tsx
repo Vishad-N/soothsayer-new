@@ -89,27 +89,34 @@ export default function PhilanthropyPage() {
                 </h1>
               </Reveal>
               <Reveal delay={0.12}>
-                <p className="mt-5 text-[22px] font-medium leading-[1.3] text-brand-100 sm:text-[26px]">Helping the World</p>
+                <p className="mt-5 text-[24px] font-semibold leading-[1.3] text-brand-100 sm:text-[30px]">
+                  <span className="relative inline-block pb-3">
+                    Helping the World
+                    <svg aria-hidden viewBox="0 0 240 12" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-3 w-full">
+                      <path d="M3 8C58 2 150 1 237 6" fill="none" stroke="#00b4d8" strokeWidth="3.500" strokeLinecap="round" pathLength={1} className="fd-underline" />
+                    </svg>
+                  </span>
+                </p>
                 <p className="mt-6 max-w-[620px] text-[16px] leading-[1.7] text-white/75 sm:text-[17px]">
                   Soothsayer Foundation is a 501(c)(3) nonprofit organization based in Livonia, Michigan. We were built on the fundamentals of hard work and teamwork, because problems of this scale are never solved by one person acting alone.
                 </p>
               </Reveal>
-              <Reveal delay={0.2} className="mt-7">
+              <Reveal delay={0.2} className="mt-7 flex flex-col sm:flex-row sm:items-center sm:gap-x-3">
                 <KeycapButton href={`mailto:${EMAIL}`} fullWidthMobile>Get involved</KeycapButton>
+                <a href="#supports" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] border border-white/25 px-6 text-[15px] font-medium text-white transition-[border-color,color,transform] duration-200 ease-out hover:border-brand hover:text-brand-300 active:scale-[0.97]">
+                  What we support <span aria-hidden>↓</span>
+                </a>
               </Reveal>
             </div>
             <Reveal delay={0.2} y={24}>
-              <div className="relative mx-auto w-full max-w-[560px]">
-                <div aria-hidden className="absolute -inset-4 rounded-[32px] bg-brand/20 blur-3xl" />
-                <FoundationArt className="relative" />
-              </div>
+              <FoundationArt causes={CAUSES} className="mx-auto w-full max-w-[580px]" />
             </Reveal>
           </div>
         </div>
       </section>
 
       {/* what the Foundation supports */}
-      <Section edge beforeDark>
+      <Section id="supports" edge beforeDark className="scroll-mt-10">
         <Heading>Our philanthropy supports</Heading>
         <ul className="mt-12 grid gap-5 md:grid-cols-3 lg:gap-6">
           {CAUSES.map((c, i) => (

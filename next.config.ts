@@ -10,13 +10,13 @@ const SERVICE_REDIRECTS: [string, string][] = [
   ["/blockchain-for-cxos-workshop", "/services/ai-capability-building"],
   ["/leadership-seminar-internet-of-things-iot", "/services/ai-capability-building"],
   ["/research-and-development", "/services/applied-ai-research"],
+  // the Solutions: AuGENT document says the new page replaces this address
+  ["/augent-guided-evolution-of-neural-transformation", "/solutions/augent"],
 ];
 
-/** The old stand-alone landing pages for past webinars now live on their recap pages under /webinars. */
+/** This old landing page is blank on the live site, so it goes to the recap page under /webinars. */
 const WEBINAR_REDIRECTS: [string, string][] = [
   ["/responsible-ai-webinar", "/webinars/responsible-ai-webinar"],
-  ["/building-digital-competency-webinar", "/webinars/building-digital-competency"],
-  ["/ai-driven-digital-transformation-in-manufacturing-webinar", "/webinars/ai-driven-digital-transformation-in-manufacturing"],
 ];
 
 const nextConfig: NextConfig = {

@@ -42,7 +42,7 @@ export const LINKS = {
   healthcare: "https://soothsayeranalytics.com/specialized-consulting-healthcare",
 
   // Solutions
-  augent: "https://soothsayeranalytics.com/augent-guided-evolution-of-neural-transformation",
+  augent: "/solutions/augent",
   esgAnalytics: "https://soothsayeranalytics.com/solutions",
   genAIBusiness: "https://soothsayeranalytics.com/gen-ai-for-business-transformation",
   multilingualVA: "https://soothsayeranalytics.com/multilingual-virtual-assistant",

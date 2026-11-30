@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
 import { BlueprintScene } from "@/components/illustrations/BlueprintScene";
-import { LINKS } from "@/data/links";
 import { FlowTabs } from "@/components/flow/FlowClient";
 import { ScrollSpyNav } from "@/components/page/Client";
 import { cn } from "@/lib/cn";
@@ -217,7 +216,7 @@ export default function SoothGPTPage() {
         animated
         title={<>SoothGPT is Your Gateway to<br />Advanced GenAI Solutions</>}
         sub="Unleash the Power of Large Language Models (LLMs) With SoothGPT, a Comprehensive Platform-as-a-Service Designed to Meet All Your GenAI Needs."
-        cta={{ label: "Schedule a Consultation", href: LINKS.contact }}
+        cta={{ label: "Schedule a Consultation", href: "#cta-form" }}
         video={BANNER}
       />
 
@@ -354,7 +353,7 @@ export default function SoothGPTPage() {
         title="Our global presence"
         paras={["Soothsayer Analytics has a global presence, providing advanced Data Science & AI solutions to Fortune 1000 & Global 2000 companies in over a dozen countries."]}
       />
-      <ContactBand title="Schedule a consultation" />
+      <ContactBand title="Schedule a consultation" form={{ form: "SoothGPT enquiry" }} />
     </PageShell>
   );
 }

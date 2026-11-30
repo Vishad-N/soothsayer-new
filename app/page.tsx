@@ -8,7 +8,7 @@ import { ImpactStats } from "@/components/ImpactStats";
 import { BusinessImpact } from "@/components/BusinessImpact";
 import { AuGENT } from "@/components/AuGENT";
 import { Testimonials } from "@/components/Testimonials";
-import { Podcasts } from "@/components/Podcasts";
+import { AIInAction } from "@/components/AIInAction";
 import { CustomerStories } from "@/components/CustomerStories";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
@@ -28,7 +28,7 @@ export default function HomePage() {
         <BusinessImpact />
         <AuGENT />
         <Testimonials />
-        <Podcasts />
+        <AIInAction />
         <CustomerStories />
         <CTASection />
       </main>

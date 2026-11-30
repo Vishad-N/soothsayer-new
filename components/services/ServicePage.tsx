@@ -289,11 +289,12 @@ function RelatedLink({ href, icon, label }: { href: string; icon: string; label:
   );
 }
 
-export function Related({ related }: { related: Page["related"] }) {
+/** `solutions` entries without an address (a page not written yet) are named but not linked. */
+export function Related({ related, solutions }: { related: Page["related"]; solutions?: { label: string; href: string | null }[] }) {
   return (
     <>
       <Heading>Related</Heading>
-      <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-12">
+      <div className={cn("mt-10 grid gap-10 lg:gap-12", solutions ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
         <div>
           <h3 className="font-mono text-[13px] uppercase tracking-[0.16em] text-[#007a96]">Services</h3>
           <ul className="mt-4 space-y-3">
@@ -312,6 +313,20 @@ export function Related({ related }: { related: Page["related"] }) {
             })}
           </ul>
         </div>
+        {solutions && (
+          <div>
+            <h3 className="font-mono text-[13px] uppercase tracking-[0.16em] text-[#007a96]">Solutions</h3>
+            <ul className="mt-4 space-y-3">
+              {solutions.map((s) =>
+                s.href ? (
+                  <RelatedLink key={s.label} href={s.href} icon="spark" label={s.label} />
+                ) : (
+                  <li key={s.label} className="flex min-h-[64px] items-center rounded-[12px] border border-dashed border-line px-4 text-[17px] font-semibold text-ink-soft">{s.label}</li>
+                ),
+              )}
+            </ul>
+          </div>
+        )}
       </div>
     </>
   );

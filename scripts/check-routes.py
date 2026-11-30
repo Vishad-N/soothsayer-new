@@ -7,7 +7,7 @@ Checks that nothing on this site depends on the old soothsayeranalytics.ai site 
 What it proves:
   1. vercel.json has no rewrite to the old `.ai` host (the only remaining rewrites go to the .com site).
   2. Every path in scripts/sitemap-paths.txt (a snapshot of the old .ai sitemap) is now served here:
-     by a page in app/, by a redirect in next.config.ts, or it is listed in DROPPED below on purpose.
+     by a page in app/ or by a redirect in next.config.ts.
 """
 import json, re, sys, urllib.request, urllib.error
 from pathlib import Path
@@ -15,14 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OLD_HOST = "soothsayeranalytics.ai"
 
-# Old Webflow preview pages (/soothsayer-new/*): never part of the public site, so they now 404.
-DROPPED = re.compile(r"^/soothsayer-new/")
-
 # Dynamic routes: prefix -> file that lists the valid slugs
 DYNAMIC = {
     "/webinars/": "data/webinars.json",
     "/services/": "data/services.ts",
     "/capabilities/": "data/capabilities.ts",
+    "/soothsayer-new/": "data/drafts.json",
 }
 
 fails = []
@@ -61,8 +59,6 @@ def served(path):
 paths = [l for l in (ROOT / "scripts/sitemap-paths.txt").read_text(encoding="utf-8").split() if l.startswith("/")]
 by = {}
 for p in paths:
-    if DROPPED.match(p):
-        by.setdefault("dropped on purpose", []).append(p); continue
     how = served(p)
     if how is None:
         fails.append(f"{p} from the old sitemap is not served here")
@@ -78,7 +74,6 @@ if "--base" in sys.argv:
         def redirect_request(self, *a, **k): return None
     opener = urllib.request.build_opener(NoRedirect)
     for p in paths:
-        if DROPPED.match(p): continue
         try: code = opener.open(base + p, timeout=60).status
         except urllib.error.HTTPError as e: code = e.code
         except Exception as e: code = f"ERR {e}"

@@ -9,7 +9,7 @@ const SITE = "https://www.soothsayeranalytics.ai";
 export const dynamic = "force-static";
 
 /** Pages that are not driven by a data file. Retired URLs (they redirect) are deliberately absent. */
-const STATIC_PATHS = ["/", "/capabilities", "/services", "/webinars", "/philanthropy", "/digital-competency", "/responsible-ai", "/soothgpt", "/uae/procurement", "/uae/soothgpt"];
+const STATIC_PATHS = ["/", "/capabilities", "/services", "/webinars", "/philanthropy", "/digital-competency", "/procurement", "/solutions/augent", "/solutions/avantiq", "/responsible-ai", "/soothgpt", "/uae/procurement", "/uae/soothgpt"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = new Set<string>([

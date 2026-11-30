@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { LINKS } from "@/data/links";
 import { cn } from "@/lib/cn";
 import { PageShell } from "../page/PageShell";
+import { ContactBand } from "../page/Shared";
 import { KeycapButton } from "../ui/KeycapButton";
 import { LinkButton } from "../ui/Button";
 import { HelixField } from "../ui/HelixField";
 import { PixelEdge } from "../ui/PixelEdge";
 import { Reveal } from "../ui/Reveal";
+import { LeadDialog } from "../forms/LeadDialog";
+import type { LeadFormProps } from "../forms/LeadForm";
 import { FlowTabs } from "./FlowClient";
 import { PAGES, blockText, getPage, segText, type Block, type Seg, type SitePage } from "./types";
 
@@ -16,12 +19,15 @@ const CONSULT = /^(schedule a consultation|register now|contact us)$/i;
 
 /* ----------------------------------------------------------- helpers --- */
 
-/** Links to other .ai pages stay internal; consultation/registration CTAs go to the .com contact page. */
-function mapHref(href: string, label?: string) {
-  if (label && CONSULT.test(label.trim())) return LINKS.contact;
+/**
+ * Links to other .ai pages stay internal. Consultation/registration CTAs go to `contact`:
+ * the page's own lead form when it has one, otherwise the .com contact page.
+ */
+function mapHref(href: string, label?: string, contact: string = LINKS.contact) {
+  if (label && CONSULT.test(label.trim())) return contact;
   const m = href.match(/^https?:\/\/(?:www\.)?soothsayeranalytics\.ai(\/.*)?$/);
   if (m) return m[1] || "/";
-  if (href.startsWith("#")) return LINKS.contact;
+  if (href.startsWith("#")) return contact;
   return href;
 }
 const isExt = (h: string) => /^https?:\/\//.test(h);
@@ -166,14 +172,15 @@ function VideoFrame({ src, poster, className }: { src: string; poster?: string; 
   );
 }
 
-function CtaButton({ label, href, dark }: { label: string; href: string; dark?: boolean }) {
-  const to = mapHref(href, label);
+function CtaButton({ label, href, dark, contact }: { label: string; href: string; dark?: boolean; contact: string }) {
+  // on a page with a form, every call-to-action button leads to it
+  const to = contact.startsWith("#") ? contact : mapHref(href, label, contact);
   return dark ? <KeycapButton href={to}>{label}</KeycapButton> : <LinkButton href={to}>{label}</LinkButton>;
 }
 
 /* ------------------------------------------------------------- hero --- */
 
-function Hero({ page, title, hero, eyebrow, leadText, ctaLabel }: { page: SitePage; title: Block[]; hero: Block[]; eyebrow?: string; leadText?: string; ctaLabel?: string }) {
+function Hero({ page, title, hero, eyebrow, leadText, ctaLabel, contact }: { page: SitePage; title: Block[]; hero: Block[]; eyebrow?: string; leadText?: string; ctaLabel?: string; contact: string }) {
   const pre = page.pre;
   const preText = pre.filter((b) => b.k === "p").map((b) => blockText(b)).join(" ").trim();
   const preImg = pre.find((b) => b.k === "img") as Extract<Block, { k: "img" }> | undefined;
@@ -269,7 +276,7 @@ function Hero({ page, title, hero, eyebrow, leadText, ctaLabel }: { page: SitePa
 
         {first && (
           <Reveal delay={0.2} className="mt-9">
-            <KeycapButton href={mapHref(first.href, first.label)} fullWidthMobile>{first.label}</KeycapButton>
+            <KeycapButton href={contact.startsWith("#") ? contact : mapHref(first.href, first.label)} fullWidthMobile>{first.label}</KeycapButton>
           </Reveal>
         )}
 
@@ -320,7 +327,7 @@ function Hero({ page, title, hero, eyebrow, leadText, ctaLabel }: { page: SitePa
 
 /* ---------------------------------------------------------- content --- */
 
-type Ctx = { dark: boolean; id: string };
+type Ctx = { dark: boolean; id: string; contact: string };
 
 function HeadingText({ h, dark }: { h: Extract<Block, { k: "h" }>; dark?: boolean }) {
   const long = segText(h.s).length > 56;
@@ -479,7 +486,7 @@ function BlockList({ blocks, ctx, card, speaker, titleFirst }: { blocks: Block[]
           {cards.map((c, k) => {
             const img = c.b.find(isRaster) as Extract<Block, { k: "img" }>;
             const txt = ps(c.b);
-            const href = mapHref(c.href);
+            const href = mapHref(c.href, undefined, ctx.contact);
             return (
               <li key={k}>
                 <a href={href} {...linkAttrs(href)} className="group flex h-full flex-col overflow-hidden rounded-[12px] border border-line bg-white text-ink shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
@@ -543,11 +550,11 @@ function BlockView({ b, ctx, muted, card, speaker, first, titleFirst }: { b: Blo
     case "video":
       return <VideoFrame src={b.src} poster={b.poster} className="max-w-4xl rounded-[12px]" />;
     case "cta":
-      return <CtaButton label={b.label} href={b.href} dark={dark} />;
+      return <CtaButton label={b.label} href={b.href} dark={dark} contact={ctx.contact} />;
     case "link": {
-      const href = mapHref(b.href, ps(b.b).map(blockText).find((x) => CONSULT.test(x)));
+      const href = mapHref(b.href, ps(b.b).map(blockText).find((x) => CONSULT.test(x)), ctx.contact);
       const label = ps(b.b).find((p) => CONSULT.test(blockText(p)));
-      if (label && ps(b.b).every((p) => CONSULT.test(blockText(p)))) return <CtaButton label={blockText(label)} href={b.href} dark={dark} />;
+      if (label && ps(b.b).every((p) => CONSULT.test(blockText(p)))) return <CtaButton label={blockText(label)} href={b.href} dark={dark} contact={ctx.contact} />;
       // a card that links to another guide
       return (
         <a href={href} {...linkAttrs(href)} className={cn("group block max-w-4xl rounded-[14px] border p-6 transition duration-300 hover:-translate-y-0.5 sm:p-8", dark ? "border-white/10 bg-white/[0.04] hover:border-brand/60" : "border-line bg-white shadow-card hover:shadow-lift")}>
@@ -598,9 +605,9 @@ const TONE = {
 } as const;
 type Tone = keyof typeof TONE;
 
-function SectionView({ sec, tone, prev, idx, spaced, beforeDark }: { sec: Section; tone: Tone; prev: Tone | "hero"; idx: number; spaced?: boolean; beforeDark?: boolean }) {
+function SectionView({ sec, tone, prev, idx, spaced, beforeDark, contact }: { sec: Section; tone: Tone; prev: Tone | "hero"; idx: number; spaced?: boolean; beforeDark?: boolean; contact: string }) {
   const dark = tone === "dark" || tone === "abyss";
-  const ctx: Ctx = { dark, id: `s${idx}` };
+  const ctx: Ctx = { dark, id: `s${idx}`, contact };
   const edge = prev !== tone && prev !== "hero" && (dark || prev === "dark" || prev === "abyss");
   const empty = !!sec.head && sec.blocks.length === 0;
   const prose = !!sec.head && sec.blocks.length > 0 && sec.blocks.every((b) => b.k === "p");
@@ -655,9 +662,9 @@ function SectionContent({ blocks, ctx }: { blocks: Block[]; ctx: Ctx }) {
 }
 
 /** Closing call to action, in the homepage's horizon-glow panel. */
-function CtaPanel({ sec, label, href }: { sec: Section; label: string; href: string }) {
+function CtaPanel({ sec, label, href, form }: { sec: Section; label: string; href: string; form?: LeadFormProps }) {
   return (
-    <section aria-label="Call to action" className="relative bg-coal px-4 pb-20 pt-20 sm:px-6 lg:px-8 lg:pb-28 lg:pt-28">
+    <section id="cta-form" aria-label="Call to action" className="relative bg-coal px-4 pb-20 pt-20 sm:px-6 lg:px-8 lg:pb-28 lg:pt-28">
       <PixelEdge color="var(--color-coal)" />
       <Reveal data-helix-host className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[14px] border border-white/10 bg-[#071419] px-6 py-16 text-center text-white sm:py-20 lg:py-24">
         <div aria-hidden className="absolute inset-0 -z-10">
@@ -671,18 +678,24 @@ function CtaPanel({ sec, label, href }: { sec: Section; label: string; href: str
             <p key={i} className={cn("mx-auto mt-5 max-w-[640px] leading-[1.65]", b.k === "h" ? "text-lg text-white/90" : "text-base text-white/80")}><Inline s={trim(b.s)} /></p>
           ) : null,
         )}
-        <KeycapButton href={href} fullWidthMobile className="mt-9">{label}</KeycapButton>
-        <p className="mx-auto mt-8 max-w-[520px] text-xs text-white/60">
-          I have read and agree to the{" "}
-          <a href={LINKS.privacy} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-300">Privacy Policy</a> and{" "}
-          <a href={LINKS.terms} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-300">Terms &amp; Conditions</a>.
-        </p>
+        {form ? (
+          <LeadDialog title={sec.head ? segText(sec.head.s) : label} trigger={form.submitLabel ?? label} form={form} />
+        ) : (
+          <>
+            <KeycapButton href={href} fullWidthMobile className="mt-9">{label}</KeycapButton>
+            <p className="mx-auto mt-8 max-w-[520px] text-xs text-white/60">
+              I have read and agree to the{" "}
+              <a href={LINKS.privacy} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-300">Privacy Policy</a> and{" "}
+              <a href={LINKS.terms} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-300">Terms &amp; Conditions</a>.
+            </p>
+          </>
+        )}
       </Reveal>
     </section>
   );
 }
 
-function PresenceSection({ sec, tone, prev, idx, beforeDark }: { sec: Section; tone: Tone; prev: Tone | "hero"; idx: number; beforeDark?: boolean }) {
+function PresenceSection({ sec, tone, prev, idx, beforeDark, contact }: { sec: Section; tone: Tone; prev: Tone | "hero"; idx: number; beforeDark?: boolean; contact: string }) {
   return (
     <section className={cn("relative py-16 sm:py-20 lg:py-24", TONE[tone].bg, beforeDark && "pb-28 sm:pb-32 lg:pb-40")}>
       {prev !== tone && prev === "dark" && <PixelEdge color={TONE[tone].color} accent={false} />}
@@ -690,7 +703,7 @@ function PresenceSection({ sec, tone, prev, idx, beforeDark }: { sec: Section; t
         <Reveal className="grid items-center gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
           <div>
             {sec.head && <h2 className="h-section text-brand-600"><Inline s={trim(sec.head.s)} /></h2>}
-            <div className="mt-6"><BlockList blocks={sec.blocks.filter((b) => b.k === "p")} ctx={{ dark: false, id: `p${idx}` }} /></div>
+            <div className="mt-6"><BlockList blocks={sec.blocks.filter((b) => b.k === "p")} ctx={{ dark: false, id: `p${idx}`, contact }} /></div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={MAP} alt="" loading="lazy" className="w-full" />
@@ -771,7 +784,7 @@ function CaseBackground({ sec, pageKey }: { sec: Section; pageKey: string }) {
               <div className="rounded-[14px] bg-deep p-6 text-white">
                 <p className="font-display text-xl font-semibold leading-snug">Facing a similar challenge?</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-white/75">Tell us about it and we will show you what a comparable approach could look like for your data.</p>
-                <div className="mt-5"><KeycapButton href={LINKS.contact}>Talk to an Expert</KeycapButton></div>
+                <div className="mt-5"><KeycapButton href="#cta-form">Talk to an Expert</KeycapButton></div>
               </div>
             </aside>
           </Reveal>
@@ -805,6 +818,34 @@ function CaseBackground({ sec, pageKey }: { sec: Section; pageKey: string }) {
 
 /* -------------------------------------------------------------- page --- */
 
+const GUIDE: LeadFormProps = { form: "Guide registration", variant: "event", submitLabel: "Register now" };
+
+/** Webinar session pages. On the live site each one embeds a registration form. */
+const SESSIONS = [
+  "agentic-ai-and-the-future-of-continuous-cyber-defense",
+  "agentic-ai-demystified-for-leaders",
+  "ai-driven-digital-transformation-in-manufacturing-webinar",
+  "ai-forecasting-that-businesses-actually-act-on",
+  "ai-in-procurement",
+  "architecting-ai-at-scale",
+  "building-digital-competency-webinar",
+  "how-to-make-ai-transformation-work",
+  "too-many-ai-tools-too-little-return",
+  "trustworthy-ai-by-design",
+  "why-ai-projects-fail-and-what-to-do-about-it",
+];
+
+/** The content pages that collect leads, matching the forms on the live site. */
+const PAGE_FORMS: Record<string, LeadFormProps> = {
+  "uae/procurement": { form: "UAE Procurement enquiry" },
+  "uae/soothgpt": { form: "UAE SoothGPT enquiry" },
+  "digital-twin-and-genai-a-manager-guide": GUIDE,
+  "genai-adoption-strategies-for-leaders": GUIDE,
+  "uae/digital-twin-and-genai-a-manager-guide": GUIDE,
+  "uae/genai-adoption-strategies-for-leaders": GUIDE,
+  ...Object.fromEntries(SESSIONS.map((key) => [key, { form: "Webinar registration", submitLabel: "Register now" }])),
+};
+
 export function flowMetadata(key: string, path: string): Metadata {
   const p = getPage(key);
   const firstP = p.blocks.find((b) => b.k === "p" && blockText(b).length > 60);
@@ -824,6 +865,13 @@ export function FlowPage({ pageKey }: { pageKey: string }) {
   const sections = splitSections(rest);
   const framed = hero.some((b) => b.k === "video") || hero.some(isRaster);
   const caseStudy = isCaseKey(pageKey);
+  const listed = PAGE_FORMS[pageKey];
+  const form: LeadFormProps | undefined = caseStudy
+    ? { form: "Case study enquiry", topic: pageTitle(pageKey) }
+    : listed && SESSIONS.includes(pageKey)
+      ? { ...listed, topic: page.title }
+      : listed;
+  const contact: string = form ? "#cta-form" : LINKS.contact;
   const caseWho = caseStudy ? splitCaseTitle(pageTitle(pageKey)).who : null;
   const ctaLabel = (page.blocks.find((b) => b.k === "cta") as Extract<Block, { k: "cta" }> | undefined)?.label ?? (caseStudy ? "Request the Full Case Study" : "Contact Us");
 
@@ -852,9 +900,9 @@ export function FlowPage({ pageKey }: { pageKey: string }) {
     const h = sec.head ? segText(sec.head.s) : "";
     if (caseStudy && /background/i.test(h)) return <CaseBackground key={i} sec={sec} pageKey={pageKey} />;
     return /global presence/i.test(h) ? (
-      <PresenceSection key={i} sec={sec} tone={t} prev={prev} idx={i} beforeDark={beforeDark} />
+      <PresenceSection key={i} sec={sec} tone={t} prev={prev} idx={i} beforeDark={beforeDark} contact={contact} />
     ) : (
-      <SectionView key={i} sec={sec} tone={t} prev={prev} idx={i} spaced={i === 0 && framed} beforeDark={beforeDark} />
+      <SectionView key={i} sec={sec} tone={t} prev={prev} idx={i} spaced={i === 0 && framed} beforeDark={beforeDark} contact={contact} />
     );
   });
 
@@ -867,9 +915,12 @@ export function FlowPage({ pageKey }: { pageKey: string }) {
         eyebrow={caseStudy ? "Case Study" : undefined}
         leadText={caseWho ? `A look at how we worked with ${caseWho[0].toLowerCase()}${caseWho.slice(1)}.` : undefined}
         ctaLabel={caseStudy ? "Discuss a Similar Project" : undefined}
+        contact={contact}
       />
       {nodes}
-      {ctaSec && <CtaPanel sec={ctaSec} label={ctaLabel} href={LINKS.contact} />}
+      {ctaSec && <CtaPanel sec={ctaSec} label={ctaLabel} href={LINKS.contact} form={form} />}
+      {/* pages with a form but no closing section of their own, such as the guides */}
+      {!ctaSec && form && <ContactBand title="Register now" form={form} />}
     </PageShell>
   );
 }
