@@ -177,6 +177,7 @@ and anything on SiteGround. SiteGround advertises daily backups; confirm they co
 
 | Problem | What to try |
 |---|---|
+| Turbopack error: `binding to a port`, `Operation not permitted` | SiteGround's build does not allow Turbopack to open a local port while it processes the CSS. The build script is therefore `next build --webpack`. Keep that flag, and keep SiteGround's build command as `npm run build`, not `next build`. |
 | Build stops with a process, thread or `EAGAIN` error | Add `BUILD_CPUS=1` and redeploy. A comment on SiteGround's blog reports a process limit stopping Next.js builds. If it still fails, ask support to read the build log. |
 | Build cannot find `typescript` or `tailwindcss` | Development dependencies were skipped. Set the install to include them (`npm ci --include=dev`) or ask support. |
 | Lead form reports that delivery failed | `FORMSPREE_ENDPOINT` is missing or wrong. Check **Site Tools > Statistics > Error Log** for lines starting `[lead]`. |
