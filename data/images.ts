@@ -1,12 +1,7 @@
 /**
- * Image sources. All of these already exist on the client's CDNs.
- * To use a Figma export instead, drop the file in /public/images and change
- * the path here, e.g. heroArt: "/images/hero-chip.webp".
+ * Image sources, all served from /public. Images copied from the old CDN are in /public/images/cdn;
+ * data/image-routes.json maps each original address to its local path.
  */
-const WF = "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/";
-const WF_LOGOS = "https://cdn.prod.website-files.com/6866b1d280bd0335ad8ab61f/";
-const COM = "https://soothsayeranalytics.com/public/home/assets/";
-
 export const IMAGES = {
   logoWhite: "/images/site/Soothsayer-White-1.svg",
   augentLogo: "/images/site/6a79c9db5bf2abbaa6f61680_Augent-Logo.svg",

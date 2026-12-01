@@ -7,7 +7,7 @@ import { ContactBand, Cta, GlobalPresence, Glyph, Heading, IconChip, PageHero, P
 const TITLE = "Responsible AI Solutions for Ethical & Transparent Systems";
 const DESC =
   "Build ethical, transparent, and trustworthy AI with Soothsayer Analytics. Our Responsible AI approach ensures governance, oversight, and long-term success.";
-const OG = `${WF_BASE}68a585aad53916f731b9c87a_Soothsayer%20Open%20Graph%20Image.jpg`;
+const OG = "/images/cdn/68a585aad53916f731b9c87a_Soothsayer-Open-Graph-Image.webp";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -84,7 +84,7 @@ export default function ResponsibleAIPage() {
           <div className="relative">
             <div aria-hidden className="absolute -inset-4 rounded-[28px] bg-brand/10 blur-2xl" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${WF_BASE}686f940cd25a8523da84e4e1_Group%201321314844.jpg`} alt="" loading="lazy" className="relative w-full rounded-[16px] border border-line shadow-lift" />
+            <img src="/images/cdn/686f940cd25a8523da84e4e1_Group-1321314844.webp" alt="" loading="lazy" className="relative w-full rounded-[16px] border border-line shadow-lift" />
           </div>
           <div className="text-ink-soft">
             <Paras lead>{[

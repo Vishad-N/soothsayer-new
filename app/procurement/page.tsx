@@ -18,7 +18,7 @@ import { cn } from "@/lib/cn";
 const TITLE = "Predictive Procurement Analytics | Soothsayer Analytics AI";
 const DESC =
   "Use AI to revolutionize procurement. From supplier management to price prediction, Soothsayer delivers data-driven insights to reduce costs and boost efficiency.";
-const OG = `${WF_BASE}68a585aad53916f731b9c87a_Soothsayer%20Open%20Graph%20Image.jpg`;
+const OG = "/images/cdn/68a585aad53916f731b9c87a_Soothsayer-Open-Graph-Image.webp";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -133,15 +133,15 @@ const SYSTEMS: { name: string; file: string; size: string; label?: string }[] = 
 const SECURITY = ["Single tenant or VPC", "Encryption in transit and at rest", "Role-based access", "Audit trails", "Human in the loop controls"];
 
 const CASES = [
-  { slug: "ai-driven-demand-and-price-prediction-for-raw-materials-for-a-global-chemical-manufacturer", image: "66aa7e81f3ac15116bd70976_Revolutionizing-procurement.jpg", headline: "Revolutionizing Procurement and Achieving Tens of Millions in Cost Savings with Advanced Predictive and Prescriptive Analytics", name: "AI Driven Demand and Price Prediction for Raw Materials for a Global Chemical Manufacturer" },
-  { slug: "ship-from-store-optimization-for-a-leading-retailer", image: "66aa7defb9d23aaf95a1c990_Avoiding-Major-Investment.jpg", headline: "Avoiding Major Investment: Our Solution Enables Cost-Effective, Nimble, and Automated Order Fulfillment", name: "Ship from Store Optimization for a Leading Retailer" },
-  { slug: "demand-forecasting-for-a-large-distributor-of-school-meals", image: "668eb943b0097811752606c4_RETAIL_04_033_people.jpg", headline: "Doubling Forecast Accuracy: How Our Self-Learning Solution Transforms Inventory Management and Decision-Making", name: "Demand Forecasting for a Large Distributor of School Meals" },
-  { slug: "artificial-intelligence-ai-driven-multivariate-revenue-forecasting-for-a-very-large-fiber-composites-manufacturer", image: "66aa7e30dd6db937d670dd6c_Empowering-Decision.jpg", headline: "Empowering Decision-Making with Clear, Data-Driven Insights: Transforming Economic Forecasts and Strategic Planning", name: "Artificial Intelligence (AI) Driven Multivariate Revenue Forecasting for a Very Large Fiber Composites Manufacturer" },
-  { slug: "ai-driven-electricity-and-gas-price-forecasting-for-predictive-procurement", image: "66aa7e6b988b0ca4969351f7_Precision-forecasting-and-comprehensive.jpg", headline: "Precision Forecasting and Comprehensive Insights Transform Energy Procurement and Strategic Decision-Making", name: "AI Driven Electricity and Gas Price Forecasting for Predictive Procurement" },
-  { slug: "ai-based-inventory-optimization-for-an-animal-health-distribution-company", image: "66aa7e961feab1726b5756fa_AI-Driven-Optimization-Saves.jpg", headline: "AI-Driven Optimization Saves $1.6 Million Annually in Inventory and Transportation Costs", name: "AI Based Inventory Optimization for an Animal Health Distribution Company" },
-  { slug: "mro-spare-parts-deduplication-for-a-multinational-chemical-manufacturer", image: "66aa7f45e21597998eb58d6c_Approvel-how-our-model-saves.jpg", headline: "From <1% to 80% Approval: How Our Model Saves Tens of Millions by Eliminating Duplicate Spare Parts", name: "MRO Spare Parts Deduplication For A Multinational Chemical Manufacturer" },
+  { slug: "ai-driven-demand-and-price-prediction-for-raw-materials-for-a-global-chemical-manufacturer", image: "66aa7e81f3ac15116bd70976_Revolutionizing-procurement.webp", headline: "Revolutionizing Procurement and Achieving Tens of Millions in Cost Savings with Advanced Predictive and Prescriptive Analytics", name: "AI Driven Demand and Price Prediction for Raw Materials for a Global Chemical Manufacturer" },
+  { slug: "ship-from-store-optimization-for-a-leading-retailer", image: "66aa7defb9d23aaf95a1c990_Avoiding-Major-Investment.webp", headline: "Avoiding Major Investment: Our Solution Enables Cost-Effective, Nimble, and Automated Order Fulfillment", name: "Ship from Store Optimization for a Leading Retailer" },
+  { slug: "demand-forecasting-for-a-large-distributor-of-school-meals", image: "668eb943b0097811752606c4_RETAIL_04_033_people.webp", headline: "Doubling Forecast Accuracy: How Our Self-Learning Solution Transforms Inventory Management and Decision-Making", name: "Demand Forecasting for a Large Distributor of School Meals" },
+  { slug: "artificial-intelligence-ai-driven-multivariate-revenue-forecasting-for-a-very-large-fiber-composites-manufacturer", image: "66aa7e30dd6db937d670dd6c_Empowering-Decision.webp", headline: "Empowering Decision-Making with Clear, Data-Driven Insights: Transforming Economic Forecasts and Strategic Planning", name: "Artificial Intelligence (AI) Driven Multivariate Revenue Forecasting for a Very Large Fiber Composites Manufacturer" },
+  { slug: "ai-driven-electricity-and-gas-price-forecasting-for-predictive-procurement", image: "66aa7e6b988b0ca4969351f7_Precision-forecasting-and-comprehensive.webp", headline: "Precision Forecasting and Comprehensive Insights Transform Energy Procurement and Strategic Decision-Making", name: "AI Driven Electricity and Gas Price Forecasting for Predictive Procurement" },
+  { slug: "ai-based-inventory-optimization-for-an-animal-health-distribution-company", image: "66aa7e961feab1726b5756fa_AI-Driven-Optimization-Saves.webp", headline: "AI-Driven Optimization Saves $1.6 Million Annually in Inventory and Transportation Costs", name: "AI Based Inventory Optimization for an Animal Health Distribution Company" },
+  { slug: "mro-spare-parts-deduplication-for-a-multinational-chemical-manufacturer", image: "66aa7f45e21597998eb58d6c_Approvel-how-our-model-saves.webp", headline: "From <1% to 80% Approval: How Our Model Saves Tens of Millions by Eliminating Duplicate Spare Parts", name: "MRO Spare Parts Deduplication For A Multinational Chemical Manufacturer" },
 ];
-const CASE_IMG = "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/";
+const CASE_IMG = "/images/cdn/";
 
 const PARTNER: [MarkName, string, string][] = [
   ["domain", "Domain ready use cases", "Packaged patterns for S2C, P2P, and governance"],

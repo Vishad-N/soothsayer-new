@@ -8,14 +8,14 @@ import { ActionRail, type ActionItem } from "./ActionRail";
  * "AI in Action": case studies, podcasts, webinars and demos in one mixed rail.
  * Built on the server so the full webinar archive never reaches the browser.
  */
-const CASE_IMG = "https://cdn.prod.website-files.com/6687d7efd656f8849a5552ba/";
+const CASE_IMG = "/images/cdn/";
 const VIDEOS = "https://soothsayeranalytics.com/public/home/assets/videos/";
 
 const cases: ActionItem[] = [
-  { slug: "ai-driven-demand-and-price-prediction-for-raw-materials-for-a-global-chemical-manufacturer", image: "66aa7e81f3ac15116bd70976_Revolutionizing-procurement.jpg", title: "Demand and Price Prediction for Raw Materials", meta: "Global chemical manufacturer" },
-  { slug: "ship-from-store-optimization-for-a-leading-retailer", image: "66aa7defb9d23aaf95a1c990_Avoiding-Major-Investment.jpg", title: "Ship from Store Optimization", meta: "Leading retailer" },
-  { slug: "ai-based-inventory-optimization-for-an-animal-health-distribution-company", image: "66aa7e961feab1726b5756fa_AI-Driven-Optimization-Saves.jpg", title: "AI Based Inventory Optimization", meta: "Animal health distribution company" },
-  { slug: "mro-spare-parts-deduplication-for-a-multinational-chemical-manufacturer", image: "66aa7f45e21597998eb58d6c_Approvel-how-our-model-saves.jpg", title: "MRO Spare Parts Deduplication", meta: "Multinational chemical manufacturer" },
+  { slug: "ai-driven-demand-and-price-prediction-for-raw-materials-for-a-global-chemical-manufacturer", image: "66aa7e81f3ac15116bd70976_Revolutionizing-procurement.webp", title: "Demand and Price Prediction for Raw Materials", meta: "Global chemical manufacturer" },
+  { slug: "ship-from-store-optimization-for-a-leading-retailer", image: "66aa7defb9d23aaf95a1c990_Avoiding-Major-Investment.webp", title: "Ship from Store Optimization", meta: "Leading retailer" },
+  { slug: "ai-based-inventory-optimization-for-an-animal-health-distribution-company", image: "66aa7e961feab1726b5756fa_AI-Driven-Optimization-Saves.webp", title: "AI Based Inventory Optimization", meta: "Animal health distribution company" },
+  { slug: "mro-spare-parts-deduplication-for-a-multinational-chemical-manufacturer", image: "66aa7f45e21597998eb58d6c_Approvel-how-our-model-saves.webp", title: "MRO Spare Parts Deduplication", meta: "Multinational chemical manufacturer" },
 ].map((c) => ({ id: c.slug, kind: "case", title: c.title, meta: c.meta, image: `${CASE_IMG}${c.image}`, href: `/case-studies/${c.slug}` }));
 
 const demos: ActionItem[] = [

@@ -14,7 +14,7 @@ import type { LeadFormProps } from "../forms/LeadForm";
 import { FlowTabs } from "./FlowClient";
 import { PAGES, blockText, getPage, segText, type Block, type Seg, type SitePage } from "./types";
 
-const MAP = "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/686feef50e3e1a0a66c7b9f6_Map.svg";
+const MAP = "/images/cdn/686feef50e3e1a0a66c7b9f6_Map.svg";
 const CONSULT = /^(schedule a consultation|register now|contact us)$/i;
 
 /* ----------------------------------------------------------- helpers --- */
@@ -539,7 +539,7 @@ function BlockView({ b, ctx, muted, card, speaker, first, titleFirst }: { b: Blo
       return <p className={cn("max-w-3xl text-[16px] leading-[1.75] sm:text-[17px]", card && "text-[16px] leading-[1.65]", muted)}><Inline s={trim(b.s)} /></p>;
     }
     case "img":
-      if (/Background(%20| )Hero/i.test(b.src)) return null; // decorative leftover from the CMS hero, renders as a black square
+      if (/Background(%20| |-)Hero/i.test(b.src)) return null; // decorative leftover from the CMS hero, renders as a black square
       return isSvg(b) ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={b.src} alt={b.alt} loading="lazy" className="size-12" />

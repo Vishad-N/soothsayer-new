@@ -9,7 +9,7 @@ import { ContactBand, Cta, GlobalPresence, Heading, PageHero, Paras, Section, WF
 const TITLE = "Digital Competency & AI Readiness for Enterprise Growth";
 const DESC =
   "Transform your organization with Soothsayer’s digital competency framework with AI strategy, skills, and culture for sustainable growth. Contact Now";
-const OG = `${WF_BASE}68c7b84e497f18f5501f3ae0_Digital-Competency.jpg`;
+const OG = "/images/cdn/68c7b84e497f18f5501f3ae0_Digital-Competency.webp";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 const HERO_VIDEO = `${WF_BASE}68389ca9adba036750c448db_background-circle-light-technology-transcode.mp4`;
-const HERO_POSTER = `${WF_BASE}68389ca9adba036750c448db_background-circle-light-technology-poster-00001.jpg`;
+const HERO_POSTER = "/images/cdn/68389ca9adba036750c448db_background-circle-light-technology-poster-00001.webp";
 
 /** Small label that introduces each diagram. */
 function ListLabel({ children }: { children: string }) {

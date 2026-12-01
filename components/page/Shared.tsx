@@ -9,7 +9,7 @@ import { PixelEdge } from "../ui/PixelEdge";
 import { Reveal } from "../ui/Reveal";
 
 const WF = "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/";
-export const MAP_IMG = `${WF}686feef50e3e1a0a66c7b9f6_Map.svg`;
+export const MAP_IMG = "/images/cdn/686feef50e3e1a0a66c7b9f6_Map.svg";
 export const WF_BASE = WF;
 
 /* ------------------------------------------------------------ glyphs --- */

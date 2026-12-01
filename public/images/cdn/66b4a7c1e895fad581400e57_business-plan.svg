@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 682.7 682.7">
+  <defs>
+    <style>
+      .cls-1, .cls-2, .cls-3 {
+        fill: none;
+      }
+
+      .cls-2 {
+        stroke: #fff;
+      }
+
+      .cls-2, .cls-3 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 40px;
+      }
+
+      .cls-4 {
+        fill: #00b4d8;
+      }
+
+      .cls-3 {
+        stroke: #00b4d8;
+      }
+
+      .cls-5 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-1" width="682.7" height="682.7"/>
+    </clipPath>
+  </defs>
+  <!-- Generator: Adobe Illustrator 28.6.0, SVG Export Plug-In . SVG Version: 1.2.0 Build 709)  -->
+  <g>
+    <g id="svg1656">
+      <g id="g1662">
+        <g id="g1664">
+          <g class="cls-5">
+            <g id="g1666">
+              <g id="g1672">
+                <path id="path1674" class="cls-3" d="M100,662.7C16.4,579.1,20,485.1,20,485.1c0-44.2,35.8-80,80-80s80,35.8,80,80c0,0,3.6,93.9-80,177.5Z"/>
+              </g>
+              <g id="g1676">
+                <path id="path1678" class="cls-4" d="M120,485.1c0,11-9,20-20,20s-20-9-20-20,9-20,20-20,20,9,20,20"/>
+              </g>
+              <g id="g1680">
+                <path id="path1682" class="cls-3" d="M662.7,127.3h-160V20h160l-40,55.9,40,51.4Z"/>
+              </g>
+              <g id="g1684">
+                <path id="path1686" class="cls-3" d="M502.6,127.3v129.9"/>
+              </g>
+              <g id="g1688">
+                <path id="path1690" class="cls-3" d="M467.4,257.3h70.5"/>
+              </g>
+              <g id="g1692">
+                <path id="path1694" class="cls-2" d="M301.3,573.3h-66.1"/>
+              </g>
+              <g id="g1696">
+                <path id="path1698" class="cls-2" d="M381.3,573.3h86.1c48.2,0,88.4-34.4,97.3-80.1"/>
+              </g>
+              <g id="g1700">
+                <path id="path1702" class="cls-2" d="M292.9,333.3h174.6c48.2,0,88.4,34.4,97.3,80.1"/>
+              </g>
+              <g id="g1704">
+                <path id="path1706" class="cls-2" d="M426.8,92.3h-45.5"/>
+              </g>
+              <g id="g1708">
+                <path id="path1710" class="cls-2" d="M212.9,333.3h-13.7c-54.8,0-99.2-44.4-99.2-99.2v-42.6c0-54.8,44.4-99.2,99.2-99.2h102.1"/>
+              </g>
+              <g id="g1712">
+                <path id="path1714" class="cls-2" d="M381.3,573.3c0,22.1-17.9,40-40,40s-40-17.9-40-40,17.9-40,40-40,40,17.9,40,40Z"/>
+              </g>
+              <g id="g1716">
+                <path id="path1718" class="cls-2" d="M292.9,332.8c0,22.1-17.9,40-40,40s-40-17.9-40-40,17.9-40,40-40,40,17.9,40,40Z"/>
+              </g>
+              <g id="g1720">
+                <path id="path1722" class="cls-2" d="M606.6,453.3c0,22.1-17.9,40-40,40s-40-17.9-40-40,17.9-40,40-40,40,17.9,40,40Z"/>
+              </g>
+              <g id="g1724">
+                <path id="path1726" class="cls-2" d="M381.3,92.3c0,22.1-17.9,40-40,40s-40-17.9-40-40,17.9-40,40-40,40,17.9,40,40Z"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

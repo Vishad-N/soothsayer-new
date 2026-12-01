@@ -6,3 +6,9 @@ out
 next-env.d.ts
 .env*.local
 .DS_Store
+
+# local audit notes
+EXTERNAL_MEDIA_AUDIT.md
+
+# videos waiting to be uploaded to Cloudflare (too large for git)
+/cloudflare-videos/
