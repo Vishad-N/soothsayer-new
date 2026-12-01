@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:routes": "python scripts/check-routes.py"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-react": "^0.22.2",

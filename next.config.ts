@@ -19,9 +19,32 @@ const WEBINAR_REDIRECTS: [string, string][] = [
   ["/responsible-ai-webinar", "/webinars/responsible-ai-webinar"],
 ];
 
+/** Two pages that are not built here yet are served from the .com site, at the same address. */
+const COM_PAGES = [
+  { source: "/case-studies", destination: "https://soothsayeranalytics.com/case-studies" },
+  { source: "/contact", destination: "https://soothsayeranalytics.com/contact-us" },
+];
+
+/**
+ * Set BUILD_CPUS (for example 1) in the host's environment variables if a build is stopped by its
+ * process limit. Left unset, Next.js chooses.
+ */
+const buildCpus = Number(process.env.BUILD_CPUS) || undefined;
+
 const nextConfig: NextConfig = {
+  ...(buildCpus ? { experimental: { cpus: buildCpus } } : {}),
+  async rewrites() {
+    return COM_PAGES;
+  },
   async redirects() {
     return [
+      // one address for the site: the bare domain goes to www
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "soothsayeranalytics.ai" }],
+        destination: "https://www.soothsayeranalytics.ai/:path*",
+        permanent: true,
+      },
       ...[...SERVICE_REDIRECTS, ...WEBINAR_REDIRECTS].map(([source, destination]) => ({ source, destination, statusCode: 301 })),
       // The About page is not built here yet; send visitors to the live one rather than to a 404.
       { source: "/about", destination: "https://soothsayeranalytics.com/about-us", permanent: false },

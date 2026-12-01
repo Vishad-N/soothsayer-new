@@ -1,0 +1,53 @@
+name: Backup
+
+# A weekly copy of the whole repository (all branches, tags and history) as one file.
+# It is test-restored before it is saved. It does not contain anything that is kept outside git:
+# environment variables, videos, or data held by SiteGround or Formspree.
+
+on:
+  schedule:
+    - cron: "30 20 * * 0" # Sunday 20:30 UTC, Monday 02:00 in India
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Back up the repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Copy every branch and tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" clone --mirror "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" repo.git
+
+      - name: Bundle and test the restore
+        run: |
+          set -euo pipefail
+          mkdir out
+          name="repo-backup-$(date -u +%Y-%m-%d-%H%M).bundle"
+          git -C repo.git bundle create "../out/$name" --all
+          git -C repo.git bundle verify "../out/$name"
+          git clone --quiet "out/$name" restore-test
+          git -C restore-test fsck --full
+          test -f restore-test/package.json
+          (cd out && sha256sum "$name" > "$name.sha256")
+          ls -lh out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repository-backup-${{ github.run_number }}
+          path: out/
+          retention-days: 90
+          if-no-files-found: error
+          compression-level: 0

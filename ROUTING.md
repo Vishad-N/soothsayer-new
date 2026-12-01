@@ -2,7 +2,7 @@
 
 Every page of the site is a native Next.js page. Nothing is proxied to the old
 `www.soothsayeranalytics.ai` Webflow site any more. The only external rewrites left
-in [`vercel.json`](vercel.json) go to the `.com` site, for two pages that are not built here yet.
+in [`next.config.ts`](next.config.ts) go to the `.com` site, for two pages that are not built here yet.
 
 ## Native pages
 
@@ -20,7 +20,7 @@ in [`vercel.json`](vercel.json) go to the `.com` site, for two pages that are no
 | Search engines | `/robots.txt`, `/sitemap.xml` | `app/robots.ts`, `app/sitemap.ts` (the sitemap lists every page under `app/` plus the data-driven ones) |
 | Forms | `POST /api/lead` | `app/api/lead/route.ts`, `components/forms/LeadForm.tsx` |
 
-## Rewrites that remain (`vercel.json`)
+## Rewrites that remain (`next.config.ts`)
 
 | Source | Destination | Why |
 |--------|-------------|-----|
@@ -31,6 +31,7 @@ in [`vercel.json`](vercel.json) go to the `.com` site, for two pages that are no
 
 - **301, Services:** eight retired pages (`/strategy-blueprint`, `/corporate-training`, `/research-and-development`, ...) go to their `/services/...` replacement.
 - **301, Webinars:** `/responsible-ai-webinar`, which is blank on the live site, goes to its recap page under `/webinars/`.
+- **308:** the bare domain `soothsayeranalytics.ai` goes to `www.soothsayeranalytics.ai`.
 - **307:** `/about` goes to `soothsayeranalytics.com/about-us` until an About page is built here.
 
 Anything else that is not a page answers with a normal 404.
@@ -68,7 +69,7 @@ which checks the submission and forwards it to Formspree. Each lead carries a `F
 | `/solutions/augent`, `/solutions/avantiq` | AuGENT demo request, AvantiQ walkthrough request |
 | `/webinars/<slug>` | Webinar presentation request, 1-hour AI advisory request |
 
-**Set `FORMSPREE_ENDPOINT` (`https://formspree.io/f/<id>`) in Vercel, then redeploy.** Without it
+**Set `FORMSPREE_ENDPOINT` (`https://formspree.io/f/<id>`) in the host's environment variables, then redeploy.** Without it
 the endpoint answers 503 and the form tells the visitor delivery failed and offers an e-mail
 address, rather than claiming a submission that went nowhere. For local testing put the same
 line in `.env.local`.
@@ -91,6 +92,4 @@ the old sitemap (`scripts/sitemap-paths.txt`) is no longer served.
 
 ## Before pointing the real domain at this project
 
-With the proxy gone there is no longer a loop to worry about. Add the production domain in
-Vercel, and set `FORMSPREE_ENDPOINT` and the analytics ids (`NEXT_PUBLIC_GTM_ID`,
-`NEXT_PUBLIC_GA_ID`).
+Follow [DEPLOYMENT.md](DEPLOYMENT.md).

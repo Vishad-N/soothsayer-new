@@ -1,15 +1,15 @@
 """
 Checks that nothing on this site depends on the old soothsayeranalytics.ai site any more.
 
-    python scripts/check-routes.py                      # offline: reads vercel.json, next.config.ts and app/
+    python scripts/check-routes.py                      # offline: reads next.config.ts and app/
     python scripts/check-routes.py --base http://localhost:3000   # also requests every path
 
 What it proves:
-  1. vercel.json has no rewrite to the old `.ai` host (the only remaining rewrites go to the .com site).
+  1. next.config.ts sends no page to the old `.ai` host (the only rewrites go to the .com site).
   2. Every path in scripts/sitemap-paths.txt (a snapshot of the old .ai sitemap) is now served here:
      by a page in app/ or by a redirect in next.config.ts.
 """
-import json, re, sys, urllib.request, urllib.error
+import re, sys, urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,20 +25,15 @@ DYNAMIC = {
 
 fails = []
 
-# 1. rewrites
-cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
-for r in cfg.get("rewrites", []):
-    if OLD_HOST in r["destination"]:
-        fails.append(f"vercel.json rewrite {r['source']} still points at the old site: {r['destination']}")
-print("rewrites left in vercel.json:", [(r["source"], r["destination"]) for r in cfg.get("rewrites", [])])
-
-# redirects declared in next.config.ts
+# 1. rewrites and redirects declared in next.config.ts
 nc = (ROOT / "next.config.ts").read_text(encoding="utf-8")
 redirects = dict(re.findall(r'\["(/[^"]+)",\s*"([^"]+)"\]', nc))
 redirects.update({m[0]: m[1] for m in re.findall(r'source:\s*"(/[^"]+)",\s*destination:\s*"([^"]+)"', nc)})
+# the bare-domain to www redirect is this site's own address, not the old site
+redirects.pop("/:path*", None)
 for src, dst in redirects.items():
     if OLD_HOST in dst:
-        fails.append(f"redirect {src} points at the old site: {dst}")
+        fails.append(f"{src} still points at the old site: {dst}")
 
 # 2. coverage of the old sitemap
 def served(path):
@@ -52,8 +47,6 @@ def served(path):
             slug = path[len(prefix):]
             if slug and slug in (ROOT / f).read_text(encoding="utf-8"):
                 return "dynamic page"
-    if any(r["source"] == path for r in cfg.get("rewrites", [])):
-        return "rewrite (.com)"
     return None
 
 paths = [l for l in (ROOT / "scripts/sitemap-paths.txt").read_text(encoding="utf-8").split() if l.startswith("/")]

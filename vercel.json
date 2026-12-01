@@ -1,9 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "cleanUrls": true,
-  "rewrites": [
-    { "source": "/case-studies", "destination": "https://soothsayeranalytics.com/case-studies" },
-    { "source": "/contact", "destination": "https://soothsayeranalytics.com/contact-us" }
-  ]
-}

@@ -1,0 +1,114 @@
+name: CI and deploy
+
+# Every pull request and every push to main is checked. Only a push to main that passes is
+# copied to the `production` branch, which is the branch SiteGround watches and deploys.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: verify-${{ github.ref }}
+      cancel-in-progress: true
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Check routes (offline)
+        run: python3 scripts/check-routes.py
+
+      - name: Build
+        run: npm run build
+
+      - name: Start the built site
+        run: |
+          npm run start -- -p 3000 > server.log 2>&1 &
+          curl --silent --show-error --fail --retry 30 --retry-delay 2 --retry-connrefused -o /dev/null http://localhost:3000/
+
+      - name: Check every old address
+        run: python3 scripts/check-routes.py --base http://localhost:3000
+
+      - name: Check the lead form endpoint
+        # No FORMSPREE_ENDPOINT exists here, so nothing is ever sent.
+        run: |
+          expect() {
+            code=$(curl --silent -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d "$2" http://localhost:3000/api/lead)
+            echo "expected $1, got $code"
+            test "$code" = "$1"
+          }
+          expect 422 '{}'
+          expect 503 '{"form":"CI","name":"CI","company":"CI","jobTitle":"CI","email":"ci@example.com","consent":"yes"}'
+
+      - name: Check that every stored image path exists
+        run: |
+          node -e '
+          const fs = require("fs");
+          const routes = require("./data/image-routes.json");
+          const missing = Object.values(routes).filter((p) => !fs.existsSync("public" + p));
+          console.log(Object.keys(routes).length + " image paths, " + missing.length + " missing");
+          if (missing.length) { console.error(missing.join("\n")); process.exit(1); }
+          '
+
+      - name: Show server log
+        if: failure()
+        run: cat server.log || true
+
+  deploy:
+    name: Release to production
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # one release at a time, and never stop one half way
+    concurrency:
+      group: release-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Move the production branch to this commit
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin production >/dev/null; then
+            git fetch origin production
+            previous=$(git rev-parse FETCH_HEAD)
+            # an older run that finishes late must not undo a newer release
+            if git merge-base --is-ancestor "$GITHUB_SHA" "$previous"; then
+              echo "production already contains $GITHUB_SHA; nothing to do."
+              exit 0
+            fi
+            # remember what was live, so there is always a known point to go back to
+            tag="release-before-$(date -u +%Y%m%d-%H%M%S)-${GITHUB_RUN_NUMBER}"
+            git tag "$tag" "$previous"
+            git push origin "refs/tags/$tag"
+          fi
+          # no --force: this fails instead of rewriting history
+          git push origin "$GITHUB_SHA:refs/heads/production"
+          echo "Released \`$GITHUB_SHA\` to \`production\`. SiteGround builds it next; check its build log." >> "$GITHUB_STEP_SUMMARY"

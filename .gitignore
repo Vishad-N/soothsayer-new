@@ -12,3 +12,12 @@ EXTERNAL_MEDIA_AUDIT.md
 
 # videos waiting to be uploaded to Cloudflare (too large for git)
 /cloudflare-videos/
+
+# environment files other than the example
+.env
+.env.*
+!.env.example
+
+# editor history and scratch files
+.history/
+abc.txt
