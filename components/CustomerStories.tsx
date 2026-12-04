@@ -1,8 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
 import { CASE_STUDIES } from "@/data/content";
 import { cn, linkProps } from "@/lib/cn";
 import { LinkButton } from "./ui/Button";
@@ -11,14 +7,10 @@ import { PixelEdge } from "./ui/PixelEdge";
 import { Reveal } from "./ui/Reveal";
 
 /**
- * "Enterprise AI Case Studies": an expanding accordion on desktop
- * (hover or focus a slim panel to open it), stacked cards on mobile.
+ * "Enterprise AI Case Studies": every title readable at once, with one
+ * lead card in a three-column grid.
  */
 export function CustomerStories({ title = CASE_STUDIES.title, intro }: { title?: string; intro?: string } = {}) {
-  const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
-  const items = CASE_STUDIES.items;
-
   return (
     <section
       id="case-studies"
@@ -35,91 +27,40 @@ export function CustomerStories({ title = CASE_STUDIES.title, intro }: { title?:
           <LinkButton href={CASE_STUDIES.viewAll} className="self-start sm:self-auto">View All Studies</LinkButton>
         </Reveal>
 
-        {/* Desktop accordion */}
-        <Reveal delay={0.1} className="mt-12 hidden h-[460px] gap-3 lg:flex">
-          {items.map((c, i) => {
-            const on = i === active;
-            return (
-              <motion.a
-                key={c.href}
-                {...linkProps(c.href)}
-                layout={!reduce}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                transition={{ type: "spring", stiffness: 260, damping: 32 }}
-                className={cn(
-                  "group relative isolate overflow-hidden rounded-[8px] bg-deep text-white",
-                  on ? "flex-[6_1_0%]" : "flex-[1_1_0%]",
-                )}
-                aria-label={`${c.title} — read case study`}
-              >
-                <Image
-                  src={c.image}
-                  alt=""
-                  fill
-                  sizes={on ? "760px" : "150px"}
-                  quality={90}
-                  className={cn("-z-10 object-cover transition-[filter,transform] duration-700", on ? "scale-100" : "scale-110 grayscale")}
-                />
-                <div
-                  className={cn(
-                    "absolute inset-0 -z-10 transition-colors duration-500",
-                    on
-                      ? "bg-[linear-gradient(180deg,rgb(6_26_32/0.15)_0%,rgb(6_26_32/0.85)_100%)]"
-                      : "bg-[linear-gradient(180deg,rgb(8_40_80/0.8)_0%,rgb(6_26_32/0.85)_100%)]",
-                  )}
-                />
-                <span className="absolute left-5 top-5 text-[13px] font-medium text-white/85">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
-                {on ? (
-                  <motion.div
-                    key="open"
-                    initial={reduce ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.15 }}
-                    className="absolute inset-x-0 bottom-0 p-8"
+        {/* one lead story with five beside and below it; a swipe rail on phones */}
+        <Reveal delay={0.1}>
+          <ul className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory scroll-pl-4 gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:mt-12 lg:auto-rows-[260px] lg:grid-cols-3">
+            {CASE_STUDIES.items.map((c, i) => {
+              const lead = i === 0;
+              return (
+                <li key={c.href} className={cn("flex w-[82vw] max-w-[420px] shrink-0 snap-start md:w-auto md:max-w-none", lead && "md:col-span-2 lg:row-span-2")}>
+                  <a
+                    {...linkProps(c.href)}
+                    className="group relative isolate flex min-h-[340px] w-full flex-col justify-end overflow-hidden rounded-[12px] bg-deep p-5 text-white shadow-card transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:shadow-lift active:scale-[0.99] md:min-h-[260px] lg:p-6"
                   >
-                    <span className="inline-block rounded-full border border-white/40 px-3 py-1 text-[12.5px] text-white/90 backdrop-blur-sm">
-                      {c.industry}
-                    </span>
-                    <h3 className="mt-4 max-w-[520px] font-display text-[26px] font-semibold leading-[1.3]">{c.title}</h3>
-                    <span className="mt-5 inline-flex items-center gap-3 text-[14px] font-medium">
+                    <Image
+                      src={c.image}
+                      alt=""
+                      fill
+                      sizes={lead ? "(min-width: 1024px) 820px, 100vw" : "(min-width: 1024px) 405px, (min-width: 768px) 50vw, 82vw"}
+                      quality={90}
+                      className="-z-10 object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_26_32/0.2)_0%,rgb(6_26_32/0.72)_50%,rgb(6_26_32/0.95)_100%)]" />
+                    <span className="self-start rounded-full border border-white/40 px-3 py-1 text-[12px] text-white/90">{c.industry}</span>
+                    <h3 className={cn("mt-3 text-balance font-display font-semibold leading-[1.3]", lead ? "max-w-[560px] text-[22px] lg:text-[28px]" : "text-[17px]")}>{c.title}</h3>
+                    <span className="mt-4 inline-flex items-center gap-3 text-[14px] font-medium">
                       Read Studies
-                      <span className="grid size-8 place-items-center rounded-full bg-brand transition-transform duration-300 group-hover:translate-x-1">
-                        <ArrowRight className="size-4" />
+                      <span className="grid size-7 place-items-center rounded-full bg-brand transition-transform duration-200 ease-out group-hover:translate-x-1">
+                        <ArrowRight className="size-3.5" />
                       </span>
                     </span>
-                  </motion.div>
-                ) : (
-                  <span className="absolute bottom-6 left-1/2 max-h-[380px] max-w-[64px] -translate-x-1/2 rotate-180 overflow-hidden font-display text-[15px] font-medium leading-[1.35] text-white/95 [writing-mode:vertical-rl]">
-                    {c.title}
-                  </span>
-                )}
-              </motion.a>
-            );
-          })}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </Reveal>
-
-        {/* Mobile / tablet cards */}
-        <ul className="no-scrollbar -mx-4 mt-10 flex scroll-pl-4 snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 lg:hidden">
-          {items.map((c, i) => (
-            <li key={c.href} className="w-[82vw] max-w-[420px] shrink-0 snap-start">
-              <a {...linkProps(c.href)} className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[8px] p-6 text-white">
-                <Image src={c.image} alt="" fill sizes="82vw" quality={90} className="-z-10 object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_26_32/0.1)_20%,rgb(6_26_32/0.9)_100%)]" />
-                <span className="absolute left-5 top-5 text-[13px] text-white/85">{String(i + 1).padStart(2, "0")}</span>
-                <span className="self-start rounded-full border border-white/40 px-3 py-1 text-[12px]">{c.industry}</span>
-                <h3 className="mt-3 font-display text-[20px] font-semibold leading-[1.3]">{c.title}</h3>
-                <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-medium">
-                  Read Studies
-                  <span className="grid size-7 place-items-center rounded-full bg-brand"><ArrowRight className="size-3.5" /></span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

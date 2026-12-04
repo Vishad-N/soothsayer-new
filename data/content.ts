@@ -9,13 +9,13 @@ import { CASE_STUDY_IMAGES } from "./images";
 /* ---------------------------------------------------------------- Nav --- */
 
 export type NavItem = { label: string; href: string };
-export type NavGroup = { label: string; items: NavItem[]; footer?: NavItem };
+export type NavGroup = { label: string; href?: string; items: NavItem[]; footer?: NavItem };
 
 export const NAV: (NavGroup | NavItem)[] = [
   {
     label: "Capabilities",
+    href: "/capabilities",
     items: [
-      { label: "Capabilities (overview)", href: "/capabilities" },
       { label: "AI Strategy & Transformation", href: "/capabilities/ai-strategy-transformation" },
       { label: "Data & AI Foundations", href: "/capabilities/data-ai-foundations" },
       { label: "GenAI Solutions", href: "/capabilities/generative-ai-solutions" },
@@ -26,15 +26,15 @@ export const NAV: (NavGroup | NavItem)[] = [
   },
   {
     label: "Services",
+    href: "/services",
     items: [
-      { label: "Services (overview)", href: "/services" },
       { label: "AI Strategy and Roadmap", href: "/services/ai-strategy-roadmap" },
-      { label: "Fractional AI Leadership", href: "/services/ai-leadership" },
-      { label: "Fractional Chief AI Officer", href: "/services/fractional-chief-ai-officer" },
       { label: "Proof of Value", href: "/services/proof-of-value" },
+      { label: "Pilot to Production", href: "/services/pilot-to-production" },
       { label: "Embedded Delivery Team", href: "/services/embedded-delivery-team" },
+      { label: "AI Enablement", href: "/services/ai-enablement" },
+      { label: "Fractional AI Leadership", href: "/services/ai-leadership" },
       { label: "AI Managed Services", href: "/services/ai-managed-services" },
-      { label: "AI Capability Building", href: "/services/ai-capability-building" },
       { label: "Applied AI R&D", href: "/services/applied-ai-research" },
     ],
   },
@@ -196,7 +196,7 @@ export const EXPERTISE = {
     },
     {
       key: "blueprint",
-      tab: "AI Strategy and Roadmaps",
+      tab: "AI Strategy and Roadmap",
       title: "Turn AI ambition into a plan.",
       body: "Define your AI and GenAI priorities, target architecture, roadmap, and governance model, with a detailed execution plan you can hand off to your team or deliver in partnership with us.",
       points: [
@@ -207,12 +207,12 @@ export const EXPERTISE = {
         { icon: "compliance", label: "Governance operating model" },
         { icon: "chart", label: "Value and ROI tracking" },
       ],
-      cta: { label: "Explore AI Strategy and Roadmaps", href: "/services/ai-strategy-roadmap" },
+      cta: { label: "Explore AI Strategy and Roadmap", href: "/services/ai-strategy-roadmap" },
       art: "blueprint",
     },
     {
       key: "competency",
-      tab: "AI Capability Building",
+      tab: "AI Enablement",
       title: "Build the skills to scale AI.",
       body: "Build enterprise AI capabilities through executive alignment, role-based enablement, and practical AI skills development.",
       points: [
@@ -223,7 +223,7 @@ export const EXPERTISE = {
         { icon: "award", label: "Certification programs" },
         { icon: "refresh", label: "Change and adoption" },
       ],
-      cta: { label: "Explore AI Capability Building", href: "/services/ai-capability-building" },
+      cta: { label: "Explore AI Enablement", href: "/services/ai-enablement" },
       art: "competency",
     },
   ] satisfies ExpertiseTab[],
@@ -234,7 +234,7 @@ export const EXPERTISE = {
 export const STATS = {
   title: "Results that survive scrutiny",
   items: [
-    { value: 40000, prefix: "", suffix: "+", label: "Hours automated annually through a single deployed agentic workflow." },
+    { value: 40000, prefix: "", suffix: "+", unit: "hrs", label: "Hours automated annually through a single deployed agentic workflow." },
     { value: 14, prefix: "$", suffix: "M+", label: "Annual cost saved by one enterprise document processing deployment." },
     { value: 99, prefix: "", suffix: "%", label: "Extraction accuracy in production document processing." },
     { value: 90, prefix: "", suffix: "%", label: "Reduction in processing cycle time." },
@@ -428,8 +428,7 @@ export const CASE_STUDIES = {
 export const CTA = {
   pill: "Let's Talk",
   title: "The easiest way to power up your business with AI",
-  body: "Discover where AI can create measurable value for your enterprise. Tell us about your challenge and our team will map a practical path from opportunity to production.",
-  cta: { label: "Schedule a Consultation", href: "#cta-form" },
+  cta: { label: "Free 1 hr Consultation", href: "#cta-form" },
 };
 
 /* -------------------------------------------------------------- Footer --- */
@@ -442,11 +441,12 @@ export const FOOTER = {
       title: "Services",
       links: [
         { label: "AI Strategy and Roadmap", href: "/services/ai-strategy-roadmap" },
-        { label: "Fractional AI Leadership", href: "/services/ai-leadership" },
         { label: "Proof of Value", href: "/services/proof-of-value" },
+        { label: "Pilot to Production", href: "/services/pilot-to-production" },
         { label: "Embedded Delivery Team", href: "/services/embedded-delivery-team" },
+        { label: "AI Enablement", href: "/services/ai-enablement" },
+        { label: "Fractional AI Leadership", href: "/services/ai-leadership" },
         { label: "AI Managed Services", href: "/services/ai-managed-services" },
-        { label: "AI Capability Building", href: "/services/ai-capability-building" },
       ],
     },
     {

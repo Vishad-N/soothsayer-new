@@ -11,6 +11,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { AIInAction } from "@/components/AIInAction";
 import { CustomerStories } from "@/components/CustomerStories";
 import { CTASection } from "@/components/CTASection";
+import { Locations } from "@/components/Locations";
 import { Footer } from "@/components/Footer";
 
 /** Section order follows the Figma frame top to bottom. */
@@ -31,6 +32,7 @@ export default function HomePage() {
         <AIInAction />
         <CustomerStories />
         <CTASection />
+        <Locations />
       </main>
       <Footer />
     </>

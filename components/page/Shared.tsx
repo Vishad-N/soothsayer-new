@@ -1,15 +1,17 @@
+import { WriteToUs } from "../forms/WriteToUs";
 import { LINKS } from "@/data/links";
 import { cn } from "@/lib/cn";
 import { LeadDialog } from "../forms/LeadDialog";
 import type { LeadFormProps } from "../forms/LeadForm";
 import { LinkButton } from "../ui/Button";
 import { HelixField } from "../ui/HelixField";
+import { LazyVideo } from "../ui/LazyVideo";
 import { KeycapButton } from "../ui/KeycapButton";
 import { PixelEdge } from "../ui/PixelEdge";
 import { Reveal } from "../ui/Reveal";
 
 const WF = "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/";
-export const MAP_IMG = "/images/cdn/686feef50e3e1a0a66c7b9f6_Map.svg";
+export const MAP_IMG = "/images/cdn/686feef50e3e1a0a66c7b9f6_Map.webp";
 export const WF_BASE = WF;
 
 /* ------------------------------------------------------------ glyphs --- */
@@ -127,9 +129,7 @@ export function PageHero({
     <section className="relative isolate overflow-hidden bg-abyss text-white">
       <div aria-hidden className="absolute inset-0 -z-10">
         {video && (
-          <video className="absolute inset-0 size-full object-cover opacity-20 mix-blend-screen" autoPlay muted loop playsInline preload="metadata" poster={poster} tabIndex={-1}>
-            <source src={video} type="video/mp4" />
-          </video>
+          <LazyVideo ambient decorative src={video} className="absolute inset-0 size-full object-cover opacity-20 mix-blend-screen" poster={poster} tabIndex={-1} />
         )}
         <div className={cn("absolute inset-0 opacity-95", split ? "bg-[radial-gradient(90%_100%_at_72%_45%,#0b3a44_0%,#061f26_55%,#04141a_90%)]" : "bg-[radial-gradient(120%_90%_at_50%_0%,#0b323a_0%,#061f26_48%,#04141a_85%)]")} />
         {split ? (
@@ -259,8 +259,8 @@ export function GlobalPresence({ title, paras, edge, tone = "mist" }: { title: s
 
 /** Closing call to action in the homepage's horizon-glow panel. The original form links out to the .com contact page. */
 export function ContactBand({
-  title, text, cta = "Contact Us", href = LINKS.contact, secondary, form,
-}: { title: string; text?: string; cta?: string; href?: string; secondary?: { label: string; href: string }; form?: LeadFormProps }) {
+  title, text, cta = "Contact Us", href = LINKS.contact, secondary, form, writeToUs,
+}: { title: string; text?: string; cta?: string; href?: string; secondary?: { label: string; href: string }; form?: LeadFormProps; writeToUs?: boolean }) {
   return (
     <section id="cta-form" className="relative bg-coal px-4 pb-20 pt-24 text-white sm:px-6 lg:px-8 lg:pb-28 lg:pt-32">
       <PixelEdge color="var(--color-coal)" />
@@ -277,7 +277,8 @@ export function ContactBand({
         ) : (
           <KeycapButton href={href} fullWidthMobile className="mt-9">{cta}</KeycapButton>
         )}
-        {secondary && (
+        {writeToUs && <div className="mt-6"><WriteToUs /></div>}
+        {secondary && !writeToUs && (
           <p className="mt-6">
             <a href={secondary.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[15px] text-white/80 underline underline-offset-4 transition-colors hover:text-brand-300">{secondary.label}</a>
           </p>

@@ -271,7 +271,7 @@ export const AVANTIQ_PAGE = {
       { tag: "Session 2", title: "Integration", text: "APIs and persistence, identity and guardrails, models, tracing and usage, and your own CI/CD." },
       { tag: "Implementation lab", title: "Your own application", text: "Your developers generate their own application, connect approved data, run and test it, inspect a trace and review readiness." },
     ],
-    link: { label: "AI Capability Building", href: "/services/ai-capability-building" },
+    link: { label: "AI Enablement", href: "/services/ai-enablement" },
   },
   start: {
     heading: "Start with one valuable workflow.",
@@ -290,7 +290,7 @@ export const AVANTIQ_PAGE = {
     { q: "How is AvantiQ different from AuGENT?", a: "AuGENT is the enterprise platform Soothsayer deploys, builds on and runs for you. AvantiQ is for companies whose own developers want to build, govern and operate many agent applications on a foundation they own." },
   ] satisfies Faq[],
   related: {
-    services: ["ai-capability-building", "embedded-delivery-team", "ai-leadership"],
+    services: ["ai-enablement", "embedded-delivery-team", "ai-leadership"],
     capabilities: ["agentic-ai", "ai-reliability-llmops", "responsible-ai-governance"],
     solutions: [{ label: "AuGENT", href: augentHref }],
   },

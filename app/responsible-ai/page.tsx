@@ -1,3 +1,4 @@
+import { LazyVideo } from "@/components/ui/LazyVideo";
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
 import { JourneyPath } from "@/components/illustrations/JourneyPath";
@@ -26,9 +27,7 @@ function Video({ src }: { src: string }) {
     <div className="relative">
       <div aria-hidden className="absolute -inset-4 rounded-[28px] bg-brand/15 blur-2xl" />
       <div className="relative rounded-[16px] border border-line bg-white p-2 shadow-lift">
-        <video className="aspect-video w-full rounded-[10px] bg-[linear-gradient(135deg,#0d2530,#0e5262)] object-cover" autoPlay muted loop playsInline preload="metadata" aria-hidden>
-          <source src={src} type="video/mp4" />
-        </video>
+        <LazyVideo ambient src={src} className="aspect-video w-full rounded-[10px] bg-[linear-gradient(135deg,#0d2530,#0e5262)] object-cover" aria-hidden />
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 /**
  * Copy for the Services hub and its eight service pages, from
- * "Soothsayer Website - Services Pages Content" (11-25-2026). Text is verbatim;
- * layout lives in components/services/. Section order follows the document.
+ * "Soothsayer Website - Services Pages: Copy and Layout" (Services-Edited.docx).
+ * Text is verbatim; layout lives in components/services/. Section order follows the document.
  */
 
 export type Card = { title: string; text: string; href?: string };
@@ -11,14 +11,12 @@ export type Story = { name: string; text: string };
 export type Quote = { role: string; company: string; quote: string };
 
 export type ArtKey =
-  | "hub" | "strategy" | "leadership" | "caio" | "proof" | "embedded" | "managed" | "capability" | "research";
+  | "hub" | "strategy" | "leadership" | "pilot" | "proof" | "embedded" | "managed" | "capability" | "research";
 
 export type ServicePage = {
   slug: string;
   nav: string;
   name: string;
-  /** Breadcrumb parent between "Services" and this page (the CAIO page sits under Fractional AI Leadership). */
-  parent?: { name: string; slug: string };
   icon: string;
   art: ArtKey;
   metaTitle: string;
@@ -28,8 +26,10 @@ export type ServicePage = {
   body: string;
   cta: string;
   when: string[];
-  /** Heading of the "what you get" block differs per page ("Roles we fill", "What your CAIO owns"...). */
+  /** Heading of the "what you get" block differs per page ("Roles we fill", "Programs"). */
   getHeading: string;
+  /** One line under the heading, where the document gives one. */
+  getIntro?: string;
   get: Card[];
   how: {
     heading: string;
@@ -64,10 +64,10 @@ const cap = (...names: string[]) => names.map((n) => CAPABILITY_BY_NAME[n]);
 export const HUB = {
   metaTitle: "AI Consulting Services | Soothsayer Analytics",
   metaDescription:
-    "AI strategy and roadmaps, fractional AI leadership, proof of value builds, embedded engineering teams, managed AI services and AI capability building, from one team that builds and runs AI in production.",
-  h1: "Senior AI leadership and delivery from one team.",
-  subhead: "Plan where AI will pay off, put someone in charge of it, and build and run it in production with the same team.",
-  body: "Most AI pilots never reach production or show up in the P&L. The usual causes are ownership, data, workflow change and support after launch. We cover all four, and the people who advise you stay with the work through delivery.",
+    "AI strategy and roadmaps, proof of value, pilot to production, embedded engineering teams, AI enablement, fractional AI leadership and managed AI services, from one team that builds and runs AI in production.",
+  h1: "Enterprise AI that reaches production.",
+  subhead: "From strategy and proof of value to production, scale and the skills your people need, with senior leaders who stay through the handover.",
+  body: "Most AI pilots never reach production or show up in the P&L. The usual causes are ownership, data, workflow change and support after launch. Most advisory work ends at the roadmap, and most build work ends at go-live. We stay through the handover, until your team runs it. More than 100 AI solutions we delivered are in daily use, run by teams we trained.",
   cta: "Book a 30-minute call",
   secondaryCta: "See where to start",
   stages: {
@@ -76,51 +76,53 @@ export const HUB = {
     items: [
       { stage: "Discover", line: "Decide where AI pays off and in what order.", services: ["ai-strategy-roadmap"] },
       { stage: "Build", line: "Prove value on your own data.", services: ["proof-of-value"] },
-      { stage: "Deploy and Automate", line: "Put systems and agents into daily use.", services: ["embedded-delivery-team"] },
-      { stage: "Scale", line: "Keep systems working and grow your own team.", services: ["ai-managed-services", "ai-capability-building"] },
+      { stage: "Deploy and Automate", line: "Put systems and agents into daily use.", services: ["pilot-to-production", "embedded-delivery-team"] },
+      { stage: "Scale", line: "Keep systems working and bring your people with you.", services: ["ai-managed-services", "ai-enablement"] },
     ],
     across: {
       stage: "Across every stage",
-      line: "One senior leader who owns AI from start to finish.",
-      services: ["ai-leadership", "fractional-chief-ai-officer"],
+      line: "A senior leader who owns AI from start to finish.",
+      services: ["ai-leadership"],
     },
-    note: "Applied AI R&D sits outside this path and is listed with the other services below.",
+    note: "Applied AI R&D sits outside this path and is the last card under Ways to work with us.",
   },
   ways: {
     heading: "Ways to work with us.",
     intro:
-      "Start with a strategy and roadmap, add senior AI leadership, build and run systems in production, and build your own team's capability. Each service works on its own or alongside the others.",
+      "Plan where AI will pay off, prove it, put it into production, and keep it running, with senior leadership and training for your people along the way. Each service works on its own or alongside the others.",
     items: [
-      { slug: "ai-strategy-roadmap", duration: "From 3 weeks", line: "Decide where AI will pay off and what to do first.", points: ["Ranked use case portfolio", "Data readiness review", "AI use and risk inventory", "Roadmap and business cases"] },
-      { slug: "ai-leadership", duration: "Monthly", line: "Fractional and interim AI roles that fill a specific gap in your team.", points: ["Fractional CTO", "AI Transformation Office lead", "AI Product Owner", "AI Governance Lead"] },
-      { slug: "fractional-chief-ai-officer", duration: "90-day mandate", line: "A senior AI leader on your leadership team, part time, backed by our delivery team.", points: ["AI roadmap and portfolio", "Governance and policy", "Build, buy and vendor calls", "Value tracking and board reporting"] },
-      { slug: "proof-of-value", duration: "From 12 weeks", line: "A working system on your data, measured against a baseline you agree up front.", points: ["Agreed success criteria", "Working build on real data", "Measured results", "Costed production plan"] },
-      { slug: "embedded-delivery-team", duration: "Monthly", line: "Our engineers and data scientists working inside your teams to build and ship AI.", points: ["Team shaped to the work", "Two-week release cycles", "Built on your cloud and tools", "Knowledge transfer"] },
-      { slug: "ai-managed-services", duration: "Monthly", line: "Hypercare, support, monitoring and improvement for AI systems after go-live.", points: ["Hypercare after launch", "Support and maintenance", "Accuracy and cost monitoring", "Continuous improvement"] },
-      { slug: "ai-capability-building", duration: "Half day to multi-month", line: "The skills, structure and team to run AI on your own.", points: ["AI maturity assessment", "Operating model and center of excellence", "Executive and team training", "Adoption support"] },
-      { slug: "applied-ai-research", duration: "Project", line: "Co-development of new AI products and IP, with ownership agreed up front.", points: ["Feasibility studies", "Prototypes", "Product engineering", "IP and ownership terms"] },
+      { slug: "ai-strategy-roadmap", stage: "Discover", line: "Decide where AI will pay off and what to do first.", points: ["Ranked use case portfolio", "Data readiness review", "AI use and risk inventory", "Roadmap and business cases"] },
+      { slug: "proof-of-value", stage: "Build", line: "A working system on your data, measured against a baseline you agree up front.", points: ["Agreed success criteria", "Working build on real data", "Measured results", "Costed production plan"] },
+      { slug: "pilot-to-production", stage: "Deploy", line: "Take a pilot that worked in testing into daily use, then scale it.", points: ["Production readiness review", "Production engineering", "Staged scale-out", "Adoption and handover"] },
+      { slug: "embedded-delivery-team", stage: "Deploy", line: "Our engineers and data scientists working inside your teams to build and ship AI.", points: ["Team shaped to the work", "Agile delivery", "Built on your cloud and tools", "Knowledge transfer"] },
+      { slug: "ai-enablement", stage: "Scale", line: "Training and adoption support so your people use AI well and safely.", points: ["Executive and board sessions", "Role-based upskilling", "Technical programs", "Adoption support"] },
+      { slug: "ai-leadership", stage: "Every stage", line: "A fractional Chief AI Officer, CTO or Chief Data Officer on your leadership team.", points: ["AI roadmap and portfolio", "Governance and policy", "Build, buy and vendor calls", "Value tracking and board reporting"] },
+      { slug: "ai-managed-services", stage: "Scale", line: "Hypercare, support, monitoring and improvement for AI systems after go-live.", points: ["Hypercare after launch", "Support and maintenance", "Accuracy and cost monitoring", "Continuous improvement"] },
+      { slug: "applied-ai-research", stage: "Innovate", line: "Co-development of new AI products and IP, with ownership agreed up front.", points: ["Feasibility studies", "Prototypes", "Product engineering", "IP and ownership terms"] },
     ],
   },
   start: {
     heading: "Three ways to start",
     items: [
       { title: "A 30-minute call", text: "Talk through your priorities with a senior AI lead. No preparation needed.", button: "Book a call", href: "booking" },
-      { title: "An AI Opportunity Assessment", text: "A fixed-scope, 3 to 4 week review that ends with a ranked plan and a clear first step.", button: "Scope an assessment", href: "/services/ai-strategy-roadmap" },
-      { title: "A Fractional CAIO conversation", text: "For companies that need someone to own AI at the leadership table.", button: "Talk about AI leadership", href: "booking" },
+      { title: "An AI Opportunity Assessment", text: "A fixed-scope review that ends with a ranked plan and a clear first step.", button: "Scope an assessment", href: "/services/ai-strategy-roadmap" },
+      { title: "A fractional leadership conversation", text: "For companies that need a senior leader to own AI or technology at the leadership table.", button: "Talk about AI leadership", href: "/services/ai-leadership" },
     ],
   },
   proof: {
     heading: "Proof",
     figures: [
-      { value: "$150 Mn+", label: "procurement impact" },
-      { value: "70%", label: "manual process reduction" },
+      { value: "12+", label: "years in AI" },
+      { value: "75+", label: "global clients" },
+      { value: "100+", label: "AI solutions deployed" },
       { value: "25,000+", label: "leaders and professionals trained" },
     ],
     stories: [
-      { name: "HUD-insured healthcare lender.", text: "As fractional CTO, Soothsayer mapped the loan origination workflow and led the build of AI drafting for third-party review reports, now used by analysts on live deals." },
-      { name: "Global manufacturing group.", text: "Invoice processing automated from inbound document to ERP entry, with low-confidence extractions routed to a person for review." },
-      { name: "Fortune 500 chemical manufacturer.", text: "Opportunity assessment across furnace and quench tower operations, sequenced into an optimization program." },
+      { name: "Trailer axle and chassis manufacturer.", text: "99% less manual work on 1,500 supplier invoices a week." },
+      { name: "Large medical insurer.", text: "98% precision in finding duplicate health claims, and an $8M rules engine retired." },
+      { name: "UAE port operator.", text: "Financial data refreshed in 3 hours, down from an 8 to 12 day monthly close." },
     ] as Story[],
+    note: "Each result comes from a single client engagement. Results for a new project depend on its data.",
   },
   split: {
     services: { title: "Services: how we engage.", text: "The ways to work with us, from a first assessment to ongoing support." },
@@ -129,11 +131,11 @@ export const HUB = {
   faqs: [
     {
       q: "We do not have an AI strategy yet. Where should we start?",
-      a: "Most companies in that position start with the AI Opportunity Assessment, the first step of our AI Strategy and Roadmap service. In 3 to 4 weeks you get a ranked list of opportunities, a view of your data and a 90-day plan. If you also need someone to own AI going forward, the assessment can be the first step of a Fractional Chief AI Officer mandate.",
+      a: "Most companies in that position start with the AI Opportunity Assessment, the first step of our AI Strategy and Roadmap service. You get a ranked list of opportunities, a view of your data and a 90-day plan. If you also need someone to own AI going forward, it can be the first step of a Fractional AI Leadership mandate.",
     },
     {
       q: "Can we use you for only part of the journey?",
-      a: "Yes. Each service stands on its own. Some clients bring us in only to plan, some only to build, and some to support a system their own team built.",
+      a: "Yes. Each service stands on its own. Some clients bring us in only to plan, some to get a stalled pilot into production, and some to support a system their own team built.",
     },
     {
       q: "What size of company do you work with?",
@@ -141,7 +143,7 @@ export const HUB = {
     },
     {
       q: "Will our data leave our environment?",
-      a: "No. We work inside your cloud tenancy on Azure, AWS or Google Cloud, under your security and access rules.",
+      a: "Not unless you choose that. By default we work inside your own cloud tenancy on Azure, AWS or Google Cloud, under your security and access rules. If you prefer, we can host systems in Soothsayer's Azure environment.",
     },
   ] as Faq[],
   closing: { heading: "Tell us where AI is stuck in your business.", button: "Book a 30-minute call" },
@@ -197,13 +199,13 @@ export const SERVICE_PAGES: ServicePage[] = [
       items: [
         { title: "AI Opportunity Assessment", text: "3 to 4 weeks, fixed scope. Ranked portfolio, data readiness review, AI use inventory, 90-day plan and an executive readout. The usual first step." },
         { title: "Full AI Strategy and Roadmap", text: "For companies that need a complete strategy: business cases for each priority, AI operating model and governance, funding plan and a multi-year roadmap." },
-        { title: "Ongoing roadmap ownership", text: "A Fractional Chief AI Officer who owns the roadmap after it is written, keeps it current and reports progress to leadership.", href: "/services/fractional-chief-ai-officer" },
+        { title: "Ongoing roadmap ownership", text: "A fractional AI leader who owns the roadmap after it is written, keeps it current and reports progress to leadership.", href: "/services/ai-leadership" },
       ],
     },
     stories: [
-      { name: "PE-backed trailer components manufacturer.", text: "Use case portfolio built across customer churn, invoice processing and tariff exposure, then sequenced into a multi-year program." },
-      { name: "Fortune 500 chemical manufacturer.", text: "Opportunity assessment across furnace and quench tower operations, sequenced into an optimization program." },
-      { name: "Global manufacturing group.", text: "AI-guided idea intake so improvement ideas from every plant are scored on the same criteria." },
+      { name: "Trailer axle and chassis manufacturer.", text: "A use case portfolio across customer churn, invoice processing and tariff exposure, sequenced into a multi-year program." },
+      { name: "Global chemicals manufacturer.", text: "An opportunity assessment across furnace and quench tower operations, sequenced into an optimization program." },
+      { name: "Global industrial manufacturer.", text: "AI-guided idea intake, so improvement ideas from every plant are scored on the same criteria." },
     ],
     faqs: [
       { q: "How is this different from your AI Strategy & Transformation capability?", a: "The capability page describes how we do strategy work. This page describes how you can buy it, starting with a fixed-scope assessment." },
@@ -212,129 +214,18 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Do we have to use you for the build?", a: "No. The roadmap is written so your own team or another firm can carry it out." },
       { q: "What if AI is not the right answer yet?", a: "Then the roadmap says so, and lists what needs to be in place first. That is a useful result." },
     ],
-    related: { services: ["fractional-chief-ai-officer", "proof-of-value", "ai-capability-building"], capabilities: cap("AI Strategy & Transformation", "Data & AI Foundations") },
+    related: { services: ["proof-of-value", "ai-leadership", "ai-enablement"], capabilities: cap("AI Strategy & Transformation", "Data & AI Foundations") },
     closing: { heading: "Find out which AI ideas are worth funding.", button: "Scope an assessment" },
   },
 
   /* ------------------------------------------------------------ 2 --- */
-  {
-    slug: "ai-leadership",
-    nav: "Fractional AI Leadership",
-    name: "Fractional AI Leadership",
-    icon: "flag",
-    art: "leadership",
-    metaTitle: "Fractional and Interim AI Leadership | Soothsayer Analytics",
-    metaDescription:
-      "Fractional Chief AI Officer, fractional CTO, AI transformation office and AI governance leads for companies that need AI leadership without a full-time executive hire.",
-    h1: "Senior AI leadership, when and where you need it.",
-    subhead: "Fractional and interim AI roles that fill a specific gap in your leadership team, backed by a delivery team that can build what they recommend.",
-    body: "A full-time AI executive is a large commitment, and many companies do not yet know what the role should cover. Our leaders join for a defined mandate, own clear outcomes and hand over to your team or a permanent hire when the time is right.",
-    cta: "Talk about AI leadership",
-    when: [
-      "AI sits with the CIO or CTO on top of everything else, and nobody owns it end to end",
-      "Several AI efforts are running with no common priorities, budget or tracking",
-      "You need to show the board an AI plan within a quarter",
-      "You are weighing a full-time AI executive and are not sure what the role should be",
-      "A vendor decision is coming up and you want independent technical judgment",
-    ],
-    getHeading: "Roles we fill",
-    get: [
-      { title: "Fractional Chief AI Officer", text: "Owns the AI roadmap, governance, vendor decisions and value tracking as part of your leadership team.", href: "/services/fractional-chief-ai-officer" },
-      { title: "Fractional CTO for AI-led businesses", text: "For companies without a technology leader where AI is becoming central to operations. Sets technology direction, manages vendors and directs delivery." },
-      { title: "AI Transformation Office Lead", text: "Runs the AI program across business units, with one intake, one set of priorities and one way of tracking value." },
-      { title: "Fractional AI Product Owner", text: "Owns an AI system after launch: adoption, user feedback, KPIs and the improvement backlog." },
-      { title: "AI Governance Lead", text: "Sets AI policy, runs risk reviews and puts in place the inventory and controls described on our Responsible AI & Governance capability page." },
-      { title: "Independent AI Advisor", text: "Vendor-neutral judgment on platform and vendor choices, or on the AI claims of a company you plan to acquire." },
-    ],
-    how: {
-      heading: "How it works",
-      steps: [
-        { label: "Defined mandate", text: "Every role starts with a written mandate: the outcomes, the decisions the role owns, the time commitment and how success is measured." },
-        { label: "Backed by a team", text: "Our leaders draw on Soothsayer engineers, data scientists and the AuGENT platform, so recommendations can be tested and built quickly." },
-        { label: "Planned exit", text: "Each mandate ends in renewal, a step down to an advisory role, or handover to a permanent hire we help you define and interview." },
-      ],
-    },
-    stories: [
-      { name: "HUD-insured healthcare lender.", text: "As fractional CTO, Soothsayer mapped the loan origination workflow, led AI drafting of third-party review reports now used by analysts on live deals, built structured capture of deal data and offered vendor-neutral input on a competing platform." },
-    ],
-    faqs: [
-      { q: "What does fractional mean in practice?", a: "A set number of days a month, agreed in the mandate. Your leader joins your meetings and messaging channels and is accountable for the outcomes in the mandate." },
-      { q: "How is this different from hiring a consultant?", a: "A consultant delivers recommendations. A fractional leader owns decisions and results over time, sits in your leadership meetings and is measured against agreed KPIs." },
-      { q: "Will you push us to buy Soothsayer services?", a: "The mandate states which decisions the leader owns. On build and vendor choices, we set out the options, including ones that do not involve us, and you decide." },
-      { q: "Can the role become permanent?", a: "A fractional mandate is a good way to learn what a permanent role should cover. When you are ready to hire, we help write the job description, interview candidates and hand over." },
-    ],
-    related: { services: ["fractional-chief-ai-officer", "ai-strategy-roadmap", "ai-capability-building"], capabilities: cap("AI Strategy & Transformation", "Responsible AI & Governance") },
-    closing: { heading: "Tell us where AI leadership is missing.", button: "Talk about AI leadership" },
-  },
-
-  /* ------------------------------------------------------------ 3 --- */
-  {
-    slug: "fractional-chief-ai-officer",
-    nav: "Fractional Chief AI Officer",
-    name: "Fractional Chief AI Officer",
-    parent: { name: "Fractional AI Leadership", slug: "ai-leadership" },
-    icon: "award",
-    art: "caio",
-    metaTitle: "Fractional Chief AI Officer (CAIO) Services | Soothsayer Analytics",
-    metaDescription:
-      "A senior AI leader on your leadership team part time. Owns your AI roadmap, governance and vendor decisions, backed by a team that builds and runs AI in production.",
-    h1: "A Chief AI Officer, part time, backed by a delivery team.",
-    subhead: "A senior Soothsayer AI leader joins your leadership team, owns your AI roadmap and governance, and directs delivery through to production.",
-    body: "You get executive ownership of AI without the cost and delay of a full-time hire. Your fractional CAIO sets priorities, makes build and buy calls, sets policy, tracks value and reports to the board. When something needs building, our engineers are already in place.",
-    cta: "Book a CAIO conversation",
-    when: [
-      "AI is on the board agenda and nobody on the leadership team owns it",
-      "Pilots keep starting and none reach production",
-      "Business units are buying AI tools separately and the total cost is hard to see",
-      "Private equity owners or investors want an AI value plan",
-      "You want to define the role before hiring a full-time AI executive",
-    ],
-    getHeading: "What your CAIO owns",
-    get: [
-      { title: "AI roadmap and portfolio", text: "A ranked, funded portfolio of AI initiatives tied to business targets, reviewed monthly with a steering group your CAIO chairs." },
-      { title: "Governance and policy", text: "An AI policy, an inventory of systems in use and controls matched to risk, so legal and risk teams can approve deployments." },
-      { title: "Build, buy and vendor decisions", text: "Independent evaluation of platforms and vendors, and clear calls on what to build, what to buy and what to stop." },
-      { title: "Value tracking and board reporting", text: "KPIs for every initiative, measured against a baseline, with regular updates to leadership and the board." },
-    ],
-    how: {
-      heading: "Your first 90 days",
-      steps: [
-        { label: "Days 1 to 30: Discover", text: "Leadership interviews, process and data review, inventory of current AI use, two or three quick wins identified." },
-        { label: "Days 31 to 60: Plan", text: "Prioritized roadmap with business cases, AI policy and governance model, first Proof of Value scoped." },
-        { label: "Days 61 to 90: Deliver", text: "First use case in build, KPI tracking live, team and hiring plan agreed." },
-      ],
-      closing: "After 90 days, the mandate renews quarterly.",
-    },
-    options: {
-      heading: "Engagement options",
-      items: [
-        { title: "Advisor", text: "A few days a month. Strategy, governance and board reporting." },
-        { title: "Embedded", text: "One to two days a week. Owns roadmap, governance and vendor decisions with your leadership team." },
-        { title: "Embedded plus delivery", text: "The embedded CAIO plus a Soothsayer build team on a monthly retainer, for companies that want leadership and execution together." },
-      ],
-    },
-    stories: [
-      { name: "HUD-insured healthcare lender.", text: "Soothsayer has served as fractional CTO since 2025. AI drafting of third-party review reports moved from discovery to use by analysts on live deals, followed by structured capture of deal data into a database." },
-    ],
-    faqs: [
-      { q: "How much time does a fractional CAIO spend with us?", a: "It depends on the option, from a few days a month to two days a week. The commitment is written into the mandate, and you can change options at each quarterly renewal." },
-      { q: "Who will our CAIO be?", a: "A senior Soothsayer leader with experience delivering AI in production, matched to your industry and priorities. You meet them before the mandate starts." },
-      { q: "How is it priced?", a: "A fixed monthly fee for each option, agreed up front. Build work is scoped separately or included in the Embedded plus delivery option." },
-      { q: "What happens to our data and IP?", a: "Systems are deployed in your own cloud environment. IP ownership is set out in the agreement before work starts." },
-      { q: "What if we later hire a full-time CAIO?", a: "We help define the role and interview candidates, then hand over the roadmap, governance and portfolio in a planned transition." },
-    ],
-    related: { services: ["ai-leadership", "ai-strategy-roadmap", "embedded-delivery-team"], capabilities: cap("AI Strategy & Transformation", "Responsible AI & Governance") },
-    closing: { heading: "Put an experienced leader in charge of AI this quarter.", button: "Book a CAIO conversation" },
-  },
-
-  /* ------------------------------------------------------------ 4 --- */
   {
     slug: "proof-of-value",
     nav: "Proof of Value",
     name: "Proof of Value",
     icon: "target",
     art: "proof",
-    metaTitle: "AI Proof of Value: Pilot to Production Decision | Soothsayer Analytics",
+    metaTitle: "AI Proof of Value: Test AI on Your Own Data | Soothsayer Analytics",
     metaDescription:
       "An engagement of 12 weeks or more that builds a working AI system on your data, measures it in real use against an agreed baseline and ends with a production plan.",
     h1: "Prove AI value on your own data and workflow.",
@@ -342,9 +233,9 @@ export const SERVICE_PAGES: ServicePage[] = [
     body: "Many pilots run on clean samples, impress in a demo and then stall. A Proof of Value runs on your actual data and inside your workflow, with success criteria agreed before we start. At the end you have measured results, a working system and a costed plan for production.",
     cta: "Scope a Proof of Value",
     when: [
-      "You have picked a use case and need evidence before funding a full rollout",
-      "A previous pilot impressed in a demo and never reached daily use",
+      "You have a promising use case and need evidence before funding a full rollout",
       "Leadership wants a measured result before approving more AI spend",
+      "A vendor demo looks good and you want to see it work on your own data",
       "You need to compare a custom build with an off-the-shelf product",
     ],
     getHeading: "What you get",
@@ -358,14 +249,14 @@ export const SERVICE_PAGES: ServicePage[] = [
       heading: "How it works",
       steps: [
         { label: "Weeks 1 to 3: Scope, access and baseline", text: "Confirm the use case, users and success criteria. Secure data access and security approvals. Measure the current process." },
-        { label: "Weeks 4 to 9: Build and test", text: "Short build cycles with a demo every week. Real users try it on real cases and their feedback shapes each release." },
+        { label: "Weeks 4 to 9: Build and test", text: "Short build cycles with regular demos. Real users try it on real cases, and their feedback shapes each release." },
         { label: "Weeks 10 to 12: Measure in real use and decide", text: "The system runs on live work. Results against the baseline, production plan and a decision meeting with your sponsor." },
       ],
     },
     stories: [
-      { name: "HUD-insured healthcare lender.", text: "AI drafting of third-party review report sections, checked figure by figure against the source reports on test properties before moving into live-deal use." },
-      { name: "Global manufacturing group.", text: "Invoice processing automated from inbound document to ERP entry, with low-confidence extractions routed to a person." },
-      { name: "Large manufacturing group.", text: "Sales order processing automated from incoming orders to system entry." },
+      { name: "Major insurer.", text: "96% accuracy in flagging claims headed for litigation." },
+      { name: "US school meal distributor.", text: "Demand forecasts twice as accurate for every menu item." },
+      { name: "Global manufacturing group.", text: "Invoice processing automated from inbound document to ERP entry, with low-confidence extractions routed to a person for review." },
     ],
     faqs: [
       { q: "Why does it take at least 12 weeks?", a: "Getting data access and security approvals, building on real data and measuring results in real use each take time. Shorter pilots usually show that a demo works, not that the business benefits. More complex use cases can take longer, and we agree the timeline in the first weeks." },
@@ -374,11 +265,62 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "What if the results fall short?", a: "You get the measured results and the reasons. Sometimes the fix is data, sometimes scope, and sometimes the right call is to stop. Either way, the decision rests on evidence." },
       { q: "Does our data leave our environment?", a: "No. We deploy in your cloud tenancy and model calls route through your own endpoints." },
     ],
-    related: { services: ["ai-strategy-roadmap", "embedded-delivery-team", "ai-managed-services"], capabilities: cap("GenAI Solutions", "Agentic AI & Multi-Agent Systems", "Data & AI Foundations") },
+    related: { services: ["ai-strategy-roadmap", "pilot-to-production", "embedded-delivery-team"], capabilities: cap("GenAI Solutions", "Agentic AI & Multi-Agent Systems", "Data & AI Foundations") },
     closing: { heading: "Pick one use case and test it on your own data.", button: "Scope a Proof of Value" },
   },
 
-  /* ------------------------------------------------------------ 5 --- */
+  /* ------------------------------------------------------------ 3 --- */
+  {
+    slug: "pilot-to-production",
+    nav: "Pilot to Production",
+    name: "Pilot to Production",
+    icon: "layers",
+    art: "pilot",
+    metaTitle: "AI Pilot to Production: Scale What Works | Soothsayer Analytics",
+    metaDescription:
+      "Take an AI proof of concept or pilot that worked in testing into daily use, then scale it across teams, sites and regions.",
+    h1: "Get your AI pilot into daily use, then scale it.",
+    subhead: "For companies with a proof of concept that worked in testing but has not reached production, or a pilot that has not grown beyond one team.",
+    body: "Pilots usually stall for practical reasons. The data pipeline was manual, the model was never tested on messy inputs, security and integration were left for later, or nobody owns the system once the project team moves on. We take an existing proof of concept or pilot, whether we built it or someone else did, fix what blocks production and scale it across the business.",
+    cta: "Talk to us about your pilot",
+    when: [
+      "A proof of concept worked in a demo and has not been used since",
+      "A pilot works for one team or site and needs to reach the rest",
+      "IT or security has not approved the pilot for production",
+      "Accuracy drops on real data or at higher volumes",
+      "Nobody owns the system once the project team moves on",
+    ],
+    getHeading: "What you get",
+    get: [
+      { title: "Production readiness review", text: "A review of the existing pilot covering architecture, data pipelines, accuracy on real data, security, integration and running cost, with a clear list of what must change before go-live." },
+      { title: "Production engineering", text: "Automated data pipelines, integration with your systems of record, identity and access controls, testing, monitoring and deployment through your release process." },
+      { title: "Staged scale-out", text: "Rollout to further teams, sites or regions in stages, with the accuracy, cost and adoption checks each stage must pass before the next." },
+      { title: "Adoption and handover", text: "User onboarding, a named business owner, a support model and handover to your team or to AI Managed Services." },
+    ],
+    how: {
+      heading: "How it works",
+      steps: [
+        { label: "Assess", text: "Review the pilot, its results and what blocks production. Agree the criteria for go-live." },
+        { label: "Harden", text: "Rebuild what production needs: data pipelines, integrations, security, testing and monitoring. Keep what already works." },
+        { label: "Launch", text: "Go live with a first group of users, with hypercare and results measured against the baseline." },
+        { label: "Scale", text: "Roll out in stages to further teams, sites or regions, with checks at each stage." },
+      ],
+    },
+    stories: [
+      { name: "HUD-insured healthcare lender.", text: "AI drafting of third-party review reports moved from testing on sample properties into use by analysts on live deals, then extended vendor by vendor." },
+      { name: "Trailer axle and chassis manufacturer.", text: "Invoice processing in production at volume: 99% less manual work on 1,500 supplier invoices a week." },
+    ],
+    faqs: [
+      { q: "How is this different from Proof of Value?", a: "A Proof of Value tests whether a use case is worth doing. Pilot to Production takes a use case that has already shown value and gets it into daily use at scale." },
+      { q: "Can you take over a pilot another firm built?", a: "Yes. We start with a readiness review so we know what we are taking on, then agree what to keep and what to rebuild." },
+      { q: "Will you rebuild everything?", a: "No. We keep what works and change what blocks production. The readiness review shows which is which." },
+      { q: "What happens after go-live?", a: "Hypercare first, then ongoing support through AI Managed Services, or a planned handover to your team." },
+    ],
+    related: { services: ["proof-of-value", "embedded-delivery-team", "ai-managed-services"], capabilities: cap("AI Reliability Engineering & LLMOps", "Data & AI Foundations") },
+    closing: { heading: "Tell us about the pilot that stalled.", button: "Talk to us about your pilot" },
+  },
+
+  /* ------------------------------------------------------------ 4 --- */
   {
     slug: "embedded-delivery-team",
     nav: "Embedded Delivery Team",
@@ -396,27 +338,27 @@ export const SERVICE_PAGES: ServicePage[] = [
       "You have an AI roadmap and not enough people to deliver it",
       "Your data team is strong on reporting and new to production AI",
       "Several use cases share the same data, platform and integration work",
-      "You need a team that can start within weeks",
+      "You need a team that can start quickly",
     ],
     getHeading: "What you get",
     get: [
       { title: "A team shaped to the work", text: "An engagement lead with data scientists, AI and data engineers and a solution architect as needed, adjusted as the work changes." },
-      { title: "Delivery in short cycles", text: "Two-week release cycles, a weekly demo and a backlog that your product owner controls." },
+      { title: "Agile delivery", text: "Sprints, or the delivery method your teams already use, with regular demos and a backlog that your product owner controls." },
       { title: "Built on your stack", text: "Work runs in your cloud and tools under your security and access rules. Where it speeds things up, we deploy the AuGENT platform inside your environment." },
       { title: "Knowledge transfer", text: "Documentation, pairing with your engineers and a planned handover, so your team can run and extend what we build." },
     ],
     how: {
       heading: "How it works",
       steps: [
-        { label: "Mobilize (first two weeks)", text: "Agree the backlog, access and team shape, and ship a first small release." },
-        { label: "Deliver", text: "Two-week cycles against the roadmap, with progress and value reported monthly." },
+        { label: "Mobilize", text: "Agree the backlog, access and team shape, and ship a first small release." },
+        { label: "Deliver", text: "Short delivery cycles against the roadmap, with progress and value reported regularly." },
         { label: "Transition", text: "Handover to your team, or a move into AI Managed Services." },
       ],
     },
     stories: [
-      { name: "PE-backed trailer components manufacturer.", text: "Invoice processing and tariff exposure detection built as part of a sequenced AI program." },
+      { name: "Global chemicals manufacturer.", text: "Reviewer precision raised from 6% to 90% across 1.7 million spare parts." },
+      { name: "Hospitality finance firm.", text: "Financial evaluation of each hotel in under 10 minutes, instead of days." },
       { name: "Auto glass repair and replacement company.", text: "Training pipeline automated so part prediction models retrain on new data without manual work." },
-      { name: "HUD-insured healthcare lender.", text: "Report drafting and deal data capture built and extended vendor by vendor while analysts used the system on live deals." },
     ],
     faqs: [
       { q: "How is this different from staff augmentation?", a: "We take responsibility for the delivery outcomes agreed in the backlog, bring our own engineering standards and leadership, and work as one team with yours." },
@@ -424,11 +366,145 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "How large is a typical team?", a: "We size the team to the backlog. A small team with a clear first release is usually the best start, and it can grow once the work is proven." },
       { q: "Who owns the code?", a: "Ownership is set out in the agreement before work starts." },
     ],
-    related: { services: ["proof-of-value", "ai-managed-services", "fractional-chief-ai-officer"], capabilities: cap("Data & AI Foundations", "GenAI Solutions", "Agentic AI & Multi-Agent Systems") },
+    related: { services: ["proof-of-value", "pilot-to-production", "ai-managed-services"], capabilities: cap("Data & AI Foundations", "GenAI Solutions", "Agentic AI & Multi-Agent Systems") },
     closing: { heading: "Add a team that has shipped AI in production.", button: "Talk to an engineering lead" },
   },
 
+  /* ------------------------------------------------------------ 5 --- */
+  {
+    slug: "ai-enablement",
+    nav: "AI Enablement",
+    name: "AI Enablement",
+    icon: "cap",
+    art: "capability",
+    metaTitle: "AI Enablement and Training for Executives and Teams | Soothsayer Analytics",
+    metaDescription:
+      "Executive AI sessions, role-based training, technical courses and adoption support for business and technical teams. 25,000+ leaders and professionals trained.",
+    h1: "Help your people use AI well and safely.",
+    subhead: "Executive sessions, role-based programs, technical courses and adoption support, taught by practitioners who build AI systems.",
+    body: "Much of the value of AI depends on whether people change how they work. We help leaders make sound AI decisions, teach teams to use AI in their own roles, and support adoption when a new system goes live. More than 25,000 leaders and professionals have trained with us.",
+    cta: "Plan a session",
+    when: [
+      "Leadership needs a shared understanding of AI before setting priorities",
+      "Staff use public AI tools at work without guidance",
+      "A new AI system is going live and you need people to trust and use it",
+      "Your technical team needs to move from analytics to GenAI and agents",
+      "You want your own people to rely less on outside firms over time",
+    ],
+    getHeading: "Programs",
+    get: [
+      { title: "Executive and board sessions", text: "What AI can do in your industry, how to pick use cases, what governance boards should expect and how to measure value." },
+      { title: "Role-based upskilling", text: "Practical programs for finance, operations, sales, HR and other teams, using AI on their own tasks with your approved tools and policy." },
+      { title: "Technical programs", text: "Hands-on courses for data and engineering teams on GenAI, retrieval, agents, evaluation and running AI in production." },
+      { title: "Adoption support", text: "Champions networks, guides and floor support when a new AI system launches, plus usage reporting to show where help is needed." },
+    ],
+    how: {
+      heading: "How it works",
+      steps: [
+        { label: "Assess", text: "Agree goals and audience, and check current skills and the tools people already use." },
+        { label: "Design", text: "Tailor content to your tools, policies and examples from your own business." },
+        { label: "Deliver", text: "In person or virtual, as single sessions or cohort programs." },
+        { label: "Reinforce", text: "Follow-up clinics, before and after assessments and usage measures." },
+      ],
+    },
+    options: {
+      heading: "Engagement options",
+      items: [
+        { title: "Single session", text: "An executive, board or team session." },
+        { title: "Cohort program", text: "A program for a defined group, with practical assignments on real work." },
+        { title: "Launch support", text: "Training and adoption support tied to the go-live of a specific AI system." },
+      ],
+    },
+    // The document asks for two testimonials here instead of success stories.
+    stories: [],
+    quotes: [
+      {
+        role: "CIO",
+        company: "Fortune 1000 Manufacturer",
+        quote:
+          "The session was my gateway into understanding more about the advancement of analytics and the relevance to our industry. The session was enlightening and brought plenty of practical examples to solidify the concepts being presented. Dr. Murthy did a great job of orienting the subject to the industries represented in the room. In addition, he was passionate about the subject. The session attracted industry leaders at varying levels of implementation maturity which further enriched the conversation.",
+      },
+      {
+        role: "Head of Analytics",
+        company: "Fortune 1000 Retailer",
+        quote:
+          "The training was amazing and extremely well received across the board. This speaks to Soothsayer’s ability to tackle complex topics and break them down in a way that people at every level can understand and appreciate. Many participants reported that it was the best training that they had ever attended. Multiple use cases, tactical improvements, and the ability to leverage state-of-the-art Analytic techniques have come out of it.",
+      },
+    ],
+    faqs: [
+      { q: "Can you tailor training to our tools and policies?", a: "Yes. Every program uses your approved tools, your AI policy and examples from your own business." },
+      { q: "Do you train in person or online?", a: "Both. Executive sessions usually work best in person, and cohort programs often mix the two." },
+      { q: "Who teaches the programs?", a: "Practitioners who design and build AI systems for clients, so examples come from real projects." },
+      { q: "How do you measure the impact of training?", a: "Before and after assessments for skills programs, and usage data for adoption programs, reported back to the sponsor." },
+    ],
+    related: { services: ["ai-strategy-roadmap", "ai-leadership", "embedded-delivery-team"], capabilities: cap("AI Strategy & Transformation", "Responsible AI & Governance") },
+    closing: { heading: "Give your teams the skills to use AI well.", button: "Plan a session" },
+  },
+
   /* ------------------------------------------------------------ 6 --- */
+  {
+    slug: "ai-leadership",
+    nav: "Fractional AI Leadership",
+    name: "Fractional AI Leadership",
+    icon: "flag",
+    art: "leadership",
+    metaTitle: "Fractional AI Leadership: Chief AI Officer, CTO and CDO | Soothsayer Analytics",
+    metaDescription:
+      "Fractional Chief AI Officer, CTO, Chief Data Officer and other AI leadership roles for companies that need senior leadership without a full-time executive hire.",
+    h1: "Senior AI leadership, part time.",
+    subhead: "A fractional Chief AI Officer, CTO, Chief Data Officer or other AI leader joins your leadership team for a defined mandate, backed by a team that can build what they recommend.",
+    body: "A full-time AI executive is a large commitment, and many companies do not yet know what the role should cover. Our leaders join for a defined mandate, own clear outcomes and report to your leadership and board. When something needs building, our engineers are already in place.",
+    cta: "Talk about AI leadership",
+    when: [
+      "AI is on the board agenda and nobody on the leadership team owns it",
+      "AI sits with the CIO or CTO on top of everything else",
+      "Pilots keep starting and none reach production",
+      "Several AI efforts are running with no common priorities, budget or tracking",
+      "You want to define the role before hiring a full-time executive",
+    ],
+    getHeading: "Roles we fill",
+    getIntro: "One role or several, depending on the gap in your leadership team.",
+    get: [
+      { title: "Fractional Chief AI Officer", text: "Owns the AI roadmap, governance, vendor decisions and value tracking as part of your leadership team, and reports progress to the board." },
+      { title: "Fractional CTO", text: "For companies without a technology leader where AI is becoming central to operations. Sets technology direction, manages vendors and directs delivery." },
+      { title: "Fractional Chief Data Officer", text: "Owns data strategy, quality and ownership, so data stops blocking AI progress." },
+      { title: "AI Transformation Office Lead", text: "Runs the AI program across business units, with one intake, one set of priorities and one way of tracking value." },
+      { title: "AI Governance Lead", text: "Sets AI policy, runs risk reviews and puts in place the inventory and controls described on our Responsible AI & Governance page." },
+      { title: "Independent AI Advisor", text: "Vendor-neutral judgment on platform and vendor choices, or on the AI claims of a company you plan to acquire." },
+    ],
+    how: {
+      heading: "How a mandate works",
+      steps: [
+        { label: "Defined mandate", text: "Every role starts with a written mandate: the outcomes, the decisions the role owns, the time commitment and how success is measured." },
+        { label: "Discover", text: "Leadership interviews, process and data review, an inventory of current AI use and early quick wins." },
+        { label: "Plan", text: "A prioritized roadmap with business cases, AI policy and governance, and the first Proof of Value scoped." },
+        { label: "Deliver", text: "First use case in build, KPI tracking live, and a team and hiring plan agreed." },
+        { label: "Renew or hand over", text: "The mandate renews, steps down to an advisory role, or hands over to a permanent hire we help you define and interview." },
+      ],
+    },
+    options: {
+      heading: "Engagement options",
+      items: [
+        { title: "Advisor", text: "A few days a month. Strategy, governance and board reporting." },
+        { title: "Embedded", text: "One to two days a week. Owns roadmap, governance and vendor decisions with your leadership team." },
+        { title: "Embedded plus delivery", text: "The embedded leader plus a Soothsayer build team, for companies that want leadership and execution together." },
+      ],
+    },
+    stories: [
+      { name: "HUD-insured healthcare lender.", text: "As fractional CTO, Soothsayer mapped the loan origination workflow, led AI drafting of third-party review reports now used by analysts on live deals, built structured capture of deal data and offered vendor-neutral input on a competing platform." },
+    ],
+    faqs: [
+      { q: "What does fractional mean in practice?", a: "A set number of days a month, agreed in the mandate. Your leader joins your meetings and messaging channels and is accountable for the outcomes in the mandate." },
+      { q: "How is this different from hiring a consultant?", a: "A consultant delivers recommendations. A fractional leader owns decisions and results over time, sits in your leadership meetings and is measured against agreed KPIs." },
+      { q: "Will you push us to buy Soothsayer services?", a: "The mandate states which decisions the leader owns. On build and vendor choices, we set out the options, including ones that do not involve us, and you decide." },
+      { q: "How is it priced?", a: "A fixed monthly fee for each option, agreed up front. Build work is scoped separately or included in the Embedded plus delivery option." },
+      { q: "Can the role become permanent?", a: "A fractional mandate is a good way to learn what a permanent role should cover. When you are ready to hire, we help write the job description, interview candidates and hand over." },
+    ],
+    related: { services: ["ai-strategy-roadmap", "pilot-to-production", "ai-enablement"], capabilities: cap("AI Strategy & Transformation", "Responsible AI & Governance") },
+    closing: { heading: "Tell us where AI leadership is missing.", button: "Talk about AI leadership" },
+  },
+
+  /* ------------------------------------------------------------ 7 --- */
   {
     slug: "ai-managed-services",
     nav: "AI Managed Services",
@@ -472,80 +548,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "How is support priced?", a: "A monthly fee with an hours allowance, and an agreed rate for work beyond it." },
       { q: "What does the monthly report show?", a: "Accuracy against target, usage, cost, incidents and the changes made that month." },
     ],
-    related: { services: ["embedded-delivery-team", "proof-of-value", "ai-leadership"], capabilities: cap("AI Reliability Engineering & LLMOps", "Responsible AI & Governance") },
+    related: { services: ["pilot-to-production", "embedded-delivery-team", "ai-leadership"], capabilities: cap("AI Reliability Engineering & LLMOps", "Responsible AI & Governance") },
     closing: { heading: "Make sure your AI systems keep working.", button: "Talk to us about support" },
-  },
-
-  /* ------------------------------------------------------------ 7 --- */
-  {
-    slug: "ai-capability-building",
-    nav: "AI Capability Building",
-    name: "AI Capability Building",
-    icon: "cap",
-    art: "capability",
-    metaTitle: "AI Capability Building and Training | Soothsayer Analytics",
-    metaDescription:
-      "Build the skills, operating model and team to run AI on your own. AI maturity assessment, center of excellence setup, executive and team training, and adoption support.",
-    h1: "Build the AI capability to lead on your own.",
-    subhead: "Skills, operating model and team structure so your organization can run and grow AI without depending on outside firms, including us.",
-    body: "Lasting results from AI come from people who know how to choose, build, govern and use it in their own work. We assess where your organization stands, set up the team and operating model to run AI, and train leaders and staff. More than 25,000 leaders and professionals have trained with us.",
-    cta: "Plan your capability program",
-    when: [
-      "Your AI work depends on one or two people, or on outside firms",
-      "Teams use AI tools at work without guidance or a policy",
-      "Leadership needs a shared understanding of AI before setting priorities",
-      "You want to set up an AI center of excellence or an internal AI team",
-      "A new AI system is going live and you need people to trust and use it",
-    ],
-    getHeading: "What you get",
-    get: [
-      { title: "AI maturity assessment", text: "Where you stand on strategy, data, skills, governance and adoption, measured against our Digital Competency Framework, with the gaps ranked by impact." },
-      { title: "Operating model and center of excellence", text: "Roles, decision rights, intake and funding for AI work, and the setup of a small central team that supports the business units." },
-      { title: "Talent plan", text: "Which roles to hire, which to grow internally and how to structure the team, with job descriptions and help with interviews." },
-      { title: "Training programs", text: "Executive and board sessions, role-based upskilling for business teams, and hands-on technical courses on GenAI, agents, evaluation and running AI in production." },
-      { title: "Adoption support", text: "Champions networks, guides and floor support when a new AI system launches, plus usage reporting to show where help is needed." },
-    ],
-    how: {
-      heading: "How it works",
-      steps: [
-        { label: "Assess", text: "Maturity assessment, interviews and a review of current skills, tools and policies." },
-        { label: "Design", text: "Operating model, team structure, talent plan and a training plan tailored to your tools, policies and examples from your business." },
-        { label: "Build", text: "Set up the central team, run the training programs and support the first AI launches." },
-        { label: "Hand over", text: "Your team runs the operating model, with follow-up clinics and progress measured against the assessment." },
-      ],
-    },
-    options: {
-      heading: "Engagement options",
-      items: [
-        { title: "Training sessions and cohorts", text: "Half-day or full-day executive and team sessions, or multi-week cohort programs with practical work on real tasks." },
-        { title: "Capability program", text: "Maturity assessment, operating model, center of excellence setup, talent plan and training, run over several months." },
-        { title: "Launch support", text: "Training and adoption support tied to the go-live of a specific AI system." },
-      ],
-    },
-    // The document lists no success stories for this page; it asks for two testimonials instead.
-    stories: [],
-    quotes: [
-      {
-        role: "CIO",
-        company: "Fortune 1000 Manufacturer",
-        quote:
-          "The session was my gateway into understanding more about the advancement of analytics and the relevance to our industry. The session was enlightening and brought plenty of practical examples to solidify the concepts being presented. Dr. Murthy did a great job of orienting the subject to the industries represented in the room. In addition, he was passionate about the subject. The session attracted industry leaders at varying levels of implementation maturity which further enriched the conversation.",
-      },
-      {
-        role: "Head of Analytics",
-        company: "Fortune 1000 Retailer",
-        quote:
-          "The training was amazing and extremely well received across the board. This speaks to Soothsayer’s ability to tackle complex topics and break them down in a way that people at every level can understand and appreciate. Many participants reported that it was the best training that they had ever attended. Multiple use cases, tactical improvements, and the ability to leverage state-of-the-art Analytic techniques have come out of it.",
-      },
-    ],
-    faqs: [
-      { q: "How is this different from Fractional AI Leadership?", a: "A fractional leader runs AI for you for a period of time. Capability building sets up your own people and structure so you can run it yourselves. The two work well together, with the fractional leader handing over to the team we help you build." },
-      { q: "Can you tailor training to our tools and policies?", a: "Yes. Every program uses your approved tools, your AI policy and examples from your own business." },
-      { q: "Do you train in person or online?", a: "Both. Executive sessions usually work best in person, and cohort programs often mix the two." },
-      { q: "How do you measure progress?", a: "Against the maturity assessment at the start, with before and after skills assessments for training and usage data for adoption programs." },
-    ],
-    related: { services: ["ai-leadership", "ai-strategy-roadmap", "embedded-delivery-team"], capabilities: cap("AI Strategy & Transformation", "Responsible AI & Governance") },
-    closing: { heading: "Build an organization that can run AI itself.", button: "Plan your capability program" },
   },
 
   /* ------------------------------------------------------------ 8 --- */
@@ -560,7 +564,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Co-develop new AI products, features and IP with a team that has taken AI from research to production. IP terms agreed before work starts.",
     h1: "Turn an AI product idea into a working product.",
     subhead: "Co-development of new AI products, features and intellectual property for companies building AI into what they sell or how they engineer.",
-    body: "Some problems have no off-the-shelf answer. We work with product and R&D teams to test feasibility, build prototypes and take the strongest into production. Ownership of the IP is agreed before work starts. Our own AuGENT platform came out of the same kind of work.",
+    body: "Some problems have no off-the-shelf answer. We work with product and R&D teams to test feasibility, build prototypes and take the strongest into production. Ownership of the IP is agreed before work starts. We built our own AuGENT platform the same way.",
     cta: "Discuss a project",
     when: [
       "You want to add AI features to a product you sell",
@@ -590,7 +594,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     faqs: [
       { q: "Who owns the IP?", a: "It is agreed in writing before work starts. Options range from full client ownership to shared or licensed models, depending on what each side brings." },
-      { q: "Can you work alongside our R&D team?", a: "Yes. Most projects run as one joint team, with your engineers and ours working from the same backlog." },
+      { q: "Can you work alongside our R&D team?", a: "Yes. Projects run as one joint team, with your engineers and ours working from the same backlog." },
       { q: "What if the feasibility study says no?", a: "You find out early and at low cost, with a clear explanation of why and what would need to change." },
     ],
     related: { services: ["proof-of-value", "embedded-delivery-team"], capabilities: cap("Data & AI Foundations", "Agentic AI & Multi-Agent Systems") },

@@ -7,6 +7,7 @@ import { ContactBand } from "../page/Shared";
 import { KeycapButton } from "../ui/KeycapButton";
 import { LinkButton } from "../ui/Button";
 import { HelixField } from "../ui/HelixField";
+import { LazyVideo } from "../ui/LazyVideo";
 import { PixelEdge } from "../ui/PixelEdge";
 import { Reveal } from "../ui/Reveal";
 import { LeadDialog } from "../forms/LeadDialog";
@@ -14,7 +15,7 @@ import type { LeadFormProps } from "../forms/LeadForm";
 import { FlowTabs } from "./FlowClient";
 import { PAGES, blockText, getPage, segText, type Block, type Seg, type SitePage } from "./types";
 
-const MAP = "/images/cdn/686feef50e3e1a0a66c7b9f6_Map.svg";
+const MAP = "/images/cdn/686feef50e3e1a0a66c7b9f6_Map.webp";
 const CONSULT = /^(schedule a consultation|register now|contact us)$/i;
 
 /* ----------------------------------------------------------- helpers --- */
@@ -160,15 +161,13 @@ function Eyebrow({ children, dark }: { children: React.ReactNode; dark?: boolean
 function VideoFrame({ src, poster, className }: { src: string; poster?: string; className?: string }) {
   const ambient = /wixstatic|Banner|banner/.test(src);
   return (
-    <video
+    <LazyVideo
       className={cn("aspect-video w-full bg-ink object-cover", className)}
-      {...(ambient ? { autoPlay: true, muted: true, loop: true } : { controls: true })}
-      playsInline
-      preload="metadata"
+      ambient={ambient}
+      controls={!ambient}
       poster={poster || undefined}
-    >
-      <source src={ambient ? src : `${src}#t=0.5`} type="video/mp4" />
-    </video>
+      src={ambient ? src : `${src}#t=0.5`}
+    />
   );
 }
 

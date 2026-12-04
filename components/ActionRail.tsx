@@ -28,8 +28,8 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 const KINDS: Record<Kind, { one: string; many: string; all: string; action: string; icon: React.ReactNode }> = {
   case: { one: "Case study", many: "Case studies", all: "All case studies", action: "Read case study", icon: <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" /> },
   podcast: { one: "Podcast", many: "Podcasts", all: "All podcasts", action: "Play episode", icon: <path d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zM6 11a6 6 0 0012 0M12 17v4M9 21h6" /> },
-  webinar: { one: "Webinar", many: "Webinars", all: "All webinars", action: "View webinar", icon: <path d="M3 5h18v11H3zM8 21l4-5 4 5M10 8.500v4l4-2z" /> },
-  demo: { one: "Demo", many: "Demos", all: "All videos", action: "Watch demo", icon: <path d="M4 6h16v12H4zM10 9.500v5l5-2.500zM8 21h8" /> },
+  webinar: { one: "QnA clip", many: "QnA clips", all: "All webinars", action: "View QnA clip", icon: <path d="M3 5h18v11H3zM8 21l4-5 4 5M10 8.500v4l4-2z" /> },
+  demo: { one: "Video", many: "Videos", all: "All videos", action: "Watch video", icon: <path d="M4 6h16v12H4zM10 9.500v5l5-2.500zM8 21h8" /> },
 };
 const ORDER: Kind[] = ["case", "podcast", "webinar", "demo"];
 
@@ -138,7 +138,7 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
   const [filter, setFilter] = useState<Kind | "all">("all");
   const { ref, atStart, atEnd, prev, next } = useCarousel<HTMLUListElement>();
   const reduce = useReducedMotion();
-  const shown = filter === "all" ? items : items.filter((i) => i.kind === filter);
+  const shown = filter === "all" ? items.filter((i) => i.kind !== "case") : items.filter((i) => i.kind === filter);
 
   // a new filter starts from the first card, and the arrows need re-measuring
   useEffect(() => {
@@ -163,9 +163,8 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
         </Reveal>
 
         <div role="group" aria-label="Filter by type" className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
-          {(["all", ...ORDER] as const).map((f) => {
+          {(["all", "podcast", "webinar", "demo"] as const).map((f) => {
             const on = f === filter;
-            const count = f === "all" ? items.length : items.filter((i) => i.kind === f).length;
             return (
               <button
                 key={f}
@@ -183,7 +182,6 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
                 <span className="relative inline-flex items-center gap-2">
                   {f !== "all" && <KindIcon kind={f} className="size-4" />}
                   {f === "all" ? "All" : KINDS[f].many}
-                  <span className={cn("font-mono text-[11px]", on ? "text-brand-100" : "text-ink-soft")}>{count}</span>
                 </span>
               </button>
             );
@@ -192,7 +190,7 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
 
         <ul
           ref={ref}
-          aria-label={filter === "all" ? "Case studies, podcasts, webinars and demos" : KINDS[filter].many}
+          aria-label={filter === "all" ? "Podcasts, QnA clips and videos" : KINDS[filter].many}
           tabIndex={0}
           className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-pl-4 gap-4 overflow-x-auto px-4 pb-6 pt-1.5 sm:mx-0 sm:scroll-pl-0 sm:px-0 xl:-mr-[calc((100vw-1240px)/2)] xl:pr-[calc((100vw-1240px)/2)]"
         >

@@ -3,6 +3,7 @@ import { LINKS } from "@/data/links";
 import { CAPABILITY_PAGES, capabilityHref, type CapabilityPage as Page } from "@/data/capabilities";
 import { cn } from "@/lib/cn";
 import { PageShell } from "../page/PageShell";
+import { WhenBento } from "./WhenBento";
 import { ContactBand, Heading, Section } from "../page/Shared";
 import { KeycapButton } from "../ui/KeycapButton";
 import { ArrowRight, Chevron, LINE_ICONS } from "../ui/Icons";
@@ -97,21 +98,7 @@ function Hero({ page }: { page: Page }) {
 type Tone = "light" | "mist";
 
 function When({ page }: { page: Page }) {
-  return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-      <div className="lg:sticky lg:top-32 lg:self-start">
-        <Heading>When you need this</Heading>
-      </div>
-      <ul className="border-t border-line">
-        {page.when.map((w, i) => (
-          <li key={w} className="flex gap-4 border-b border-line py-5 sm:gap-5 sm:py-6">
-            <span aria-hidden className="mt-0.5 w-8 shrink-0 font-mono text-sm tracking-widest text-[#007a96]">{pad(i + 1)}</span>
-            <p className="text-[18px] font-medium leading-[1.5] text-ink sm:text-xl">{w}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  return <WhenBento items={page.when} page={CAPABILITY_PAGES.indexOf(page)} />;
 }
 
 function Build({ page }: { page: Page }) {

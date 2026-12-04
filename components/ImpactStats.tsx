@@ -25,6 +25,7 @@ export function ImpactStats() {
                 value={s.value}
                 prefix={s.prefix}
                 suffix={s.suffix}
+                unit={"unit" in s ? s.unit : undefined}
                 className="relative font-display text-[52px] font-semibold leading-none tracking-[-0.025em] sm:text-[56px] lg:text-[60px]"
               />
               <p className="relative border-t border-white/15 pt-5 text-[17px] leading-[1.55] text-white/85 lg:min-h-[100px]">{s.label}</p>

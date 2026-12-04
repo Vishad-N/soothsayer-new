@@ -16,6 +16,8 @@ const FIELDS = {
   company: "Company",
   jobTitle: "Job title",
   mobile: "Mobile number",
+  industry: "Industry",
+  goal: "What they want to achieve",
   maturity: "Digital / AI maturity level",
   hear: "How they heard about us",
   projects: "AI / analytics projects in-house or outsourced",

@@ -12,9 +12,6 @@ const ROTATE_MS = 4400;
 const EASE = [0.23, 1, 0.32, 1] as const;
 const INSTANT = { duration: 0 };
 
-/** The threads of governance, named as on the Responsible AI & Governance capability. */
-const THREADS = ["Bias & Fairness Testing", "Security & Privacy", "Risk Management", "Compliance & Auditability"];
-
 const STAGES = STRATEGY.steps;
 const N = STAGES.length;
 
@@ -23,9 +20,8 @@ const N = STAGES.length;
  * Governance is not a sixth step or a banner, it runs underneath every stage from
  * Discover to Scale.
  *
- * Desktop: five stage columns standing on one continuous governance layer. Four
- * unbroken threads cross all five, with a checkpoint under every stage, and the
- * highlighted column runs from the stage straight down through the layer.
+ * Desktop: five stage columns standing on one continuous governance layer, with the
+ * highlighted stage's connector running down into it.
  * Smaller screens: the governance layer becomes the enclosure that holds all five.
  */
 export function StrategyToScale() {
@@ -153,7 +149,7 @@ export function StrategyToScale() {
             <div aria-hidden className="absolute inset-0 hidden opacity-[0.12] [background-image:radial-gradient(#6fdcf0_1px,transparent_1.2px)] [background-size:18px_18px] lg:block" />
             <span aria-hidden className="absolute inset-x-0 top-0 hidden h-[3px] bg-brand lg:block" />
 
-            <div className="relative flex flex-col items-start gap-4 px-3 py-4 sm:flex-row sm:items-center sm:gap-5 lg:px-7 lg:pb-4 lg:pt-6">
+            <div className="relative flex flex-col items-start gap-4 px-3 py-4 sm:flex-row sm:items-center sm:gap-5 lg:px-7 lg:py-4">
               <span aria-hidden className="relative grid size-14 shrink-0 place-items-center">
                 {running && (
                   <motion.span
@@ -179,58 +175,7 @@ export function StrategyToScale() {
               </a>
             </div>
 
-            {/* smaller screens: the threads as a set, wrapped around all the stages */}
-            <ul className="relative grid gap-2 px-3 pb-2 xs:grid-cols-2 lg:hidden">
-              {THREADS.map((t) => (
-                <li key={t} className="flex items-center gap-2.5 rounded-[10px] border border-brand-300/25 bg-white/[0.06] px-3 py-2.5 text-[13.5px] leading-snug text-white">
-                  <Check lit />
-                  {t}
-                </li>
-              ))}
-            </ul>
             <p className="relative px-3 pt-2 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-brand-300 lg:hidden">Applied at every stage below</p>
-
-            {/* desktop: four unbroken threads with a checkpoint under every stage */}
-            <ul className="relative hidden pb-5 lg:block">
-              {THREADS.map((t, row) => (
-                <li key={t} className="relative pt-2.5">
-                  <p className="relative z-10 mx-7 w-fit text-[12.5px] font-medium tracking-[0.02em] text-brand-100">
-                    {t}
-                    <span className="sr-only">: applied at every stage from Discover to Scale</span>
-                  </p>
-                  <div aria-hidden className="relative -mx-1.5 mt-1 grid h-6 grid-cols-5 items-center">
-                    <motion.span
-                      className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-[linear-gradient(90deg,rgb(111_220_240/0.15),rgb(111_220_240/0.75)_10%,rgb(111_220_240/0.75)_90%,rgb(111_220_240/0.15))]"
-                      style={{ originX: 0 }}
-                      initial={{ scaleX: 0 }}
-                      animate={shown ? { scaleX: 1 } : undefined}
-                      transition={reduce ? INSTANT : { duration: 1.1, delay: 0.75 + row * 0.12, ease: [0.77, 0, 0.175, 1] }}
-                    />
-                    {/* a light that sweeps the whole way, Discover to Scale */}
-                    {running && (
-                      <motion.span
-                        className="absolute inset-y-0 left-0 flex w-full items-center"
-                        animate={{ x: ["-14%", "100%"] }}
-                        transition={{ duration: 3.8, repeat: Infinity, delay: 1.8 + row * 0.45, ease: "linear" }}
-                      >
-                        <span className="block h-[3px] w-[14%] rounded-full bg-[linear-gradient(90deg,transparent,#d9f5fb)] shadow-[0_0_10px_rgb(111_220_240/0.8)]" />
-                      </motion.span>
-                    )}
-                    {STAGES.map((s, i) => (
-                      <motion.span
-                        key={s.key}
-                        className="relative flex justify-center"
-                        initial={{ opacity: 0, scale: 0.6 }}
-                        animate={shown ? { opacity: 1, scale: 1 } : undefined}
-                        transition={reduce ? INSTANT : { duration: 0.35, delay: 0.95 + i * 0.16 + row * 0.12, ease: EASE }}
-                      >
-                        <Check lit={i === active} />
-                      </motion.span>
-                    ))}
-                  </div>
-                </li>
-              ))}
-            </ul>
 
             <div aria-hidden className="relative hidden items-center gap-3 border-t border-white/10 px-7 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-brand-300 lg:flex">
               {STAGES[0].title}
@@ -258,16 +203,5 @@ function Port({ on, className }: { on: boolean; className: string }) {
         className,
       )}
     />
-  );
-}
-
-/** A governance checkpoint. */
-function Check({ lit }: { lit?: boolean }) {
-  return (
-    <span aria-hidden className={cn("grid size-5 shrink-0 place-items-center rounded-full border transition-[background-color,border-color,box-shadow] duration-300", lit ? "border-brand-100 bg-brand shadow-[0_0_0_4px_rgb(0_180_216/0.25)]" : "border-brand-300/70 bg-[#0c303c]")}>
-      <svg viewBox="0 0 12 12" className={cn("size-3", lit ? "text-white" : "text-brand-300")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2.500 6.300l2.300 2.300 4.700-5" />
-      </svg>
-    </span>
   );
 }

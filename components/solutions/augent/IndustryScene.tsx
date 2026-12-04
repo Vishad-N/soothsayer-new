@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import { NAV, isGroup } from "@/data/content";
 import { cn, linkProps } from "@/lib/cn";
-import ClayRobot from "./ClayRobot";
 import { EASE, useCycle, useStage } from "../kit";
 
 /**
@@ -11,6 +12,33 @@ import { EASE, useCycle, useStage } from "../kit";
  * clay robot walking the road in front. The robot walks to stand under the
  * cursor, and the landmark above that spot lights up.
  */
+
+const ClayRobot = dynamic(() => import("./ClayRobot"), { ssr: false });
+
+/**
+ * The robot builds a large 3D shader, which would freeze the page while it is still loading. It is
+ * fetched when the browser is idle after load; on touch screens, at the visitor's first scroll or tap.
+ */
+function useRobotReady() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const go = () => setReady(true);
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      const events = ["scroll", "pointerdown", "keydown"] as const;
+      events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
+      return () => events.forEach((e) => window.removeEventListener(e, go));
+    }
+    let timer = 0;
+    const afterLoad = () => (timer = window.setTimeout(go, 2500));
+    if (document.readyState === "complete") afterLoad();
+    else window.addEventListener("load", afterLoad, { once: true });
+    return () => {
+      window.removeEventListener("load", afterLoad);
+      window.clearTimeout(timer);
+    };
+  }, []);
+  return ready;
+}
 
 /** Names and links come from the Industries menu, so the two cannot drift apart. */
 const INDUSTRIES = NAV.filter(isGroup).find((g) => g.label === "Industries")?.items ?? [];
@@ -195,6 +223,7 @@ const LAND = "absolute inset-x-0 bottom-0 w-full";
 
 export function IndustryScene() {
   const { ref, seen, running, reduce } = useStage<HTMLDivElement>(0.15);
+  const robot = useRobotReady();
   const { active, setActive, hold } = useCycle(INDUSTRIES.length, running, 3200);
 
   // The landmark over the cursor is the one the robot is walking to.
@@ -278,10 +307,12 @@ export function IndustryScene() {
 
         {/* the robot walks this strip; its feet land about 13% above the bottom edge */}
         <div className="absolute inset-x-0 bottom-0 z-10 h-[150px] sm:h-[200px] lg:h-[232px]">
-          <ClayRobot
-            colors={{ clay: "#5be4fa", visor: "#10303d", eyes: "#d6fbff" }}
-            background={{ shadow: "#5a1f10", shadowDepth: 52 }}
-          />
+          {robot && (
+            <ClayRobot
+              colors={{ clay: "#5be4fa", visor: "#10303d", eyes: "#d6fbff" }}
+              background={{ shadow: "#5a1f10", shadowDepth: 52 }}
+            />
+          )}
         </div>
       </div>
     </div>

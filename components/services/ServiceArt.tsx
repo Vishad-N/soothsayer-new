@@ -456,7 +456,7 @@ const ART: Record<ArtKey, () => React.ReactElement> = {
   hub: Hub,
   strategy: Strategy,
   leadership: Leadership,
-  caio: Caio,
+  pilot: Caio,
   proof: Proof,
   embedded: Embedded,
   managed: Managed,

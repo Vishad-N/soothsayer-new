@@ -44,11 +44,11 @@ export function Navbar({ homeHref = "#top" }: { homeHref?: string }) {
           <Image
             src={IMAGES.logoWhite}
             alt="Soothsayer Analytics"
-            width={232}
-            height={60}
+            width={508}
+            height={178}
             priority
             unoptimized
-            className="h-[72px] w-auto max-lg:h-[60px] lg:h-[80px]"
+            className="h-[54px] w-auto max-lg:h-[46px] lg:h-[60px]"
           />
         </a>
 
@@ -102,6 +102,8 @@ function Dropdown({ group }: { group: NavGroup }) {
   const ref = useRef<HTMLLIElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wide = group.items.length > 7;
+  // A group with its own page is a link to it; the menu still opens on hover and focus.
+  const Trigger = group.href ? "a" : "button";
 
   useEffect(() => {
     if (!open) return;
@@ -131,8 +133,9 @@ function Dropdown({ group }: { group: NavGroup }) {
       onMouseLeave={hide}
       onBlur={(e) => !ref.current?.contains(e.relatedTarget as Node) && setOpen(false)}
     >
-      <button
-        type="button"
+      <Trigger
+        {...(group.href ? linkProps(group.href) : { type: "button" as const })}
+        onFocus={group.href ? show : undefined}
         aria-expanded={open}
         aria-controls={id}
         // Hover already opened it for mouse users, so a click only ever opens.
@@ -145,7 +148,7 @@ function Dropdown({ group }: { group: NavGroup }) {
       >
         {group.label}
         <Chevron className={cn("size-3.5 transition-transform duration-200", open && "rotate-180")} />
-      </button>
+      </Trigger>
 
       <AnimatePresence>
         {open && (
@@ -234,7 +237,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           />
 
           <div className="relative mx-3 mt-3 flex h-[68px] shrink-0 items-center justify-between rounded-full border border-brand-300/25 bg-white/[0.03] pl-5 pr-2">
-            <Image src={IMAGES.logoWhite} alt="Soothsayer Analytics" width={232} height={60} unoptimized className="h-[60px] w-auto" />
+            <Image src={IMAGES.logoWhite} alt="Soothsayer Analytics" width={508} height={178} unoptimized className="h-[46px] w-auto" />
             <button
               type="button"
               aria-label="Close menu"
@@ -261,16 +264,26 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               );
               return isGroup(item) ? (
                 <motion.li key={item.label} variants={rowVariants} className="border-b border-white/10">
-                  <button
-                    type="button"
-                    className={cn(rowClass, "transition-colors", expanded === item.label && "text-brand-300")}
-                    aria-expanded={expanded === item.label}
-                    onClick={() => setExpanded((v) => (v === item.label ? null : item.label))}
-                  >
-                    {num}
-                    <span className="flex-1">{item.label}</span>
-                    <Chevron className={cn("size-5 text-white/60 transition-transform", expanded === item.label && "rotate-180 text-brand-300")} />
-                  </button>
+                  {/* with its own page, the name opens it and the chevron opens the list */}
+                  <div className="flex items-center">
+                    {item.href && (
+                      <a {...linkProps(item.href)} className={cn(rowClass, "flex-1 transition-colors", expanded === item.label && "text-brand-300")}>
+                        {num}
+                        {item.label}
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      className={item.href ? "grid size-12 shrink-0 place-items-center" : cn(rowClass, "transition-colors", expanded === item.label && "text-brand-300")}
+                      aria-label={item.href ? `Show ${item.label} pages` : undefined}
+                      aria-expanded={expanded === item.label}
+                      onClick={() => setExpanded((v) => (v === item.label ? null : item.label))}
+                    >
+                      {!item.href && num}
+                      {!item.href && <span className="flex-1">{item.label}</span>}
+                      <Chevron className={cn("size-5 text-white/60 transition-transform", expanded === item.label && "rotate-180 text-brand-300")} />
+                    </button>
+                  </div>
                   <AnimatePresence initial={false}>
                     {expanded === item.label && (
                       <motion.ul

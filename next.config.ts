@@ -4,12 +4,16 @@ import type { NextConfig } from "next";
 const SERVICE_REDIRECTS: [string, string][] = [
   ["/data-science-consulting", "/services"],
   ["/strategy-blueprint", "/services/ai-strategy-roadmap"],
-  ["/corporate-training", "/services/ai-capability-building"],
-  ["/artificial-intelligence-deep-learning-accelerated-certificate-course", "/services/ai-capability-building"],
-  ["/education-certification-advanced-certification-program", "/services/ai-capability-building"],
-  ["/blockchain-for-cxos-workshop", "/services/ai-capability-building"],
-  ["/leadership-seminar-internet-of-things-iot", "/services/ai-capability-building"],
+  ["/digital-competency", "/services/ai-enablement"],
+  ["/corporate-training", "/services/ai-enablement"],
+  ["/artificial-intelligence-deep-learning-accelerated-certificate-course", "/services/ai-enablement"],
+  ["/education-certification-advanced-certification-program", "/services/ai-enablement"],
+  ["/blockchain-for-cxos-workshop", "/services/ai-enablement"],
+  ["/leadership-seminar-internet-of-things-iot", "/services/ai-enablement"],
   ["/research-and-development", "/services/applied-ai-research"],
+  // retired service pages
+  ["/services/ai-capability-building", "/services/ai-enablement"],
+  ["/services/fractional-chief-ai-officer", "/services/ai-leadership"],
   // the Solutions: AuGENT document says the new page replaces this address
   ["/augent-guided-evolution-of-neural-transformation", "/solutions/augent"],
 ];
@@ -33,6 +37,10 @@ const buildCpus = Number(process.env.BUILD_CPUS) || undefined;
 
 const nextConfig: NextConfig = {
   ...(buildCpus ? { experimental: { cpus: buildCpus } } : {}),
+  async headers() {
+    const value = "public, max-age=604800, stale-while-revalidate=2592000";
+    return ["/images/:path*", "/favicon/:path*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value }] }));
+  },
   async rewrites() {
     return COM_PAGES;
   },
@@ -54,6 +62,9 @@ const nextConfig: NextConfig = {
     // Images are served from /public. YouTube thumbnails are the one remote source.
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
+    // keep resized images for a month instead of redoing the work every few hours
+    minimumCacheTTL: 2678400,
   },
 };
 

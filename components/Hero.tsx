@@ -10,7 +10,6 @@ import { HeroChip } from "./illustrations/HeroChip";
 import { BeadCloth } from "./ui/BeadCloth";
 
 const ROTATE_MS = 5000;
-const ease = [0.22, 1, 0.36, 1] as const;
 // Figma pillar column widths (labels wrap to two lines, so each is sized to its text).
 const PILLAR_W = ["sm:w-[112px]", "sm:w-[108px]", "sm:w-[134px]"];
 
@@ -62,14 +61,9 @@ export function Hero() {
       <div className="container-page relative flex lg:static min-h-[660px] sm:min-h-[720px] flex-col pt-20 lg:min-h-[800px] lg:pt-24">
         <div className="grid flex-1 items-center gap-10 py-14 lg:py-0">
           <div className="relative z-10 max-w-[700px] lg:mt-[55px]">
-            <motion.p
-              className="eyebrow gap-2.5 text-base text-brand sm:text-lg [&::before]:size-3"
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease }}
-            >
+            <p className="intro-rise eyebrow gap-2.5 text-base text-brand sm:text-lg [&::before]:size-3">
               {HERO.eyebrow}
-            </motion.p>
+            </p>
 
             <h1
               id="hero-title"
@@ -77,44 +71,26 @@ export function Hero() {
             >
               {words.map((w, i) => (
                 <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-top">
-                  <motion.span
-                    className="inline-block"
-                    initial={reduce ? false : { y: "105%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.1 + i * 0.045, ease }}
-                  >
+                  <span className="intro-word inline-block" style={{ animationDelay: `${i * 0.035}s` }}>
                     {w}
                     {i < words.length - 1 && " "}
-                  </motion.span>
+                  </span>
                 </span>
               ))}
             </h1>
 
-            <motion.p
-              className="mt-6 max-w-[600px] text-[17px] leading-[1.4] text-white/85 lg:text-xl lg:leading-[1.4]"
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.55, ease }}
-            >
+            <p className="intro-rise mt-6 max-w-[600px] text-[17px] leading-[1.4] text-white/85 lg:text-xl lg:leading-[1.4]">
               {HERO.body}
-            </motion.p>
+            </p>
 
-            <motion.div
-              className="mt-7"
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.7, ease }}
-            >
+            <div className="intro-rise mt-7" style={{ animationDelay: "0.1s" }}>
               <KeycapButton href={HERO.cta.href} fullWidthMobile>{HERO.cta.label}</KeycapButton>
-            </motion.div>
+            </div>
           </div>
 
         <motion.div
           style={{ y: artY }}
           className="pointer-events-none relative -mx-4 sm:mx-0 lg:absolute lg:right-[1.9vw] lg:top-[84px] lg:w-[56.5vw] lg:max-w-[900px]"
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, ease }}
         >
           <motion.div style={{ x: px, y: py }}>
             <HeroChip className="h-auto w-full" />

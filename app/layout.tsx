@@ -1,11 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
+import { PauseOffscreen } from "@/components/ui/PauseOffscreen";
 import "./globals.css";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
   variable: "--font-inter-tight",
+  display: "swap",
+});
+
+/** General Sans is a Fontshare face (not on Google Fonts); the files are served from this site. */
+const generalSans = localFont({
+  src: [
+    { path: "./fonts/general-sans-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/general-sans-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/general-sans-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/general-sans-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-general-sans",
   display: "swap",
 });
 
@@ -80,14 +94,8 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={interTight.variable}>
+    <html lang="en" className={`${interTight.variable} ${generalSans.variable}`}>
       <head>
-        {/* General Sans is a Fontshare face (not on Google Fonts). */}
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
@@ -101,6 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <PauseOffscreen />
         {/* Analytics placeholders: set NEXT_PUBLIC_GTM_ID and/or NEXT_PUBLIC_GA_ID in the host's environment variables, then rebuild. */}
         {GTM_ID && (
           <Script id="gtm" strategy="afterInteractive">

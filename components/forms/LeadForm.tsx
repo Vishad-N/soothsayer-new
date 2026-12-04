@@ -7,14 +7,14 @@ import { cn } from "@/lib/cn";
 import { Chevron } from "../ui/Icons";
 
 type Status = "idle" | "sending" | "done" | "error";
-type Required = "name" | "email" | "company" | "jobTitle" | "mobile" | "consent";
+type Required = "name" | "email" | "company" | "jobTitle" | "mobile" | "industry" | "goal" | "consent";
 type Errors = Partial<Record<Required, string>>;
 
 export type LeadFormProps = {
   /** Which form this is, as it should appear in Formspree. */
   form: string;
   /** "event" adds the three qualifying questions and makes the mobile number required. */
-  variant?: "contact" | "event";
+  variant?: "contact" | "event" | "write";
   /** Extra context sent with the lead, e.g. the webinar title. */
   topic?: string;
   heading?: string;
@@ -32,6 +32,8 @@ const MESSAGES: Record<Required, string> = {
   company: "Please enter your company.",
   jobTitle: "Please enter your job title.",
   mobile: "Please enter your mobile number.",
+  industry: "Please enter your industry.",
+  goal: "Please tell us what you want to achieve.",
   consent: "Please confirm you agree to continue.",
 };
 
@@ -44,12 +46,13 @@ export function LeadForm({ form, variant = "contact", topic, heading, submitLabe
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const isEvent = variant === "event";
+  const isWrite = variant === "write";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const el = e.currentTarget;
     const data = Object.fromEntries(new FormData(el).entries()) as Record<string, string>;
-    const required: Required[] = ["name", "email", "company", "jobTitle", ...(isEvent ? (["mobile"] as const) : []), "consent"];
+    const required: Required[] = ["name", "email", "company", "jobTitle", ...(isEvent ? (["mobile"] as const) : []), ...(isWrite ? (["industry", "goal"] as const) : []), "consent"];
     const next: Errors = {};
     for (const k of required) {
       const v = data[k]?.trim() ?? "";
@@ -132,7 +135,7 @@ export function LeadForm({ form, variant = "contact", topic, heading, submitLabe
         {input("email", "E-mail", "email", "email")}
         {input("company", "Company", "organization")}
         {input("jobTitle", "Job Title", "organization-title")}
-        <div className={cn(!isEvent && "md:col-span-2")}>{input("mobile", "Mobile Number", "tel", "tel", isEvent)}</div>
+        {isWrite ? input("industry", "Industry", "off") : <div className={cn(!isEvent && "md:col-span-2")}>{input("mobile", "Mobile Number", "tel", "tel", isEvent)}</div>}
         {isEvent && (
           <>
             {select("maturity", "What is your Digital / AI Maturity Level", FORM.maturity)}
@@ -140,6 +143,13 @@ export function LeadForm({ form, variant = "contact", topic, heading, submitLabe
             {select("projects", "AI/Analytics projects are in-house/outsourced?", FORM.projects)}
           </>
         )}
+        {isWrite ? (
+          <div className="md:col-span-2">
+            <label htmlFor={id("goal")} className={labelCls}>What do you want to achieve?</label>
+            <textarea id={id("goal")} name="goal" rows={4} required className={field} {...aria("goal")} />
+            {error("goal")}
+          </div>
+        ) : (
         <div className="md:col-span-2">
           <label htmlFor={id("comments")} className={labelCls}>
             {isEvent ? "Comments / your expectations" : "Questions or comments"}
@@ -147,6 +157,7 @@ export function LeadForm({ form, variant = "contact", topic, heading, submitLabe
           </label>
           <textarea id={id("comments")} name="comments" rows={4} className={field} />
         </div>
+        )}
         {/* spam trap: real visitors never see or fill this */}
         <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
           <label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>

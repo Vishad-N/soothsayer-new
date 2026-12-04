@@ -59,7 +59,7 @@ export const LINKS = {
   // Homepage CTAs
   services: "https://soothsayeranalytics.com/services",
   bespokeAI: "https://soothsayeranalytics.com/bespoke-a-i-solutions",
-  digitalCompetency: "/services/ai-capability-building",
+  digitalCompetency: "/services/ai-enablement",
   responsibleAI: "/responsible-ai",
   augentExternal: "https://www.augent.ai/",
   idp: "https://www.augent.ai/intelligent-document-processing",

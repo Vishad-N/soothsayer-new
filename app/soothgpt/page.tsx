@@ -1,3 +1,4 @@
+import { LazyVideo } from "@/components/ui/LazyVideo";
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
 import { BlueprintScene } from "@/components/illustrations/BlueprintScene";
@@ -319,10 +320,8 @@ export default function SoothGPTPage() {
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {DEMOS.map(([file, title]) => (
             <li key={file} className="overflow-hidden rounded-[14px] border border-line bg-white shadow-card">
-              <video controls preload="metadata" playsInline className="aspect-video w-full bg-[linear-gradient(135deg,#0d2530,#0e5262)] object-cover">
-                {/* #t=0.5 makes the browser paint a preview frame instead of a black box */}
-                <source src={`${COM_VIDEO}${file}#t=0.5`} type="video/mp4" />
-              </video>
+              {/* #t=0.5 makes the browser paint a preview frame instead of a black box */}
+              <LazyVideo controls src={`${COM_VIDEO}${file}#t=0.5`} className="aspect-video w-full bg-[linear-gradient(135deg,#0d2530,#0e5262)] object-cover" />
               <p className="p-5 font-display text-lg font-semibold leading-snug text-ink">{title}</p>
             </li>
           ))}

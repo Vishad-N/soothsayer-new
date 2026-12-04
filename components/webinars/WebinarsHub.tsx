@@ -10,40 +10,13 @@ import { CountUp } from "../ui/CountUp";
 import { ArrowRight } from "../ui/Icons";
 import { KeycapButton } from "../ui/KeycapButton";
 import { Reveal } from "../ui/Reveal";
+import { CoverFlow } from "./CoverFlow";
 import { ArchiveGrid, type ArchiveItem } from "./ArchiveGrid";
 import { CalendarArt } from "./CalendarArt";
 import { QuickAnswers } from "./QuickAnswers";
 import { QA } from "@/data/webinars";
 
 const SITE = "https://www.soothsayeranalytics.ai";
-
-/** Three of the latest covers fanned like a hand of cards: the archive at a glance. */
-function CoverFan() {
-  const cards = WEBINARS.filter((w) => w.hero).slice(0, 3);
-  const pose = ["-rotate-6 -translate-x-[18%] translate-y-[6%]", "rotate-0 z-10", "rotate-6 translate-x-[18%] translate-y-[6%]"];
-  return (
-    <div className="relative mx-auto aspect-[4/3] w-full max-w-[560px]">
-      <div aria-hidden className="absolute -inset-4 rounded-[32px] bg-brand/20 blur-3xl" />
-      {[cards[1], cards[0], cards[2]].map((w, i) => (
-        <Link
-          key={w.slug}
-          href={webinarHref(w.slug)}
-          tabIndex={i === 1 ? 0 : -1}
-          aria-label={w.title}
-          className={`absolute left-[14%] top-[10%] w-[72%] overflow-hidden rounded-[14px] border border-white/15 bg-deep shadow-[0_30px_70px_-25px_rgb(0_0_0/0.85)] transition-transform duration-500 hover:scale-[1.04] ${pose[i]}`}
-        >
-          <div className="relative aspect-video">
-            <Image src={w.hero!} alt="" fill sizes="(min-width: 1024px) 400px, 70vw" priority={i === 1} className="object-cover" />
-          </div>
-          <div className={i === 1 ? "border-t border-white/10 bg-[#071e25]/95 px-4 py-3" : "hidden"}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-300">{w.date}</p>
-            <p className="mt-1 line-clamp-1 text-[14px] font-medium text-white">{w.title}</p>
-          </div>
-        </Link>
-      ))}
-    </div>
-  );
-}
 
 export function WebinarsHubView() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Webinars" }];
@@ -78,8 +51,8 @@ export function WebinarsHubView() {
                 </span>
               </Reveal>
               <Reveal delay={0.05}>
-                <h1 className="mt-5 bg-gradient-to-b from-white from-40% to-brand-100/80 bg-clip-text text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-transparent xs:text-[42px] sm:text-[52px] xl:text-[58px]">
-                  {HUB.h1}
+                <h1 className="mt-5 text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-white xs:text-[42px] sm:text-[52px] xl:text-[58px]">
+                  {HUB.h1.split(" ").slice(0, -1).join(" ")} <span className="hub-accent">{HUB.h1.split(" ").slice(-1)[0]}</span>
                 </h1>
               </Reveal>
               <Reveal delay={0.12}>
@@ -88,8 +61,14 @@ export function WebinarsHubView() {
               <Reveal delay={0.2} className="mt-7">
                 <KeycapButton href="#briefings" fullWidthMobile>{HUB.cta}</KeycapButton>
               </Reveal>
+              <Reveal delay={0.28} className="mt-9">
+                <dl className="flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-5">
+                  <div><dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">Briefings</dt><dd className="mt-1 font-display text-[28px] font-semibold leading-none text-white"><CountUp value={WEBINARS.length} /></dd></div>
+                  <div><dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">Latest</dt><dd className="mt-1 text-[15px] font-medium text-brand-100">{WEBINARS[0].date}</dd></div>
+                </dl>
+              </Reveal>
             </div>
-            <Reveal delay={0.2} y={24}><CoverFan /></Reveal>
+            <Reveal delay={0.2} y={24}><CoverFlow items={WEBINARS.filter((w): w is typeof w & { hero: string } => !!w.hero).slice(0, 6).map(({ slug, title, date, hero }) => ({ slug, title, date, hero }))} /></Reveal>
           </div>
         </div>
       </section>

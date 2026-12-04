@@ -6,10 +6,11 @@ import { useEffect, useRef, useState } from "react";
 const fmt = new Intl.NumberFormat("en-US");
 
 /** Counts from 0 to `value` once it scrolls into view. Renders the final value on the server. */
-export function CountUp({ value, prefix = "", suffix = "", className }: {
+export function CountUp({ value, prefix = "", suffix = "", unit, className }: {
   value: number;
   prefix?: string;
   suffix?: string;
+  unit?: string;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -38,6 +39,7 @@ export function CountUp({ value, prefix = "", suffix = "", className }: {
     <span ref={ref} className={className}>
       <span>{prefix}{fmt.format(shown)}</span>
       <span className="text-brand-300">{suffix}</span>
+      {unit && <span className="mt-2 block text-[0.45em] tracking-normal text-brand-300">{unit}</span>}
     </span>
   );
 }

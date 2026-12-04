@@ -118,7 +118,7 @@ function Ways() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <span className="grid size-12 place-items-center rounded-full border border-brand/40 text-brand transition-transform duration-300 group-hover:scale-105"><Icon className="size-[22px]" /></span>
-                  <span className="rounded-full bg-brand-50 px-3 py-1 text-[13px] font-medium text-[#007a96] ring-1 ring-brand/20">{w.duration}</span>
+                  <span className="rounded-full bg-brand-50 px-3 py-1 text-[13px] font-medium text-[#007a96] ring-1 ring-brand/20">{w.stage}</span>
                 </div>
                 <h3 className="mt-5 text-[21px] font-semibold leading-[1.2] tracking-[-0.01em] text-ink">{p.name}</h3>
                 <p className="mt-3 text-base leading-[1.6] text-ink-soft">{w.line}</p>
@@ -175,39 +175,18 @@ function Start() {
 /* --------------------------------------------------------- figures --- */
 
 function Figures() {
-  const [money, pct, people] = HUB.proof.figures;
-  const R = 44, C = 2 * Math.PI * R;
-  const card = "relative flex items-center gap-5 overflow-hidden rounded-[14px] border border-line bg-white p-6 shadow-card sm:p-7";
-  const num = "font-display text-[40px] font-semibold leading-none tracking-[-0.02em] text-ink sm:text-[46px]";
   return (
-    <ul className="mt-12 grid gap-5 lg:grid-cols-3 lg:gap-6">
-      <li className={card}>
-        <svg aria-hidden viewBox="0 0 100 100" className="size-20 shrink-0">
-          <g fill="none" stroke="#00b4d8" strokeWidth="3" strokeLinejoin="round">
-            <ellipse cx="50" cy="72" rx="30" ry="10" fill="#d9f5fb" /><path d="M20 72v-12c0 5.5 13.4 10 30 10s30-4.5 30-10v12" />
-            <ellipse cx="50" cy="56" rx="30" ry="10" fill="#d9f5fb" /><path d="M20 56V44c0 5.5 13.4 10 30 10s30-4.5 30-10v12" />
-            <ellipse cx="50" cy="40" rx="30" ry="10" fill="#6fdcf0" />
-          </g>
-          <path d="M50 30v20M44 34c0-3 12-3 12 1 0 5-12 2-12 7 0 3.5 12 3.5 12 .5" fill="none" stroke="#0c2631" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-        <div><p className={num}>{money.value}</p><p className="mt-2 text-base leading-snug text-ink-soft">{money.label}</p></div>
-      </li>
-      <li className={card}>
-        <svg aria-hidden viewBox="0 0 100 100" className="size-20 shrink-0 -rotate-90">
-          <circle cx="50" cy="50" r={R} fill="none" stroke="#d9f5fb" strokeWidth="10" />
-          <circle cx="50" cy="50" r={R} fill="none" stroke="#00b4d8" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${C * 0.7} ${C}`} />
-        </svg>
-        <div><p className={num}>{pct.value}</p><p className="mt-2 text-base leading-snug text-ink-soft">{pct.label}</p></div>
-      </li>
-      <li className={card}>
-        <svg aria-hidden viewBox="0 0 100 100" className="size-20 shrink-0">
-          <g fill="#00b4d8"><circle cx="50" cy="30" r="9" /><path d="M32 62c1.500-12 8-17 18-17s16.5 5 18 17z" /></g>
-          <g fill="#6fdcf0"><circle cx="22" cy="40" r="7" /><path d="M8 66c1-9 6-13 14-13 3 0 6 .8 8 2.5-4 3-6.5 6.5-7.500 10.500z" /><circle cx="78" cy="40" r="7" /><path d="M92 66c-1-9-6-13-14-13-3 0-6 .8-8 2.5 4 3 6.5 6.5 7.500 10.500z" /></g>
-          <path d="M14 80h72" stroke="#0c2631" strokeWidth="3" strokeLinecap="round" opacity="0.25" />
-        </svg>
-        <div><p className={num}>{people.value}</p><p className="mt-2 text-base leading-snug text-ink-soft">{people.label}</p></div>
-      </li>
-    </ul>
+    <>
+      <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        {HUB.proof.figures.map((f) => (
+          <li key={f.label} className="relative overflow-hidden rounded-[14px] border border-line bg-white p-6 shadow-card sm:p-7">
+            <svg aria-hidden viewBox="0 0 80 80" className="pointer-events-none absolute right-0 top-0 size-20 text-brand opacity-15"><g fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="80" cy="0" r="30" /><circle cx="80" cy="0" r="50" /><circle cx="80" cy="0" r="70" /></g></svg>
+            <p className="font-display text-[34px] font-semibold leading-none tracking-[-0.02em] text-ink sm:text-[44px]">{f.value}</p>
+            <p className="mt-3 text-[15px] leading-snug text-ink-soft sm:text-base">{f.label}</p>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -262,7 +241,7 @@ export function ServicesHubView() {
       <Alternating
         afterDark={false}
         nodes={[
-          { key: "stories", node: <Stories stories={HUB.proof.stories} heading="Short stories" /> },
+          { key: "stories", node: <div><Stories stories={HUB.proof.stories} heading="Short stories" /><p className="mt-6 text-[15px] text-ink-soft">{HUB.proof.note}</p></div> },
           { key: "split", node: <Split /> },
           { key: "faqs", node: <Faqs faqs={HUB.faqs} /> },
         ]}
@@ -271,7 +250,7 @@ export function ServicesHubView() {
         title={HUB.closing.heading}
         cta={HUB.closing.button}
         href={LINKS.booking}
-        secondary={{ label: "Prefer to write to us?", href: LINKS.contact }}
+        writeToUs
       />
     </PageShell>
   );

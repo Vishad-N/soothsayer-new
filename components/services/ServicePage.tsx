@@ -1,8 +1,10 @@
+import { WriteToUs } from "../forms/WriteToUs";
 import Link from "next/link";
-import { capabilityHref, getCapability } from "@/data/capabilities";
-import { getService, serviceHref, type Card, type Faq, type ServicePage as Page, type Step } from "@/data/services";
+import { CAPABILITY_PAGES, capabilityHref, getCapability } from "@/data/capabilities";
+import { getService, SERVICE_PAGES, serviceHref, type Card, type Faq, type ServicePage as Page, type Step } from "@/data/services";
 import { LINKS } from "@/data/links";
 import { cn } from "@/lib/cn";
+import { WhenBento } from "../capability/WhenBento";
 import { PageShell } from "../page/PageShell";
 import { ContactBand, Heading, Section } from "../page/Shared";
 import { KeycapButton } from "../ui/KeycapButton";
@@ -67,9 +69,7 @@ export function ServiceHero({
             <Reveal delay={0.2} className="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
               <KeycapButton href={ctaHref} fullWidthMobile>{cta}</KeycapButton>
               {extra ?? (
-                <a href={LINKS.contact} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center text-[15px] text-white/80 underline underline-offset-4 transition-colors hover:text-brand-300">
-                  Prefer to write to us?
-                </a>
+                <WriteToUs />
               )}
             </Reveal>
           </div>
@@ -87,28 +87,15 @@ export function ServiceHero({
 
 /* --------------------------------------------------------- sections --- */
 
-export function When({ items }: { items: string[] }) {
-  return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-      <div className="lg:sticky lg:top-32 lg:self-start">
-        <Heading>When you need this</Heading>
-      </div>
-      <ul className="border-t border-line">
-        {items.map((w, i) => (
-          <li key={w} className="flex gap-4 border-b border-line py-5 sm:gap-5 sm:py-6">
-            <span aria-hidden className="mt-0.5 w-8 shrink-0 font-mono text-sm tracking-widest text-[#007a96]">{pad(i + 1)}</span>
-            <p className="text-[18px] font-medium leading-[1.5] text-ink sm:text-xl">{w}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+export function When({ items, page }: { items: string[]; page: number }) {
+  return <WhenBento items={items} page={page} />;
 }
 
-export function Get({ heading, items }: { heading: string; items: Card[] }) {
+export function Get({ heading, intro, items }: { heading: string; intro?: string; items: Card[] }) {
   return (
     <>
       <Heading>{heading}</Heading>
+      {intro && <p className="mt-5 max-w-[760px] text-lg leading-[1.65] text-ink-soft">{intro}</p>}
       <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:gap-6">
         {items.map((c, i) => {
           const last = i === items.length - 1 && items.length % 2 === 1;
@@ -366,7 +353,6 @@ export function ServicePageView({ page }: { page: Page }) {
   const crumbs: Crumb[] = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
-    ...(page.parent ? [{ name: page.parent.name, href: serviceHref(page.parent.slug) }] : []),
     { name: page.name },
   ];
 
@@ -381,15 +367,15 @@ export function ServicePageView({ page }: { page: Page }) {
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(crumbs, page.faqs)) }} />
       <ServiceHero crumbs={crumbs} h1={page.h1} subhead={page.subhead} body={page.body} cta={page.cta} art={page.art} />
-      <Section edge><When items={page.when} /></Section>
-      <Section tone="mist" beforeDark><Get heading={page.getHeading} items={page.get} /></Section>
+      <Section edge><When items={page.when} page={CAPABILITY_PAGES.length + SERVICE_PAGES.indexOf(page)} /></Section>
+      <Section tone="mist" beforeDark><Get heading={page.getHeading} intro={page.getIntro} items={page.get} /></Section>
       <Section tone="dark" edge beforeDark><How how={page.how} /></Section>
       <Alternating nodes={rest} />
       <ContactBand
         title={page.closing.heading}
         cta={page.closing.button}
         href={LINKS.booking}
-        secondary={{ label: "Prefer to write to us?", href: LINKS.contact }}
+        writeToUs
       />
     </PageShell>
   );
