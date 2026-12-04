@@ -27,7 +27,40 @@ const MAX = 2000;
 
 const text = (v: unknown, max = MAX) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
+/**
+ * Abuse limit: LIMIT deliveries per visitor address in WINDOW. Held in memory, so each server
+ * instance counts on its own and a restart clears it. It stops simple floods; a firewall rule at the
+ * host is the stronger guard.
+ */
+const LIMIT = 5;
+const WINDOW = 10 * 60_000;
+const hits = new Map<string, number[]>();
+
+function tooMany(ip: string) {
+  const now = Date.now();
+  if (hits.size > 5000) for (const [k, t] of hits) if (now - t[t.length - 1] >= WINDOW) hits.delete(k);
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW);
+  const over = recent.length >= LIMIT;
+  if (!over) recent.push(now);
+  hits.set(ip, recent);
+  return over;
+}
+
+/** Browsers send Origin on every POST; another website's page is refused. */
+function foreignOrigin(req: Request) {
+  const origin = req.headers.get("origin");
+  if (!origin) return false;
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  try {
+    return new URL(origin).host !== host;
+  } catch {
+    return true;
+  }
+}
+
 export async function POST(req: Request) {
+  if (foreignOrigin(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+
   let body: Record<string, unknown>;
   try {
     body = (await req.json()) ?? {};
@@ -43,6 +76,11 @@ export async function POST(req: Request) {
     form && text(body.name) && text(body.company) && text(body.jobTitle) &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text(body.email)) && body.consent === "yes";
   if (!valid) return NextResponse.json({ error: "invalid" }, { status: 422 });
+
+  const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  if (tooMany(ip)) {
+    return NextResponse.json({ error: "too_many" }, { status: 429, headers: { "Retry-After": String(WINDOW / 1000) } });
+  }
 
   const endpoint = process.env.FORMSPREE_ENDPOINT;
   if (!endpoint) {

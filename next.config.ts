@@ -39,7 +39,18 @@ const nextConfig: NextConfig = {
   ...(buildCpus ? { experimental: { cpus: buildCpus } } : {}),
   async headers() {
     const value = "public, max-age=604800, stale-while-revalidate=2592000";
-    return ["/images/:path*", "/favicon/:path*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value }] }));
+    // The content policy only limits framing and plugins. A script policy would have to list every
+    // analytics, video and proxied .com source first.
+    const security = [
+      { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+    ];
+    return [
+      { source: "/:path*", headers: security },
+      ...["/images/:path*", "/favicon/:path*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value }] })),
+    ];
   },
   async rewrites() {
     return COM_PAGES;
