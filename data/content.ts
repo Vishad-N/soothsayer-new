@@ -53,6 +53,9 @@ export const NAV: (NavGroup | NavItem)[] = [
     items: [
       { label: "AuGENT™", href: LINKS.augent },
       { label: "AvantiQ", href: "/solutions/avantiq" },
+      { label: "SoothMarket", href: "/solutions/soothmarket" },
+      { label: "PrismAI", href: "/solutions/prismai" },
+      { label: "SoothCRM", href: "/solutions/soothcrm" },
       { label: "ESG Analytics", href: LINKS.esgAnalytics },
       { label: "GenAI for Business Transformation", href: LINKS.genAIBusiness },
       { label: "Multilingual Virtual Assistant", href: LINKS.multilingualVA },

@@ -296,3 +296,392 @@ export const AVANTIQ_PAGE = {
   },
   closing: { heading: "Pick your first workflow. We will build it with your team on AvantiQ.", button: "Book a walkthrough" },
 };
+
+/* -------------------------------------------------------- SoothMarket --- */
+/* From "Solutions Page: SoothMarket" (12-03-2026). */
+
+export const soothmarketHref = "/solutions/soothmarket";
+
+export const SOOTHMARKET_PAGE = {
+  metaTitle: "SoothMarket: Plan, Create and Publish AI-Powered Marketing Campaigns | Soothsayer Analytics",
+  metaDescription:
+    "SoothMarket is the standalone AI marketing workspace your team uses to plan campaigns, govern approvals, generate or upload creatives, and publish across Instagram, Facebook, LinkedIn and YouTube from one place.",
+  channels: ["Instagram", "Facebook", "LinkedIn", "YouTube"],
+  hero: {
+    eyebrow: "SoothMarket: Plan. Create. Publish.",
+    h1: ["Run AI-assisted campaigns.", "Own your marketing workflow."],
+    subhead:
+      "SoothMarket is the standalone marketing workspace your team uses to plan campaigns, govern approvals, create or upload social content, and publish across every channel from one place.",
+    body: "As marketing spreads across more social platforms, teams end up juggling chat tools for copy, design apps for graphics, spreadsheets for schedules, and separate logins for every channel. SoothMarket brings campaign planning, manager approvals, AI content creation, and live four-channel publishing into one governed workspace.",
+    primary: "Book a walkthrough",
+    secondary: "See how it works",
+    pillars: [
+      { key: "Plan", icon: "calendar", text: "product catalog, campaign setup, date windows, channels and manager approval" },
+      { key: "Create", icon: "spark", text: "AI-generated videos, graphics and captions, or custom PC uploads with automatic AI captioning" },
+      { key: "Publish", icon: "deploy", text: "live four-channel API publishing, exact-time auto-scheduling, social calendar and trace logs" },
+    ],
+  },
+  why: {
+    heading: "Plan once. Publish everywhere.",
+    items: [
+      { art: "speed", title: "Faster campaign execution.", text: "Move from a product description to approved, ready-to-publish videos, images and captions in minutes instead of hours." },
+      { art: "governance", title: "Consistent brand governance.", text: "Every campaign passes through clear roles, maker-checker manager approvals, date window checks and pre-publish confirmation." },
+      { art: "visibility", title: "Visibility across every channel.", text: "Track planned, scheduled and live posts across Instagram, Facebook, LinkedIn and YouTube from one visual Social Calendar." },
+      { art: "control", title: "Flexible creative control.", text: "Use AI-generated media customized with a single prompt, or upload your own creative team's images and videos with automatic AI captions." },
+    ],
+    closing: "One governed workspace replaces manual copy-pasting across platforms, while keeping full human review before anything goes live.",
+  },
+  how: {
+    heading: "From a product idea to a live published campaign.",
+    steps: [
+      { icon: "docs", title: "Define", text: "Add your product or service with a clear description, optional audience notes and call to action." },
+      { icon: "calendar", title: "Plan", text: "Create a campaign, choose channels (Instagram, Facebook, LinkedIn, YouTube), set start and end dates, and set budget ($0 for organic posts)." },
+      { icon: "human", title: "Approve", text: "Submit to a Marketing Manager for structured review and approval in My Approvals." },
+      { icon: "spark", title: "Create", text: "Generate AI videos, reels, images and captions in AI Assistant, customize with one prompt, or upload custom media from your PC." },
+      { icon: "deploy", title: "Publish and track", text: "Inspect in the Preview drawer, publish live with confirmation or schedule for an exact future time, and track live links on Social Calendar." },
+    ],
+  },
+  govern: {
+    heading: "Plan and govern: clear controls before anything goes live.",
+    items: [
+      { art: "catalog", title: "Product and service catalog.", text: "Maintain verified product descriptions, calls to action and optional target audience notes that feed directly into campaign planning and AI copywriting." },
+      { art: "roles", title: "Role-based access and approvals.", text: "Separate permissions for Marketing Administrators, Marketing Managers, Marketing Executives and Analysts, with maker-checker campaign approval before publishing unlocks." },
+      { art: "guards", title: "Built-in schedule and safety guards.", text: "Blocks past dates, enforces campaign start and end date windows, disables immediate Publish Live when a future time is selected, and requires explicit confirmation before posting live." },
+      { art: "audit", title: "Complete audit trail.", text: "Every product edit, campaign submission, manager decision and live publish action is recorded in Audit History." },
+    ],
+    roles: ["Marketing Administrators", "Marketing Managers", "Marketing Executives", "Analysts"],
+    closing: "Human review stays in control at every step, with guardrails enforced in both the UI and API.",
+  },
+  create: {
+    heading: "Create: AI studio and custom uploads in one place.",
+    items: [
+      { icon: "flow", title: "Dual-mode media pipeline.", text: "Generate playable vertical reels, landscape videos and branded graphics in one click, or upload custom images and videos up to 150 MB directly from your computer." },
+      { icon: "prompt", title: "One-prompt visual customizer.", text: "Update colors, typography, headlines and messaging using natural language without leaving the studio." },
+      { icon: "eye", title: "Vision-powered auto-captioning.", text: "When an executive uploads a custom image or video from their PC, AI analyzes the visual frames and automatically writes a relevant, natural caption and hashtags." },
+      { icon: "image", title: "Edit, copy and 70% Preview drawer.", text: "Refine captions inline with dedicated Edit and Copy controls, then inspect the full playable post in a wide Preview drawer before scheduling or publishing." },
+    ],
+  },
+  publish: {
+    heading: "Publish and operate: four live channels in one view.",
+    items: [
+      { icon: "plug", title: "Live four-channel API integration.", text: "Publishes directly to Instagram, Facebook, LinkedIn and YouTube using official APIs, returning clickable live post, reel and video URLs immediately." },
+      { icon: "clock", title: "Exact-time background auto-scheduler.", text: "Queued posts stay scheduled in PostgreSQL and never publish early; a background scheduler publishes automatically at the exact selected date and time." },
+      { icon: "calendar", title: "Visual Social Calendar.", text: "View planned, scheduled and published counts at a glance, auto-refresh status from Scheduled to Published live, and open live posts in one click." },
+      { icon: "trace", title: "Observability and traces.", text: "Langfuse tracing captures every AI generation and live or scheduled publishing run, giving teams a clear diagnostic path." },
+    ],
+  },
+  workflows: {
+    heading: "Everyday marketing workflows. One familiar workspace.",
+    intro: "SoothMarket supports both quick daily organic posting and structured multi-channel campaigns.",
+    columns: ["Workflow", "Flow"],
+    items: [
+      { icon: "bolt", name: "Daily organic social posts", flow: ["Product", "$0 campaign", "manager approval", "AI or PC creative", "live publish"] },
+      { icon: "calendar", name: "Scheduled content calendar", flow: ["Campaign date window", "future date and time", "background auto-publish"] },
+      { icon: "image", name: "Custom creative publishing", flow: ["PC image or video upload", "AI vision auto-caption", "preview", "publish"] },
+      { icon: "spark", name: "AI-customized promotions", flow: ["Generated visual", "natural-language prompt edit", "regenerated post and copy"] },
+      { icon: "mail", name: "Email and enquiry follow-up", flow: ["CRM contacts", "smart audience lists", "AI email drafts", "consent tracking"] },
+      { icon: "target", name: "Landing pages and lead capture", flow: ["Published UTM landing page", "tracked social link", "CRM lead scoring"] },
+    ],
+  },
+  ownership: {
+    heading: "A standalone workspace you own, on technology your team already knows.",
+    items: [
+      { icon: "lock", title: "Independent marketing workspace.", text: "Runs cleanly as a standalone CRM and social publishing platform with your own database, users and audit history." },
+      { icon: "key", title: "Your accounts and credentials.", text: "Connects directly to your organization's LinkedIn, Facebook, Instagram and YouTube credentials and your approved Azure OpenAI models." },
+      { icon: "code", title: "Mainstream technology.", text: "Python, FastAPI, React, TypeScript, PostgreSQL, Nginx and Docker." },
+      { icon: "deploy", title: "Azure-ready delivery.", text: "Automated Azure DevOps CI/CD pipeline with disposable PostgreSQL integration tests, container builds and Langfuse observability." },
+    ],
+    stack: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "Nginx", "Docker"],
+  },
+  enablement: {
+    heading: "Your marketing team runs daily publishing from day one.",
+    sessions: [
+      { art: "setup", title: "Session 1: Setup and governance.", text: "User roles, product catalog, campaign setup, manager approval workflow, built-in Visual User Guide and social channel API credentials." },
+      { art: "studio", title: "Session 2: AI Studio and scheduling.", text: "AI media and caption generation, one-prompt customization, PC uploads with Vision auto-captioning, Preview checks and Social Calendar auto-scheduling." },
+      { art: "rollout", title: "Live channel rollout.", text: "Start with one live channel such as LinkedIn, validate real posts and scheduled runs with your team, then expand across Facebook, Instagram and YouTube." },
+    ],
+    // the document gives the address /services/ai-capability-building, which now redirects here
+    link: { label: "AI Capability Building", href: "/services/ai-enablement" },
+  },
+  start: {
+    heading: "Start with one live channel.",
+    steps: [
+      { icon: "target", title: "Select", text: "Choose your first social channel (for example, LinkedIn) and the team members who will draft and approve posts." },
+      { icon: "plug", title: "Connect", text: "Configure your company channel API credentials and verify live publishing permissions." },
+      { icon: "eye", title: "Demonstrate", text: "Run an end-to-end campaign from product creation to approval, preview, live publish and scheduled auto-publish." },
+      { icon: "bolt", title: "Expand", text: "Roll out daily organic scheduling across all four channels, then layer in paid campaigns and analytics." },
+    ],
+  },
+  faqs: [
+    { q: "Who is SoothMarket for?", a: "Marketing and growth teams that want one governed workspace to plan campaigns, generate or upload creatives with AI, and schedule or publish across LinkedIn, Instagram, Facebook and YouTube." },
+    { q: "Do we need a paid ad budget to use SoothMarket?", a: "No. You can run $0 organic daily posts and scheduled calendars right away, and keep buyer personas and budgets ready for paid campaigns." },
+    { q: "Can our team upload videos and graphics made by our own designers?", a: "Yes. Upload custom images or videos up to 150 MB from your computer, and SoothMarket's AI Vision automatically writes a matching caption that you can edit before publishing." },
+    { q: "Can a scheduled post publish accidentally or early?", a: "No. When a future date and time is selected, immediate Publish Live is disabled, past dates and out-of-window dates are blocked, and the background scheduler only publishes at or after the exact scheduled minute." },
+    { q: "Do we have to roll out all four channels on day one?", a: "No. You can enable channels one at a time—starting with LinkedIn—and turn on Facebook, Instagram and YouTube as your team is ready." },
+  ] satisfies Faq[],
+  related: {
+    // "AI Capability Building" is the document's name for the page now called AI Enablement
+    services: ["ai-enablement", "embedded-delivery-team", "ai-leadership"],
+    capabilities: ["agentic-ai", "ai-reliability-llmops", "responsible-ai-governance"],
+    solutions: [{ label: "AvantiQ", href: avantiqHref }, { label: "AuGENT", href: augentHref }],
+  },
+  closing: { heading: "Pick your first channel. We will launch your team on SoothMarket.", button: "Book a walkthrough" },
+};
+
+/* ------------------------------------------------------------ PrismAI --- */
+/* From "Solutions Page: PrismAI" (12-03-2026). */
+
+export const prismaiHref = "/solutions/prismai";
+
+export const PRISMAI_PAGE = {
+  metaTitle: "PrismAI: Governed Multi-Agent Cybersecurity Operations Platform | Soothsayer Analytics",
+  metaDescription:
+    "PrismAI is the governed AI cybersecurity platform built on AvantiQ Core to detect, investigate, and prevent cloud, database, and SOC threats with human-in-the-loop control and unified observability.",
+  hero: {
+    eyebrow: "PrismAI: Detect. Investigate. Govern.",
+    h1: ["Governed AI for cybersecurity.", "Built for the SOC."],
+    subhead:
+      "PrismAI is the enterprise cybersecurity AI platform your security and engineering teams use to detect, investigate, and prevent threats across cloud, database, and SOC operations—with one view of runs, risk, cost, and human approvals.",
+    body: "Security teams are overwhelmed by noisy alerts, fragmented point tools, and risky infrastructure changes reaching production before anyone reviews them. PrismAI unifies multi-agent threat investigation and proactive pre-deployment security on a governed foundation, while each security application keeps its own telemetry, policies, human-in-the-loop approvals, and release cycle.",
+    primary: "Book a walkthrough",
+    secondary: "See how it works",
+    pillars: [
+      { key: "Detect & Prevent", icon: "target", text: "Dual-mode defense combining real-time threat detection (Reactive) with pre-deployment IaC change firewalling (Proactive)" },
+      { key: "Govern", icon: "shield", text: "Enterprise security policies, MITRE ATT&CK mapping, least-privilege agents, and mandatory human approval before any containment action" },
+      { key: "Operate", icon: "gauge", text: "Workflow runs, platform health, token usage, model cost, and Langfuse work traces for every security application in one Admin view" },
+    ],
+  },
+  why: {
+    heading: "Stop chasing alerts. Govern every investigation and cloud change.",
+    items: [
+      { art: "triage", title: "Faster SOC triage.", text: "Multi-agent workflows correlate telemetry, threat intelligence, and blast radius in seconds instead of hours." },
+      { art: "shift", title: "Shift-left cloud protection.", text: "Intercept risky Terraform and Bicep plans before deployment and automatically generate safer Infrastructure-as-Code alternatives." },
+      { art: "human", title: "Human-in-the-loop by design.", text: "AI investigates, scores risk, and recommends containment—named SOC analysts explicitly Approve, Reject, or Review every impactful action." },
+      { art: "unified", title: "Unified visibility across security domains.", text: "One Admin control plane tracks health, workflow runs, token consumption, model routes, costs, and distributed Langfuse traces across every security use case." },
+    ],
+    closing: "Automation accelerates the analyst; governance keeps humans in command.",
+  },
+  how: {
+    heading: "From raw security telemetry to verified, human-approved defense.",
+    steps: [
+      { icon: "tray", title: "Ingest & Intercept", text: "Capture live security signals (Azure Activity Logs, Event Hub, Cosmos DB, SQL telemetry, SIEM/EDR signals) or intercept planned Terraform/Bicep changes before deployment." },
+      { icon: "filter", title: "Evaluate & Correlate", text: "Normalize events against versioned Enterprise Security Policies (POL-AZ-001 to POL-AZ-015), MITRE ATT&CK techniques, and identity/asset baselines." },
+      { icon: "agent", title: "Investigate", text: "Specialized multi-agent workflows (LangGraph / AvantiQ Core) analyze logs, predict attack paths and blast radius, compute dynamic risk scores, and draft safer remediation plans." },
+      { icon: "human", title: "Approve", text: "Route high-risk incidents and pre-flight changes to interactive SOC Human Approval drawers (Approve, Reject, Review)—approved precedents dynamically strengthen future policy checks." },
+      { icon: "eye", title: "Audit & Observe", text: "Persist verified decisions to immutable historical audit trails, inspect full multi-agent spans in Langfuse Cloud, and monitor platform health and cost in PrismAI Admin." },
+    ],
+  },
+  build: {
+    heading: "Build: add new cybersecurity use cases on a proven core.",
+    items: [
+      { icon: "template", title: "PrismAI Initializr & Use Case Templates.", text: "Generate a reviewable, production-structured security application from a web form or CLI—complete with FastAPI, LangGraph/Core workflow stubs, Docker, CI/CD, Admin client, and observability settings." },
+      { icon: "build", title: "Standardized security building blocks.", text: "Agents, tools, security policies (YAML), prompts, and multi-stage workflows written as explicit, testable code that is easy to audit and hand over." },
+      { icon: "tool", title: "Shared Tools Library.", text: "Discover and reuse platform-owned and use-case-owned security integrations with clear ownership, capability tags, and documentation." },
+      { icon: "plug", title: "Self-registering services.", text: "Onboard new security applications via usecase-manifest.yaml with automated secret scanning and zero changes required to the core platform." },
+    ],
+  },
+  govern: {
+    heading: "Govern: strict security boundaries around every agent and action.",
+    items: [
+      { icon: "human", title: "Human-in-the-loop containment.", text: "High-risk remediations (account quarantine, permission revocation, firewall blocking, IaC overrides) never execute silently—every decision is explicitly approved or rejected by an authorized SOC analyst." },
+      { icon: "docs", title: "Enterprise Policy Engine.", text: "Evaluate runtime activity and proposed infrastructure changes against 15+ baseline enterprise policies (POL-AZ-001 through POL-AZ-015) plus dynamically learned approval policies." },
+      { icon: "identity", title: "Identity & perimeter security.", text: "Microsoft Entra ID / OAuth2 Proxy perimeter, group-based access control, least-privilege Kubernetes pods, and Azure Key Vault secret synchronization via workload identity." },
+      { icon: "model", title: "Approved models & guardrails.", text: "Provider-neutral model routing via AvantiQ Core (Azure OpenAI, OpenAI, OpenRouter, Ollama) with PII redaction, strict manifest validation, and deterministic fallback modes." },
+      { icon: "trace", title: "Traceable verdicts.", text: "Every risk score, MITRE mapping, blast-radius finding, and recommendation links back to raw evidence and distributed Langfuse agent spans." },
+    ],
+    closing: "Every security decision is explainable, auditable, and qualified for your environment.",
+  },
+  operate: {
+    heading: "Operate: every cybersecurity agent in one control plane.",
+    items: [
+      { icon: "gauge", title: "PrismAI Admin Dashboard.", text: "Monitor your entire security AI estate in one place: active use cases, workflow runs, readiness health (3/3), token usage, and provider-reported model cost. Security triage and human approvals stay inside each dedicated SOC dashboard." },
+      { icon: "target", title: "Dual-Mode SOC Analytics.", text: "High-density 3-row visual analytics across both Reactive and Proactive modes—30-day event/change volume, highest-risk assets, risk speedometers, threat patterns, disposition breakdowns, MITRE ATT&CK radar, Azure service breakdowns, and top policy hits." },
+      { icon: "audit", title: "Historical Compliance Audits.", text: "Dedicated month-filtered, searchable Historical Investigations views preserving human-approved containment and pre-flight change decisions." },
+      { icon: "trace", title: "Traces & reliability.", text: "Langfuse Cloud distributed traces, Redis Streams real-time state, isolated PostgreSQL databases per use case, and Kubernetes /health/ready probes." },
+    ],
+  },
+  apps: {
+    heading: "Independent security applications. One governed platform.",
+    intro: "Production-ready cybersecurity applications running on PrismAI show how one platform powers multiple security domains.",
+    columns: ["Application", "Flow"],
+    items: [
+      { icon: "tray", name: "Incident Analysis Assistant", flow: ["Multi-category signal ingestion (Identity, Endpoint, Network, Cloud, Application, Data)", "5-stage LangGraph triage, log analysis, threat intel & risk scoring", "SOC analyst report & PostgreSQL audit."] },
+      { icon: "deploy", name: "Cloud Security Monitoring (Reactive)", flow: ["Live Azure Activity Logs & Event Hub ingestion", "15+ Enterprise Policy & MITRE ATT&CK evaluation", "multi-agent blast-radius analysis", "1-click Human Approval containment."] },
+      { icon: "shield", name: "Cloud Security Monitoring (Proactive Firewall)", flow: ["Pre-deployment Terraform & Bicep plan interception", "5-agent attack-path & risk verdict (SAFE / NEEDS_APPROVAL / BLOCK)", "AI-generated Safer IaC Alternative & dynamic policy learning."] },
+      { icon: "scope", name: "Database Security Monitoring", flow: ["Live SQL & database activity ingestion", "13-stage Core workflow (SQL semantics, user behavior, mass-extraction & exposure analysis)", "approval-gated containment."] },
+      { icon: "compass", name: "Extensible Roadmap (Next Blueprints)", flow: ["AI Agent & MCP Supply-Chain Security Gateway, Attack-Path & Exposure Graph Engine (CTEM), and Vulnerability Triage & Auto-Remediation PRs."] },
+    ],
+  },
+  ownership: {
+    heading: "A security platform you own, built on mainstream technology.",
+    items: [
+      { icon: "build", title: "Built on AvantiQ Core—no vendor black box.", text: "Each security application consumes pinned public contracts (avantiq-core) while owning its own domain logic, policies, data stores, and release pipeline." },
+      { icon: "scope", title: "Isolated data per use case.", text: "Dedicated PostgreSQL databases, Azure Cosmos DB containers, and Redis Streams keep telemetry, state, and audit records cleanly separated." },
+      { icon: "code", title: "Mainstream technology.", text: "Python, FastAPI, LangGraph, React, TypeScript/Vite, PostgreSQL, Azure Cosmos DB, Redis, Langfuse, and Docker." },
+      { icon: "deploy", title: "Reference deployment on Azure.", text: "Azure Kubernetes Service (AKS), Azure Container Registry (ACR), Azure Key Vault, Entra ID / OAuth2 Proxy, and Azure DevOps CI/CD—independently deployable per use case." },
+    ],
+    stack: ["Python", "FastAPI", "LangGraph", "React", "TypeScript/Vite", "PostgreSQL", "Azure Cosmos DB", "Redis", "Langfuse", "Docker"],
+  },
+  enablement: {
+    heading: "Your security and engineering teams own the next defense.",
+    sessions: [
+      { art: "ops", title: "Session 1: Platform & SOC Operations.", text: "PrismAI Admin control plane, Reactive vs. Proactive workflows, Enterprise Policy customization, Human Approval triage, and Langfuse trace auditing." },
+      { art: "agents", title: "Session 2: Building Security Agents.", text: "PrismAI Initializr, adding custom policies and MITRE mappings, connecting live SIEM/Event Hub/DB collectors, testing, and AKS CI/CD deployment." },
+      { art: "lab", title: "Implementation Lab.", text: "Your team generates a new cybersecurity use case, connects approved security telemetry, validates policy detections, inspects live Langfuse traces, and completes production readiness checks." },
+    ],
+    // the document gives the address /services/ai-capability-building, which now redirects here
+    link: { label: "AI Capability Building", href: "/services/ai-enablement" },
+  },
+  start: {
+    heading: "Start with one high-impact security workflow.",
+    steps: [
+      { icon: "target", title: "Select", text: "Pick one priority security domain (SOC Incident Triage, Cloud Pre-Deployment Firewall, or Database Activity Monitoring) and its named SOC owners." },
+      { icon: "plug", title: "Connect & Policy-Map", text: "Define approved telemetry sources, Enterprise Security Policies, risk thresholds, and Human-in-the-Loop approval rules." },
+      { icon: "eye", title: "Demonstrate", text: "Run end-to-end in Simulator and Live Cloud modes—from alert/IaC interception to multi-agent investigation, Langfuse trace, and Admin analytics." },
+      { icon: "bolt", title: "Operationalize", text: "Deploy to your isolated AKS/cloud environment, onboard SOC analysts, and establish continuous policy tuning and audit reviews." },
+    ],
+  },
+  faqs: [
+    { q: "Who is PrismAI for?", a: "Enterprise security teams (SOC, Cloud Security, AppSec, Data Security) and platform engineering teams that want multi-agent AI defense on a governed platform they own." },
+    { q: "Does PrismAI take automated actions without human approval?", a: "No. By default, every impactful containment or deployment-blocking decision routes through an explicit Human-in-the-Loop approval gate (Approve, Reject, Review) with full audit logging." },
+    { q: "Can we test safely before connecting live production cloud accounts?", a: "Yes. Every PrismAI use case includes a deterministic Demo Simulator alongside Live Azure Cloud mode so teams can validate policies, workflows, and analyst training with zero production risk." },
+    { q: "Are we locked into one LLM provider or cloud?", a: "No. PrismAI uses AvantiQ Core's provider-neutral model gateway (Azure OpenAI, OpenAI, OpenRouter, or local Ollama) and runs in standard Docker/Kubernetes environments." },
+    { q: "How is PrismAI related to AvantiQ?", a: "AvantiQ is the horizontal enterprise foundation for building, governing, and operating AI agents. PrismAI is the specialized Cybersecurity AI Operations Platform built on AvantiQ Core—delivering ready-to-deploy SOC, Cloud, and Database security applications out of the box." },
+  ] satisfies Faq[],
+  related: {
+    services: ["ai-enablement", "embedded-delivery-team", "ai-leadership"],
+    // the second has no page yet, so it is named but not linked
+    capabilities: ["agentic-ai", "Cybersecurity AI & SOC Automation", "ai-reliability-llmops", "responsible-ai-governance"],
+    solutions: [{ label: "AvantiQ", href: avantiqHref }, { label: "AuGENT", href: augentHref }],
+  },
+  closing: { heading: "Pick your first security workflow. We will deploy it with your team on PrismAI.", button: "Book a walkthrough" },
+};
+
+/* ----------------------------------------------------------- SoothCRM --- */
+/* From "Solutions Page: SoothCRM" (12-03-2026). */
+
+export const soothcrmHref = "/solutions/soothcrm";
+
+export const SOOTHCRM_PAGE = {
+  metaTitle: "SoothCRM: Governed Enterprise Sales, Pre-Sales & AI CRM | Soothsayer Analytics",
+  metaDescription:
+    "SoothCRM is the enterprise sales and pre-sales CRM built with independent lead validation, commercial closing controls, Microsoft Entra SSO, multi-currency editions and grounded Ask AI intelligence.",
+  hero: {
+    eyebrow: "SoothCRM: Qualify. Govern. Close.",
+    h1: ["Run disciplined B2B sales.", "Own your CRM."],
+    subhead:
+      "SoothCRM is the enterprise sales and pre-sales CRM your revenue teams use to qualify leads, govern proposals and closing evidence, manage multi-currency deals, and act faster with grounded Ask AI intelligence.",
+    body: "Off-the-shelf CRMs either leave commercial governance to spreadsheets or lock your data inside rigid per-seat licenses. SoothCRM gives sales, pre-sales and leadership one governed workspace—complete with independent lead validation, structured closing and delivery handoffs, and an AI assistant that respects every role and permission.",
+    primary: "Book a walkthrough",
+    secondary: "See how it works",
+    pillars: [
+      { key: "Qualify", icon: "target", text: "companies, contacts, interactions, working stages and independent lead validation" },
+      { key: "Govern", icon: "shield", text: "proposals, SOWs, commercial approvals, closing evidence and delivery acceptance" },
+      { key: "Assist", icon: "spark", text: "Ask AI CRM Intelligence with grounded answers and Confirm & Save reviewed actions" },
+    ],
+  },
+  why: {
+    heading: "One governed revenue pipeline from lead to delivery.",
+    items: [
+      { art: "gate", title: "Independent quality gates.", text: "Leads are validated by an independent Administrator, Manager or Executive before conversion—owners cannot self-validate their own leads." },
+      { art: "control", title: "End-to-end commercial control.", text: "Proposals, SOW versions, team assignments, closing approvals and separate delivery acceptance stay tied to the same opportunity." },
+      { art: "ask", title: "Grounded Ask AI built in.", text: "Teams ask natural-language questions over permitted records and prepare CRM updates through explicit Confirm & Save cards—never silent changes." },
+      { art: "editions", title: "Regional editions and full ownership.", text: "Run dedicated International (multi-currency with managed FX rates) and US (USD) editions with your own database, identity provider and API keys." },
+    ],
+    closing: "Every deal moves through clear human accountability, backed by real audit history and zero vendor lock-in.",
+  },
+  how: {
+    heading: "From first enquiry to accepted delivery.",
+    steps: [
+      { icon: "identity", title: "Capture", text: "Record companies, customer contacts, stakeholders and incoming leads with clear ownership and interaction logs." },
+      { icon: "human", title: "Validate", text: "Work the lead through qualification and route to an independent Manager, Executive or Administrator for validation." },
+      { icon: "docs", title: "Convert and scope", text: "Convert validated leads into opportunities, assign sales and pre-sales teams, and track proposals and SOW versions." },
+      { icon: "contract", title: "Close with evidence", text: "Complete Closed Won, Lost or Hold workflows with saved agreement, inbound acceptance and required approval checks." },
+      { icon: "deploy", title: "Hand off to delivery", text: "Complete separate Delivery Acceptance so project teams start with verified scope, documents and commercial history." },
+    ],
+  },
+  execution: {
+    heading: "Execute every pursuit in one unified workspace.",
+    items: [
+      { art: "accounts", title: "Account and contact management.", text: "Track companies, primary contacts, stakeholders and full interaction timelines in clean right-side panels without losing context." },
+      { art: "stages", title: "Structured lead qualification.", text: "Move leads cleanly across working stages with mandatory validation rules and clear separation between submission and independent conversion." },
+      { art: "versions", title: "Pre-sales and document tracking.", text: "Attach proposals, SOWs and supporting files directly to opportunities, preserving version history and commercial snapshots." },
+      { art: "currency", title: "Multi-currency commercial controls.", text: "International edition supports administrator-managed currencies, approved FX rate sources, deal-level rate snapshots and configurable working weekdays; US edition stays streamlined in USD." },
+    ],
+  },
+  govern: {
+    heading: "Govern: role boundaries enforced across every screen and API.",
+    items: [
+      { icon: "key", title: "Identity and Microsoft Entra SSO.", text: "Supports Microsoft Entra ID single sign-on with manual CRM administrator approval alongside local accounts with temporary-password rotation and profile controls." },
+      { icon: "teams", title: "Role-based access control.", text: "Distinct business roles including Sales Executive, Sales Manager, Sales VP, Pre-Sales and Administrator mapped to strict backend permission profiles." },
+      { icon: "shield", title: "Closing and delivery guardrails.", text: "Closed Won requires saved agreement evidence, inbound acceptance, assigned teams, approval fields and version checks, followed by independent delivery acceptance." },
+      { icon: "table", title: "Admin-managed master data.", text: "Administrators manage nine workspace reference dropdown categories, commercial currencies and user access without rewriting historical records." },
+    ],
+    roles: ["Sales Executive", "Sales Manager", "Sales VP", "Pre-Sales", "Administrator"],
+    closing: "Permissions, validation rules and concurrency checks are enforced identically across the UI, Ask AI and public APIs.",
+  },
+  ai: {
+    heading: "Ask AI CRM Intelligence and governed client APIs.",
+    items: [
+      { icon: "scope", title: "Grounded CRM Q&A.", text: "Ask natural-language questions using partial company names, contact references or follow-ups; answers are grounded strictly in permitted PostgreSQL records." },
+      { icon: "human", title: "Human-confirmed AI actions.", text: "Ask AI prepares lead updates, interactions and stage transitions as reviewable Confirm & Save cards—enforcing native permissions, ambiguity clarification and workflow rules." },
+      { icon: "plug", title: "Client APIs platform.", text: "Register external client organizations and applications with 1, 3, 6 or 12-month plans, scoped time-bound API keys, usage tracking, human approvals and public documentation at /api/public/v1/docs." },
+      { icon: "trace", title: "Observability and reliability.", text: "Langfuse tracing, automated pytest regression suites (1,100+ backend tests), guarded backup/restore runbooks and health checks keep every edition diagnosable." },
+    ],
+  },
+  workflows: {
+    heading: "Every commercial workflow. One consistent pattern.",
+    intro: "SoothCRM unifies daily sales execution, executive governance and external integrations.",
+    columns: ["Workflow", "Flow"],
+    items: [
+      { icon: "target", name: "Lead capture and validation", flow: ["Lead creation", "interaction logging", "working stage", "independent validation."] },
+      { icon: "teams", name: "Opportunity and pre-sales", flow: ["Validated conversion", "team assignment", "proposal and SOW versioning."] },
+      { icon: "contract", name: "Closed Won and handoff", flow: ["Saved agreement", "inbound acceptance", "closing approval", "delivery acceptance."] },
+      { icon: "spark", name: "Ask AI CRM assistant", flow: ["Natural-language lookup", "ambiguity check", "Confirm & Save action card."] },
+      { icon: "swap", name: "Regional currency management", flow: ["FX rate refresh", "opportunity rate snapshot", "working-day calendar."] },
+      { icon: "plug", name: "External client API access", flow: ["Organization registration", "plan activation", "scoped time-bound API key."] },
+    ],
+  },
+  ownership: {
+    heading: "A CRM you own, built on mainstream enterprise technology.",
+    items: [
+      { icon: "scope", title: "Dedicated editions and data isolation.", text: "Run International and US editions with separate PostgreSQL databases, independent backups and preserved historical records." },
+      { icon: "seat", title: "No per-seat lock-in.", text: "Extend workflows, dropdown master data, integrations and AI providers without rewriting the core platform." },
+      { icon: "code", title: "Mainstream technology.", text: "Python, FastAPI, React, TypeScript, PostgreSQL, Alembic, Docker, Azure OpenAI, Microsoft Entra ID and Langfuse." },
+      { icon: "deploy", title: "Guarded Azure CI/CD delivery.", text: "Automated Azure DevOps pipeline with pre-deploy backups, database migration verification, readiness probes and smoke tests across both editions." },
+    ],
+    stack: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "Alembic", "Docker", "Azure OpenAI", "Microsoft Entra ID", "Langfuse"],
+  },
+  enablement: {
+    heading: "Your sales, pre-sales and admin teams run SoothCRM confidently.",
+    sessions: [
+      { art: "sales", title: "Session 1: Sales and governance workflow.", text: "Accounts, contacts, lead qualification, independent validation, opportunity stages, proposals, SOWs and Closed Won delivery handoff." },
+      { art: "admin", title: "Session 2: Ask AI and administration.", text: "Grounded CRM Intelligence, Confirm & Save actions, Microsoft Entra SSO approvals, master-data controls, multi-currency settings and Client APIs." },
+      { art: "lab", title: "Guided rollout lab.", text: "Configure your reference data, currencies and roles, rehearse an end-to-end pursuit with your team and verify reporting readiness." },
+    ],
+    // the document gives the address /services/ai-capability-building, which now redirects here
+    link: { label: "AI Capability Building", href: "/services/ai-enablement" },
+  },
+  start: {
+    heading: "Start with one sales team and one edition.",
+    steps: [
+      { icon: "key", title: "Configure", text: "Set up your edition (International or US), Microsoft Entra SSO, roles, currencies and workspace reference data." },
+      { icon: "tray", title: "Import", text: "Onboard your initial companies, contacts, active leads and historical opportunities." },
+      { icon: "eye", title: "Demonstrate", text: "Walk your sales, pre-sales and leadership teams through lead validation, closing evidence, delivery acceptance and Ask AI." },
+      { icon: "bolt", title: "Roll out", text: "Go live with automated Azure CI/CD, guarded backups and optional Client API integrations." },
+    ],
+  },
+  faqs: [
+    { q: "Who is SoothCRM for?", a: "B2B consulting, technology and enterprise sales organizations that need disciplined lead validation, pre-sales scoping, closing governance and grounded AI assistance in a CRM they own." },
+    { q: "Can Ask AI change CRM records without human approval?", a: "No. Ask AI prepares proposed changes as explicit Confirm & Save cards, enforces the logged-in user's native permissions and asks for clarification whenever a record reference is ambiguous." },
+    { q: "Does SoothCRM support Microsoft SSO and multiple currencies?", a: "Yes. Both editions support Microsoft Entra ID SSO with administrator approval, and the International edition includes managed currencies, FX rates and configurable working weekdays." },
+    { q: "Can external applications integrate with SoothCRM?", a: "Yes. Administrators can register client applications through the Client APIs platform with time-bound, scoped API keys and public API documentation at /api/public/v1/docs." },
+    { q: "How is SoothCRM related to SoothMarket?", a: "SoothCRM governs your B2B sales, pre-sales and commercial closing pipeline, while SoothMarket is the standalone AI marketing workspace for campaign planning and multi-channel social publishing." },
+  ] satisfies Faq[],
+  related: {
+    services: ["ai-enablement", "embedded-delivery-team", "ai-leadership"],
+    capabilities: ["agentic-ai", "ai-reliability-llmops", "responsible-ai-governance"],
+    solutions: [{ label: "SoothMarket", href: soothmarketHref }, { label: "AvantiQ", href: avantiqHref }, { label: "AuGENT", href: augentHref }],
+  },
+  closing: { heading: "Bring governance and grounded AI to your sales pipeline on SoothCRM.", button: "Book a walkthrough" },
+};

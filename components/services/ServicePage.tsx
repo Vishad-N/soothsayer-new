@@ -277,7 +277,7 @@ function RelatedLink({ href, icon, label }: { href: string; icon: string; label:
 }
 
 /** `solutions` entries without an address (a page not written yet) are named but not linked. */
-export function Related({ related, solutions }: { related: Page["related"]; solutions?: { label: string; href: string | null }[] }) {
+export function Related({ related, solutions, serviceLabels }: { related: Page["related"]; solutions?: { label: string; href: string | null }[]; serviceLabels?: Record<string, string> }) {
   return (
     <>
       <Heading>Related</Heading>
@@ -287,7 +287,7 @@ export function Related({ related, solutions }: { related: Page["related"]; solu
           <ul className="mt-4 space-y-3">
             {related.services.map((s) => {
               const p = getService(s)!;
-              return <RelatedLink key={s} href={serviceHref(s)} icon={p.icon} label={p.nav} />;
+              return <RelatedLink key={s} href={serviceHref(s)} icon={p.icon} label={serviceLabels?.[s] ?? p.nav} />;
             })}
           </ul>
         </div>
@@ -295,7 +295,9 @@ export function Related({ related, solutions }: { related: Page["related"]; solu
           <h3 className="font-mono text-[13px] uppercase tracking-[0.16em] text-[#007a96]">Capabilities</h3>
           <ul className="mt-4 space-y-3">
             {related.capabilities.map((s) => {
-              const p = getCapability(s)!;
+              const p = getCapability(s);
+              // a capability named by a document that has no page yet is shown, not linked
+              if (!p) return <li key={s} className="flex min-h-[64px] items-center rounded-[12px] border border-dashed border-line px-4 text-[17px] font-semibold text-ink-soft">{s}</li>;
               return <RelatedLink key={s} href={capabilityHref(s)} icon={p.icon} label={p.name} />;
             })}
           </ul>

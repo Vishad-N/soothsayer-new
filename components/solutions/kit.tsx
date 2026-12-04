@@ -136,6 +136,7 @@ const ICONS: Record<string, React.ReactNode> = {
   tray: <><path d="M7 28h10l3 6h8l3-6h10v9a4 4 0 01-4 4H11a4 4 0 01-4-4z" {...A} /><path d="M7 28l6-17h22l6 17M24 8v14M18 17l6 6 6-6" /></>,
   check: <path d="M10 25l10 10 19-21" />,
   cross: <path d="M13 13l22 22M35 13L13 35" />,
+  calendar: <><rect x="7" y="10" width="34" height="31" rx="6" {...A} /><path d="M7 20h34M16 6v9M32 6v9M15 28h4M24 28h4M33 28h1M15 35h4M24 35h4" /></>,
 };
 
 export function Ico({ name, className = "size-6" }: { name: string; className?: string }) {
