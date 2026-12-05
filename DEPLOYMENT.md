@@ -9,7 +9,8 @@ They have not been tried against this account, so some labels may differ.
 
 ## How a release works
 
-    pull request or push to main  ->  GitHub "Verify" job  ->  (main only) production branch  ->  SiteGround builds it
+    pull request or push to main  ->  GitHub "Verify" job (checks only)
+    manual run on main            ->  "Verify"  ->  production branch  ->  SiteGround builds it
 
 | Branch | Purpose |
 |---|---|
@@ -26,7 +27,7 @@ build succeeded: check the build log in SiteGround.
 
 ### 1. GitHub
 
-1. Push these files to `main`. Open the **Actions** tab and wait for **CI and deploy** to pass.
+1. Push these files to `main`. Then **Actions > CI and deploy > Run workflow** (branch `main`).
    Its second job creates the `production` branch.
 2. If that job fails with a permission error, check **Settings > Actions > General > Workflow permissions**.
 3. Recommended, under **Settings > Rules > Rulesets**:
@@ -143,12 +144,14 @@ Then repeat the test list, and submit the sitemap in Google Search Console.
 
 ## Releasing and rolling back
 
-Merge to `main`. The rest is automatic.
+Merge to `main`, then release by hand: **Actions > CI and deploy > Run workflow**, branch `main`.
+From a terminal: `gh workflow run ci.yml --ref main`.
 
 To undo a bad release, revert it on `main`, so the fix passes the same checks:
 
     git revert <bad commit>
     git push origin main
+    gh workflow run ci.yml --ref main
 
 Before each release the workflow tags what was live as `release-before-<date>-<run>`, so
 `git diff release-before-... production` shows what a release changed. SiteGround's pages do not
@@ -181,7 +184,7 @@ and anything on SiteGround. SiteGround advertises daily backups; confirm they co
 | Build stops with a process, thread or `EAGAIN` error | Add `BUILD_CPUS=1` and redeploy. A comment on SiteGround's blog reports a process limit stopping Next.js builds. If it still fails, ask support to read the build log. |
 | Build cannot find `typescript` or `tailwindcss` | Development dependencies were skipped. Set the install to include them (`npm ci --include=dev`) or ask support. |
 | Lead form reports that delivery failed | `FORMSPREE_ENDPOINT` is missing or wrong. Check **Site Tools > Statistics > Error Log** for lines starting `[lead]`. |
-| A push to `main` is not live | Check the GitHub Actions run, then **Site Tools > Node.js > Logs**. |
+| A change on `main` is not live | Releases are manual: run the workflow. Then check the run and **Site Tools > Node.js > Logs**. |
 | Analytics missing | The `NEXT_PUBLIC_` values are read during the build, so redeploy after setting them. |
 
 ## Before cancelling Webflow, Wix or the old server

@@ -1,7 +1,8 @@
 name: CI and deploy
 
-# Every pull request and every push to main is checked. Only a push to main that passes is
-# copied to the `production` branch, which is the branch SiteGround watches and deploys.
+# Every pull request and every push to main is checked. Nothing is released automatically: only a
+# manual run (Actions > CI and deploy > Run workflow, branch main) that passes is copied to the
+# `production` branch, which is the branch SiteGround watches and deploys.
 
 on:
   pull_request:
@@ -79,7 +80,7 @@ jobs:
   deploy:
     name: Release to production
     needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
