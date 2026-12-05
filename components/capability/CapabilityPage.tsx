@@ -4,6 +4,8 @@ import { CAPABILITY_PAGES, capabilityHref, type CapabilityPage as Page } from "@
 import { cn } from "@/lib/cn";
 import { PageShell } from "../page/PageShell";
 import { WhenBento } from "./WhenBento";
+import { Panels, WhyThread } from "./Deliver";
+import { BuildArt, DeliverArt, FaqArt, HeroDrawing, RelatedArt, StoriesArt, ToolsArt, WhenArt } from "./SectionArt";
 import { ContactBand, Heading, Section } from "../page/Shared";
 import { KeycapButton } from "../ui/KeycapButton";
 import { ArrowRight, Chevron, LINE_ICONS } from "../ui/Icons";
@@ -65,6 +67,7 @@ function Hero({ page }: { page: Page }) {
         <div className="absolute inset-0 bg-[radial-gradient(90%_100%_at_72%_45%,#0b3a44_0%,#061f26_55%,#04141a_90%)]" />
         <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_80%_80%_at_70%_40%,#000,transparent_80%)]" />
         <div className="absolute right-[-10%] top-1/2 h-[520px] w-[640px] max-w-[120vw] -translate-y-1/2 rounded-full bg-brand/25 blur-[130px]" />
+        <HeroDrawing slug={page.slug} />
       </div>
 
       <div className="container-page pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
@@ -126,34 +129,15 @@ function Build({ page }: { page: Page }) {
   );
 }
 
+/** AI Strategy shows its five steps as expanding panels; the other pages answer "Why Soothsayer". */
 function Deliver({ page }: { page: Page }) {
   const { intro, steps, blocks } = page.deliver;
   return (
     <>
-      <Heading dark>How we deliver it</Heading>
+      <Heading dark center={!!blocks}>{steps ? "How we deliver it" : "Why Soothsayer"}</Heading>
       {intro && <p className="mt-6 max-w-[760px] text-lg leading-[1.7] text-white/80 sm:text-xl">{intro}</p>}
-      {steps && (
-        <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          {steps.map((s, i) => (
-            <li key={s.label} className="relative rounded-[12px] border border-white/10 bg-white/[0.04] p-6">
-              <span aria-hidden className="font-mono text-sm tracking-widest text-brand-300">{pad(i + 1)}</span>
-              <h3 className="mt-3 text-2xl font-semibold text-white">{s.label}</h3>
-              <p className="mt-3 text-base leading-[1.65] text-white/75">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      )}
-      {blocks && (
-        <ol className={cn("mt-12 grid gap-5", blocks.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3")}>
-          {blocks.map((b, i) => (
-            <li key={b.slice(0, 32)} className="rounded-[12px] border border-white/10 bg-white/[0.04] p-6 sm:p-8">
-              <span aria-hidden className="font-mono text-sm tracking-widest text-brand-300">{pad(i + 1)}</span>
-              <span aria-hidden className="mt-4 block h-px w-12 bg-brand-300/50" />
-              <p className="mt-5 text-base leading-[1.75] text-white/85 sm:text-[17px]">{b}</p>
-            </li>
-          ))}
-        </ol>
-      )}
+      {steps && <Panels steps={steps} />}
+      {blocks && <WhyThread blocks={blocks} />}
     </>
   );
 }
@@ -263,12 +247,12 @@ function Related({ current }: { current: string }) {
 export function CapabilityPageView({ page }: { page: Page }) {
   const hasDeliver = !!(page.deliver.intro || page.deliver.steps || page.deliver.blocks);
 
-  // Sections after the dark "How we deliver it" band alternate white / mist.
-  const rest: { key: string; node: React.ReactNode }[] = [];
-  if (page.stories?.length) rest.push({ key: "stories", node: <Stories page={page} /> });
-  if (page.tools?.length) rest.push({ key: "tools", node: <Tools page={page} /> });
-  rest.push({ key: "faqs", node: <Faqs page={page} /> });
-  rest.push({ key: "related", node: <Related current={page.slug} /> });
+  // Sections after the dark delivery band alternate white / mist.
+  const rest: { key: string; node: React.ReactNode; art: React.ReactNode }[] = [];
+  if (page.stories?.length) rest.push({ key: "stories", node: <Stories page={page} />, art: <StoriesArt /> });
+  if (page.tools?.length) rest.push({ key: "tools", node: <Tools page={page} />, art: <ToolsArt /> });
+  rest.push({ key: "faqs", node: <Faqs page={page} />, art: <FaqArt /> });
+  rest.push({ key: "related", node: <Related current={page.slug} />, art: <RelatedArt /> });
 
   const jsonLd = [
     {
@@ -292,10 +276,10 @@ export function CapabilityPageView({ page }: { page: Page }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero page={page} />
 
-      <Section edge><When page={page} /></Section>
-      <Section tone="mist" beforeDark={hasDeliver}><Build page={page} /></Section>
+      <Section edge art={<WhenArt />}><When page={page} /></Section>
+      <Section tone="mist" beforeDark={hasDeliver} art={<BuildArt />}><Build page={page} /></Section>
       {hasDeliver && (
-        <Section tone="dark" edge beforeDark>
+        <Section tone="dark" edge beforeDark art={<DeliverArt />} className="overflow-x-clip">
           <Deliver page={page} />
         </Section>
       )}
@@ -305,6 +289,7 @@ export function CapabilityPageView({ page }: { page: Page }) {
           tone={i % 2 === 0 ? "light" : "mist"}
           edge={i === 0 && hasDeliver}
           beforeDark={i === rest.length - 1}
+          art={r.art}
         >
           {r.node}
         </Section>

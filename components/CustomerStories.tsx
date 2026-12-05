@@ -3,7 +3,7 @@ import { CASE_STUDIES } from "@/data/content";
 import { cn, linkProps } from "@/lib/cn";
 import { LinkButton } from "./ui/Button";
 import { ArrowRight } from "./ui/Icons";
-import { PixelEdge } from "./ui/PixelEdge";
+import { SignalEdge } from "./ui/SignalEdge";
 import { Reveal } from "./ui/Reveal";
 
 /**
@@ -17,7 +17,7 @@ export function CustomerStories({ title = CASE_STUDIES.title, intro }: { title?:
       aria-labelledby="cases-title"
       className="relative overflow-x-clip bg-[linear-gradient(120deg,#ffffff_0%,#f3fbfd_45%,#e4f6fb_100%)] pt-20 pb-20 lg:pt-28 lg:pb-36 xl:pb-44"
     >
-      <PixelEdge color="#f7fcfd" accent={false} />
+      <SignalEdge color="#f7fcfd" />
       <div className="container-page">
         <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>

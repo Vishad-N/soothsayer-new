@@ -1,40 +1,40 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { HERO } from "@/data/content";
 import { cn, linkProps } from "@/lib/cn";
 import { KeycapButton } from "./ui/KeycapButton";
-import { ArrowDown, Mouse } from "./ui/Icons";
-import { HeroChip } from "./illustrations/HeroChip";
-import { BeadCloth } from "./ui/BeadCloth";
+import { HeroArt } from "./hero/HeroArt";
+import { useAfterLoad } from "./hero/useAfterLoad";
+import dynamic from "next/dynamic";
 
-const ROTATE_MS = 5000;
-// Figma pillar column widths (labels wrap to two lines, so each is sized to its text).
-const PILLAR_W = ["sm:w-[112px]", "sm:w-[108px]", "sm:w-[134px]"];
+/* the cloth is background: its code and its set-up wait until the page is usable */
+const BeadCloth = dynamic(() => import("./ui/BeadCloth").then((m) => m.BeadCloth), { ssr: false });
+
+const ROTATE_MS = 6500;
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const watchReduce = (onChange: () => void) => {
+  const m = matchMedia(REDUCE);
+  m.addEventListener("change", onChange);
+  return () => m.removeEventListener("change", onChange);
+};
 
 export function Hero() {
-  const reduce = useReducedMotion();
+  /* false on the server and on first render, so the two always match */
+  const reduce = useSyncExternalStore(watchReduce, () => matchMedia(REDUCE).matches, () => false);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const artY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
-  const px = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
-  const py = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const cloth = useAfterLoad(900);
 
   useEffect(() => {
     if (reduce || paused) return;
     const t = setTimeout(() => setActive((i) => (i + 1) % HERO.pillars.length), ROTATE_MS);
     return () => clearTimeout(t);
   }, [active, paused, reduce]);
-
-  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (reduce) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    px.set(((e.clientX - r.left) / r.width - 0.5) * -22);
-    py.set(((e.clientY - r.top) / r.height - 0.5) * -12);
-  };
 
   const words = HERO.title.split(" ");
 
@@ -45,13 +45,17 @@ export function Hero() {
       className="relative isolate overflow-hidden bg-abyss text-white"
       aria-labelledby="hero-title"
       data-bead-host
-      onPointerMove={onPointerMove}
     >
       {/* Background: deep teal wash, bead cloth rising behind the art, glow */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_75%_40%,#0b323a_0%,#061f26_45%,#04141a_78%)]" />
         {/* the cloth fades out toward the copy so the headline stays calm */}
-        <BeadCloth className="absolute inset-0 hidden opacity-75 sm:block [mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.2)_32%,#000_66%)]" />
+        {/* phones never show the cloth, so they never fetch it */}
+        {cloth && matchMedia("(min-width: 640px)").matches && (
+          <div className="cloth-in absolute inset-0">
+            <BeadCloth className="absolute inset-0 hidden opacity-75 sm:block [mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.2)_32%,#000_66%)]" />
+          </div>
+        )}
         {/* scrims: calm the top (nav), the copy column and the bottom (pillar row) so text keeps its contrast */}
         <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(4,20,26,0.6)_0%,rgba(4,20,26,0.25)_45%,transparent_70%)] sm:block" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,20,26,0.5)_0%,transparent_20%,transparent_58%,rgba(4,20,26,0.88)_100%)]" />
@@ -70,8 +74,8 @@ export function Hero() {
               className="mt-3.5 text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] xs:text-[46px] sm:text-[56px] lg:text-[65px] lg:leading-[1.05]"
             >
               {words.map((w, i) => (
-                <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-top">
-                  <span className="intro-word inline-block" style={{ animationDelay: `${i * 0.035}s` }}>
+                <span key={i} className="-mb-[0.1em] inline-block overflow-hidden align-top">
+                  <span className={cn("intro-word inline-block pb-[0.18em]", i >= words.indexOf("from") && "bg-gradient-to-b from-brand-100 from-25% to-brand bg-clip-text text-transparent")} style={{ animationDelay: `${i * 0.035}s` }}>
                     {w}
                     {i < words.length - 1 && " "}
                   </span>
@@ -90,58 +94,48 @@ export function Hero() {
 
         <motion.div
           style={{ y: artY }}
-          className="pointer-events-none relative -mx-4 sm:mx-0 lg:absolute lg:right-[1.9vw] lg:top-[84px] lg:w-[56.5vw] lg:max-w-[900px]"
+          className="relative -mx-4 sm:mx-0 lg:pointer-events-none lg:absolute lg:right-[1.5vw] lg:top-[132px] lg:w-[50vw] lg:max-w-[820px]"
         >
-          <motion.div style={{ x: px, y: py }}>
-            <HeroChip className="h-auto w-full" />
-          </motion.div>
+          {/* a soft shadow between the cloth and the drawing, so the drawing reads clearly */}
+          <div aria-hidden className="absolute -inset-x-[8%] -inset-y-[10%] hidden bg-[radial-gradient(closest-side,rgba(4,20,26,0.72)_40%,rgba(4,20,26,0.4)_70%,transparent)] sm:block" />
+          <HeroArt active={active} still={reduce} />
         </motion.div>
         </div>
 
-        {/* Pillar ticker + scroll cue */}
-        <div className="relative z-10 flex items-end justify-between gap-6 pb-10 lg:pb-12">
-          <ul
-            className="no-scrollbar flex w-full flex-col gap-3 sm:w-auto sm:snap-x sm:flex-row sm:gap-8 sm:overflow-x-auto"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            {HERO.pillars.map((p, i) => (
-              <li key={p.label} className={cn("w-full shrink-0 snap-start", PILLAR_W[i])}>
-                <a
-                  {...linkProps(p.href)}
-                  onFocus={() => setActive(i)}
-                  onMouseEnter={() => setActive(i)}
-                  className={cn(
-                    "flex min-h-11 items-end pb-2.5 text-base leading-[1.45] sm:min-h-[56px] sm:pb-3 transition-colors duration-300",
-                    i === active ? "text-white" : "text-white/70 hover:text-white",
-                  )}
-                >
-                  {p.label}
-                </a>
-                <span className="relative block h-[2px] w-full overflow-hidden rounded-full bg-white/15">
-                  {i === active && (
-                    <motion.span
-                      key={`${active}-${paused}`}
-                      className="absolute inset-y-0 left-0 bg-white"
-                      initial={{ width: reduce || paused ? "100%" : "0%" }}
-                      animate={{ width: "100%" }}
-                      transition={{ duration: reduce || paused ? 0 : ROTATE_MS / 1000, ease: "linear" }}
-                    />
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href="#trusted"
-            aria-label="Scroll to next section"
-            className="hidden shrink-0 flex-col items-center gap-1.5 text-white/80 transition-colors hover:text-brand-300 sm:flex"
-          >
-            <Mouse className="h-8 w-6" />
-            <ArrowDown className="size-4 animate-bounce" />
-          </a>
-        </div>
+        {/* the three services drive the drawing; each line fills while its scene is on screen */}
+        <ul
+          className="relative z-10 grid gap-3 pb-10 sm:grid-cols-3 sm:gap-[18px] lg:pb-12"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          {HERO.pillars.map((p, i) => (
+            <li key={p.label}>
+              <span aria-hidden className="relative block h-[3px] w-full overflow-hidden rounded-full bg-white/15">
+                {i === active && (
+                  <span
+                    key={`${active}-${paused}`}
+                    className={cn("absolute inset-0 origin-left bg-gradient-to-r from-brand to-brand-100", !reduce && !paused && "hero-fill")}
+                    style={{ animationDuration: `${ROTATE_MS}ms` }}
+                  />
+                )}
+              </span>
+              <a
+                {...linkProps(p.href)}
+                onFocus={() => setActive(i)}
+                onMouseEnter={() => setActive(i)}
+                aria-current={i === active}
+                className={cn(
+                  "flex min-h-11 items-center pt-1 text-base font-semibold transition-colors duration-300 sm:min-h-[60px] lg:text-lg",
+                  i === active ? "text-white" : "text-white/65 hover:text-white",
+                )}
+              >
+                {p.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

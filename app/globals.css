@@ -310,6 +310,14 @@
   animation-play-state: paused !important;
 }
 
+/* home hero: the line under the current service fills while its scene shows */
+@keyframes hero-fill { from { transform: scaleX(0); } }
+@keyframes cloth-in { from { opacity: 0; } }
+.cloth-in { animation: cloth-in 1.2s ease-out both; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fill { animation: hero-fill linear both; }
+}
+
 /* Home hero entrance. Pure CSS, and only movement: the text is readable from the first paint. */
 @keyframes intro-rise {
   from { transform: translateY(16px); }
@@ -360,3 +368,36 @@
 @keyframes scene-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 @keyframes scene-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 @keyframes scene-bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.62); } }
+
+/* section divider: one wave length of drift, then repeat */
+@keyframes signal-drift { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .signal-drift { animation: signal-drift 12.6s linear infinite; }
+}
+
+/* capability section art (components/capability/SectionArt): quiet background motion.
+   Transform, opacity and dash offset only; nothing moves for reduced-motion visitors. */
+.art-ring { transform-box: fill-box; transform-origin: center; opacity: 0.35; }
+@keyframes art-pulse { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes art-blink { 50% { opacity: 0.3; } }
+@keyframes art-float { 50% { transform: translateY(-7px); } }
+@keyframes art-turn { to { transform: rotate(360deg); } }
+@keyframes art-ring { from { transform: scale(0.4); opacity: 0.8; } to { transform: scale(var(--art-grow, 2.6)); opacity: 0; } }
+@keyframes art-sweep { 50% { transform: translateX(520px); } }
+@keyframes art-bar { 50% { transform: scaleY(0.8); } }
+.art-ring-wide { --art-grow: 3.2; }
+@media (prefers-reduced-motion: no-preference) {
+  .art-pulse { animation: art-pulse 7s linear infinite; }
+  .art-blink { animation: art-blink 3.6s ease-in-out infinite; }
+  .art-float { animation: art-float 7s ease-in-out infinite; }
+  .art-spin, .art-spin-back { transform-box: fill-box; transform-origin: center; animation: art-turn 60s linear infinite; }
+  .art-spin-back { animation-duration: 44s; animation-direction: reverse; }
+  .art-ring { animation: art-ring 4.8s ease-out infinite backwards; }
+  .art-sweep { animation: art-sweep 12s ease-in-out infinite; }
+  .art-bar { transform-box: fill-box; transform-origin: bottom; animation: art-bar 5s ease-in-out infinite; }
+}
+
+/* Phones: sections far down the long pages are not laid out or painted until the reader nears them. */
+@media (max-width: 639px) {
+  main > section:not(:first-of-type) > .container-page, footer > * { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+}

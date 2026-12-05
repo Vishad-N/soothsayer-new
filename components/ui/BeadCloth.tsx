@@ -481,7 +481,8 @@ export function BeadCloth({ className }: { className?: string }) {
       }
       hover += (hoverT - hover) * (1 - Math.exp(-dt * 5));
 
-      placePointer();
+      /* finding the pointer on the cloth is costly, so only while the pointer is in play */
+      if (ptr.inside || dragging || hover > 0.01) placePointer();
       const strength = TUNE.hover > 0 && surf.y > -50 && !reduce ? hover * (TUNE.hover / 50) : 0;
 
       ripArr.fill(0);

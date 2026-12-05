@@ -8,7 +8,7 @@ import { KeycapButton } from "../ui/KeycapButton";
 import { LinkButton } from "../ui/Button";
 import { HelixField } from "../ui/HelixField";
 import { LazyVideo } from "../ui/LazyVideo";
-import { PixelEdge } from "../ui/PixelEdge";
+import { SignalEdge } from "../ui/SignalEdge";
 import { Reveal } from "../ui/Reveal";
 import { LeadDialog } from "../forms/LeadDialog";
 import type { LeadFormProps } from "../forms/LeadForm";
@@ -613,7 +613,7 @@ function SectionView({ sec, tone, prev, idx, spaced, beforeDark, contact }: { se
   const rule = <span aria-hidden className="mb-5 block h-1 w-12 rounded-full bg-gradient-to-r from-brand to-brand-300" />;
   return (
     <section className={cn("relative py-16 sm:py-20 lg:py-24", empty && "py-12 sm:py-14 lg:py-16", TONE[tone].bg, spaced && "pt-24 sm:pt-32 lg:pt-36", beforeDark && "pb-28 sm:pb-32 lg:pb-40")}>
-      {edge && <PixelEdge color={TONE[tone].color} accent={dark} />}
+      {edge && <SignalEdge color={TONE[tone].color} />}
       <div className="container-page">
         <Reveal>
           {prose ? (
@@ -664,7 +664,7 @@ function SectionContent({ blocks, ctx }: { blocks: Block[]; ctx: Ctx }) {
 function CtaPanel({ sec, label, href, form }: { sec: Section; label: string; href: string; form?: LeadFormProps }) {
   return (
     <section id="cta-form" aria-label="Call to action" className="relative bg-coal px-4 pb-20 pt-20 sm:px-6 lg:px-8 lg:pb-28 lg:pt-28">
-      <PixelEdge color="var(--color-coal)" />
+      <SignalEdge color="var(--color-coal)" />
       <Reveal data-helix-host className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[14px] border border-white/10 bg-[#071419] px-6 py-16 text-center text-white sm:py-20 lg:py-24">
         <div aria-hidden className="absolute inset-0 -z-10">
           <div className="absolute -bottom-[75%] left-1/2 h-[120%] w-[150%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,#4cc3e6_0%,#17607b_40%,transparent_100%)] opacity-80" />
@@ -697,7 +697,7 @@ function CtaPanel({ sec, label, href, form }: { sec: Section; label: string; hre
 function PresenceSection({ sec, tone, prev, idx, beforeDark, contact }: { sec: Section; tone: Tone; prev: Tone | "hero"; idx: number; beforeDark?: boolean; contact: string }) {
   return (
     <section className={cn("relative py-16 sm:py-20 lg:py-24", TONE[tone].bg, beforeDark && "pb-28 sm:pb-32 lg:pb-40")}>
-      {prev !== tone && prev === "dark" && <PixelEdge color={TONE[tone].color} accent={false} />}
+      {prev !== tone && prev === "dark" && <SignalEdge color={TONE[tone].color} />}
       <div className="container-page">
         <Reveal className="grid items-center gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
           <div>

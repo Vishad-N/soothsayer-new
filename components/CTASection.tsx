@@ -1,14 +1,14 @@
 import { CTA } from "@/data/content";
 import { LeadDialog } from "./forms/LeadDialog";
 import { HelixField } from "./ui/HelixField";
-import { PixelEdge } from "./ui/PixelEdge";
+import { SignalEdge } from "./ui/SignalEdge";
 import { Reveal } from "./ui/Reveal";
 
 /** "Let's Talk" panel: horizon glow with a slow-drifting glyph helix. */
 export function CTASection() {
   return (
     <section id="cta-form" aria-labelledby="cta-title" className="relative bg-coal px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
-      <PixelEdge color="var(--color-coal)" />
+      <SignalEdge color="var(--color-coal)" />
       <Reveal data-helix-host className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[12px] border border-white/5 bg-[#071419] px-6 py-12 text-center text-white sm:py-14 lg:py-16">
         <div aria-hidden className="absolute inset-0 -z-10">
           {/* horizon glow */}

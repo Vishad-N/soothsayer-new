@@ -48,7 +48,7 @@ export function CapabilityCard({ c, index = 0 }: { c: Item; index?: number }) {
  * "Capabilities we build and run": six practice areas as cards.
  * 3 × 2 on desktop (six across would leave ~190px per card, too narrow for four
  * items), 2 across on tablet, one full-width column on phones.
- * Bottom padding leaves room for the pixel skyline of the dark section below.
+ * Bottom padding leaves room for the signal lines of the dark section below.
  */
 export function Capabilities() {
   return (

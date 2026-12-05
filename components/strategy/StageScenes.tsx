@@ -192,26 +192,52 @@ function Automate({ play }: { play: boolean }) {
   );
 }
 
-/* Scale: usage spreads across the business while accuracy, latency and cost stay level. */
+/* Scale: usage spreads team by team while accuracy, latency and cost stay level. */
 function Scale({ play }: { play: boolean }) {
-  const bars = [18, 28, 40, 54, 70];
+  /* a three by three floor of teams, drawn back to front; each row stands lower than the one behind */
+  const blocks = [0, 1, 2, 3, 4].flatMap((d) =>
+    [0, 1, 2].filter((c) => d - c >= 0 && d - c <= 2).map((c) => ({ d, x: 70 + (2 * c - d) * 19, y: 80 + d * 11, h: 46 - d * 9 })),
+  );
+  const gauges = [
+    /* accuracy */ <g key="a"><circle r="6.500" /><circle r="2" fill={INK} stroke="none" /></g>,
+    /* latency */ <g key="l"><circle r="6.500" /><path d="M0-3.500V0l3 2" /></g>,
+    /* cost */ <g key="c"><ellipse cy="-3" rx="6" ry="2.600" /><path d="M-6-3v6c0 1.400 2.700 2.600 6 2.600s6-1.200 6-2.600v-6M-6 0c0 1.400 2.700 2.600 6 2.600s6-1.200 6-2.600" /></g>,
+  ];
   return (
     <g>
-      <Shadow w={84} />
-      <Card x={18} y={24} w={164} h={108} />
-      {bars.map((h, i) => (
-        <motion.rect key={h} x={34 + i * 28} y={120 - h} width="18" height={h} rx="4" fill="url(#sc-cyan)" opacity={0.32 + i * 0.12} style={fromBottom}
-          {...loop(play, { scaleY: [0.3, 1, 1, 0.3] }, { scaleY: 1 }, { duration: 4.4, delay: i * 0.14, times: [0, 0.42, 0.88, 1] })} />
-      ))}
-      <path d="M30 120h142" stroke={LINE} strokeWidth="1.6" strokeLinecap="round" />
-      {/* three steady service lines */}
-      {[[40, INK], [53, "#0e9f79"], [66, "#c9a24a"]].map(([y, c], i) => (
-        <g key={y}>
-          <motion.path d={`M30 ${y}c14-2 22 2 36 0s22 2 36 0 22 2 36 0 18 1 26 0`} fill="none" stroke={c as string} strokeWidth="2.200" strokeLinecap="round" style={fromLeft}
-            {...loop(play, { pathLength: [0, 1, 1], opacity: [0.4, 1, 1] }, { pathLength: 1, opacity: 1 }, { duration: 4.4, delay: i * 0.2, times: [0, 0.5, 1] })} />
-          <circle cx="164" cy={y as number} r="3.400" fill={c as string} stroke="#fff" strokeWidth="1.4" />
-        </g>
-      ))}
+      <Shadow cx={70} w={56} />
+      <circle cx="70" cy="86" r="58" fill="url(#sc-halo)" />
+      {blocks.map(({ d, x, y, h }) => {
+        /* usage starts at the front team and spreads backwards */
+        const at = (4 - d) * 0.11;
+        return (
+          <motion.g key={`${x}-${y}`}
+            {...loop(play, { y: [11, 11, 0, 0, 11] }, { y: 0 }, { duration: 4.8, times: [0, at, at + 0.16, 0.9, 1] })}>
+            <g stroke={PALE} strokeWidth="1" strokeLinejoin="round">
+              <path d={`M${x - 17} ${y - h}l17 10v${h}l-17-10z`} fill="#0a8fb0" />
+              <path d={`M${x + 17} ${y - h}l-17 10v${h}l17-10z`} fill="#056c87" />
+              <path d={`M${x} ${y - h - 10}l17 10-17 10-17-10z`} fill={d === 0 ? "#ffffff" : "url(#sc-lit)"} />
+            </g>
+            <circle cx={x} cy={y - h} r="2.400" fill={d === 0 ? BR : "#ffffff"} />
+          </motion.g>
+        );
+      })}
+      <motion.ellipse cx="70" cy="34" rx="17" ry="10" fill="none" stroke={BR} strokeWidth="1.4" style={origin}
+        {...loop(play, { scale: [1, 1.7], opacity: [0.9, 0] }, { scale: 1.3, opacity: 0.45 }, { duration: 1.8, ease: "easeOut" })} />
+      {/* the three service levels: each signal runs, none of them rises */}
+      {gauges.map((icon, i) => {
+        const y = 24 + i * 38;
+        return (
+          <g key={i}>
+            <Card x={134} y={y} w={52} h={30} r={8} />
+            <g transform={`translate(146 ${y + 15})`} fill="none" stroke={INK} strokeWidth="1.5" strokeLinecap="round">{icon}</g>
+            <path d={`M158 ${y + 15}h20`} stroke={PALE} strokeWidth="4" strokeLinecap="round" />
+            <path d={`M158 ${y + 15}h20`} stroke={BR} strokeWidth="1.8" strokeLinecap="round" />
+            <motion.circle cx="158" cy={y + 15} r="3.400" fill={BR} stroke="#fff" strokeWidth="1.4"
+              {...loop(play, { x: [0, 20] }, { x: 20 }, { duration: 1.9, delay: i * 0.3, ease: "linear" })} />
+          </g>
+        );
+      })}
     </g>
   );
 }

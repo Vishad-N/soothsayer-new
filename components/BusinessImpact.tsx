@@ -6,7 +6,7 @@ import { IMPACT } from "@/data/content";
 import { cn } from "@/lib/cn";
 import { LinkButton } from "./ui/Button";
 import { LINE_ICONS } from "./ui/Icons";
-import { PixelEdge } from "./ui/PixelEdge";
+import { SignalEdge } from "./ui/SignalEdge";
 import { Reveal } from "./ui/Reveal";
 import { ImpactScene } from "./illustrations/ImpactScenes";
 
@@ -18,7 +18,7 @@ export function BusinessImpact() {
 
   return (
     <section id="impact" aria-labelledby="impact-title" className="relative bg-mist py-20 lg:py-28">
-      <PixelEdge color="var(--color-mist)" />
+      <SignalEdge color="var(--color-mist)" />
       <div className="container-page">
         <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>

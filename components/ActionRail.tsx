@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { cn, linkProps } from "@/lib/cn";
 import { ArrowButton } from "./ui/Button";
 import { ArrowRight, Play } from "./ui/Icons";
-import { PixelEdge } from "./ui/PixelEdge";
+import { SignalEdge } from "./ui/SignalEdge";
 import { Reveal } from "./ui/Reveal";
 import { useCarousel } from "./ui/useCarousel";
 
@@ -149,7 +149,7 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
 
   return (
     <section id="ai-in-action" aria-labelledby="action-title" className="relative overflow-x-clip bg-mist pb-20 pt-20 lg:pb-36 lg:pt-24 xl:pb-44">
-      <PixelEdge color="var(--color-mist)" accent={false} />
+      <SignalEdge color="var(--color-mist)" />
       <div className="container-page">
         <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>

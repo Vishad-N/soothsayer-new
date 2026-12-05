@@ -12,7 +12,7 @@ export function Footer({ homeHref = "#top" }: { homeHref?: string }) {
       <div className="container-page grid gap-12 pb-12 pt-16 lg:grid-cols-[340px_1fr] lg:gap-16 lg:pt-20">
         <div>
           <a href={homeHref} aria-label="Back to top">
-            <Image src={IMAGES.logoWhite} alt="Soothsayer Analytics" width={508} height={178} unoptimized className="h-[68px] w-auto" />
+            <Image src={IMAGES.logoWhite} alt="Soothsayer Analytics" width={536} height={165} unoptimized className="h-[63px] w-auto" />
           </a>
           <p className="mt-8 max-w-[300px] text-base leading-[1.7] text-white/75 md:text-[14.5px]">{FOOTER.blurb}</p>
           <ul className="mt-6 space-y-1.5 text-base text-white/75 md:text-[14px]">

@@ -7,7 +7,7 @@ import { LinkButton } from "../ui/Button";
 import { HelixField } from "../ui/HelixField";
 import { LazyVideo } from "../ui/LazyVideo";
 import { KeycapButton } from "../ui/KeycapButton";
-import { PixelEdge } from "../ui/PixelEdge";
+import { SignalEdge } from "../ui/SignalEdge";
 import { Reveal } from "../ui/Reveal";
 
 const WF = "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/";
@@ -205,18 +205,19 @@ const tones: Record<Tone, { cls: string; color: string }> = {
 };
 
 /**
- * Page band. `edge` draws the pixel skyline on the join with the section above;
+ * Page band. `edge` draws the signal lines on the join with the section above;
  * `beforeDark` gives the section room for the skyline of a dark band below it.
  */
 export function Section({
-  tone = "light", id, children, className, edge, beforeDark, reveal = true,
+  tone = "light", id, children, className, edge, beforeDark, reveal = true, art,
 }: {
-  tone?: Tone; id?: string; children: React.ReactNode; className?: string; edge?: boolean; beforeDark?: boolean; reveal?: boolean;
+  tone?: Tone; id?: string; children: React.ReactNode; className?: string; edge?: boolean; beforeDark?: boolean; reveal?: boolean; art?: React.ReactNode;
 }) {
   return (
     <section id={id} className={cn("relative py-20 sm:py-24 lg:py-28", tones[tone].cls, beforeDark && "pb-32 sm:pb-36 lg:pb-44", className)}>
-      {edge && <PixelEdge color={tones[tone].color} accent={tone === "dark"} />}
-      <div className="container-page">{reveal ? <Reveal>{children}</Reveal> : children}</div>
+      {edge && <SignalEdge color={tones[tone].color} />}
+      {art}
+      <div className="container-page relative">{reveal ? <Reveal>{children}</Reveal> : children}</div>
     </section>
   );
 }
@@ -263,7 +264,7 @@ export function ContactBand({
 }: { title: string; text?: string; cta?: string; href?: string; secondary?: { label: string; href: string }; form?: LeadFormProps; writeToUs?: boolean }) {
   return (
     <section id="cta-form" className="relative bg-coal px-4 pb-20 pt-24 text-white sm:px-6 lg:px-8 lg:pb-28 lg:pt-32">
-      <PixelEdge color="var(--color-coal)" />
+      <SignalEdge color="var(--color-coal)" />
       <Reveal data-helix-host className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[14px] border border-white/10 bg-[#071419] px-6 py-16 text-center sm:py-20 lg:py-24">
         <div aria-hidden className="absolute inset-0 -z-10">
           <div className="absolute -bottom-[75%] left-1/2 h-[120%] w-[150%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,#4cc3e6_0%,#17607b_40%,transparent_100%)] opacity-80" />

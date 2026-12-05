@@ -6,7 +6,7 @@ import { EXPERTISE } from "@/data/content";
 import { cn } from "@/lib/cn";
 import { LinkButton } from "./ui/Button";
 import { Chevron, LINE_ICONS } from "./ui/Icons";
-import { PixelEdge } from "./ui/PixelEdge";
+import { SignalEdge } from "./ui/SignalEdge";
 import { Reveal } from "./ui/Reveal";
 import { BlueprintScene } from "./illustrations/BlueprintScene";
 import { CompetencyScene } from "./illustrations/CompetencyScene";
@@ -54,7 +54,7 @@ export function Expertise() {
 
   return (
     <section id="expertise" aria-labelledby="expertise-title" className="relative bg-deep pt-20 text-white lg:pt-28">
-      <PixelEdge />
+      <SignalEdge />
 
       <div className="container-page">
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_400px] lg:items-end lg:gap-16">

@@ -5,7 +5,7 @@ import { PageShell } from "@/components/page/PageShell";
 import { ScrollSpyNav } from "@/components/page/Client";
 import { ContactBand, Cta, GlobalPresence, Heading, PageHero, Section, WF_BASE } from "@/components/page/Shared";
 import { AugentPlatform } from "@/components/illustrations/AugentPlatform";
-import { ProcurementHeroArt } from "@/components/procurement/HeroArt";
+import { ProcurementParticleArt } from "@/components/procurement/ParticleArt";
 import { PayArt, RiskArt, SourceArt } from "@/components/procurement/StageArt";
 import { ImpactArt, Mark, MarkTile, type MarkName } from "@/components/procurement/marks";
 import { VideoShowcase } from "@/components/procurement/VideoShowcase";
@@ -177,7 +177,7 @@ export default function ProcurementPage() {
         animated
         art={
           <div>
-            <ProcurementHeroArt className="w-full" />
+            <ProcurementParticleArt />
             <ol className="mt-2 flex flex-wrap justify-center gap-2.5">
               {STAGES.map((s, i) => (
                 <li key={s.id}>
