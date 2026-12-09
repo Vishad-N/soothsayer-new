@@ -9,6 +9,7 @@ import { SpiderWeb } from "./SpiderWeb";
  * Drawn on 1440 x 860 with the focal point in the middle. The drawing keeps its own size and
  * centres itself, so the tiles stay put on any screen width; the section clips the rest.
  */
+
 const CX = 720;
 const CY = 430;
 
@@ -25,16 +26,16 @@ export function HeroBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-[56px] h-[860px] overflow-hidden">
       {/* the light the web is spun around */}
-      <div className="absolute left-1/2 top-[400px] h-[780px] w-[1280px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(18_169_204/0.42),rgb(11_111_136/0.2)_45%,transparent)]" />
+      <div className="absolute left-1/2 top-[400px] h-[780px] w-[1280px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(74_138_125/0.5),rgb(40_87_79/0.25)_45%,transparent)]" />
       <SpiderWeb anchors={PIECES} centerY={CY} width={CX * 2} />
       <svg viewBox="0 0 1440 860" width="1440" height="860" className="absolute left-1/2 top-0 max-w-none -translate-x-1/2 max-xl:hidden">
         {PIECES.map((p) => (
           <g key={p.label}>
-            <circle cx={p.x} cy={p.y} r="44" fill="#00b4d8" opacity="0.09" />
-            <rect x={p.x - 28} y={p.y - 28} width="56" height="56" rx="17" fill="#0a2d38" stroke="#6fdcf0" strokeOpacity="0.55" />
-            <path d={`M${p.x - 17} ${p.y - 27.5}h34`} stroke="#d9f5fb" strokeOpacity="0.5" />
-            <g transform={`translate(${p.x - 15} ${p.y - 15})`} color="#a9eefa"><svg width="30" height="30"><Ico name={p.icon} className="size-full" /></svg></g>
-            <text x={p.x} y={p.y + 48} textAnchor="middle" fontSize="13" fontWeight="500" fill="#bfeaf3" fillOpacity="0.8" fontFamily="var(--font-sans)">{p.label}</text>
+            <circle cx={p.x} cy={p.y} r="44" fill="#FFCB05" opacity="0.08" />
+            <rect x={p.x - 28} y={p.y - 28} width="56" height="56" rx="17" fill="#1B3F39" stroke="#FFCB05" strokeOpacity="0.6" />
+            <path d={`M${p.x - 17} ${p.y - 27.5}h34`} stroke="#FAFBF9" strokeOpacity="0.5" />
+            <g transform={`translate(${p.x - 15} ${p.y - 15})`} color="#FFCB05"><svg width="30" height="30"><Ico name={p.icon} className="size-full" /></svg></g>
+            <text x={p.x} y={p.y + 48} textAnchor="middle" fontSize="13" fontWeight="500" fill="#FAFBF9" fillOpacity="0.9" fontFamily="var(--font-sans)">{p.label}</text>
           </g>
         ))}
       </svg>

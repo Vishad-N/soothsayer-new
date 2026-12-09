@@ -401,3 +401,42 @@
 @media (max-width: 639px) {
   main > section:not(:first-of-type) > .container-page, footer > * { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 }
+
+/* AvantiQ brand scope (components/solutions/avantiq). Palette from the AvantiQ brand guidelines:
+   Green #28574F, Gold #FFCB05, Off White #FAFBF9, Ink #1B2B28, about 60% light, 30% green, 10% gold.
+   Gold is only ever text or a fill on green; on light surfaces the accent is the green.
+   Everything inside re-points the site tokens, so shared pieces (FAQ, Related, form) follow along. */
+.av {
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, Arial, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, Arial, sans-serif;
+  --color-brand: #28574f;
+  --color-brand-600: #1e463f;
+  --color-brand-300: #28574f;
+  --color-brand-100: #e6eeeb;
+  --color-brand-50: #eef3f1;
+  --color-ink: #1b2b28;
+  --color-ink-soft: #465b57;
+  --color-ink-mute: #6b7d79;
+  --color-line: #d9e2de;
+  --color-deep: #28574f;
+  --color-abyss: #1b3f39;
+  --color-mist: #f0f4f2;
+  --shadow-card: 0 1px 2px rgb(27 43 40 / 0.05), 0 8px 24px -12px rgb(27 43 40 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(27 43 40 / 0.06), 0 22px 40px -18px rgb(27 43 40 / 0.3);
+  font-family: var(--font-sans);
+}
+.av ::selection { background: #ffcb05; color: #1b2b28; }
+.av-dark {
+  --color-brand: #ffcb05;
+  --color-brand-600: #e6b700;
+  --color-brand-300: #ffcb05;
+  --color-brand-100: #faf8ee;
+  --color-brand-50: #faf8ee;
+}
+/* shared pieces that carry a literal cyan */
+.av .text-\[\#007a96\], .av .hover\:text-\[\#007a96\]:hover { color: var(--color-brand); }
+.av .lead-dialog { background: #1b3f39; }
+.av .lead-dialog input[type="checkbox"] { accent-color: #ffcb05; }
+.av .lead-dialog button[type="submit"] { box-shadow: none; }
+.av .lead-dialog [role="status"] { background: #28574f; }
+.av .lead-dialog [role="status"] span { box-shadow: 0 0 0 10px rgb(255 203 5 / 0.2); }

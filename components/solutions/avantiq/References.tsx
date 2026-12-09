@@ -44,21 +44,21 @@ const Icon = ({ name, x, y, s = 22, color }: { name: string; x: number; y: numbe
   <g transform={`translate(${x - s / 2} ${y - s / 2})`} color={color}><svg width={s} height={s}><Ico name={name} className="size-full" /></svg></g>
 );
 
-const Card = ({ x, y, w, h, fill = "#fff", stroke = "#d5e5ea" }: { x: number; y: number; w: number; h: number; fill?: string; stroke?: string }) => (
+const Card = ({ x, y, w, h, fill = "#fff", stroke = "#D5DFDB" }: { x: number; y: number; w: number; h: number; fill?: string; stroke?: string }) => (
   <rect x={x} y={y} width={w} height={h} rx="11" fill={fill} stroke={stroke} />
 );
 
-const Badge = ({ x, y, icon, fill = "#e2f6fb", color = "#0f5568" }: { x: number; y: number; icon: string; fill?: string; color?: string }) => (
+const Badge = ({ x, y, icon, fill = "#E6EEEB", color = "#28574F" }: { x: number; y: number; icon: string; fill?: string; color?: string }) => (
   <g><circle cx={x} cy={y} r="16" fill={fill} /><Icon name={icon} x={x} y={y} s={20} color={color} /></g>
 );
 
-const SOFT = "#cfe0e6";
-const MID = "#7cc7d9";
-const TEAL = "#0f5568";
-const BRAND = "#00b4d8";
-const LIGHT = "#6fdcf0";
-const FAINT = "rgba(217,245,251,0.35)";
-const PALE = "#d9f5fb";
+const SOFT = "#D5DFDB";
+const MID = "#8FB2A9";
+const TEAL = "#28574F";
+const BRAND = "#4F8A7E";
+const LIGHT = "#FFCB05";
+const FAINT = "rgba(250,251,249,0.35)";
+const PALE = "#FAFBF9";
 
 /** A sheet of paper with a heading bar and body lines. */
 function Sheet({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
@@ -98,7 +98,7 @@ const INPUTS = [
   // case inputs: a folder of files
   ({ still }: Still) => (
     <g>
-      <Pop i={0} still={still}><path d="M46 46a8 8 0 018-8h48l12 14h94a8 8 0 018 8v86a8 8 0 01-8 8H54a8 8 0 01-8-8z" fill="#bfe6ef" /></Pop>
+      <Pop i={0} still={still}><path d="M46 46a8 8 0 018-8h48l12 14h94a8 8 0 018 8v86a8 8 0 01-8 8H54a8 8 0 01-8-8z" fill="#C9D8D3" /></Pop>
       {[0, 1, 2].map((k) => (
         <Pop key={k} i={k + 1} still={still} y={22}>
           <Card x={62} y={62 + k * 28} w={136} h={24} />
@@ -112,9 +112,9 @@ const INPUTS = [
   ({ still }: Still) => (
     <g>
       <Pop i={0} still={still}><Card x={30} y={32} w={200} h={112} /></Pop>
-      {[58, 88, 118].map((y) => <path key={y} d={`M44 ${y}h172`} stroke="#e7f0f3" />)}
+      {[58, 88, 118].map((y) => <path key={y} d={`M44 ${y}h172`} stroke="#E8EFEC" />)}
       <Draw still={still} i={1} color={TEAL} d="M44 96l18-6 16 8 18-12 16 4 14-34 12 62 14-30 18 6 16-8 30 4" />
-      <Pop i={6} still={still}><circle cx="126" cy="56" r="11" fill="#f5b942" opacity="0.25" /><circle cx="126" cy="56" r="5" fill="#e09a14" /></Pop>
+      <Pop i={6} still={still}><circle cx="126" cy="56" r="11" fill="#FFCB05" opacity="0.25" /><circle cx="126" cy="56" r="5" fill="#E6B700" /></Pop>
       <Pop i={4} still={still}><Badge x={214} y={142} icon="factory" /></Pop>
     </g>
   ),
@@ -122,7 +122,7 @@ const INPUTS = [
   ({ still }: Still) => (
     <g>
       <Pop i={0} still={still}>
-        <path d="M44 42a14 14 0 0114-14h132a14 14 0 0114 14v52a14 14 0 01-14 14h-96l-28 24v-24h-8a14 14 0 01-14-14z" fill="#fff" stroke="#d5e5ea" />
+        <path d="M44 42a14 14 0 0114-14h132a14 14 0 0114 14v52a14 14 0 01-14 14h-96l-28 24v-24h-8a14 14 0 01-14-14z" fill="#fff" stroke="#D5DFDB" />
       </Pop>
       <Grow still={still} i={1} x={64} y={48} w={108} h={9} fill={TEAL} />
       <Grow still={still} i={2} x={64} y={66} w={122} h={7} fill={SOFT} />
@@ -139,7 +139,7 @@ const REASONING = [
   ({ still }: Still) => (
     <g>
       <path d="M40 142h182" stroke={MID} strokeWidth="1.500" />
-      {[38, 62, 50, 82, 70, 96].map((h, k) => <Grow key={k} still={still} up i={k} x={50 + k * 29} y={140 - h} w={18} h={h} r={5} fill={k % 2 ? MID : "#a7dcea"} />)}
+      {[38, 62, 50, 82, 70, 96].map((h, k) => <Grow key={k} still={still} up i={k} x={50 + k * 29} y={140 - h} w={18} h={h} r={5} fill={k % 2 ? MID : "#B3C8C1"} />)}
       <Draw still={still} i={5} color={TEAL} d="M59 94L88 70L117 82L146 50L175 62L204 34" />
       <Pop i={9} still={still}><circle cx="204" cy="34" r="6" fill={TEAL} stroke="#fff" strokeWidth="2.500" /></Pop>
     </g>
@@ -148,7 +148,7 @@ const REASONING = [
   ({ still }: Still) => (
     <g>
       {[44, 86, 128].map((y, k) => <Draw key={y} still={still} i={k} color={MID} d={`M64 86C100 86 100 ${y} 132 ${y}`} />)}
-      {[44, 86, 128].map((y, k) => <Draw key={y} still={still} i={k + 3} color={k === 1 ? TEAL : "#b9dde7"} w={k === 1 ? 3 : 1.600} d={`M132 ${y}C164 ${y} 164 86 196 86`} />)}
+      {[44, 86, 128].map((y, k) => <Draw key={y} still={still} i={k + 3} color={k === 1 ? TEAL : "#B3C8C1"} w={k === 1 ? 3 : 1.600} d={`M132 ${y}C164 ${y} 164 86 196 86`} />)}
       <Pop i={0} still={still}><Badge x={56} y={86} icon="human" /></Pop>
       {[44, 86, 128].map((y, k) => <Pop key={y} i={k + 1} still={still}><circle cx="132" cy={y} r="13" fill="#fff" stroke={k === 1 ? TEAL : MID} strokeWidth="2" /><circle cx="132" cy={y} r="4.500" fill={k === 1 ? TEAL : MID} /></Pop>)}
       <Pop i={7} still={still}><Badge x={204} y={86} icon="spark" fill={TEAL} color="#fff" /></Pop>
@@ -157,14 +157,14 @@ const REASONING = [
   // risk analysis: a sweep that finds two signals
   ({ still }: Still) => (
     <g>
-      {[68, 47, 26].map((r) => <circle key={r} cx="130" cy="88" r={r} fill={r === 68 ? "#fff" : "none"} stroke="#bfe0ea" />)}
-      <path d="M62 88h136M130 20v136" stroke="#d9ebf0" />
+      {[68, 47, 26].map((r) => <circle key={r} cx="130" cy="88" r={r} fill={r === 68 ? "#fff" : "none"} stroke="#C9D8D3" />)}
+      <path d="M62 88h136M130 20v136" stroke="#E1EAE6" />
       <motion.g style={{ transformOrigin: "130px 88px", transformBox: "view-box" }} initial={{ rotate: -90 }} animate={{ rotate: still ? 40 : 270 }} transition={still ? { duration: 0 } : { duration: 2.2, ease: "easeInOut" }}>
         <path d="M130 88V20a68 68 0 0148 20z" fill={BRAND} opacity="0.22" />
         <path d="M130 88L178 40" stroke={BRAND} strokeWidth="2.400" strokeLinecap="round" />
       </motion.g>
-      <Pop i={8} still={still}><circle cx="161" cy="62" r="11" fill="#f5b942" opacity="0.25" /><circle cx="161" cy="62" r="5" fill="#e09a14" /></Pop>
-      <Pop i={12} still={still}><circle cx="100" cy="116" r="11" fill="#f5b942" opacity="0.25" /><circle cx="100" cy="116" r="5" fill="#e09a14" /></Pop>
+      <Pop i={8} still={still}><circle cx="161" cy="62" r="11" fill="#FFCB05" opacity="0.25" /><circle cx="161" cy="62" r="5" fill="#E6B700" /></Pop>
+      <Pop i={12} still={still}><circle cx="100" cy="116" r="11" fill="#FFCB05" opacity="0.25" /><circle cx="100" cy="116" r="5" fill="#E6B700" /></Pop>
     </g>
   ),
   // impact: what the disruption reaches
@@ -186,7 +186,7 @@ const REASONING = [
   ({ still }: Still) => (
     <g>
       <Pop i={0} still={still}>
-        {[0, 1, 2].map((k) => <g key={k}><path d={`M140 ${52 + k * 28}v22c0 7 18 12 40 12s40-5 40-12V${52 + k * 28}`} fill="#e2f6fb" stroke={TEAL} strokeWidth="1.600" /></g>)}
+        {[0, 1, 2].map((k) => <g key={k}><path d={`M140 ${52 + k * 28}v22c0 7 18 12 40 12s40-5 40-12V${52 + k * 28}`} fill="#E6EEEB" stroke={TEAL} strokeWidth="1.600" /></g>)}
         <ellipse cx="180" cy="52" rx="40" ry="12" fill="#fff" stroke={TEAL} strokeWidth="1.600" />
       </Pop>
       <Draw still={still} i={2} color={BRAND} d="M32 94H68" />
@@ -199,7 +199,7 @@ const REASONING = [
 /* ---------------------------------------------- stage three: what comes out --- */
 
 function Tick({ x, y }: { x: number; y: number }) {
-  return <g><circle cx={x} cy={y} r="9" fill="#0e9f79" /><path d={`M${x - 4} ${y}l3 3 5.500-6`} fill="none" stroke="#fff" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" /></g>;
+  return <g><circle cx={x} cy={y} r="9" fill="#28574F" /><path d={`M${x - 4} ${y}l3 3 5.500-6`} fill="none" stroke="#fff" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" /></g>;
 }
 
 const OUTPUTS = [
@@ -209,7 +209,7 @@ const OUTPUTS = [
       <Pop i={0} still={still} y={24}><rect x="62" y="18" width="136" height="146" rx="11" fill="#fff" /></Pop>
       <Grow still={still} i={1} x={78} y={34} w={74} h={9} fill={TEAL} />
       {[54, 66, 78].map((y, k) => <Grow key={y} still={still} i={k + 2} x={78} y={y} w={[104, 90, 98][k]} h={5} fill={SOFT} />)}
-      {[20, 32, 26, 42, 52].map((h, k) => <Grow key={k} still={still} up i={k + 4} x={80 + k * 21} y={146 - h} w={13} h={h} r={3} fill={k === 4 ? BRAND : "#a7dcea"} />)}
+      {[20, 32, 26, 42, 52].map((h, k) => <Grow key={k} still={still} up i={k + 4} x={80 + k * 21} y={146 - h} w={13} h={h} r={3} fill={k === 4 ? BRAND : "#B3C8C1"} />)}
       <Pop i={9} still={still}><Tick x={196} y={22} /></Pop>
     </g>
   ),
@@ -229,7 +229,7 @@ const OUTPUTS = [
       {[0, 1, 2].map((k) => (
         <Pop key={k} i={k * 2} still={still} x={26} y={0}>
           <rect x="38" y={30 + k * 42} width="184" height="34" rx="10" fill="#fff" />
-          <path d={`M54 ${56 + k * 42}V${38 + k * 42}h14l-4 5 4 5H54`} fill={k < 2 ? "#e09a14" : MID} stroke={k < 2 ? "#e09a14" : MID} strokeWidth="2" strokeLinejoin="round" />
+          <path d={`M54 ${56 + k * 42}V${38 + k * 42}h14l-4 5 4 5H54`} fill={k < 2 ? "#E6B700" : MID} stroke={k < 2 ? "#E6B700" : MID} strokeWidth="2" strokeLinejoin="round" />
           <rect x="82" y={40 + k * 42} width={[96, 118, 80][k]} height="7" rx="3.500" fill={TEAL} />
           <rect x="82" y={52 + k * 42} width={[120, 86, 108][k]} height="5" rx="2.500" fill={SOFT} />
         </Pop>
@@ -243,7 +243,7 @@ const OUTPUTS = [
       {[0, 1, 2].map((k) => (
         <Pop key={k} i={k * 2} still={still} x={20} y={0}>
           <circle cx="58" cy={46 + k * 42} r="14" fill={LIGHT} />
-          <text x="58" y={51 + k * 42} textAnchor="middle" fontSize="14" fontWeight="700" fill="#08222c" fontFamily="var(--font-mono)">{k + 1}</text>
+          <text x="58" y={51 + k * 42} textAnchor="middle" fontSize="14" fontWeight="700" fill="#1B3F39" fontFamily="var(--font-mono)">{k + 1}</text>
           <rect x="84" y={29 + k * 42} width="140" height="34" rx="10" fill="#fff" />
           <rect x="98" y={39 + k * 42} width={[96, 112, 80][k]} height="7" rx="3.500" fill={TEAL} />
           <rect x="98" y={51 + k * 42} width={[70, 90, 104][k]} height="5" rx="2.500" fill={SOFT} />
@@ -300,16 +300,16 @@ export function References() {
       <p className="mt-6 max-w-[720px] text-lg leading-[1.7] text-ink-soft">{d.intro}</p>
 
       <Rise seen={seen} className="mt-10">
-        <div {...hold} className="overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_50px_90px_-55px_rgb(12_38_49/0.45)]">
+        <div {...hold} className="overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_50px_90px_-55px_rgb(27_43_40/0.4)]">
           {/* choose an application */}
           <div ref={strip} role="tablist" aria-label="Reference applications" onKeyDown={onKey} className="relative flex gap-1.5 overflow-x-auto border-b border-line bg-mist/60 p-2 [scrollbar-width:none] lg:grid lg:grid-cols-5">
             {d.items.map((a, i) => {
               const on = i === active;
               return (
                 <button key={a.name} id={`ref-tab-${i}`} type="button" role="tab" aria-selected={on} aria-controls="ref-panel" tabIndex={on ? 0 : -1} onClick={() => setActive(i)}
-                  className={cn("relative flex min-h-14 shrink-0 items-center justify-center gap-2.5 rounded-[18px] px-4 text-[15px] font-semibold leading-snug transition-[color,transform] duration-200 ease-out active:scale-[0.97] lg:max-xl:flex-col lg:max-xl:gap-1 lg:max-xl:px-2 lg:max-xl:py-2.5", on ? "text-white" : "text-ink-soft hover:text-ink")}>
+                  className={cn("relative flex min-h-14 shrink-0 items-center justify-center gap-2.5 rounded-[18px] px-4 text-[15px] font-semibold leading-snug transition-[color,transform] duration-200 ease-out active:scale-[0.97] lg:max-xl:flex-col lg:max-xl:gap-1 lg:max-xl:px-2 lg:max-xl:py-2.5", on ? "av-dark text-white" : "text-ink-soft hover:text-ink")}>
                   {/* the pill slides to the chosen tab */}
-                  {on && <motion.span layoutId="ref-pill" aria-hidden className="absolute inset-0 overflow-hidden rounded-[18px] bg-[linear-gradient(135deg,#12586c,#0a2c39)] shadow-[0_12px_22px_-12px_rgb(12_38_49/0.75)]" transition={reduce ? { duration: 0 } : { type: "spring", duration: 0.5, bounce: 0.18 }}>
+                  {on && <motion.span layoutId="ref-pill" aria-hidden className="absolute inset-0 overflow-hidden rounded-[18px] bg-[linear-gradient(135deg,#28574F,#1B3F39)] shadow-[0_12px_22px_-12px_rgb(27_43_40/0.7)]" transition={reduce ? { duration: 0 } : { type: "spring", duration: 0.5, bounce: 0.18 }}>
                     <motion.span key={`${active}-${running}`} className="absolute inset-x-0 bottom-0 h-[3px] bg-brand" style={{ originX: 0 }} initial={{ scaleX: running ? 0 : 1 }} animate={{ scaleX: 1 }} transition={{ duration: running ? HOLD / 1000 : 0, ease: "linear" }} />
                   </motion.span>}
                   <Ico name={TABS[i]} className={cn("relative size-6 shrink-0", on ? "text-brand-300" : "text-[#007a96]")} />
@@ -322,14 +322,14 @@ export function References() {
           </div>
 
           {/* the pattern */}
-          <div id="ref-panel" role="tabpanel" aria-labelledby={`ref-tab-${active}`} className="bg-[radial-gradient(80%_70%_at_50%_0%,#f1fafc,#ffffff_70%)] px-4 pt-5 sm:px-7 sm:pt-7">
+          <div id="ref-panel" role="tabpanel" aria-labelledby={`ref-tab-${active}`} className="bg-[radial-gradient(80%_70%_at_50%_0%,#F3F6F4,#ffffff_70%)] px-4 pt-5 sm:px-7 sm:pt-7">
             <ol className="grid gap-9 md:grid-cols-3 md:gap-9">
               {STAGES.map((set, k) => {
                 const Art = set[active];
                 const dark = k === 2;
                 return (
                   <li key={k} className="relative">
-                    <div className={cn("flex h-full flex-col overflow-hidden rounded-[20px] border", dark ? "border-transparent bg-[linear-gradient(155deg,#12586c,#08222c)]" : k === 1 ? "border-brand/35 bg-[linear-gradient(180deg,#edfafd,#f8fdfe)]" : "border-line bg-mist")}>
+                    <div className={cn("flex h-full flex-col overflow-hidden rounded-[20px] border", dark ? "av-dark border-transparent bg-[linear-gradient(155deg,#28574F,#1B3F39)]" : k === 1 ? "border-brand/35 bg-[linear-gradient(180deg,#EEF3F1,#FAFBF9)]" : "border-line bg-mist")}>
                       <p className="flex items-baseline gap-3 px-5 pt-5">
                         <span aria-hidden className={cn("font-mono text-[13px] font-semibold", dark ? "text-brand-300" : "text-[#007a96]")}>0{k + 1}</span>
                         <motion.span key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={reduce ? { duration: 0 } : { duration: 0.4, delay: k * 0.1, ease: EASE }}
@@ -356,11 +356,11 @@ export function References() {
             {/* one foundation under all three: it does not change with the tab */}
             <div aria-hidden className="grid grid-cols-3 px-[8%] max-md:hidden">
               {[0, 1, 2].map((i) => (
-                <span key={i} className="mx-auto h-6 w-0.5 bg-[linear-gradient(#00b4d8,#0f5568)]" />
+                <span key={i} className="mx-auto h-6 w-0.5 bg-[linear-gradient(#4F8A7E,#28574F)]" />
               ))}
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 bg-[linear-gradient(90deg,#08222c,#0f4a5c_50%,#08222c)] px-5 py-5 text-white max-md:mt-6">
+          <div className="av-dark flex flex-wrap items-center justify-center gap-x-8 gap-y-2 bg-[linear-gradient(90deg,#1B3F39,#28574F_50%,#1B3F39)] px-5 py-5 text-white max-md:mt-6">
             <p className="font-display text-[18px] font-semibold">One AvantiQ foundation</p>
             <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
               {[["identity", "Identity"], ["shield", "Guardrails"], ["model", "Models"], ["trace", "Tracing"]].map(([icon, label]) => (
@@ -374,11 +374,11 @@ export function References() {
       {/* domain-aware research: two things combined into one */}
       <Rise seen={seen} i={3} className="mt-5 flex flex-col gap-4 rounded-[22px] border border-dashed border-brand/55 bg-white p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
         <span aria-hidden className="flex shrink-0 items-center gap-2">
-          <span className="grid size-12 place-items-center rounded-[14px] bg-brand-50 text-[#0f5568]"><Ico name="bank" className="size-7" /></span>
+          <span className="grid size-12 place-items-center rounded-[14px] bg-brand-50 text-[#28574F]"><Ico name="bank" className="size-7" /></span>
           <span className="font-mono text-lg text-brand">+</span>
-          <span className="grid size-12 place-items-center rounded-[14px] bg-brand-50 text-[#0f5568]"><Ico name="docs" className="size-7" /></span>
+          <span className="grid size-12 place-items-center rounded-[14px] bg-brand-50 text-[#28574F]"><Ico name="docs" className="size-7" /></span>
           <span className="font-mono text-lg text-brand">=</span>
-          <span className="grid size-12 place-items-center rounded-[14px] bg-[linear-gradient(150deg,#17667c,#0a3342)] text-white"><Ico name="spark" className="size-7" /></span>
+          <span className="grid size-12 place-items-center rounded-[14px] bg-[linear-gradient(150deg,#357568,#1B3F39)] text-white"><Ico name="spark" className="size-7" /></span>
         </span>
         <div>
           <h3 className="text-[19px] font-semibold text-ink">{d.extra.name}</h3>

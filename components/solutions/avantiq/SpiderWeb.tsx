@@ -89,11 +89,11 @@ export function SpiderWeb({ anchors, centerY, width }: {
       const far = 900 * Math.max(scale, 0.8);
       const make = (a: number) => {
         const g = ctx!.createRadialGradient(cx, centerY / 0.62, 0, cx, centerY / 0.62, far);
-        g.addColorStop(0, "rgba(155,238,251,0)");
-        g.addColorStop(0.34, `rgba(155,238,251,${a * 0.12})`);
-        g.addColorStop(0.55, `rgba(155,238,251,${a})`);
-        g.addColorStop(0.75, `rgba(155,238,251,${a * 0.75})`);
-        g.addColorStop(1, `rgba(155,238,251,${a * 0.2})`);
+        g.addColorStop(0, "rgba(250,251,249,0)");
+        g.addColorStop(0.34, `rgba(250,251,249,${a * 0.12})`);
+        g.addColorStop(0.55, `rgba(250,251,249,${a})`);
+        g.addColorStop(0.75, `rgba(250,251,249,${a * 0.75})`);
+        g.addColorStop(1, `rgba(250,251,249,${a * 0.2})`);
         return g;
       };
       silk = make(0.34);
@@ -172,12 +172,12 @@ export function SpiderWeb({ anchors, centerY, width }: {
         ctx!.beginPath();
         ctx!.moveTo(tile.x, tile.y);
         ctx!.lineTo(px(knot), py(knot));
-        ctx!.strokeStyle = "rgba(155,238,251,0.42)";
+        ctx!.strokeStyle = "rgba(250,251,249,0.42)";
         ctx!.lineWidth = 1.2;
         ctx!.stroke();
         ctx!.beginPath();
         ctx!.arc(px(knot), py(knot), 2.6, 0, Math.PI * 2);
-        ctx!.fillStyle = "rgba(217,245,251,0.75)";
+        ctx!.fillStyle = "rgba(255,203,5,0.75)";
         ctx!.fill();
       }
       if (bead && ties[bead.tie]) {
@@ -187,7 +187,7 @@ export function SpiderWeb({ anchors, centerY, width }: {
         for (const [size, alpha] of [[9, 0.2], [3.4, 1]]) {
           ctx!.beginPath();
           ctx!.arc(x, y, size, 0, Math.PI * 2);
-          ctx!.fillStyle = `rgba(232,251,255,${alpha})`;
+          ctx!.fillStyle = `rgba(255,255,255,${alpha})`;
           ctx!.fill();
         }
       }
