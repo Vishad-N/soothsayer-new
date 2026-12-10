@@ -43,17 +43,17 @@ function useRobotReady() {
 /** Names and links come from the Industries menu, so the two cannot drift apart. */
 const INDUSTRIES = NAV.filter(isGroup).find((g) => g.label === "Industries")?.items ?? [];
 
-const INK = "#12333f";
+const INK = "#2e013c";
 const CREAM = "#fff8ec";
-const TEAL = "#12788c";
-const TEAL_DEEP = "#0c5566";
-const CORAL = "#e4573d";
-const PINK = "#db2777";
-const GOLD = "#f5b942";
+const TEAL = "#6d2c87";
+const TEAL_DEEP = "#451058";
+const CORAL = "#c9984d";
+const PINK = "#9b3d8f";
+const GOLD = "#ebbd68";
 
 type ArtProps = { on: boolean; play: boolean };
 
-const glass = (on: boolean) => ({ fill: on ? "#ffd860" : "#9fd9e4", className: "transition-[fill] duration-300" });
+const glass = (on: boolean) => ({ fill: on ? "#ffd860" : "#d9c6e8", className: "transition-[fill] duration-300" });
 
 function Wheel({ x, y, r = 7 }: { x: number; y: number; r?: number }) {
   return (
@@ -105,7 +105,7 @@ function Retail({ on }: ArtProps) {
         <rect x="120" y="94" width="48" height="38" rx="3" fill={TEAL} />
         <path d="M168 106h16l12 15v11h-28z" fill={GOLD} />
         <path d="M172 111h10l7 9h-17z" fill={CREAM} />
-        <rect x="132" y="104" width="22" height="18" rx="2" fill="#d99a55" />
+        <rect x="132" y="104" width="22" height="18" rx="2" fill="#d6a758" />
         <path d="M143 104v18" stroke={CREAM} strokeWidth="3" />
         <Wheel x={135} y={134} />
         <Wheel x={182} y={134} />
@@ -162,7 +162,7 @@ function Energy({ on, play }: ArtProps) {
       {/* solar panels */}
       {[14, 66].map((x) => (
         <g key={x}>
-          <path d={`M${x + 8} 116h40l-8 20h-40z`} fill={on ? "#2a7fd1" : TEAL_DEEP} className="transition-[fill] duration-300" />
+          <path d={`M${x + 8} 116h40l-8 20h-40z`} fill={on ? "#9b4fb8" : TEAL_DEEP} className="transition-[fill] duration-300" />
           <path d={`M${x + 4} 126h40M${x + 22} 116l-8 20M${x + 35} 116l-8 20`} stroke={CREAM} strokeWidth="1.500" />
         </g>
       ))}
@@ -186,7 +186,7 @@ function Healthcare({ on, play }: ArtProps) {
       {/* ambulance */}
       <motion.g animate={{ x: on ? -18 : 0 }} transition={{ duration: 0.7, ease: EASE }}>
         <path d="M138 134v-26h34l16 14v12z" fill="#fff" stroke={TEAL} strokeWidth="2" />
-        <path d="M170 113l11 10h-11z" fill="#9fd9e4" />
+        <path d="M170 113l11 10h-11z" fill="#d9c6e8" />
         <path d="M151 113h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill={CORAL} />
         <rect x="158" y="102" width="10" height="6" rx="2" fill={on ? PINK : TEAL} />
         <Wheel x={150} y={135} />
@@ -201,19 +201,19 @@ function Healthcare({ on, play }: ArtProps) {
 
 /** Keyed by the menu label; `accent` marks the sign and the glow behind the landmark. */
 const ART: Record<string, { draw: (p: ArtProps) => React.ReactNode; accent: string }> = {
-  "Manufacturing & Automotive": { draw: Factory, accent: "#c2255c" },
-  "Supply Chain & Retail": { draw: Retail, accent: "#b8401f" },
-  Insurance: { draw: Insurance, accent: "#7c3aad" },
-  "Energy / Utilities": { draw: Energy, accent: "#00677d" },
-  Healthcare: { draw: Healthcare, accent: "#1d58c4" },
+  "Manufacturing & Automotive": { draw: Factory, accent: "#8f2f6b" },
+  "Supply Chain & Retail": { draw: Retail, accent: "#8d5a23" },
+  Insurance: { draw: Insurance, accent: "#7a2e96" },
+  "Energy / Utilities": { draw: Energy, accent: "#451058" },
+  Healthcare: { draw: Healthcare, accent: "#4b3a9e" },
 };
 
 function Cloud({ className, play, dur }: { className: string; play: boolean; dur: number }) {
   return (
     <motion.svg aria-hidden viewBox="0 0 220 70" className={cn("absolute", className)}
       animate={play ? { x: [0, 36, 0] } : { x: 0 }} transition={play ? { duration: dur, repeat: Infinity, ease: "easeInOut" } : undefined}>
-      <path d="M8 62c2-14 20-18 34-12 0-20 26-30 44-18 10-30 62-30 70 2 18-8 34 4 32 14 14-2 26 6 26 14z" fill="#fff3dd" />
-      <path d="M8 62c30-8 62 2 96-3s72-10 110 3z" fill="#ffd9a0" />
+      <path d="M8 62c2-14 20-18 34-12 0-20 26-30 44-18 10-30 62-30 70 2 18-8 34 4 32 14 14-2 26 6 26 14z" fill="#fbf2e0" />
+      <path d="M8 62c30-8 62 2 96-3s72-10 110 3z" fill="#f1dcae" />
     </motion.svg>
   );
 }
@@ -236,7 +236,7 @@ export function IndustryScene() {
   return (
     <div ref={ref} {...hold}>
       <div className="container-page relative z-20">
-        <p id="hero-industries" className="text-center font-mono text-[12px] font-semibold uppercase tracking-[0.22em] text-[#12333f]">Industries we serve</p>
+        <p id="hero-industries" className="text-center font-mono text-[12px] font-semibold uppercase tracking-[0.22em] text-[#2e013c]">Industries we serve</p>
         <ul aria-labelledby="hero-industries" className="mt-3 flex flex-wrap justify-center gap-2 md:grid md:grid-cols-5 md:items-end">
           {INDUSTRIES.map((it, i) => {
             const on = active === i;
@@ -244,7 +244,7 @@ export function IndustryScene() {
               <li key={it.label} className="flex justify-center">
                 <a {...linkProps(it.href)} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}
                   className={cn("inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-3.5 py-1.5 text-center text-[13px] font-semibold leading-tight transition-[background-color,border-color,color,transform,box-shadow] duration-300 lg:text-[14px]",
-                    on ? "-translate-y-1 text-white shadow-[0_10px_22px_-10px_rgb(18_51_63/0.7)]" : "border-white bg-white/80 text-[#12333f] hover:bg-white")}
+                    on ? "-translate-y-1 text-white shadow-[0_10px_22px_-10px_rgb(46_1_60/0.7)]" : "border-white bg-white/80 text-[#2e013c] hover:bg-white")}
                   style={on ? { backgroundColor: ART[it.label]?.accent, borderColor: "#fff" } : undefined}>
                   <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: on ? "#fff" : ART[it.label]?.accent }} />
                   {it.label}
@@ -262,14 +262,14 @@ export function IndustryScene() {
 
         {/* far mountains */}
         <svg aria-hidden viewBox="0 0 1440 400" preserveAspectRatio="none" className={cn(LAND, "h-[100%]")}>
-          <path d="M0 210L90 168l80 26 130-86 74 52 60-22 150 82 110-48 96 30 150-98 108 74 90-34 128 66 94-46 80 34V400H0z" fill="#a9b6d3" />
-          <path d="M0 252c130-52 220-8 330-34s190-4 300 18 220-62 350-26 270-18 460 6v184H0z" fill="#7f9cb0" />
+          <path d="M0 210L90 168l80 26 130-86 74 52 60-22 150 82 110-48 96 30 150-98 108 74 90-34 128 66 94-46 80 34V400H0z" fill="#c3b0d8" />
+          <path d="M0 252c130-52 220-8 330-34s190-4 300 18 220-62 350-26 270-18 460 6v184H0z" fill="#9a80b4" />
         </svg>
         {/* middle hills */}
         <svg aria-hidden viewBox="0 0 1440 260" preserveAspectRatio="none" className={cn(LAND, "h-[60%]")}>
-          <path d="M0 92c170-66 300 22 470-6s260-60 430-18 330 4 540-52v244H0z" fill="#f0955c" />
-          <path d="M940 128c150-4 300-92 500-110v242H900z" fill="#d9503f" />
-          <path d="M0 124c120-18 250 12 380 44s260-30 400-14H0z" fill="#e4734a" />
+          <path d="M0 92c170-66 300 22 470-6s260-60 430-18 330 4 540-52v244H0z" fill="#8e4aa3" />
+          <path d="M940 128c150-4 300-92 500-110v242H900z" fill="#5f2677" />
+          <path d="M0 124c120-18 250 12 380 44s260-30 400-14H0z" fill="#7a3a91" />
         </svg>
 
         {/* one landmark per industry, in the same five columns as the signs above */}
@@ -288,7 +288,7 @@ export function IndustryScene() {
                   <span className={cn("absolute inset-x-[4%] bottom-0 top-[-6%] rounded-full blur-2xl transition-opacity duration-500", on ? "opacity-90" : "opacity-0")}
                     style={{ background: "radial-gradient(closest-side,#fff6c9,rgb(255 214 120 / 0))" }} />
                   <svg viewBox="0 0 200 146" className={cn("relative h-auto w-full origin-bottom overflow-visible transition-transform duration-500 ease-out", on ? "scale-[1.35] sm:scale-[1.14]" : "scale-100")}>
-                    <ellipse cx="100" cy="141" rx="96" ry="6" fill="#7a2f1a" opacity="0.28" />
+                    <ellipse cx="100" cy="141" rx="96" ry="6" fill="#2e013c" opacity="0.28" />
                     <Draw on={on} play={running} />
                   </svg>
                 </motion.a>
@@ -299,18 +299,18 @@ export function IndustryScene() {
 
         {/* foreground dunes and the road the robot walks */}
         <svg aria-hidden viewBox="0 0 1440 180" preserveAspectRatio="none" className={cn(LAND, "pointer-events-none h-[130px] sm:h-[158px] lg:h-[150px]")}>
-          <path d="M0 26c190-34 330 30 560 6s380-40 560-8 220 6 320-10v166H0z" fill="#f6a63a" />
-          <path d="M0 88c240-26 460 8 720-6s500-22 720 2v96H0z" fill="#e5822b" />
-          <path d="M0 120c240-14 480-6 720-8s480-6 720 6v62H0z" fill="#a94f27" />
-          <path d="M0 150c240-10 480-4 720-6s480-4 720 4" fill="none" stroke="#ffe3ae" strokeWidth="4" strokeDasharray="26 22" vectorEffect="non-scaling-stroke" />
+          <path d="M0 26c190-34 330 30 560 6s380-40 560-8 220 6 320-10v166H0z" fill="#ebbd68" />
+          <path d="M0 88c240-26 460 8 720-6s500-22 720 2v96H0z" fill="#cf9f52" />
+          <path d="M0 120c240-14 480-6 720-8s480-6 720 6v62H0z" fill="#3d0f4f" />
+          <path d="M0 150c240-10 480-4 720-6s480-4 720 4" fill="none" stroke="#f8e68a" strokeWidth="4" strokeDasharray="26 22" vectorEffect="non-scaling-stroke" />
         </svg>
 
         {/* the robot walks this strip; its feet land about 13% above the bottom edge */}
         <div className="absolute inset-x-0 bottom-0 z-10 h-[150px] sm:h-[200px] lg:h-[232px]">
           {robot && (
             <ClayRobot
-              colors={{ clay: "#5be4fa", visor: "#10303d", eyes: "#d6fbff" }}
-              background={{ shadow: "#5a1f10", shadowDepth: 52 }}
+              colors={{ clay: "#8e3cb0", visor: "#24002f", eyes: "#ffd873", trim: "#e9b445" }}
+              background={{ shadow: "#2a0638", shadowDepth: 52 }}
             />
           )}
         </div>

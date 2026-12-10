@@ -12,7 +12,7 @@ import { ThinkingOrb } from "./ThinkingOrb";
  * Underneath, the three model providers: the choice changes, the orb stays.
  */
 const C = { x: 320, y: 232 };
-const MINT = "#7ff0c4";
+const MINT = "#d7a9ea";
 
 const SOURCES = [
   { icon: "text", label: "Text", x: 62, y: 96 },
@@ -48,13 +48,13 @@ export function HeroOrb({ beat, play, seen }: { beat: number; play: boolean; see
       </defs>
 
       {/* quiet orbit lines around the orb */}
-      <g fill="none" stroke="#6fdcf0">
+      <g fill="none" stroke="#ebbd68">
         <ellipse cx={C.x} cy={C.y} rx="168" ry="58" strokeOpacity="0.22" transform={`rotate(-18 ${C.x} ${C.y})`} />
         <ellipse cx={C.x} cy={C.y} rx="182" ry="50" strokeOpacity="0.14" transform={`rotate(32 ${C.x} ${C.y})`} />
         <circle cx={C.x} cy={C.y} r="154" strokeOpacity="0.1" strokeDasharray="2 9" />
       </g>
       {play && (
-        <g fill="#d9f5fb">
+        <g fill="#fbf0d4">
           <g transform={`rotate(-18 ${C.x} ${C.y})`}><circle r="3.500"><animateMotion dur="7s" repeatCount="indefinite" path={`M${C.x - 168} ${C.y}a168 58 0 1 0 336 0a168 58 0 1 0 -336 0`} /></circle></g>
           <g transform={`rotate(32 ${C.x} ${C.y})`}><circle r="2.500" opacity="0.8"><animateMotion dur="11s" repeatCount="indefinite" path={`M${C.x + 182} ${C.y}a182 50 0 1 0 -364 0a182 50 0 1 0 364 0`} /></circle></g>
         </g>
@@ -63,11 +63,11 @@ export function HeroOrb({ beat, play, seen }: { beat: number; play: boolean; see
       {/* ---------------------------------------------- knowledge going in */}
       {SOURCES.map((s, i) => (
         <motion.g key={s.label} initial={{ opacity: 0, x: -26 }} animate={seen ? { opacity: beat === 0 ? 1 : 0.38, x: 0 } : undefined} transition={{ duration: 0.55, delay: beat === 0 ? i * 0.07 : 0, ease: EASE }}>
-          <path d={intake(s.x, s.y)} fill="none" stroke="#6fdcf0" strokeOpacity={beat === 0 ? 0.45 : 0.18} strokeWidth="1.4" />
-          {play && beat === 0 && [0, 1, 2].map((k) => <Bead key={k} d={intake(s.x, s.y)} delay={i * 0.18 + k * 0.52} dur={1.55} color="#d9f5fb" size={k ? 2.8 : 4.2} />)}
-          <rect x={s.x - 26} y={s.y - 26} width="52" height="52" rx="15" fill="url(#ho-card)" stroke="#6fdcf0" strokeOpacity={beat === 0 ? 0.85 : 0.4} />
-          <g transform={`translate(${s.x - 14} ${s.y - 14})`} color="#d9f5fb"><svg width="28" height="28"><Ico name={s.icon} className="size-full" /></svg></g>
-          <text x={s.x} y={s.y + 42} textAnchor="middle" fontSize="12.500" fill="#d9f5fb" opacity="0.85" className="max-sm:hidden">{s.label}</text>
+          <path d={intake(s.x, s.y)} fill="none" stroke="#ebbd68" strokeOpacity={beat === 0 ? 0.45 : 0.18} strokeWidth="1.4" />
+          {play && beat === 0 && [0, 1, 2].map((k) => <Bead key={k} d={intake(s.x, s.y)} delay={i * 0.18 + k * 0.52} dur={1.55} color="#fbf0d4" size={k ? 2.8 : 4.2} />)}
+          <rect x={s.x - 26} y={s.y - 26} width="52" height="52" rx="15" fill="url(#ho-card)" stroke="#ebbd68" strokeOpacity={beat === 0 ? 0.85 : 0.4} />
+          <g transform={`translate(${s.x - 14} ${s.y - 14})`} color="#fbf0d4"><svg width="28" height="28"><Ico name={s.icon} className="size-full" /></svg></g>
+          <text x={s.x} y={s.y + 42} textAnchor="middle" fontSize="12.500" fill="#fbf0d4" opacity="0.85" className="max-sm:hidden">{s.label}</text>
         </motion.g>
       ))}
 
@@ -80,13 +80,13 @@ export function HeroOrb({ beat, play, seen }: { beat: number; play: boolean; see
               const chosen = i === 1;
               return (
                 <g key={p.y}>
-                  <motion.path d={d} fill="none" stroke={chosen ? MINT : "#6fdcf0"} strokeWidth={chosen ? 3.4 : 1.6} strokeDasharray={chosen ? undefined : "4 7"}
+                  <motion.path d={d} fill="none" stroke={chosen ? MINT : "#ebbd68"} strokeWidth={chosen ? 3.4 : 1.6} strokeDasharray={chosen ? undefined : "4 7"}
                     initial={{ pathLength: chosen ? 0 : 1, opacity: 1 }} animate={chosen ? { pathLength: 1 } : { opacity: [1, 1, 0.28] }}
                     transition={chosen ? { duration: 0.8, delay: 1.1, ease: EASE } : { duration: 1.9, times: [0, 0.6, 1] }} />
                   <motion.g initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: chosen ? [0.6, 1, 1, 1.18] : 1, opacity: chosen ? 1 : [0, 1, 1, 0.35] }}
                     transition={{ duration: chosen ? 2 : 1.9, delay: i * 0.1, times: [0, 0.2, 0.62, 1] }} style={{ transformBox: "fill-box", transformOrigin: "center" }}>
-                    <circle cx={p.x} cy={p.y} r="17" fill={chosen ? "#0b4a3c" : "#0b2f38"} stroke={chosen ? MINT : "#6fdcf0"} strokeWidth="2" />
-                    <circle cx={p.x} cy={p.y} r="5" fill={chosen ? MINT : "#6fdcf0"} />
+                    <circle cx={p.x} cy={p.y} r="17" fill={chosen ? "#0b4a3c" : "#2f0a3e"} stroke={chosen ? MINT : "#ebbd68"} strokeWidth="2" />
+                    <circle cx={p.x} cy={p.y} r="5" fill={chosen ? MINT : "#ebbd68"} />
                   </motion.g>
                 </g>
               );
@@ -107,8 +107,8 @@ export function HeroOrb({ beat, play, seen }: { beat: number; play: boolean; see
                   {play && <Bead d={d} delay={0} dur={1.2} color={MINT} />}
                   <motion.g initial={{ opacity: 0, x: -34 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.55, delay: 0.3 + i * 0.18, ease: EASE }}>
                     <rect x="486" y={a.y - 30} width="128" height="60" rx="15" fill="url(#ho-card)" stroke={MINT} strokeOpacity="0.75" />
-                    <rect x="534" y={a.y - 13} width={a.w - 8} height="7" rx="3.500" fill="#d9f5fb" opacity="0.9" />
-                    <rect x="534" y={a.y + 5} width={a.w - 28} height="6" rx="3" fill="#d9f5fb" opacity="0.4" />
+                    <rect x="534" y={a.y - 13} width={a.w - 8} height="7" rx="3.500" fill="#fbf0d4" opacity="0.9" />
+                    <rect x="534" y={a.y + 5} width={a.w - 28} height="6" rx="3" fill="#fbf0d4" opacity="0.4" />
                     <circle cx="510" cy={a.y} r="14" fill="#0e9f79" />
                     <motion.path d={`M503.500 ${a.y}l4.500 4.500 8-9`} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.75 + i * 0.18 }} />
                   </motion.g>
@@ -125,11 +125,11 @@ export function HeroOrb({ beat, play, seen }: { beat: number; play: boolean; see
 
       {/* ------------------------------------------- your choice of models */}
       <motion.g initial={{ opacity: 0, y: 18 }} animate={seen ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 0.6, delay: 0.5, ease: EASE }}>
-        <path d={`M${C.x} ${C.y + 100}V438`} stroke="#6fdcf0" strokeOpacity="0.5" strokeWidth="2" strokeDasharray="3 7" className={play ? "animate-dash" : undefined} />
-        <rect x="96" y="438" width="448" height="56" rx="28" fill="#071f28" stroke="#6fdcf0" strokeOpacity="0.4" />
-        <motion.rect y="445" width="140" height="42" rx="21" fill="#00b4d8" fillOpacity="0.22" stroke="#6fdcf0" initial={false} animate={{ x: 104 + beat * 146 }} transition={{ type: "spring", duration: 0.7, bounce: 0.18 }} />
+        <path d={`M${C.x} ${C.y + 100}V438`} stroke="#ebbd68" strokeOpacity="0.5" strokeWidth="2" strokeDasharray="3 7" className={play ? "animate-dash" : undefined} />
+        <rect x="96" y="438" width="448" height="56" rx="28" fill="#200229" stroke="#ebbd68" strokeOpacity="0.4" />
+        <motion.rect y="445" width="140" height="42" rx="21" fill="#d6a758" fillOpacity="0.22" stroke="#ebbd68" initial={false} animate={{ x: 104 + beat * 146 }} transition={{ type: "spring", duration: 0.7, bounce: 0.18 }} />
         {MODELS.map((m, i) => (
-          <text key={m} x={174 + i * 146} y="471" textAnchor="middle" fontSize="13.500" fontWeight="600" fill={i === beat ? "#fff" : "#9fd7e4"} fontFamily="var(--font-sans)">{m}</text>
+          <text key={m} x={174 + i * 146} y="471" textAnchor="middle" fontSize="13.500" fontWeight="600" fill={i === beat ? "#fff" : "#d9c2e2"} fontFamily="var(--font-sans)">{m}</text>
         ))}
       </motion.g>
     </svg>

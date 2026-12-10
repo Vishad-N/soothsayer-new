@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default function AvantiqPage() {
-  const crumbs = [{ name: "Home", href: "/" }, { name: "Solutions" }, { name: "AvantiQ" }];
+  const crumbs = [{ name: "Home", href: "/" }, { name: "Solutions", href: "/solutions" }, { name: "AvantiQ" }];
   return (
     <PageShell>
       <div className={`av font-sans ${outfit.variable} ${inter.variable}`}>

@@ -50,6 +50,7 @@ export const NAV: (NavGroup | NavItem)[] = [
   },
   {
     label: "Solutions",
+    href: "/solutions",
     items: [
       { label: "AuGENT™", href: LINKS.augent },
       { label: "AvantiQ", href: "/solutions/avantiq" },
@@ -57,8 +58,6 @@ export const NAV: (NavGroup | NavItem)[] = [
       { label: "PrismAI", href: "/solutions/prismai" },
       { label: "SoothCRM", href: "/solutions/soothcrm" },
       { label: "ESG Analytics", href: LINKS.esgAnalytics },
-      { label: "GenAI for Business Transformation", href: LINKS.genAIBusiness },
-      { label: "Multilingual Virtual Assistant", href: LINKS.multilingualVA },
     ],
   },
   {
@@ -237,7 +236,7 @@ export const EXPERTISE = {
 export const STATS = {
   title: "Results that survive scrutiny",
   items: [
-    { value: 40000, prefix: "", suffix: "+", unit: "hrs", label: "Hours automated annually through a single deployed agentic workflow." },
+    { value: 40000, prefix: "", suffix: "+", unit: "hours", label: "Automated annually through a single deployed agentic workflow." },
     { value: 14, prefix: "$", suffix: "M+", label: "Annual cost saved by one enterprise document processing deployment." },
     { value: 99, prefix: "", suffix: "%", label: "Extraction accuracy in production document processing." },
     { value: 90, prefix: "", suffix: "%", label: "Reduction in processing cycle time." },
@@ -252,7 +251,7 @@ export const IMPACT = {
   eyebrow: "From AI investment to measurable outcomes",
   title: "AI built for business impact",
   body: "We help enterprises turn AI from experimentation into measurable operational, financial, and strategic value.",
-  cta: { label: "Explore More", href: LINKS.idp },
+  cta: { label: "Services", href: "/services" },
   defaultTab: 1,
   tabs: [
     {
@@ -369,13 +368,13 @@ export const PODCASTS = {
   viewAll: LINKS.podcasts,
   // YouTube ids from soothsayeranalytics.com/podcasts
   episodes: [
+    { id: "i9s4V7prMOA", title: "AI in Chemical Manufacturing", guest: "Dr. Lloyd Colegrove", role: "Director, Data Sciences & Fundamental Problem Solving" },
+    { id: "DbDwVKOjJRc", title: "AI in Forecasting, Procurement, and S&OP", guest: "SoothSight Podcast", role: "Season 2, Episode 2" },
+    { id: "esevuq0zR4M", title: "AI’s Impact & The Regulatory Response", guest: "Julian Morris", role: "Senior Fellow, Reason Foundation, Senior Scholar, ICLE" },
     { id: "krfml0ePDzU", title: "AI, Personalized Learning, and the Future of Work", guest: "Dr. Soumitra Dutta", role: "Dean, Saïd Business School, University of Oxford" },
     { id: "RSIpfbiC8Ug", title: "Sports Analytics: Beyond the Box Score", guest: "Paul Bessire", role: "Chief Data Officer, Coterie Insurance" },
-    { id: "esevuq0zR4M", title: "AI’s Impact & The Regulatory Response", guest: "Julian Morris", role: "Senior Fellow, Reason Foundation, Senior Scholar, ICLE" },
-    { id: "i9s4V7prMOA", title: "AI in Chemical Manufacturing", guest: "Dr. Lloyd Colegrove", role: "Director, Data Sciences & Fundamental Problem Solving" },
     { id: "0pNAnJvon20", title: "From Missiles to Models: Responsible AI", guest: "Dr. Murthy Kolluru", role: "SoothSight Season 2, Episode 4" },
     { id: "4puZzRESSp8", title: "Climate Uncertainty & Risk", guest: "Dr. Judith Curry", role: "SoothSight Season 2, Episode 3" },
-    { id: "DbDwVKOjJRc", title: "AI in Forecasting, Procurement, and S&OP", guest: "SoothSight Podcast", role: "Season 2, Episode 2" },
   ] satisfies Episode[],
 };
 

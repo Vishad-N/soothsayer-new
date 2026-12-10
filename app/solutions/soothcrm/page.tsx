@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function SoothcrmPage() {
-  const crumbs = [{ name: "Home", href: "/" }, { name: "Solutions" }, { name: "SoothCRM" }];
+  const crumbs = [{ name: "Home", href: "/" }, { name: "Solutions", href: "/solutions" }, { name: "SoothCRM" }];
   return (
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(crumbs, P.faqs)) }} />

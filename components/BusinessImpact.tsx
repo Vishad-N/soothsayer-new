@@ -10,7 +10,7 @@ import { SignalEdge } from "./ui/SignalEdge";
 import { Reveal } from "./ui/Reveal";
 import { ImpactScene } from "./illustrations/ImpactScenes";
 
-/** "AI built for business impact": six outcome tabs. "Explore More" goes to IDP. */
+/** "AI built for business impact": six outcome tabs. "Services" goes to the services page. */
 export function BusinessImpact() {
   const [active, setActive] = useState(IMPACT.defaultTab);
   const reduce = useReducedMotion();

@@ -267,9 +267,9 @@ export function ContactBand({
       <SignalEdge color="var(--color-coal)" />
       <Reveal data-helix-host className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[14px] border border-white/10 bg-[#071419] px-6 py-16 text-center sm:py-20 lg:py-24">
         <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="absolute -bottom-[75%] left-1/2 h-[120%] w-[150%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,#4cc3e6_0%,#17607b_40%,transparent_100%)] opacity-80" />
+          <div data-cta-glow className="absolute -bottom-[75%] left-1/2 h-[120%] w-[150%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,#4cc3e6_0%,#17607b_40%,transparent_100%)] opacity-80" />
           <HelixField className="absolute inset-0 opacity-80 [mask-image:radial-gradient(ellipse_70%_75%_at_50%_50%,rgba(0,0,0,0.28)_0%,#000_78%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_48%,rgba(7,20,25,0.72)_0%,transparent_100%)]" />
+          <div data-cta-shade className="absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_48%,rgba(7,20,25,0.72)_0%,transparent_100%)]" />
         </div>
         <h2 className="mx-auto max-w-[760px] font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.015em] sm:text-[44px]">{title}</h2>
         {text && <p className="mx-auto mt-5 max-w-[640px] text-lg leading-[1.6] text-white/80">{text}</p>}

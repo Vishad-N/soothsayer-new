@@ -2,7 +2,8 @@
 // Clay Robot — Originkit
 // Local change (appearance only): the studio backdrop is not painted. The canvas
 // is transparent apart from the robot and its floor shadow, so it can stand in any
-// scene. Motion and interaction are as supplied.
+// scene. A second colour, `trim`, paints the visor rim, ears, arms and a chest
+// spark. Motion and interaction are as supplied.
 
 "use client"
 
@@ -70,7 +71,7 @@ const DEFAULT_BACKGROUND = {
     shadowDepth: 100,
 }
 
-const DEFAULT_COLORS = {
+const DEFAULT_COLORS: ClayRobotColors & { clay: string; visor: string; eyes: string } = {
     clay: "#FFC2A1",
     visor: "#2E3747",
     eyes: "#C4F7EC",
@@ -199,6 +200,8 @@ export interface ClayRobotColors {
     visor?: string
     /** The two eyes shown on the screen. */
     eyes?: string
+    /** Metal accents: visor rim, ears, arms and the chest spark. Left out, they match the clay. */
+    trim?: string
 }
 
 export interface ClayRobotPlacement {
@@ -339,6 +342,8 @@ uniform float uShDepth; // 0 no shadow .. 1 full shadow
 uniform vec3 uClay;     // linear albedo
 uniform vec3 uVisor;
 uniform vec3 uEyeCol;   // sRGB, emissive
+uniform vec3 uTrim;     // linear albedo of the accents
+uniform float uTrimOn;  // 0 = no accents
 uniform float uGlow;
 uniform float uWalkX;   // robot's walk along the floor, scene units
 uniform vec2 uFeet;     // lift of the left and right foot
@@ -711,6 +716,25 @@ void main() {
             if (hit) {
                 float id = hitD.y;
                 vec3 alb = id > 1.5 ? uVisor : uClay;
+                float trim = 0.0;
+                if (id < 1.5 && uTrimOn > 0.5) {
+                    vec3 pr = toBody(uW2S * p);
+                    vec3 ph = toHead(pr);
+                    float aa = pxk * t / (uScale * kq);
+                    if (sdBox(ph, HEAD_B) < 0.02) {
+                        float ears = smoothstep(-aa, aa, abs(ph.x) - 2.5);
+                        float ring = abs(sdEll2(ph.xy - vec2(0.0, -0.1), vec2(2.02, 1.8)) - 0.1) - 0.09;
+                        float rim = (1.0 - smoothstep(-aa, aa, ring)) * step(0.35, ph.z);
+                        trim = max(ears, rim);
+                    } else {
+                        float arms = smoothstep(-aa, aa, abs(pr.x) - 1.04);
+                        // the four-point spark from the AuGENT mark
+                        vec2 k = abs(pr.xy - vec2(0.0, 1.15)) / 0.46;
+                        float spark = (pow(k.x, 0.62) + pow(k.y, 0.62) - 1.0) * 0.4;
+                        trim = max(arms, (1.0 - smoothstep(-aa, aa, spark)) * step(0.4, pr.z));
+                    }
+                    alb = mix(alb, uTrim, trim);
+                }
                 vec2 sxz = normalize(uSun.xz + 1e-5);
                 // Sky dome as a linear fit in the normal: a flat fill, a
                 // share from above and a share from each side of the sun.
@@ -718,6 +742,8 @@ void main() {
                 vec3 lit = (uSky + uSkyUp * n.y + uSkySide * max(side, 0.0) + uSkyAway * max(-side, 0.0)) * ao
                          + uSunCol * max(ndl, 0.0) * sh;
                 col = vec4(pow(max(alb * lit, 0.0), vec3(1.0 / 2.2)), 1.0);
+                // a tight highlight so the accents read as metal
+                col.rgb += trim * pow(max(dot(reflect(rd, n), uSun), 0.0), 10.0) * sh * vec3(0.5, 0.4, 0.2);
                 if (id > 1.5 && id < 2.5) {
                     // Eyes: a 2-D shape on the screen, anti-aliased over
                     // the pixel's footprint in head units.
@@ -1042,7 +1068,7 @@ export default function ClayRobot({
                 "uRes", "uS", "uOff", "uRoll", "uD", "uW2S", "uScale", "uHop", "uSq",
                 "uBody", "uHead", "uEye", "uBoxMin", "uBoxMax", "uSun", "uSunCol", "uSky",
                 "uSkyUp", "uSkySide", "uSkyAway", "uSoft", "uAO", "uShadowCol", "uShDepth", "uClay",
-                "uVisor", "uEyeCol", "uGlow", "uSamples", "uWalkX", "uFeet", "uArms", "uArmExt", "uBodyBox",
+                "uVisor", "uEyeCol", "uTrim", "uTrimOn", "uGlow", "uSamples", "uWalkX", "uFeet", "uArms", "uArmExt", "uBodyBox",
             ]
             for (const n of names) uni[n] = gl.getUniformLocation(prog, n)
             timerExt = gl.getExtension("EXT_disjoint_timer_query_webgl2") as typeof timerExt
@@ -1291,6 +1317,9 @@ export default function ClayRobot({
             g.uniform3f(uni.uClay, lin(clay[0]) / CLAY_LIN[0], lin(clay[1]) / CLAY_LIN[1], lin(clay[2]) / CLAY_LIN[2])
             g.uniform3f(uni.uVisor, lin(visor[0]) / CLAY_LIN[0], lin(visor[1]) / CLAY_LIN[1], lin(visor[2]) / CLAY_LIN[2])
             g.uniform3f(uni.uEyeCol, eyes[0], eyes[1], eyes[2])
+            const trim = p.col.trim ? toRGB(p.col.trim, DEFAULT_COLORS.clay) : clay
+            g.uniform3f(uni.uTrim, lin(trim[0]) / CLAY_LIN[0], lin(trim[1]) / CLAY_LIN[1], lin(trim[2]) / CLAY_LIN[2])
+            g.uniform1f(uni.uTrimOn, p.col.trim ? 1 : 0)
             g.uniform1f(uni.uGlow, p.adv.eyeGlow)
             g.uniform1f(uni.uWalkX, walkX)
             g.uniform2f(uni.uFeet, liftL, liftR)

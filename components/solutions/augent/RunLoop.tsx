@@ -67,30 +67,30 @@ export function RunLoop({ active, play, onPick }: { active: number; play: boolea
   return (
     <svg viewBox="0 0 600 530" className="h-auto w-full" aria-hidden>
       <defs>
-        <radialGradient id="rl-glow"><stop offset="0" stopColor="#00b4d8" stopOpacity="0.4" /><stop offset="1" stopColor="#00b4d8" stopOpacity="0" /></radialGradient>
-        <linearGradient id="rl-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#155c6e" /><stop offset="1" stopColor="#0a303c" /></linearGradient>
-        <linearGradient id="rl-lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#24c4e4" /><stop offset="1" stopColor="#007f9e" /></linearGradient>
-        <radialGradient id="rl-core" cx="0.4" cy="0.32" r="0.75"><stop offset="0" stopColor="#12586c" /><stop offset="1" stopColor="#061e27" /></radialGradient>
+        <radialGradient id="rl-glow"><stop offset="0" stopColor="#d6a758" stopOpacity="0.4" /><stop offset="1" stopColor="#d6a758" stopOpacity="0" /></radialGradient>
+        <linearGradient id="rl-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5f2677" /><stop offset="1" stopColor="#2e0a3d" /></linearGradient>
+        <linearGradient id="rl-lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e2b866" /><stop offset="1" stopColor="#a8742f" /></linearGradient>
+        <radialGradient id="rl-core" cx="0.4" cy="0.32" r="0.75"><stop offset="0" stopColor="#5a2272" /><stop offset="1" stopColor="#1d0127" /></radialGradient>
         <pattern id="rl-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff" opacity="0.09" /></pattern>
       </defs>
       <rect width="600" height="530" fill="url(#rl-dots)" />
       <ellipse cx={CX} cy={CY} rx="190" ry="150" fill="url(#rl-glow)" />
 
       {/* the track */}
-      <ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="#6fdcf0" strokeOpacity="0.14" strokeWidth="16" />
-      <ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="#6fdcf0" strokeOpacity="0.55" strokeWidth="1.600" strokeDasharray="3 9" className={play ? "animate-dash" : undefined} />
+      <ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="#ebbd68" strokeOpacity="0.14" strokeWidth="16" />
+      <ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="#ebbd68" strokeOpacity="0.55" strokeWidth="1.600" strokeDasharray="3 9" className={play ? "animate-dash" : undefined} />
       {/* comet: three overlapping tails, brightest at the head */}
       {[[3, 0.28], [5, 0.55], [7, 1]].map(([w, o], i) => (
-        <path key={w} ref={(el) => { trail.current[i] = el; }} d={arc(STATIONS[0].deg - [96, 58, 26][i], STATIONS[0].deg)} fill="none" stroke="#8fe8f8" strokeWidth={w} strokeOpacity={o} strokeLinecap="round" />
+        <path key={w} ref={(el) => { trail.current[i] = el; }} d={arc(STATIONS[0].deg - [96, 58, 26][i], STATIONS[0].deg)} fill="none" stroke="#f8e68a" strokeWidth={w} strokeOpacity={o} strokeLinecap="round" />
       ))}
       <g ref={head} transform={`translate(${start.x} ${start.y})`}>
-        <circle r="17" fill="#8fe8f8" opacity="0.3" />
+        <circle r="17" fill="#f8e68a" opacity="0.3" />
         <circle r="7.500" fill="#fff" />
       </g>
 
       {/* one foundation */}
-      <circle cx={CX} cy={CY} r="88" fill="url(#rl-core)" stroke="#6fdcf0" strokeOpacity="0.65" strokeWidth="2" />
-      <motion.circle cx={CX} cy={CY} r="88" fill="none" stroke="#6fdcf0" strokeWidth="2" style={{ transformOrigin: `${CX}px ${CY}px`, transformBox: "view-box" }}
+      <circle cx={CX} cy={CY} r="88" fill="url(#rl-core)" stroke="#ebbd68" strokeOpacity="0.65" strokeWidth="2" />
+      <motion.circle cx={CX} cy={CY} r="88" fill="none" stroke="#ebbd68" strokeWidth="2" style={{ transformOrigin: `${CX}px ${CY}px`, transformBox: "view-box" }}
         initial={false} animate={play ? { scale: [1, 1.14], opacity: [0.6, 0] } : { opacity: 0 }} transition={play ? { duration: 2.4, repeat: Infinity, ease: "easeOut" } : { duration: 0.2 }} />
       <image href={IMAGES.augentLogo} x={CX - 75} y={CY - 18} width="150" height="35" />
 
@@ -103,8 +103,8 @@ export function RunLoop({ active, play, onPick }: { active: number; play: boolea
         return (
           <motion.g key={deg} initial={false} animate={shown ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }} transition={{ type: "spring", duration: 0.7, bounce: 0.3, delay: shown && i === docked - 1 ? 0.9 : 0 }}
             style={{ transformOrigin: `${x}px ${y}px`, transformBox: "view-box" }}>
-            <rect x={x - 19} y={y - 19} width="38" height="38" rx="11" fill="#0d4150" stroke="#7ff0c4" strokeWidth="1.600" />
-            <g transform={`translate(${x - 11} ${y - 11})`} color="#d9f5fb"><svg width="22" height="22"><Ico name={DOCK_ICONS[i]} className="size-full" /></svg></g>
+            <rect x={x - 19} y={y - 19} width="38" height="38" rx="11" fill="#461259" stroke="#d7a9ea" strokeWidth="1.600" />
+            <g transform={`translate(${x - 11} ${y - 11})`} color="#fbf0d4"><svg width="22" height="22"><Ico name={DOCK_ICONS[i]} className="size-full" /></svg></g>
           </motion.g>
         );
       })}
@@ -116,9 +116,9 @@ export function RunLoop({ active, play, onPick }: { active: number; play: boolea
           <motion.g key={s.label} onClick={() => onPick(i)} onPointerEnter={(e) => e.pointerType === "mouse" && onPick(i)} className="cursor-pointer"
             animate={{ scale: lit ? 1.08 : 1 }} transition={reduce ? { duration: 0 } : { type: "spring", duration: 0.55, bounce: 0.25, delay: lit ? 0.85 : 0 }}
             style={{ transformOrigin: `${p.x}px ${p.y}px`, transformBox: "view-box" }}>
-            <rect x={p.x - 74} y={p.y - 42} width="148" height="86" rx="20" fill="#04151b" opacity="0.45" transform="translate(0 8)" />
-            <rect x={p.x - 74} y={p.y - 42} width="148" height="86" rx="20" fill="url(#rl-card)" stroke="#6fdcf0" strokeOpacity="0.45" />
-            <motion.rect x={p.x - 74} y={p.y - 42} width="148" height="86" rx="20" fill="url(#rl-lit)" stroke="#d9f5fb" strokeWidth="1.600" initial={false} animate={{ opacity: lit ? 1 : 0 }} transition={{ duration: 0.35, delay: lit ? 0.85 : 0, ease: EASE }} />
+            <rect x={p.x - 74} y={p.y - 42} width="148" height="86" rx="20" fill="#120018" opacity="0.45" transform="translate(0 8)" />
+            <rect x={p.x - 74} y={p.y - 42} width="148" height="86" rx="20" fill="url(#rl-card)" stroke="#ebbd68" strokeOpacity="0.45" />
+            <motion.rect x={p.x - 74} y={p.y - 42} width="148" height="86" rx="20" fill="url(#rl-lit)" stroke="#fbf0d4" strokeWidth="1.600" initial={false} animate={{ opacity: lit ? 1 : 0 }} transition={{ duration: 0.35, delay: lit ? 0.85 : 0, ease: EASE }} />
             <g transform={`translate(${p.x - 17} ${p.y - 32})`} color="#fff"><svg width="34" height="34"><Ico name={s.icon} className="size-full" /></svg></g>
             <text x={p.x} y={p.y + 28} textAnchor="middle" fontSize="15" fontWeight="600" fill="#fff" fontFamily="var(--font-sans)" className="max-sm:text-[18px]">{s.label}</text>
           </motion.g>

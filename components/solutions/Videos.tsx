@@ -36,7 +36,7 @@ export function Videos({ items }: { items: Video[] }) {
                 </motion.span>
               </AnimatePresence>
               <span aria-hidden className="absolute inset-0 grid place-items-center bg-abyss/20">
-                <span className="grid size-[76px] place-items-center rounded-full bg-brand text-white shadow-[0_0_0_10px_rgb(0_180_216/0.22),0_18px_36px_-10px_rgb(0_0_0/0.6)] transition-transform duration-200 ease-out group-hover:scale-105">
+                <span data-play className="grid size-[76px] place-items-center rounded-full bg-brand text-white shadow-[0_0_0_10px_rgb(0_180_216/0.22),0_18px_36px_-10px_rgb(0_0_0/0.6)] transition-transform duration-200 ease-out group-hover:scale-105">
                   <Play className="ml-1 size-8" />
                 </span>
               </span>

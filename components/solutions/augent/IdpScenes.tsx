@@ -9,10 +9,10 @@ import { ThinkingOrb } from "./ThinkingOrb";
  * The five IDP steps, 560 x 400, on a dark stage. The same thinking orb does the work in
  * every one, so the eye follows a single agent from inbox to system of record.
  */
-const CY = "#6fdcf0";
-const MINT = "#7ff0c4";
-const PALE = "#d9f5fb";
-const TYPES = ["#6fdcf0", "#7ff0c4", "#ecd28c"];
+const CY = "#ebbd68";
+const MINT = "#d7a9ea";
+const PALE = "#fbf0d4";
+const TYPES = ["#ebbd68", "#d7a9ea", "#ecd28c"];
 
 function Label({ x, y, children, size = 14, color = PALE, anchor = "middle", weight = 600 }: {
   x: number; y: number; children: React.ReactNode; size?: number; color?: string; anchor?: "start" | "middle" | "end"; weight?: number;
@@ -29,13 +29,13 @@ const Icon = ({ name, x, y, s = 26, color = PALE }: { name: string; x: number; y
 );
 
 /** A small white document with a coloured type band. */
-function Sheet({ w = 46, h = 58, tag = "#00b4d8" }: { w?: number; h?: number; tag?: string }) {
+function Sheet({ w = 46, h = 58, tag = "#d6a758" }: { w?: number; h?: number; tag?: string }) {
   return (
     <g transform={`translate(${-w / 2} ${-h / 2})`}>
-      <path d={`M5 0h${w - 17}l12 12v${h - 17}a5 5 0 01-5 5H5a5 5 0 01-5-5V5a5 5 0 015-5z`} fill="#f4fbfd" />
-      <path d={`M${w - 12} 0v8a4 4 0 004 4h8z`} fill="#bfe6ef" />
+      <path d={`M5 0h${w - 17}l12 12v${h - 17}a5 5 0 01-5 5H5a5 5 0 01-5-5V5a5 5 0 015-5z`} fill="#fbf8fd" />
+      <path d={`M${w - 12} 0v8a4 4 0 004 4h8z`} fill="#e2cfe9" />
       <rect x="7" y="9" width={w * 0.42} height="5" rx="2.500" fill={tag} />
-      {[23, 31, 39].map((v, i) => <rect key={v} x="7" y={v * (h / 58)} width={(w - 14) * [1, 0.72, 0.88][i]} height="3.500" rx="1.750" fill="#9fbcc6" />)}
+      {[23, 31, 39].map((v, i) => <rect key={v} x="7" y={v * (h / 58)} width={(w - 14) * [1, 0.72, 0.88][i]} height="3.500" rx="1.750" fill="#b9a3c3" />)}
     </g>
   );
 }
@@ -75,7 +75,7 @@ function Ingest({ play }: { play: boolean }) {
         );
       })}
       <ThinkingOrb cx={432} cy={200} r={66} play={play} energy={1.3} />
-      <Label x={432} y={318} size={13} color="#9fd7e4">Real time or batches</Label>
+      <Label x={432} y={318} size={13} color="#d9c2e2">Real time or batches</Label>
     </g>
   );
 }
@@ -90,7 +90,7 @@ function Classify({ play }: { play: boolean }) {
         <g key={name}>
           <Stream d={`M280 138C280 210 ${x} 190 ${x} 262`} play={play} delay={i * 0.5} color={TYPES[i]} dur={2} />
           <Glass x={x - 76} y={272} w={152} h={96} stroke={TYPES[i]} op={0.75} />
-          {[-14, 0, 14].map((o, k) => <rect key={o} x={x - 32 + o * 0.6} y={292 - k * 6} width="62" height="34" rx="6" fill="#f4fbfd" opacity={0.28 + k * 0.3} />)}
+          {[-14, 0, 14].map((o, k) => <rect key={o} x={x - 32 + o * 0.6} y={292 - k * 6} width="62" height="34" rx="6" fill="#fbf8fd" opacity={0.28 + k * 0.3} />)}
           <rect x={x - 22} y={290} width="34" height="5" rx="2.500" fill={TYPES[i]} />
           <Label x={x} y={352} size={13.5}>{name}</Label>
           <motion.g {...loop(play,
@@ -110,14 +110,14 @@ function Extract({ play }: { play: boolean }) {
   const checks = ["Business rules", "Master data", "Regulations"];
   return (
     <g>
-      <rect x="30" y="80" width="150" height="236" rx="14" fill="#f4fbfd" />
-      <rect x="48" y="102" width="72" height="9" rx="4.500" fill="#0a3342" />
-      {[130, 148, 166, 214, 232, 280, 296].map((v, i) => <rect key={v} x="48" y={v} width={[112, 96, 104, 110, 78, 100, 86][i]} height="6" rx="3" fill="#bcd3da" />)}
+      <rect x="30" y="80" width="150" height="236" rx="14" fill="#fbf8fd" />
+      <rect x="48" y="102" width="72" height="9" rx="4.500" fill="#2e013c" />
+      {[130, 148, 166, 214, 232, 280, 296].map((v, i) => <rect key={v} x="48" y={v} width={[112, 96, 104, 110, 78, 100, 86][i]} height="6" rx="3" fill="#d5c4dc" />)}
       {[186, 252].map((v, i) => (
-        <motion.rect key={v} x="42" y={v} width="126" height="18" rx="5" fill="#00b4d8" fillOpacity="0.2" stroke="#00b4d8" strokeWidth="1.6"
+        <motion.rect key={v} x="42" y={v} width="126" height="18" rx="5" fill="#d6a758" fillOpacity="0.2" stroke="#d6a758" strokeWidth="1.6"
           {...loop(play, { opacity: [0.3, 1, 0.3] }, { opacity: 1 }, { duration: 1.8, delay: i * 0.6 })} />
       ))}
-      <motion.g {...loop(play, { y: [0, 190, 0] }, { y: 70 }, { duration: 3.4 })}><rect x="30" y="94" width="150" height="22" fill="#00b4d8" opacity="0.16" /><rect x="24" y="115" width="162" height="2.500" fill="#00b4d8" /></motion.g>
+      <motion.g {...loop(play, { y: [0, 190, 0] }, { y: 70 }, { duration: 3.4 })}><rect x="30" y="94" width="150" height="22" fill="#d6a758" opacity="0.16" /><rect x="24" y="115" width="162" height="2.500" fill="#d6a758" /></motion.g>
       <Stream d="M168 195C214 195 206 198 234 198" play={play} dur={1.1} />
       <Stream d="M168 261C214 261 206 204 234 204" play={play} delay={0.5} dur={1.1} />
       <ThinkingOrb cx={290} cy={200} r={50} play={play} energy={1.8} />
@@ -180,7 +180,7 @@ function Integrate({ play }: { play: boolean }) {
       <Stream d="M168 200H222" play={play} dur={0.9} />
       {/* the secure gate */}
       <motion.circle cx="268" cy="200" r="58" fill="none" stroke={CY} strokeOpacity="0.55" strokeDasharray="5 9" style={originCenter} {...loop(play, { rotate: [0, 360] }, { rotate: 0 }, { duration: 16, ease: "linear" })} />
-      <path d="M268 160l34 13v26c0 22-13 37-34 45-21-8-34-23-34-45v-26z" fill="#0b4252" stroke={PALE} strokeWidth="2.200" strokeLinejoin="round" />
+      <path d="M268 160l34 13v26c0 22-13 37-34 45-21-8-34-23-34-45v-26z" fill="#431055" stroke={PALE} strokeWidth="2.200" strokeLinejoin="round" />
       <Icon name="lock" x={268} y={199} s={32} />
       {systems.map((name, i) => {
         const y = 88 + i * 112;

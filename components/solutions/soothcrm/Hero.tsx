@@ -144,7 +144,7 @@ export function SoothcrmHero() {
         <div className="animate-grid-drift absolute inset-0 opacity-[0.14] [background-image:radial-gradient(circle,#6fdcf0_1px,transparent_1.4px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000,transparent_85%)]" />
       </div>
       <div ref={ref} className="container-page pb-24 pt-28 sm:pt-32 lg:pb-32">
-        <Breadcrumb crumbs={[{ name: "Home", href: "/" }, { name: "Solutions" }, { name: "SoothCRM" }]} />
+        <Breadcrumb crumbs={[{ name: "Home", href: "/" }, { name: "Solutions", href: "/solutions" }, { name: "SoothCRM" }]} />
         <div className="mx-auto mt-4 flex max-w-[980px] flex-col items-center text-center">
           <p className="inline-flex items-center gap-2 rounded-full border border-brand-300/30 bg-white/[0.06] px-3.5 py-1.5 text-sm font-medium text-brand-100">
             <span aria-hidden className="size-2 rounded-full bg-brand" />

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
+import { ThemeColorsContext } from "./ThemeColors";
 
 /**
  * Canvas double helix of glowing glyph rungs, used as an ambient background.
@@ -193,6 +194,7 @@ function radialSprite(size: number, stops: [number, string][]): HTMLCanvasElemen
 }
 
 export function HelixField({ className }: { className?: string }) {
+  const theme = useContext(ThemeColorsContext).helix;
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -211,10 +213,11 @@ export function HelixField({ className }: { className?: string }) {
     let dpr = 1;
 
     // palette and sprites are static, so build them once
-    const far = parseColor(TUNE.far);
-    const cyan = parseColor(TUNE.cyan);
-    const warm = parseColor(TUNE.warm);
-    const hot = parseColor(TUNE.hot);
+    const palette = { ...TUNE, ...theme };
+    const far = parseColor(palette.far);
+    const cyan = parseColor(palette.cyan);
+    const warm = parseColor(palette.warm);
+    const hot = parseColor(palette.hot);
     const cols = Array.from({ length: NC }, (_, r) => rgba(ramp(r / (NC - 1), far, cyan, warm, hot, TUNE.coolStop, TUNE.warmStop), 1));
     const atlas = buildAtlas(buildWhite(), cols);
     const glow = radialSprite(64, [[0, rgba(hot, 1)], [0.35, rgba(hot, 0.4)], [1, rgba(hot, 0)]]);
@@ -225,9 +228,9 @@ export function HelixField({ className }: { className?: string }) {
       [0.6, rgba(hot, 0.15)],
       [1, rgba(hot, 0)],
     ]);
-    const haloC = parseColor(TUNE.halo);
-    const strandC = parseColor(TUNE.strand);
-    const hazeC = parseColor(TUNE.haze);
+    const haloC = parseColor(palette.halo);
+    const strandC = parseColor(palette.strand);
+    const hazeC = parseColor(palette.haze);
     const whiteC: RGBA = [255, 255, 255, 1];
 
     const pointer = { x: 0, y: 0, over: 0, overT: 0 };

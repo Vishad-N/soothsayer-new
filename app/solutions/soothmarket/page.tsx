@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function SoothmarketPage() {
-  const crumbs = [{ name: "Home", href: "/" }, { name: "Solutions" }, { name: "SoothMarket" }];
+  const crumbs = [{ name: "Home", href: "/" }, { name: "Solutions", href: "/solutions" }, { name: "SoothMarket" }];
   return (
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(crumbs, P.faqs)) }} />

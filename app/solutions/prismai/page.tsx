@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrismaiPage() {
-  const crumbs = [{ name: "Home", href: "/" }, { name: "Solutions" }, { name: "PrismAI" }];
+  const crumbs = [{ name: "Home", href: "/" }, { name: "Solutions", href: "/solutions" }, { name: "PrismAI" }];
   return (
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(crumbs, P.faqs)) }} />

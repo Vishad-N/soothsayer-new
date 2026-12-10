@@ -130,7 +130,7 @@ export function AvantiqHero() {
       </div>
 
       <div ref={ref} className="container-page pb-24 pt-28 sm:pt-32 lg:pb-36">
-        <Breadcrumb crumbs={[{ name: "Home", href: "/" }, { name: "Solutions" }, { name: "AvantiQ" }]} />
+        <Breadcrumb crumbs={[{ name: "Home", href: "/" }, { name: "Solutions", href: "/solutions" }, { name: "AvantiQ" }]} />
 
         <div className="mx-auto mt-6 flex max-w-[920px] flex-col items-center text-center">
           {/* the reverse logo on green; clear space around it is half the height of the Q */}

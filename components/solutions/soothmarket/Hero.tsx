@@ -125,7 +125,7 @@ export function SoothmarketHero() {
       </div>
 
       <div ref={ref} className="container-page pb-24 pt-28 sm:pt-32 lg:pb-32">
-        <Breadcrumb crumbs={[{ name: "Home", href: "/" }, { name: "Solutions" }, { name: "SoothMarket" }]} />
+        <Breadcrumb crumbs={[{ name: "Home", href: "/" }, { name: "Solutions", href: "/solutions" }, { name: "SoothMarket" }]} />
 
         <div className="mx-auto mt-6 flex max-w-[960px] flex-col items-center text-center">
           <p className="inline-flex items-center gap-2 rounded-full border border-brand-300/30 bg-white/[0.06] px-3.5 py-1.5 text-sm font-medium text-brand-100">

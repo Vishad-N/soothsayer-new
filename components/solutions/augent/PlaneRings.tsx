@@ -17,9 +17,9 @@ const CX = 340;
 const CY = 300;
 
 const RINGS = [
-  { r: 150, color: "#6fdcf0", parts: [["spark", "Hybrid search"], ["model", "Reasoning"], ["prompt", "Generation"], ["agent", "Agents and tools"]], rest: { tilt: 1.22, yaw: 0.5, drift: 0.34 } },
-  { r: 193, color: "#7ff0c4", parts: [["audit", "Validation"], ["filter", "Policy rules"], ["shield", "Groundedness checks"], ["human", "Human review"]], rest: { tilt: 1.3, yaw: -0.85, drift: -0.26 } },
-  { r: 236, color: "#ecd28c", parts: [["identity", "Identity"], ["lock", "Security"], ["eye", "Observability"], ["swap", "Lifecycle"]], rest: { tilt: 1.36, yaw: 2.05, drift: 0.19 } },
+  { r: 150, color: "#ebbd68", parts: [["spark", "Hybrid search"], ["model", "Reasoning"], ["prompt", "Generation"], ["agent", "Agents and tools"]], rest: { tilt: 1.22, yaw: 0.5, drift: 0.34 } },
+  { r: 193, color: "#d7a9ea", parts: [["audit", "Validation"], ["filter", "Policy rules"], ["shield", "Groundedness checks"], ["human", "Human review"]], rest: { tilt: 1.3, yaw: -0.85, drift: -0.26 } },
+  { r: 236, color: "#fbf0d4", parts: [["identity", "Identity"], ["lock", "Security"], ["eye", "Observability"], ["swap", "Lifecycle"]], rest: { tilt: 1.36, yaw: 2.05, drift: 0.19 } },
 ] as const;
 
 /* where the four parts sit when their ring faces the visitor: top, right, bottom, left */
@@ -105,7 +105,7 @@ export function PlaneRings({ active, play, onPick }: { active: number; play: boo
   return (
     <svg viewBox="0 0 680 600" className="mx-auto h-auto w-full max-w-[640px]" aria-hidden>
       <defs>
-        <radialGradient id="pr-glow"><stop offset="0" stopColor="#00b4d8" stopOpacity="0.22" /><stop offset="1" stopColor="#00b4d8" stopOpacity="0" /></radialGradient>
+        <radialGradient id="pr-glow"><stop offset="0" stopColor="#d6a758" stopOpacity="0.22" /><stop offset="1" stopColor="#d6a758" stopOpacity="0" /></radialGradient>
       </defs>
       <circle cx={CX} cy={CY} r="290" fill="url(#pr-glow)" />
       {RINGS.map((g, i) => <path key={g.color} ref={(el) => { backs.current[i] = el; }} fill="none" stroke={g.color} strokeLinecap="round" />)}
@@ -121,7 +121,7 @@ export function PlaneRings({ active, play, onPick }: { active: number; play: boo
           const on = i === active;
           return (
             <g key={label} ref={(el) => { nodes.current[i * 4 + j] = el; }}>
-              <circle r="24" fill="#0a2a35" stroke={g.color} strokeWidth="2.200" />
+              <circle r="24" fill="#2a0638" stroke={g.color} strokeWidth="2.200" />
               <g transform="translate(-14 -14)" color={on ? "#fff" : g.color}><svg width="28" height="28"><Ico name={icon} className="size-full" /></svg></g>
             </g>
           );
@@ -132,7 +132,7 @@ export function PlaneRings({ active, play, onPick }: { active: number; play: boo
         g.parts.map(([, label], j) => (
           <g key={label} ref={(el) => { labels.current[i * 4 + j] = el; }} className="pointer-events-none">
             {/* above the top part, below the rest */}
-            <text y={j === 0 ? -34 : 47} textAnchor="middle" fontSize="16" fontWeight="600" fill="#fff" fontFamily="var(--font-sans)" stroke="#0d2530" strokeWidth="5" paintOrder="stroke"
+            <text y={j === 0 ? -34 : 47} textAnchor="middle" fontSize="16" fontWeight="600" fill="#fff" fontFamily="var(--font-sans)" stroke="#2e013c" strokeWidth="5" paintOrder="stroke"
               className={cn("transition-opacity duration-300 max-sm:text-[23px]", i === active ? "opacity-100" : "opacity-0")}>{label}</text>
           </g>
         )),

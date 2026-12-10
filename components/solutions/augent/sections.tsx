@@ -6,7 +6,8 @@ import { AUGENT_PAGE } from "@/data/solutions";
 import { cn } from "@/lib/cn";
 import { Heading } from "../../page/Shared";
 import { ArrowRight } from "../../ui/Icons";
-import { AMBER, BR, CY, DEEP, EASE, Ico, LINE, PALE, Rise, Tile, loop, originBottom, originCenter, useCycle, useStage } from "../kit";
+import { EASE, Ico, Rise, Tile, loop, originBottom, originCenter, useCycle, useStage } from "../kit";
+import { AMBER, BR, CY, DEEP, LINE, PALE } from "./palette";
 import { AppArt } from "./AppArt";
 import { IdpStage } from "./IdpScenes";
 import { PlaneRings } from "./PlaneRings";
@@ -24,8 +25,9 @@ function StackDiagram({ shared, play, seen }: { shared: boolean; play: boolean; 
         <>
           <motion.g initial={{ opacity: 0, y: 16 }} animate={seen ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 0.6, ease: EASE }}>
             <rect x="18" y="150" width="344" height="58" rx="12" fill="url(#why-base)" />
-            {["identity", "shield", "audit", "gauge", "eye"].map((n, i) => (
-              <g key={n} transform={`translate(${52 + i * 62} 163)`} color={PALE}><svg width="32" height="32"><Ico name={n} className="size-full" /></svg></g>
+            <image href="/images/solutions/augent-emblem.png" x="164" y="165" width="52" height="28" />
+            {["identity", "shield", "audit", "gauge"].map((n, i) => (
+              <g key={n} transform={`translate(${[48, 102, 246, 300][i]} 163)`} color={PALE}><svg width="32" height="32"><Ico name={n} className="size-full" /></svg></g>
             ))}
           </motion.g>
           {xs.map((x, i) => (
@@ -43,12 +45,12 @@ function StackDiagram({ shared, play, seen }: { shared: boolean; play: boolean; 
         xs.map((x, i) => (
           <motion.g key={x} initial={{ opacity: 0, y: 24 }} animate={seen ? { opacity: i === 3 ? 0.55 : 1, y: 0 } : undefined} transition={{ duration: 0.6, delay: i * 0.18, ease: EASE }}>
             {[0, 1, 2, 3].map((l) => (
-              <rect key={l} x={x + (l % 2 ? 3 : 0)} y={172 - l * 32} width="70" height="27" rx="6" fill={l === 3 ? "#fff" : "#e7edf0"} stroke="#b9c8ce" strokeDasharray={i === 3 ? "4 4" : undefined} />
+              <rect key={l} x={x + (l % 2 ? 3 : 0)} y={172 - l * 32} width="70" height="27" rx="6" fill={l === 3 ? "#fff" : "#ede6f0"} stroke="#cdbed4" strokeDasharray={i === 3 ? "4 4" : undefined} />
             ))}
             {["identity", "shield", "audit"].map((n, l) => (
-              <g key={n} transform={`translate(${x + 26} ${176 - l * 32})`} color="#7b929b"><svg width="19" height="19"><Ico name={n} className="size-full" /></svg></g>
+              <g key={n} transform={`translate(${x + 26} ${176 - l * 32})`} color="#8d7996"><svg width="19" height="19"><Ico name={n} className="size-full" /></svg></g>
             ))}
-            <rect x={x + 17} y="86" width="36" height="6" rx="3" fill="#9fb2ba" />
+            <rect x={x + 17} y="86" width="36" height="6" rx="3" fill="#b3a1bb" />
           </motion.g>
         ))
       )}
@@ -59,7 +61,7 @@ function StackDiagram({ shared, play, seen }: { shared: boolean; play: boolean; 
         </motion.g>
       )}
       <defs>
-        <linearGradient id="why-base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#17667c" /><stop offset="1" stopColor="#0a3342" /></linearGradient>
+        <linearGradient id="why-base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6d2c87" /><stop offset="1" stopColor="#2e013c" /></linearGradient>
       </defs>
     </svg>
   );
@@ -73,8 +75,8 @@ export function WhyPlatform() {
       <Heading center className="max-w-[860px]">{d.heading}</Heading>
       <div className="mt-12 grid gap-5 lg:grid-cols-2">
         {[false, true].map((on) => (
-          <div key={String(on)} className={cn("rounded-[20px] border p-4 sm:p-6", on ? "border-brand/40 bg-[linear-gradient(180deg,#eefafd,#ffffff)] shadow-lift" : "border-line bg-mist/70")}>
-            <p className={cn("text-center font-display text-[19px] font-semibold", on ? "text-[#007a96]" : "text-ink-soft")}>{on ? d.with : d.without}</p>
+          <div key={String(on)} className={cn("rounded-[20px] border p-4 sm:p-6", on ? "border-brand/40 bg-[linear-gradient(180deg,#f7f0fa,#ffffff)] shadow-lift" : "border-line bg-mist/70")}>
+            <p className={cn("text-center font-display text-[19px] font-semibold", on ? "text-[#7a2e96]" : "text-ink-soft")}>{on ? d.with : d.without}</p>
             <StackDiagram shared={on} play={running} seen={seen} />
           </div>
         ))}
@@ -96,7 +98,7 @@ export function WhyPlatform() {
               <td aria-hidden className="hidden text-center md:table-cell">
                 <span className="mx-auto grid size-9 place-items-center rounded-full border border-brand/40 bg-white text-brand"><ArrowRight className="size-4" /></span>
               </td>
-              <td className="block rounded-b-[12px] bg-[linear-gradient(120deg,#0f5568,#0a3342)] p-4 md:table-cell md:w-[47%] md:rounded-[12px]">
+              <td className="au-dark block rounded-b-[12px] bg-[linear-gradient(120deg,#561f6d,#2e013c)] p-4 md:table-cell md:w-[47%] md:rounded-[12px]">
                 <span className="flex items-center gap-3 text-[15.5px] font-medium leading-snug text-white">
                   <Ico name="check" className="size-5 shrink-0 text-brand-300" />
                   <span><span className="font-semibold text-brand-300 md:sr-only">{d.with}: </span>{b}</span>
@@ -122,14 +124,14 @@ export function RunOn() {
       <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {d.apps.map((a, i) => (
           <Rise as="li" key={a.title} seen={seen} i={i} className={cn("group flex flex-col overflow-hidden rounded-[18px] border border-line bg-white shadow-card transition-[box-shadow,border-color] duration-200 hover:border-brand/45 hover:shadow-lift", i < 2 && "lg:col-span-2")}>
-            <div className="bg-[linear-gradient(180deg,#e9f8fc,#fbfeff)] px-4 pt-4">
+            <div className="bg-[linear-gradient(180deg,#f5ecf8,#fefcff)] px-4 pt-4">
               <AppArt name={a.art} play={running} className={cn("mx-auto h-auto w-full", i < 2 ? "max-w-[420px]" : "max-w-[300px]")} />
             </div>
             <div className="flex flex-1 flex-col p-6">
               <h3 className={cn("font-semibold leading-snug text-ink", i < 2 ? "text-[23px]" : "text-[19px]")}>{a.title}</h3>
               <p className="mt-3 text-[15.5px] leading-[1.65] text-ink-soft">{a.text}</p>
               {"link" in a && a.link && (
-                <a href={a.link.href} className="mt-auto inline-flex min-h-11 items-center gap-2 pt-3 text-[15px] font-medium text-[#007a96] hover:text-ink">
+                <a href={a.link.href} className="mt-auto inline-flex min-h-11 items-center gap-2 pt-3 text-[15px] font-medium text-[#7a2e96] hover:text-ink">
                   {a.link.label} <ArrowRight className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1" />
                 </a>
               )}
@@ -145,7 +147,7 @@ export function RunOn() {
 /* -------------------------------------------------------- the planes --- */
 
 /** Ring colours, matching PlaneRings. */
-const PLANE_COLORS = ["#6fdcf0", "#7ff0c4", "#ecd28c"];
+const PLANE_COLORS = ["#ebbd68", "#d7a9ea", "#fbf0d4"];
 
 export function ThreePlanes() {
   const d = AUGENT_PAGE.planes;
@@ -153,6 +155,8 @@ export function ThreePlanes() {
   const { active, setActive, hold } = useCycle(3, running, 5200);
   return (
     <div ref={ref}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/solutions/augent-logo-light.png" alt="" width={898} height={140} loading="lazy" className="mb-8 h-auto w-[180px]" />
       <Heading dark>{d.heading}</Heading>
       <p className="mt-6 max-w-[760px] text-lg leading-[1.7] text-white/80">{d.intro}</p>
       <div {...hold} className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
@@ -202,7 +206,7 @@ export function Idp() {
               <li key={s.title}>
                 <button type="button" aria-pressed={on} onClick={() => setActive(i)} onFocus={() => setActive(i)}
                   className={cn("flex w-full gap-4 rounded-[14px] border p-4 text-left transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out active:scale-[0.99]", on ? "border-brand/45 bg-white shadow-lift" : "border-transparent hover:bg-white/70")}>
-                  <span aria-hidden className={cn("grid size-10 shrink-0 place-items-center rounded-full font-mono text-sm font-semibold transition-colors duration-200", on ? "bg-brand text-white" : "border border-brand/40 bg-white text-[#007a96]")}>{i + 1}</span>
+                  <span aria-hidden className={cn("grid size-10 shrink-0 place-items-center rounded-full font-mono text-sm font-semibold transition-colors duration-200", on ? "bg-brand text-white" : "border border-brand/40 bg-white text-[#7a2e96]")}>{i + 1}</span>
                   <span>
                     <span className="block font-display text-[18px] font-semibold leading-snug text-ink">{s.title}</span>
                     <span className="mt-1 block text-[15px] leading-[1.6] text-ink-soft">{s.text}</span>
@@ -212,11 +216,11 @@ export function Idp() {
             );
           })}
         </ol>
-        <div className="relative overflow-hidden rounded-[22px] bg-[radial-gradient(120%_110%_at_70%_40%,#12485a_0%,#0a2a35_55%,#061b23_100%)] p-3 shadow-[0_40px_70px_-40px_rgb(6_35_46/0.75)] sm:p-5">
+        <div className="au-dark relative overflow-hidden rounded-[22px] bg-[radial-gradient(120%_110%_at_70%_40%,#12485a_0%,#0a2a35_55%,#061b23_100%)] p-3 shadow-[0_40px_70px_-40px_rgb(31_1_41/0.75)] sm:p-5">
           <p className="flex items-center gap-3 px-1 font-mono text-[12px] uppercase tracking-[0.16em] text-brand-300">
             <span aria-hidden className="relative grid size-2.5 place-items-center">
-              <span className="size-2.5 rounded-full bg-[#7ff0c4]" />
-              {running && <span className="absolute size-2.5 animate-ping rounded-full bg-[#7ff0c4]" />}
+              <span className="size-2.5 rounded-full bg-[#d7a9ea]" />
+              {running && <span className="absolute size-2.5 animate-ping rounded-full bg-[#d7a9ea]" />}
             </span>
             {d.steps[active].title}
           </p>
@@ -243,7 +247,7 @@ export function Idp() {
           <ul className="mt-5 grid gap-x-6 gap-y-6 sm:grid-cols-2">
             {d.where.items.map((w) => (
               <li key={w.name} className="flex gap-4">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-brand/35 bg-brand-50 text-[#007a96]"><Ico name={w.icon} className="size-6" /></span>
+                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-brand/35 bg-brand-50 text-[#7a2e96]"><Ico name={w.icon} className="size-6" /></span>
                 <div>
                   <h4 className="text-[17px] font-semibold text-ink">{w.name}</h4>
                   <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -254,7 +258,7 @@ export function Idp() {
             ))}
           </ul>
         </div>
-        <div className="flex flex-col rounded-[20px] bg-[linear-gradient(150deg,#0f5568,#08222c)] p-6 text-white sm:p-8">
+        <div className="au-dark flex flex-col rounded-[20px] bg-[linear-gradient(150deg,#561f6d,#22022d)] p-6 text-white sm:p-8">
           <h3 className="text-[22px] font-semibold">{d.results.title}</h3>
           <div aria-hidden className="mt-6 grid grid-cols-2 gap-4">
             {d.results.figures.map((f, i) => (
@@ -290,19 +294,19 @@ export function Enterprise() {
           <motion.g style={{ transformOrigin: "180px 150px", transformBox: "view-box" as const }} {...loop(running, { rotate: [0, 360] }, { rotate: 0 }, { duration: 24, ease: "linear" })}>
             {[[180, 42], [273.5, 204], [86.5, 204]].map(([x, y], i) => (
               <g key={x}>
-                <circle cx={x} cy={y} r="22" fill="#0b2f38" stroke={i === 0 ? PALE : CY} strokeWidth={i === 0 ? 2.5 : 1.4} />
-                <circle cx={x} cy={y} r="7" fill={[BR, "#c9a24a", "#7ff0c4"][i]} />
+                <circle cx={x} cy={y} r="22" fill="#2f0a3e" stroke={i === 0 ? PALE : CY} strokeWidth={i === 0 ? 2.5 : 1.4} />
+                <circle cx={x} cy={y} r="7" fill={[BR, "#c9a24a", "#d7a9ea"][i]} />
               </g>
             ))}
           </motion.g>
           <motion.circle cx="180" cy="150" r="64" fill={BR} opacity="0.16" style={originCenter} {...loop(running, { scale: [0.9, 1.12, 0.9] }, { scale: 1 }, { duration: 3.6 })} />
-          <circle cx="180" cy="150" r="50" fill="#0f5568" stroke={PALE} strokeWidth="2" />
+          <circle cx="180" cy="150" r="50" fill="#561f6d" stroke={PALE} strokeWidth="2" />
           <g transform="translate(154 124)" color="#fff"><svg width="52" height="52"><Ico name="lock" className="size-full" /></svg></g>
         </svg>
       </div>
       <ul className="grid gap-px overflow-hidden rounded-[20px] border border-white/12 bg-white/12 sm:grid-cols-2">
         {d.items.map((it, i) => (
-          <Rise as="li" key={it.title} seen={seen} i={i} className="bg-[#0d2530] p-6 transition-colors duration-200 hover:bg-[#11313d] sm:p-8">
+          <Rise as="li" key={it.title} seen={seen} i={i} className="bg-[#2e013c] p-6 transition-colors duration-200 hover:bg-[#3d0f4f] sm:p-8">
             <Ico name={it.icon} className="size-10 text-brand-300" />
             <h3 className="mt-5 text-[19px] font-semibold leading-snug text-white">{it.title}</h3>
             <p className="mt-3 text-[15.5px] leading-[1.7] text-white/75">{it.text}</p>
@@ -326,7 +330,7 @@ export function BuildAndRun() {
         <Heading>{d.heading}</Heading>
         <p className="mt-6 text-[19px] leading-[1.75] text-ink-soft sm:text-[21px]">
           {d.text.map((s) => s.href
-            ? <Link key={s.t} href={s.href} className="font-medium text-[#007a96] underline underline-offset-4 hover:text-ink">{s.t}</Link>
+            ? <Link key={s.t} href={s.href} className="font-medium text-[#7a2e96] underline underline-offset-4 hover:text-ink">{s.t}</Link>
             : <span key={s.t}>{s.t}</span>)}
         </p>
         {/* a timeline: the line under the live step fills until the loop moves on */}
@@ -338,7 +342,7 @@ export function BuildAndRun() {
               <li key={s} className="relative">
                 <button type="button" aria-pressed={on} onClick={() => setActive(i)} onFocus={() => setActive(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
                   className="group flex w-full items-center gap-5 py-3 text-left transition-transform duration-150 ease-out active:scale-[0.99]">
-                  <span className={cn("relative z-10 grid size-14 shrink-0 place-items-center rounded-[18px] border transition-[background-color,border-color,color,box-shadow] duration-300", on ? "border-transparent bg-[linear-gradient(150deg,#17667c,#0a3342)] text-white shadow-[0_12px_22px_-10px_rgb(12_38_49/0.6)]" : "border-line bg-white text-[#007a96]")}>
+                  <span className={cn("relative z-10 grid size-14 shrink-0 place-items-center rounded-[18px] border transition-[background-color,border-color,color,box-shadow] duration-300", on ? "border-transparent bg-[linear-gradient(150deg,#6d2c87,#2e013c)] text-white shadow-[0_12px_22px_-10px_rgb(46_1_60/0.6)]" : "border-line bg-white text-[#7a2e96]")}>
                     <Ico name={icons[i]} className="size-7" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -353,7 +357,7 @@ export function BuildAndRun() {
           })}
         </ol>
       </div>
-      <Rise seen={seen} className="overflow-hidden rounded-[26px] bg-[radial-gradient(90%_90%_at_50%_48%,#124c5e_0%,#0a2a35_55%,#061b23_100%)] p-2 shadow-[0_44px_80px_-44px_rgb(6_35_46/0.8)] sm:p-4">
+      <Rise seen={seen} className="au-dark overflow-hidden rounded-[26px] bg-[radial-gradient(90%_90%_at_50%_48%,#124c5e_0%,#0a2a35_55%,#061b23_100%)] p-2 shadow-[0_44px_80px_-44px_rgb(31_1_41/0.8)] sm:p-4">
         <RunLoop active={active} play={running} onPick={setActive} />
       </Rise>
     </div>

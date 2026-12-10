@@ -86,27 +86,27 @@ export function ThinkingOrb({ cx, cy, r, play, energy = 1 }: {
     <g>
       <defs>
         <radialGradient id={`${id}-aura`}>
-          <stop offset="0.45" stopColor="#00b4d8" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#00b4d8" stopOpacity="0" />
+          <stop offset="0.45" stopColor="#d6a758" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#d6a758" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`${id}-body`} cx="0.38" cy="0.32" r="0.75">
-          <stop offset="0" stopColor="#1d8ba6" />
-          <stop offset="0.55" stopColor="#0a4557" />
-          <stop offset="1" stopColor="#041b24" />
+          <stop offset="0" stopColor="#8a3ea6" />
+          <stop offset="0.55" stopColor="#451058" />
+          <stop offset="1" stopColor="#150020" />
         </radialGradient>
         <radialGradient id={`${id}-core`}>
-          <stop offset="0" stopColor="#d9f5fb" stopOpacity="0.95" />
-          <stop offset="0.35" stopColor="#6fdcf0" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#6fdcf0" stopOpacity="0" />
+          <stop offset="0" stopColor="#fbf0d4" stopOpacity="0.95" />
+          <stop offset="0.35" stopColor="#ebbd68" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#ebbd68" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`${id}-mint`}>
-          <stop offset="0" stopColor="#7ff0c4" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#7ff0c4" stopOpacity="0" />
+          <stop offset="0" stopColor="#d7a9ea" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#d7a9ea" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={`${id}-rim`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#d9f5fb" stopOpacity="0.95" />
-          <stop offset="0.5" stopColor="#6fdcf0" stopOpacity="0.15" />
-          <stop offset="1" stopColor="#7ff0c4" stopOpacity="0.75" />
+          <stop offset="0" stopColor="#fbf0d4" stopOpacity="0.95" />
+          <stop offset="0.5" stopColor="#ebbd68" stopOpacity="0.15" />
+          <stop offset="1" stopColor="#d7a9ea" stopOpacity="0.75" />
         </linearGradient>
         <clipPath id={`${id}-clip`}><circle cx={cx} cy={cy} r={r * 1.04} /></clipPath>
       </defs>
@@ -124,9 +124,9 @@ export function ThinkingOrb({ cx, cy, r, play, energy = 1 }: {
         <circle cx={cx} cy={cy} r={r * 0.42} fill={`url(#${id}-core)`} className={play ? "animate-glow" : undefined} />
       </g>
 
-      <path ref={set(0)} fill="none" stroke="#8fe8f8" strokeOpacity="0.3" strokeWidth={r * 0.0075} />
-      <path ref={set(1)} fill="#6fdcf0" fillOpacity="0.45" />
-      <path ref={set(2)} fill="#d9f5fb" fillOpacity="0.95" />
+      <path ref={set(0)} fill="none" stroke="#f8e68a" strokeOpacity="0.3" strokeWidth={r * 0.0075} />
+      <path ref={set(1)} fill="#ebbd68" fillOpacity="0.45" />
+      <path ref={set(2)} fill="#fbf0d4" fillOpacity="0.95" />
       <path ref={set(3)} fill="#ffffff" />
 
       <circle cx={cx} cy={cy} r={r * 1.08} fill="none" stroke={`url(#${id}-rim)`} strokeWidth={r * 0.022} />

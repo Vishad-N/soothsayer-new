@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { AMBER, BR, DEEP, GREEN, INK, Ico, LINE, loop, originBottom, originCenter, originLeft } from "../kit";
+import { Ico, loop, originBottom, originCenter, originLeft } from "../kit";
+import { AMBER, BR, DEEP, GREEN, INK, LINE } from "./palette";
 
 /** One small scene for each kind of application AuGENT runs. 320 x 180, text-free. */
 function Card({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {

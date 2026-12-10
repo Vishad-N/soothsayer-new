@@ -150,7 +150,7 @@ export function Ico({ name, className = "size-6" }: { name: string; className?: 
 /** An icon on a raised, lit tile. */
 export function Tile({ name, className }: { name: string; className?: string }) {
   return (
-    <span className={cn("grid size-14 shrink-0 place-items-center rounded-[16px] bg-[linear-gradient(150deg,#17667c,#0a3342)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_5px_0_#06232e,0_16px_22px_-12px_rgb(12_38_49/0.5)]", className)}>
+    <span data-tile className={cn("grid size-14 shrink-0 place-items-center rounded-[16px] bg-[linear-gradient(150deg,#17667c,#0a3342)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_5px_0_#06232e,0_16px_22px_-12px_rgb(12_38_49/0.5)]", className)}>
       <Ico name={name} className="size-8" />
     </span>
   );

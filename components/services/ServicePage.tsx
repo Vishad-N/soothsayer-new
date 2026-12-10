@@ -277,11 +277,12 @@ function RelatedLink({ href, icon, label }: { href: string; icon: string; label:
 }
 
 /** `solutions` entries without an address (a page not written yet) are named but not linked. */
-export function Related({ related, solutions, serviceLabels }: { related: Page["related"]; solutions?: { label: string; href: string | null }[]; serviceLabels?: Record<string, string> }) {
+export function Related({ related, solutions, serviceLabels, solutionsOnly }: { related: Page["related"]; solutions?: { label: string; href: string | null }[]; serviceLabels?: Record<string, string>; solutionsOnly?: boolean }) {
   return (
     <>
       <Heading>Related</Heading>
-      <div className={cn("mt-10 grid gap-10 lg:gap-12", solutions ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
+      <div className={cn("mt-10 grid gap-10 lg:gap-12", solutionsOnly ? "" : solutions ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
+        {!solutionsOnly && (<>
         <div>
           <h3 className="font-mono text-[13px] uppercase tracking-[0.16em] text-[#007a96]">Services</h3>
           <ul className="mt-4 space-y-3">
@@ -302,10 +303,11 @@ export function Related({ related, solutions, serviceLabels }: { related: Page["
             })}
           </ul>
         </div>
+        </>)}
         {solutions && (
           <div>
             <h3 className="font-mono text-[13px] uppercase tracking-[0.16em] text-[#007a96]">Solutions</h3>
-            <ul className="mt-4 space-y-3">
+            <ul className={cn("mt-4", solutionsOnly ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12" : "space-y-3")}>
               {solutions.map((s) =>
                 s.href ? (
                   <RelatedLink key={s.label} href={s.href} icon="spark" label={s.label} />

@@ -24,7 +24,6 @@ type Place = { name: string; lat: number; lon: number; side: "left" | "right" | 
 const PLACES: Place[] = [
   { name: "Detroit, Michigan (HQ)", lat: 42.33, lon: -83.05, side: "right", label: [18, -18] },
   { name: "UAE", lat: 24.45, lon: 54.38, side: "right", label: [18, -18] },
-  { name: "Bahrain", lat: 26.23, lon: 50.58, side: "top", label: [0, -62], leader: true },
   { name: "Saudi Arabia & Bahrain", lat: 24.71, lon: 46.68, side: "left", label: [-30, 26], leader: true },
   { name: "Hyderabad, India", lat: 17.39, lon: 78.49, side: "right", label: [18, -18] },
 ];

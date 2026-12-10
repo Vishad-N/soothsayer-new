@@ -3,14 +3,14 @@
 import { useEffect, useRef } from "react";
 
 /** The particle pictures of the home hero. */
-export type Shape = "supply" | "launch";
+export type Shape = "roadmap" | "supply" | "launch";
 
 /* the site's cyans, darkest to lightest; nothing is drawn in white */
-const C0 = "#08566d";
-const C1 = "#087f9e";
-const C2 = "#009fc2";
-const C3 = "#00bfe6";
-const C4 = "#2fd0ee";
+const C0 = "#07516a";
+const C1 = "#0883a5";
+const C2 = "#00a9d0";
+const C3 = "#22d3f5";
+const C4 = "#8aecff";
 
 type G = CanvasRenderingContext2D;
 
@@ -98,12 +98,80 @@ const ART: [number, number, (g: G) => void][] = [
   }],
 ];
 
-/* each picture is drawn flat, then its painted pixels become particle homes and colours */
-const DRAW: Record<Shape, { w: number; h: number; unit: number; paint: (g: G) => void }> = {
+/* the roadmap: a 7 x 7 tiled platform whose route rises step by step to a tower under a glass cube */
+const ROUTE = [[0, 6], [1, 6], [2, 6], [2, 5], [2, 4], [3, 4], [4, 4], [4, 3], [4, 2], [5, 2], [5, 1], [6, 1], [6, 0]];
+const cell = (i: number) => (i - 3) * 0.72;
+/** The same isometric view as the flat platform: world units to the 900 x 620 picture. */
+const iso = (x: number, y: number, z: number) => `${450 + (x - z) * 67.2} ${366 + (x + z) * 32.8 - y * 83}`;
+const face = (...p: [number, number, number][]) => `M${p.map((v) => iso(...v)).join("L")}Z`;
+
+/** A square column of half width h from y0 up to y1: the two walls facing the viewer, then the top. */
+function column(g: G, x: number, z: number, h: number, y0: number, y1: number, [left, right, top, edge]: string[], alpha: number) {
+  const front = face([x - h, y1, z + h], [x + h, y1, z + h], [x + h, y0, z + h], [x - h, y0, z + h]);
+  const side = face([x + h, y1, z + h], [x + h, y1, z - h], [x + h, y0, z - h], [x + h, y0, z + h]);
+  const lid = face([x - h, y1, z - h], [x + h, y1, z - h], [x + h, y1, z + h], [x - h, y1, z + h]);
+  for (const d of [front, side, lid]) cut(g, d, 7);
+  fill(g, front, left, alpha);
+  fill(g, side, right, alpha);
+  fill(g, lid, top, alpha);
+  line(g, lid, edge, 3.4, Math.min(1, alpha + 0.25));
+}
+
+function roadmap(g: G) {
+  g.lineJoin = g.lineCap = "round";
+  column(g, 0, 0, 2.7, -0.34, -0.06, [C1, C0, C0, C3], 0.35);
+  const cells = Array.from({ length: 49 }, (_, i) => [i % 7, (i / 7) | 0]).sort((a, b) => a[0] + a[1] - b[0] - b[1]);
+  const tops: [number, number, number][] = [];
+  for (const [i, j] of cells) {
+    const k = ROUTE.findIndex((c) => c[0] === i && c[1] === j);
+    const last = k === ROUTE.length - 1;
+    const y = k < 0 ? 0.08 : last ? 1.19 : 0.26 + k * 0.025;
+    if (k >= 0) tops[k] = [cell(i), y, cell(j)];
+    column(g, cell(i), cell(j), 0.29, -0.06, y, k < 0 ? [C1, C0, C0, C1] : [C2, C1, C3, C4], k < 0 ? 0.55 : 1);
+  }
+  /* the line of light along the route, set off from the tiles by a gap */
+  const trail = `M${tops.map(([x, y, z]) => iso(x, y + 0.12, z)).join("L")}`;
+  cut(g, trail, 19);
+  line(g, trail, C4, 8);
+  /* the glass cube floating above the tower, with its shard inside */
+  const [x, , z] = tops[ROUTE.length - 1];
+  const turn = (a: number, y: number, b: number): [number, number, number] => [x + (a * 0.878 + b * 0.479) * 0.46, 2.2 + y * 0.46, z + (b * 0.878 - a * 0.479) * 0.46];
+  const edges = [-1, 1].map((y) => face(turn(-1, y, -1), turn(1, y, -1), turn(1, y, 1), turn(-1, y, 1))).join("") +
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => `M${iso(...turn(a, -1, b))}L${iso(...turn(a, 1, b))}`).join("");
+  line(g, edges, C3, 4.5);
+  const tips: [number, number][] = [[0.55, 0], [0, 0.55], [-0.55, 0], [0, -0.55]];
+  for (const y of [0.62, -0.62]) {
+    tips.forEach(([a, b], i) => {
+      const [c, d] = tips[(i + 1) % 4];
+      fill(g, face(turn(0, y, 0), turn(a, 0, b), turn(c, 0, d)), [C4, C2, C3, C1][(i + (y > 0 ? 0 : 1)) % 4]);
+    });
+  }
+}
+
+const within = (v: number, limit: number) => Math.max(-limit, Math.min(limit, v));
+
+/*
+ * Each picture is drawn flat, then its painted pixels become particle homes and colours. `depth`
+ * says how far toward the viewer a point of the picture sits, so that turning it shows real relief.
+ */
+const DRAW: Record<Shape, { w: number; h: number; unit: number; paint: (g: G) => void; depth: (x: number, y: number, green: number, alpha: number) => number }> = {
+  roadmap: {
+    w: 900,
+    h: 620,
+    unit: 84,
+    paint: roadmap,
+    /* the cube floats forward; on the platform, lower on screen is nearer */
+    depth: (x, y) => (x > 650 && y < 255 ? 0.75 : within((y - 366) / 135, 1.3)),
+  },
   supply: {
     w: 900,
     h: 620,
     unit: 84,
+    /* the forecast stands out in front; the four around it recede with the ring */
+    depth(x, y) {
+      const r = Math.hypot((x - 450) / 165, (y - 305) / 190);
+      return r < 1 ? 1.35 - r * 0.45 : within((y - 330) / 175, 1.2);
+    },
     paint(g) {
       g.lineJoin = g.lineCap = "round";
       /* the ring joining the four, and the feed from each to the forecast */
@@ -153,6 +221,17 @@ const DRAW: Record<Shape, { w: number; h: number; unit: number; paint: (g: G) =>
     w: 900,
     h: 620,
     unit: 92,
+    /* a rounded rocket, with the near half of each orbit passing in front of it and the far half behind */
+    depth(x, y, green, alpha) {
+      const c = Math.cos(Math.PI / 5);
+      const n = Math.sin(Math.PI / 5);
+      const u = (x - 450) * c + (y - 310) * n;
+      const v = (y - 310) * c - (x - 450) * n;
+      /* the orbits are the only half-transparent, darker strokes */
+      const orbit = alpha < 200 && green < 150;
+      if (!orbit && Math.abs(u) < 170 && v > -285 && v < 300) return 0.15 + Math.sqrt(Math.max(0, 1 - (u / 95) ** 2)) * 0.9;
+      return within((y - 310) / 105, 1.6);
+    },
     paint(g) {
       g.lineJoin = g.lineCap = "round";
       /* two tilted orbits */
@@ -199,7 +278,7 @@ const rnd = (i: number) => {
 
 /** One particle on each point of an even grid that the picture paints: [x, y, z] and [r, g, b, a]. */
 function sample(shape: Shape, gap: number) {
-  const { w, h, unit, paint } = DRAW[shape];
+  const { w, h, unit, paint, depth } = DRAW[shape];
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
@@ -214,7 +293,10 @@ function sample(shape: Shape, gap: number) {
       const at = (Math.floor(y) * w + Math.floor(x)) * 4;
       if (data[at + 3] < 40) continue;
       i++;
-      homes.push((x + (rnd(i) - 0.5) * 0.5 - w / 2) / unit, (h / 2 - y - (rnd(i + 7) - 0.5) * 0.5) / unit, (rnd(i + 13) - 0.5) * 0.04);
+      const z = depth(x, y, data[at + 1], data[at + 3]) + (rnd(i + 13) - 0.5) * 0.03;
+      /* pulled in or pushed out against the perspective, so that seen head on the picture is exact */
+      const k = (12 - z) / 12;
+      homes.push(((x + (rnd(i) - 0.5) * 0.2 - w / 2) / unit) * k, ((h / 2 - y - (rnd(i + 7) - 0.5) * 0.2) / unit) * k, z);
       colours.push(data[at] / 255, data[at + 1] / 255, data[at + 2] / 255, data[at + 3] / 255);
     }
   }
@@ -224,7 +306,7 @@ function sample(shape: Shape, gap: number) {
 /* all movement happens on the graphics card; the processor only picks the next shape */
 const VERTEX = `
 attribute vec3 from; attribute vec3 to; attribute vec4 cfrom; attribute vec4 cto; attribute float seed;
-uniform float t, p, size, aspect, scale, feed; uniform vec2 turn, mouse;
+uniform float t, p, size, aspect, scale, feed, deep; uniform vec2 turn, mouse;
 varying vec3 col; varying float a;
 void main(){
   float k = clamp((p - seed*.35)/.65, 0., 1.); k = k*k*(3.-2.*k);
@@ -232,22 +314,26 @@ void main(){
   float chaos = sin(k*3.14159), s = seed*6.283;
   q.y += chaos * (.25 + seed*.9);
   q.x += chaos * sin(q.y*2.4 + s + t*2.) * .28;
-  q += vec3(sin(t*.9+s*3.), cos(t*1.1+s*5.), sin(t*.7+s)) * .004;
+  /* between pictures the particles fly out toward the viewer and away */
+  q.z = q.z * deep + chaos * (seed - .4) * 3.6;
+  q += vec3(sin(t*.9+s*3.), cos(t*1.1+s*5.), sin(t*.7+s)) * .002;
   float cy = cos(turn.y), sy = sin(turn.y), cx = cos(turn.x), sx = sin(turn.x);
   q = vec3(cy*q.x + sy*q.z, q.y, -sy*q.x + cy*q.z);
   q = vec3(q.x, cx*q.y - sx*q.z, sx*q.y + cx*q.z) * scale;
-  vec2 away = q.xy - mouse; float d = length(away);
-  q.xy += normalize(away + .0001) * smoothstep(1.1, 0., d) * .5;
+  /* particles under the cursor rise toward the viewer; they never part, so the picture stays whole */
+  q.z += smoothstep(1.5, 0., length(q.xy - mouse)) * .38;
   float depth = 12. - q.z, f = 3.1716;
   gl_Position = vec4(q.x*f/aspect, q.y*f, 0., depth);
-  /* rings of light travel in toward the forecast (supply), or up the rocket (launch) */
+  /* rings of light travel in toward the forecast (supply), or up the roadmap and the rocket */
   vec2 home = to.xy - vec2(0., -.2);
   float ring = mix(dot(home, vec2(-.59, -.81)), length(home * vec2(1., 1.45)), feed);
   float pulse = pow(.5 + .5*sin(ring*2.2 + t*2.4), 10.);
   vec4 paint = mix(cfrom, cto, k);
-  gl_PointSize = size * (.94 + seed*.12 + pulse*.25) * (12./depth);
-  col = mix(paint.rgb, vec3(.18, .82, .93), pulse*.5);
-  a = min(1., paint.a * (.86 + pulse*.5)) * (1. - chaos*.35);
+  gl_PointSize = size * (.97 + seed*.06 + pulse*.12) * (12./depth);
+  /* nearer is lighter, farther is dimmer */
+  float near = clamp(q.z * .55, -1., 1.);
+  col = mix(paint.rgb, vec3(.42, .9, 1.), pulse*.4) * (1. + near*.2);
+  a = min(1., paint.a * (1.12 + pulse*.4)) * (1. + min(near, 0.)*.14) * (1. - chaos*.35);
 }`;
 
 const FRAGMENT = `
@@ -255,7 +341,7 @@ precision mediump float;
 varying vec3 col; varying float a;
 void main(){
   float d = length(gl_PointCoord - .5); if (d > .5) discard;
-  float al = smoothstep(.5,.36,d) * a;
+  float al = smoothstep(.5,.4,d) * a;
   gl_FragColor = vec4(col * al, al);
 }`;
 
@@ -276,9 +362,9 @@ function start(canvas: HTMLCanvasElement) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
   gl.useProgram(program);
 
-  const gap = matchMedia("(max-width: 900px)").matches ? 4.4 : 3.2;
-  const raw = { supply: sample("supply", gap), launch: sample("launch", gap) };
-  const N = Math.max(raw.supply.homes.length, raw.launch.homes.length) / 3;
+  const gap = matchMedia("(max-width: 900px)").matches ? 3.8 : 2.7;
+  const raw = { roadmap: sample("roadmap", gap), supply: sample("supply", gap), launch: sample("launch", gap) };
+  const N = Math.max(...Object.values(raw).map((r) => r.homes.length)) / 3;
   /* shuffle, so that a change of picture mixes every particle; spares stay invisible */
   const order = Array.from({ length: N }, (_, i) => i).sort((a, b) => rnd(a + 5) - rnd(b + 5));
   const build = ({ homes, colours }: ReturnType<typeof sample>) => {
@@ -292,7 +378,7 @@ function start(canvas: HTMLCanvasElement) {
     });
     return { xyz, rgba };
   };
-  const shapes = { supply: build(raw.supply), launch: build(raw.launch) };
+  const shapes = { roadmap: build(raw.roadmap), supply: build(raw.supply), launch: build(raw.launch) };
   /* the starting state: a loose cloud */
   const cloud = new Float32Array(N * 3);
   const seeds = new Float32Array(N);
@@ -327,7 +413,7 @@ function start(canvas: HTMLCanvasElement) {
   attribute("seed", seeds, 1);
 
   const u = (name: string) => gl.getUniformLocation(program, name);
-  const U = { t: u("t"), p: u("p"), size: u("size"), aspect: u("aspect"), scale: u("scale"), turn: u("turn"), mouse: u("mouse"), feed: u("feed") };
+  const U = { t: u("t"), p: u("p"), size: u("size"), aspect: u("aspect"), scale: u("scale"), turn: u("turn"), mouse: u("mouse"), feed: u("feed"), deep: u("deep") };
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
@@ -336,8 +422,10 @@ function start(canvas: HTMLCanvasElement) {
   let time = 0;
   let last = 0;
   let raf = 0;
-  const mouse = { x: 0, y: 0, in: false };
+  const mouse = { x: 0, y: 0, in: false, near: false };
   const turn = { x: 0, y: 0 };
+  const speed = { x: 0, y: 0 };
+  let deep = 1;
   let aspect = 1.5;
 
   const draw = () => {
@@ -345,6 +433,7 @@ function start(canvas: HTMLCanvasElement) {
     gl.uniform1f(U.p, progress);
     gl.uniform1f(U.feed, current === "supply" ? 1 : 0);
     gl.uniform2f(U.turn, turn.x, turn.y);
+    gl.uniform1f(U.deep, deep);
     const half = 12 / 3.1716;
     gl.uniform2f(U.mouse, mouse.in ? mouse.x * half * aspect : 99, mouse.in ? mouse.y * half : 99);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -356,16 +445,25 @@ function start(canvas: HTMLCanvasElement) {
     last = now;
     time += dt;
     progress = Math.min(1, progress + dt / MORPH);
-    const ease = 1 - Math.exp(-dt * 3);
-    turn.y += ((mouse.in ? mouse.x * 0.1 : Math.sin(time * 0.35) * 0.05) - turn.y) * ease;
-    turn.x += ((mouse.in ? -mouse.y * 0.06 : 0) - turn.x) * ease;
+    /* the cursor anywhere over the hero turns the picture; without one it sways slowly on its own */
+    const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+    const aim = {
+      x: mouse.near ? -clamp(mouse.y) * 0.24 : Math.sin(time * 0.27) * 0.05,
+      y: mouse.near ? clamp(mouse.x * 0.65) * 0.46 : Math.sin(time * 0.4) * 0.17,
+    };
+    /* a critically damped spring: it follows closely and never overshoots */
+    for (const k of ["x", "y"] as const) {
+      speed[k] += ((aim[k] - turn[k]) * 42 - speed[k] * 13) * dt;
+      turn[k] += speed[k] * dt;
+    }
+    deep += ((mouse.near ? 1.25 : 1) - deep) * (1 - Math.exp(-dt * 4));
     draw();
     raf = requestAnimationFrame(tick);
   };
 
   return {
     resize(width: number, height: number) {
-      const ratio = Math.min(devicePixelRatio, 1.5);
+      const ratio = Math.min(devicePixelRatio, 2);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -376,7 +474,7 @@ function start(canvas: HTMLCanvasElement) {
       const spacing = ((height / (2 * half)) * scale * gap) / 86;
       gl.uniform1f(U.aspect, aspect);
       gl.uniform1f(U.scale, scale);
-      gl.uniform1f(U.size, ratio * Math.max(1.5, spacing * 1.12));
+      gl.uniform1f(U.size, ratio * Math.max(1.4, spacing * 1.12));
       draw();
     },
     /** Aim at a picture: from wherever the particles are, or from a loose cloud when `gather`. */
@@ -411,10 +509,11 @@ function start(canvas: HTMLCanvasElement) {
       last = performance.now();
       raf = requestAnimationFrame(tick);
     },
-    point(x: number, y: number, inside: boolean) {
+    point(x: number, y: number, inside: boolean, near: boolean) {
       mouse.x = x;
       mouse.y = y;
       mouse.in = inside;
+      mouse.near = near;
     },
   };
 }
@@ -443,9 +542,9 @@ export function ParticleField({ shape, visible, running, still, onUnsupported }:
       const r = canvas.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width) * 2 - 1;
       const y = 1 - ((e.clientY - r.top) / r.height) * 2;
-      f.point(x, y, Math.abs(x) <= 1 && Math.abs(y) <= 1);
+      f.point(x, y, Math.abs(x) <= 1 && Math.abs(y) <= 1, true);
     };
-    const leave = () => f.point(0, 0, false);
+    const leave = () => f.point(0, 0, false, false);
     host.addEventListener("pointermove", move as EventListener);
     host.addEventListener("pointerleave", leave);
     return () => {

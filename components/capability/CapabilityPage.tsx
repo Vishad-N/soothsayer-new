@@ -129,12 +129,12 @@ function Build({ page }: { page: Page }) {
   );
 }
 
-/** AI Strategy shows its five steps as expanding panels; the other pages answer "Why Soothsayer". */
+/** "Why Soothsayer": AI Strategy shows its five steps as expanding panels, the other pages as a thread. */
 function Deliver({ page }: { page: Page }) {
   const { intro, steps, blocks } = page.deliver;
   return (
     <>
-      <Heading dark center={!!blocks}>{steps ? "How we deliver it" : "Why Soothsayer"}</Heading>
+      <Heading dark center={!!blocks}>Why Soothsayer</Heading>
       {intro && <p className="mt-6 max-w-[760px] text-lg leading-[1.7] text-white/80 sm:text-xl">{intro}</p>}
       {steps && <Panels steps={steps} />}
       {blocks && <WhyThread blocks={blocks} />}

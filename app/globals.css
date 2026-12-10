@@ -440,3 +440,52 @@
 .av .lead-dialog button[type="submit"] { box-shadow: none; }
 .av .lead-dialog [role="status"] { background: #28574f; }
 .av .lead-dialog [role="status"] span { box-shadow: 0 0 0 10px rgb(255 203 5 / 0.2); }
+
+/* /solutions illustrations: signals travel along the dashed links, the top piece floats */
+.sol-flow { animation: sol-flow 1.6s linear infinite; }
+.sol-float { animation: sol-float 5s ease-in-out infinite; }
+@keyframes sol-flow { to { stroke-dashoffset: -24; } }
+@keyframes sol-float { 50% { translate: 0 -6px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sol-flow, .sol-float { animation: none; }
+}
+
+/* AuGENT brand scope (components/solutions/augent). Palette from the AuGENT logo: plum #2E013C and
+   the gold of the "Au". Purple is the accent on light surfaces; on plum ones the accent is gold. */
+.au {
+  --color-brand: #7a2e96;
+  --color-brand-600: #611f7a;
+  --color-brand-300: #ebbd68;
+  --color-brand-100: #fbf0d4;
+  --color-brand-50: #f7f0fa;
+  --color-ink: #2e013c;
+  --color-ink-soft: #55405e;
+  --color-ink-mute: #7d6a85;
+  --color-line: #e8deed;
+  --color-deep: #2e013c;
+  --color-abyss: #1f0129;
+  --color-teal-night: #3d0f4f;
+  --color-coal: #17001f;
+  --color-mist: #f7f3f9;
+  --shadow-card: 0 1px 2px rgb(46 1 60 / 0.05), 0 8px 24px -12px rgb(46 1 60 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(46 1 60 / 0.07), 0 22px 40px -18px rgb(46 1 60 / 0.34);
+}
+.au ::selection { background: #ebbd68; color: #2e013c; }
+/* plum surfaces: the accent turns gold, and anything filled with it takes plum text */
+.au-dark, .au header, .au footer, .au .lead-dialog {
+  --color-brand: #d6a758;
+  --color-brand-600: #ebbd68;
+}
+.au .au-dark .bg-brand, .au header .bg-brand, .au .lead-dialog .bg-brand, .au .lead-dialog button[type="submit"] { color: #2e013c; }
+.au header .bg-brand { background-image: linear-gradient(110deg, #d6a758, #f0d385 55%, #d6a758); box-shadow: 0 8px 20px -10px rgb(214 167 88 / 0.8); }
+/* shared pieces that carry a literal cyan */
+.au .text-\[\#007a96\], .au .hover\:text-\[\#007a96\]:hover { color: var(--color-brand); }
+.au [data-tile] { background-image: linear-gradient(150deg, #7a2e96, #2e013c); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 5px 0 #1f0129, 0 16px 22px -12px rgb(46 1 60 / 0.5); }
+.au [data-play] { box-shadow: 0 0 0 10px rgb(214 167 88 / 0.28), 0 18px 36px -10px rgb(0 0 0 / 0.6); background: linear-gradient(135deg, #b07b36, #f0d385 55%, #c9984d); color: #2e013c; }
+.au [data-helix-host] { background: #1a0023; }
+.au [data-cta-glow] { background-image: radial-gradient(closest-side, #e2b866 0%, #7a2e96 42%, transparent 100%); }
+.au [data-cta-shade] { background-image: radial-gradient(55% 60% at 50% 48%, rgb(26 0 35 / 0.74) 0%, transparent 100%); }
+.au .lead-dialog { background: #24002f; }
+.au .lead-dialog input[type="checkbox"] { accent-color: #d6a758; }
+.au .lead-dialog [role="status"] { background: #3d0f4f; }
+.au .lead-dialog [role="status"] span { box-shadow: 0 0 0 10px rgb(214 167 88 / 0.22); }

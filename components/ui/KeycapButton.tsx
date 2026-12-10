@@ -20,7 +20,8 @@
  */
 
 import { useAnimate, useReducedMotion } from "framer-motion";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ThemeColorsContext } from "./ThemeColors";
 import { linkProps } from "@/lib/cn";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -42,12 +43,14 @@ const mix = (a: RGB, b: RGB, k: number): RGB => ({
 });
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-// Theme
-const CAP = parse("#0d3039"); // between bg-deep and teal-night
-const LIGHT = parse("#00b4d8"); // --color-brand
-const LIGHT_A = parse("#0090c0"); // cooler flank of the light
-const LIGHT_C = parse("#5fe0f2"); // warmer, lighter flank
-const LABEL = parse("#d9f5fb"); // --color-brand-100
+// Theme: the site's cyan. A page can repaint the button through ThemeColorsContext.
+const DEFAULT_THEME = {
+  cap: "#0d3039", // between bg-deep and teal-night
+  light: "#00b4d8", // --color-brand
+  lightA: "#0090c0", // cooler flank of the light
+  lightC: "#5fe0f2", // warmer, lighter flank
+  label: "#d9f5fb", // --color-brand-100
+};
 const LABEL_HOVER = WHITE;
 
 // Geometry
@@ -71,10 +74,6 @@ const BRIGHT_HOVER = 1.3;
 // Below 24rem a long label may wrap to two lines instead of overflowing the column; wider screens keep one line.
 const WRAP_NARROW = "max-[24rem]:whitespace-normal!";
 
-const edge = mix(CAP, BLACK, 0.4);
-const glowGradient = `linear-gradient(120deg, ${rgb(LIGHT_A)} 0%, ${rgb(LIGHT)} 50%, ${rgb(LIGHT_C)} 110%)`;
-const topGradient = `linear-gradient(135deg, ${rgb(mix(CAP, WHITE, 0.1))} 0%, ${rgb(mix(CAP, edge, 0.15))} 75%)`;
-
 type Props = {
   href: string;
   children: React.ReactNode;
@@ -85,6 +84,14 @@ type Props = {
 };
 
 export function KeycapButton({ href, children, arrow = true, fullWidthMobile = false, className }: Props) {
+  const theme = useContext(ThemeColorsContext).keycap ?? DEFAULT_THEME;
+  const CAP = parse(theme.cap);
+  const LIGHT = parse(theme.light);
+  const LABEL = parse(theme.label);
+  const edge = mix(CAP, BLACK, 0.4);
+  const glowGradient = `linear-gradient(120deg, ${rgb(parse(theme.lightA))} 0%, ${rgb(LIGHT)} 50%, ${rgb(parse(theme.lightC))} 110%)`;
+  const topGradient = `linear-gradient(135deg, ${rgb(mix(CAP, WHITE, 0.1))} 0%, ${rgb(mix(CAP, edge, 0.15))} 75%)`;
+
   const [scope, animate] = useAnimate();
   const reduced = useReducedMotion();
   const hovered = useRef(false);
