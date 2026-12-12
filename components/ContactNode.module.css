@@ -1,0 +1,258 @@
+/* Floating contact node. z-index 40: above page content, below the header and mobile menu (50). */
+.root {
+  --size: 52px;
+  --cyan: var(--color-brand-300);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  z-index: 40;
+  right: 18px;
+  top: calc(44% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  color: #fff;
+}
+
+/* ---- node ---- */
+.node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--cyan) 55%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-abyss) 78%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 22px -4px color-mix(in srgb, var(--color-brand) 60%, transparent), 0 8px 24px -10px rgb(0 0 0 / 0.6);
+  color: var(--cyan);
+  cursor: pointer;
+  transition: translate 0.45s var(--ease), scale 0.45s var(--ease), opacity 0.45s, box-shadow 0.3s, border-color 0.3s;
+  animation: enter 0.7s var(--ease) 0.4s backwards;
+}
+.node::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 35%, transparent);
+  border-radius: 50%;
+  animation: ring 3.6s ease-out infinite;
+  pointer-events: none;
+}
+.node:focus-visible { border-radius: 50%; }
+.root[data-open] .node,
+.node:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 34px -2px color-mix(in srgb, var(--color-brand) 85%, transparent), 0 8px 24px -10px rgb(0 0 0 / 0.6);
+}
+.node:active { scale: 0.94; }
+
+/* minimised: smaller, dimmed and pushed into the edge, but still there to tap or tab to */
+.root[data-tucked] .node {
+  translate: 24px 0;
+  scale: 0.72;
+  opacity: 0.7;
+}
+.root[data-tucked] .node::after { animation: none; opacity: 0; }
+
+/* ---- network strand ---- */
+.strand {
+  position: absolute;
+  right: -18px;
+  top: calc(var(--size) / 2 - 130px);
+  width: 76px;
+  height: 260px;
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+  transition: opacity 0.5s;
+  animation: fade 1.2s ease 0.9s backwards;
+}
+.edges { stroke: color-mix(in srgb, var(--color-brand) 34%, transparent); stroke-width: 1; }
+.signals {
+  stroke: var(--cyan);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 100;
+}
+.signals path { animation: signal 4.2s linear infinite; }
+.signals path + path { animation-delay: -2.1s; }
+.points { fill: var(--color-brand); opacity: 0.75; }
+.root[data-tucked] .strand { opacity: 0.25; }
+
+/* ---- card ---- */
+.card {
+  position: absolute;
+  right: calc(100% + 18px);
+  top: 50%;
+  width: 296px;
+  max-height: calc(100dvh - 140px);
+  padding: 20px 20px 12px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 32%, transparent);
+  border-radius: 16px;
+  background-color: color-mix(in srgb, var(--color-abyss) 88%, transparent);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--cyan) 14%, transparent) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow: 0 0 40px -12px color-mix(in srgb, var(--color-brand) 55%, transparent), 0 24px 60px -24px rgb(0 0 0 / 0.75);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(28px, -50%) scale(0.97);
+  transform-origin: right center;
+  transition: opacity 0.25s, transform 0.4s var(--ease), visibility 0s 0.4s;
+}
+.root[data-open] .card {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+  transition: opacity 0.25s, transform 0.4s var(--ease), visibility 0s;
+}
+/* the edge from card to node; it also bridges the gap so the mouse can cross it */
+.card::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: calc(50% - 8px);
+  width: 19px;
+  height: 16px;
+  background: linear-gradient(var(--cyan), var(--cyan)) 0 50% / 100% 1px no-repeat;
+  opacity: 0.55;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+.label {
+  margin: 0 0 2px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.62);
+}
+.phone {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.phone span { color: var(--cyan); }
+.email {
+  display: block;
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+.phone:hover,
+.email:hover { color: var(--cyan); }
+.copy {
+  min-height: 32px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--cyan);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.copy:hover { border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 14%, transparent); }
+
+.links {
+  position: relative;
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+/* the quick links hang off their own little strand */
+.links::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 29px;
+  bottom: 21px;
+  width: 1px;
+  background: color-mix(in srgb, var(--cyan) 30%, transparent);
+}
+.links a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  font-size: 14.5px;
+  color: rgb(255 255 255 / 0.85);
+  transition: color 0.2s, translate 0.3s var(--ease);
+}
+.links a::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  background: var(--color-abyss);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.links a:hover,
+.links a[aria-current] { color: var(--cyan); }
+.links a:hover { translate: 2px 0; }
+.links a:hover::before,
+.links a[aria-current]::before { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+/* ---- phones, and windows too short for a centred card: compact button, bottom right ---- */
+@media (max-width: 767px), (max-height: 560px) {
+  .root {
+    --size: 48px;
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+  }
+  .strand { display: none; }
+  .card {
+    right: 0;
+    top: auto;
+    bottom: calc(var(--size) + 16px);
+    width: min(296px, calc(100vw - 28px));
+    overflow-y: auto;
+    transform: translateY(18px) scale(0.97);
+    transform-origin: right bottom;
+  }
+  .root[data-open] .card { transform: none; }
+  .card::before,
+  .card::after { display: none; }
+  .root[data-tucked] .node { translate: 18px 0; }
+}
+
+@keyframes enter {
+  from { opacity: 0; scale: 0.4; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes ring {
+  0% { opacity: 0.9; transform: scale(0.9); }
+  70%, 100% { opacity: 0; transform: scale(1.4); }
+}
+@keyframes signal {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signals,
+  .node::after { display: none; }
+}
+
+@media print {
+  .root { display: none; }
+}

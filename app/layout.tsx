@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { ContactNode } from "@/components/ContactNode";
 import { PauseOffscreen } from "@/components/ui/PauseOffscreen";
 import "./globals.css";
 
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <ContactNode />
         <PauseOffscreen />
         {/* Analytics placeholders: set NEXT_PUBLIC_GTM_ID and/or NEXT_PUBLIC_GA_ID in the host's environment variables, then rebuild. */}
         {GTM_ID && (
