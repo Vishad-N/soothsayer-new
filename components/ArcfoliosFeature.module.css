@@ -5,7 +5,11 @@
 .words text { paint-order: stroke; stroke: var(--af-charcoal); stroke-width: 7px; stroke-linejoin: round; }
 @keyframes words { from { opacity: 0; } }
 
+.ring { stroke-dasharray: 91 9; animation: ring 16s linear infinite; }
+@keyframes ring { to { stroke-dashoffset: -100; } }
+
 @media (prefers-reduced-motion: reduce) {
   .thread { transition: none; }
   .words { animation: none; }
+  .ring { animation: none; stroke-dasharray: none; }
 }

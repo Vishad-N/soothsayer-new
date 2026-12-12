@@ -4,6 +4,7 @@ import { Inter, Outfit } from "next/font/google";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import styles from "./AvantiqFeature.module.css";
+import { AvantiqQ } from "./avantiq-q";
 
 const outfit = Outfit({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-outfit", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -22,9 +23,6 @@ const APPS = [
   { name: "Production disruption", steps: ["Operational evidence", "Impact", "Response guidance"] },
   { name: "Dealership finance", steps: ["Business question", "Guarded data query", "Answer"] },
 ];
-
-/** The Q of the AvantiQ mark, built from blocks. The last three are its tail, in off white. */
-const Q = ["0111110", "1111111", "1100011", "1100011", "1100111", "1111111", "0111110", "0000011"];
 
 const BTN = "inline-flex min-h-12 items-center justify-center rounded-[10px] px-2 text-center text-[13.5px] sm:px-6 sm:text-[15px] font-semibold transition-[background-color,border-color,transform] duration-200 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2";
 const DEEP = "bg-[linear-gradient(145deg,#2f685d_0%,#1b3f39_52%,#0e2620_100%)] text-[#fafbf9]";
@@ -69,25 +67,7 @@ export function AvantiqFeature() {
 function Mosaic() {
   return (
     <div aria-hidden className="hidden aspect-square min-h-0 place-items-center self-center rounded-[20px] bg-[linear-gradient(145deg,#ffe574_0%,#ffcb05_52%,#eeb300_100%)] xl:grid">
-      <svg viewBox="-4 -4 312 356" className="h-auto w-[70%] overflow-visible">
-        {Q.flatMap((row, r) =>
-          [...row].map((on, c) =>
-            on === "1" ? (
-              <rect
-                key={`${r}-${c}`}
-                className={styles.cell}
-                x={c * 44}
-                y={r * 44}
-                width="40"
-                height="40"
-                rx="11"
-                fill={r === 7 || (r === 4 && c === 4) ? "#fafbf9" : "#1b3f39"}
-                style={{ "--dx": `${(c - 3) * 38}px`, "--dy": `${(r - 3.5) * 38}px`, animationDelay: `${(r + c) * 0.07}s`, transformOrigin: `${c * 44 + 20}px ${r * 44 + 20}px` } as React.CSSProperties}
-              />
-            ) : null,
-          ),
-        )}
-      </svg>
+      <AvantiqQ className="h-auto w-[70%] overflow-visible" />
     </div>
   );
 }

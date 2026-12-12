@@ -8,6 +8,7 @@ import { Seen } from "@/components/ported/Seen";
 import { CaseFilterProvider } from "@/components/ported/case-studies/CaseFilter";
 import { Chips } from "@/components/ported/case-studies/Chips";
 import { DotField } from "@/components/ported/case-studies/DotField";
+import { HeroSearch } from "@/components/ported/case-studies/HeroSearch";
 import { Library } from "@/components/ported/case-studies/Library";
 import { Themes } from "@/components/ported/case-studies/Themes";
 import { Button } from "@/components/ported/ui/Button";
@@ -41,6 +42,7 @@ export default async function CaseStudiesPage() {
               <h1>{cases.length} problems we have worked on</h1>
               <p className="lede">Each dot is one case study. Filter by industry, point at a dot to read it, and select it to open.</p>
             </div>
+            <HeroSearch />
             <Chips />
             <DotField />
           </div>

@@ -65,6 +65,7 @@ export const NAV: (NavGroup | NavItem)[] = [
   },
   {
     label: "Resources",
+    href: "/resources",
     items: [
       { label: "Media", href: LINKS.media },
       { label: "Videos", href: LINKS.videos },

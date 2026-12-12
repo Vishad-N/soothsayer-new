@@ -60,41 +60,6 @@ export function ArtDefs() {
   );
 }
 
-/* three planes: infrastructure, governance, reasoning */
-function Augent() {
-  return (
-    <>
-      <Floor y={88} />
-      <g transform="translate(0 18)">
-        <Box x={-70} y={-70} z={-36} w={140} d={140} h={14} tone="glass" />
-        <Box x={-62} y={-62} z={8} w={124} d={124} h={12} tone="solid" />
-        <Box x={-52} y={-52} z={52} w={104} d={104} h={10} tone="glass" />
-        <g className="sol-float">
-          <Box x={-18} y={-18} z={86} w={36} d={36} h={26} tone="bright" />
-        </g>
-        <Flow d="M-72 -8V44M72 -8V44M0 -34V-52" />
-      </g>
-    </>
-  );
-}
-
-/* a shared base carrying applications of different heights */
-function Avantiq() {
-  return (
-    <>
-      <Floor y={78} />
-      <g transform="translate(0 20)">
-        <Box x={-90} y={-60} z={-22} w={180} d={120} h={18} tone="glass" />
-        <Box x={-74} y={-44} z={-4} w={38} d={38} h={46} />
-        <Box x={-20} y={-44} z={-4} w={38} d={38} h={86} />
-        <Box x={34} y={-44} z={-4} w={38} d={38} h={30} />
-        <Box x={-46} y={8} z={-4} w={38} d={38} h={28} />
-        <g className="sol-float"><Box x={10} y={8} z={8} w={38} d={38} h={46} tone="bright" /></g>
-      </g>
-    </>
-  );
-}
-
 /* a shield, scanned, with signals arriving from three sides */
 function Prismai() {
   return (
@@ -186,45 +151,17 @@ function Esg() {
   );
 }
 
-/* one idea, checked three ways at once, comes out as a case */
-function Arcfolios() {
-  return (
-    <>
-      <Floor y={80} />
-      {[-62, 0, 62].map((y) => (
-        <Flow key={y} d={`M-112 0C-80 0 -76 ${y} -44 ${y}H-20C8 ${y} 8 0 40 0`} />
-      ))}
-      <g transform="translate(-126 12)"><Box x={-15} y={-15} w={30} d={30} h={26} tone="bright" /></g>
-      {[-62, 0, 62].map((y) => (
-        <g key={y} transform={`translate(-32 ${y + 8})`}><Box x={-14} y={-14} w={28} d={28} h={12} /></g>
-      ))}
-      <g className="sol-float">
-        <rect x="50" y="-62" width="96" height="124" rx="12" fill="#083a47" />
-        <rect x="42" y="-68" width="96" height="124" rx="12" fill="url(#s-glass)" stroke={PALE} strokeOpacity="0.65" strokeWidth="1.4" />
-        <rect x="56" y="-53" width="46" height="9" rx="4.5" fill="url(#s-lit)" />
-        {[-24, -2, 20, 42].map((y) => (
-          <g key={y}>
-            <circle cx="62" cy={y - 4} r="6" fill="url(#s-lit)" />
-            <path d={`M76 ${y - 4}H122`} stroke={PALE} strokeOpacity="0.7" strokeWidth="4.5" strokeLinecap="round" />
-          </g>
-        ))}
-      </g>
-    </>
-  );
-}
-
-const DRAWINGS: Record<SolutionKey, () => React.ReactNode> = {
-  augent: Augent,
-  avantiq: Avantiq,
+/* AuGENT, AvantiQ and ArcFolios have their own drawings, from their home page sections */
+const DRAWINGS: Partial<Record<SolutionKey, () => React.ReactNode>> = {
   prismai: Prismai,
   soothmarket: Soothmarket,
   soothcrm: Soothcrm,
   esg: Esg,
-  arcfolios: Arcfolios,
 };
 
 export function SolutionArt({ name, className }: { name: SolutionKey; className?: string }) {
   const Drawing = DRAWINGS[name];
+  if (!Drawing) return null;
   return (
     <svg aria-hidden viewBox="-180 -140 360 270" className={cn("h-full w-full", className)}>
       <Drawing />
@@ -267,7 +204,7 @@ export function HubArt({ labels }: { labels: { name: string; key: SolutionKey; h
                 <>
                   <rect x="-72" y="-44" width="144" height="94" rx="14" fill="#07252d" stroke={BR} strokeOpacity="0.5" className="transition-[stroke-opacity,fill] group-hover:fill-[#0b3a46] group-hover:[stroke-opacity:1] group-focus-visible:fill-[#0b3a46] group-focus-visible:stroke-white" />
                   <g transform="translate(0 -9) scale(0.22)">
-                    {DRAWINGS[l.key]()}
+                    {DRAWINGS[l.key]?.()}
                   </g>
                   <text y="39" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="600">{l.name}</text>
                 </>

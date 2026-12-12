@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { caseHref, type IndustryKey } from "@/lib/data";
-import { SHORT, useCaseFilter } from "./CaseFilter";
+import { matches, SHORT, useCaseFilter } from "./CaseFilter";
 
 type Point = [number, number];
 
@@ -15,7 +15,7 @@ const CENTRE: Point = [0.5, 0.47];
 
 /** One dot per case study, gathered by industry. */
 export function DotField() {
-  const { cases, filter } = useCaseFilter();
+  const { cases, filter, query } = useCaseFilter();
   const field = useRef<HTMLDivElement>(null);
   const tip = useRef<HTMLDivElement>(null);
   const dots = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -73,7 +73,7 @@ export function DotField() {
   return (
     <div ref={field} className="field">
       {cases.map((c, i) => {
-        const on = filter === "all" || filter === c.industry;
+        const on = matches(c, query, filter);
         return (
           <Link key={c.slug} prefetch={false} ref={(el) => { dots.current[i] = el; }} className={`dot k-${c.industry}${on ? "" : " off"}`} tabIndex={on ? 0 : -1}
             data-k={c.industry} href={caseHref(c.slug)} aria-label={c.title}

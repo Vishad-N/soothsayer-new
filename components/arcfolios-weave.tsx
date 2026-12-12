@@ -194,6 +194,29 @@ const toPath = (points: Point[]) => {
   return d;
 };
 
+/** The ring the threads form at "Regenerate", on its own, its gaps slowly going round. */
+export function Ring({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="96 0 528 416" className={className}>
+      {FORMATIONS[4].map((thread, i) =>
+        thread.hidden ? null : (
+          <path
+            key={i}
+            d={toPath(thread.points)}
+            pathLength={100}
+            fill="none"
+            stroke={STROKE[thread.tone]}
+            strokeWidth={2}
+            strokeLinecap="round"
+            className={styles.ring}
+            style={{ animationDelay: `${-i * 0.35}s` }}
+          />
+        ),
+      )}
+    </svg>
+  );
+}
+
 export function Weave() {
   const [stage, setStage] = useState(5); // at rest the threads are the mark itself
   const [picked, setPicked] = useState(false);

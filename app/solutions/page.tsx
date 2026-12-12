@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Ring } from "@/components/arcfolios-weave";
+import augentStyles from "@/components/AuGENT.module.css";
+import { AvantiqQ } from "@/components/avantiq-q";
+import { AugentPlatform } from "@/components/illustrations/AugentPlatform";
 import { PageShell } from "@/components/page/PageShell";
 import { ContactBand, Heading, Section } from "@/components/page/Shared";
 import { Breadcrumb, Faqs, SITE, schemaFor } from "@/components/services/ServicePage";
@@ -39,10 +43,19 @@ const SPANS = ["md:col-span-2 lg:col-span-12", "lg:col-span-6", "lg:col-span-6",
 /* logos are set by height, so that their lettering looks the same size */
 const LOGO_HEIGHT: Partial<Record<Solution["key"], string>> = { arcfolios: "h-14", augent: "h-7", avantiq: "h-9" };
 
+/* the three products with their own home page section show that section's drawing, on its colours */
+const ZOOM = "absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100";
+const PRODUCT_ART: Partial<Record<Solution["key"], { panel: string; art: React.ReactNode }>> = {
+  arcfolios: { panel: "af bg-[var(--af-charcoal)]", art: <Ring className={cn(ZOOM, "p-6 sm:p-8")} /> },
+  augent: { panel: "bg-[radial-gradient(75%_110%_at_50%_35%,#561768_0%,#2e013c_52%,#17001f_100%)]", art: <AugentPlatform className={cn(ZOOM, augentStyles.art, "p-2")} /> },
+  avantiq: { panel: "bg-[linear-gradient(145deg,#ffe574_0%,#ffcb05_52%,#eeb300_100%)]", art: <AvantiqQ className={cn(ZOOM, "overflow-visible p-7 sm:p-9")} /> },
+};
+
 function Tile({ s, i }: { s: Solution; i: number }) {
   const dark = i === 0 || i === 3;
   const lead = i === 0;
   const logo = SOLUTION_LOGOS[s.key];
+  const product = PRODUCT_ART[s.key];
   return (
     <li id={s.key} className={cn("scroll-mt-28", SPANS[i])}>
       <article
@@ -52,8 +65,8 @@ function Tile({ s, i }: { s: Solution; i: number }) {
           lead && "lg:flex-row",
         )}
       >
-        <div className={cn("relative h-[220px] bg-[radial-gradient(85%_100%_at_50%_45%,#0e4a59_0%,#072a33_60%,#05191f_100%)] sm:h-[260px]", lead && "lg:h-auto lg:min-h-[420px] lg:w-[55%]")}>
-          <SolutionArt name={s.key} className="absolute inset-0 p-3 transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+        <div className={cn("relative h-[220px] overflow-hidden sm:h-[260px]", product?.panel ?? "bg-[radial-gradient(85%_100%_at_50%_45%,#0e4a59_0%,#072a33_60%,#05191f_100%)]", lead && "lg:h-auto lg:min-h-[420px] lg:w-[55%]")}>
+          {product?.art ?? <SolutionArt name={s.key} className={cn(ZOOM, "p-3")} />}
         </div>
         <div className={cn("flex flex-1 flex-col p-6 sm:p-8", lead && "lg:justify-center lg:p-12")}>
           <h3 className="text-[26px] font-semibold leading-tight tracking-[-0.01em]">
