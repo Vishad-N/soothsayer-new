@@ -35,7 +35,7 @@ export function ProcurementParticleArt() {
 
   return (
     <div ref={ref} role="img" aria-label="Stock, suppliers, payments and contracts feeding a forecast inside a glass cube" className="relative aspect-[900/620] w-full">
-      {ready && <ParticleField shape="supply" visible running={seen && !still} still={still} onUnsupported={unsupported} />}
+      {ready && <ParticleField shape="supply" running={seen && !still} still={still} onUnsupported={unsupported} />}
     </div>
   );
 }

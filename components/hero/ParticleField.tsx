@@ -1,16 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { C0, C1, C2, C3, C4, ROUTE, cell, face, iso } from "./roadmap";
 
 /** The particle pictures of the home hero. */
 export type Shape = "roadmap" | "supply" | "launch";
-
-/* the site's cyans, darkest to lightest; nothing is drawn in white */
-const C0 = "#07516a";
-const C1 = "#0883a5";
-const C2 = "#00a9d0";
-const C3 = "#22d3f5";
-const C4 = "#8aecff";
 
 type G = CanvasRenderingContext2D;
 
@@ -97,13 +91,6 @@ const ART: [number, number, (g: G) => void][] = [
     cut(g, "M26 -28l9 9 16-18", 8);
   }],
 ];
-
-/* the roadmap: a 7 x 7 tiled platform whose route rises step by step to a tower under a glass cube */
-const ROUTE = [[0, 6], [1, 6], [2, 6], [2, 5], [2, 4], [3, 4], [4, 4], [4, 3], [4, 2], [5, 2], [5, 1], [6, 1], [6, 0]];
-const cell = (i: number) => (i - 3) * 0.72;
-/** The same isometric view as the flat platform: world units to the 900 x 620 picture. */
-const iso = (x: number, y: number, z: number) => `${450 + (x - z) * 67.2} ${366 + (x + z) * 32.8 - y * 83}`;
-const face = (...p: [number, number, number][]) => `M${p.map((v) => iso(...v)).join("L")}Z`;
 
 /** A square column of half width h from y0 up to y1: the two walls facing the viewer, then the top. */
 function column(g: G, x: number, z: number, h: number, y0: number, y1: number, [left, right, top, edge]: string[], alpha: number) {
@@ -521,9 +508,9 @@ function start(canvas: HTMLCanvasElement) {
   };
 }
 
-type Props = { shape: Shape; visible: boolean; running: boolean; still: boolean; onUnsupported: () => void };
+type Props = { shape: Shape; running: boolean; still: boolean; onDrawn?: () => void; onUnsupported: () => void };
 
-export function ParticleField({ shape, visible, running, still, onUnsupported }: Props) {
+export function ParticleField({ shape, running, still, onDrawn, onUnsupported }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const field = useRef<ReturnType<typeof start>>(null);
 
@@ -560,12 +547,15 @@ export function ParticleField({ shape, visible, running, still, onUnsupported }:
     };
   }, [onUnsupported]);
 
-  const hidden = useRef(true);
+  /* over a still (onDrawn) the first picture appears already formed, otherwise it gathers;
+     later pictures flow from one to the next */
+  const first = useRef(true);
   useEffect(() => {
-    /* arriving from another scene, the particles gather again */
-    field.current?.show(shape, still, visible && hidden.current && !still);
-    hidden.current = !visible;
-  }, [shape, still, visible]);
+    if (!field.current) return;
+    field.current.show(shape, still || (first.current && !!onDrawn), first.current && !still && !onDrawn);
+    first.current = false;
+    onDrawn?.();
+  }, [shape, still, onDrawn]);
 
   useEffect(() => {
     field.current?.run(running && !still);
