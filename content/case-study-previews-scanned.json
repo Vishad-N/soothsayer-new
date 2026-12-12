@@ -655,5 +655,55 @@
     "As part of this solution, we provided an appropriate environment for data science work and the development of a high-quality data set appropriate for modeling work that could be used in this as well as future modeling projects. The patient clustering and patient churn models that were built provide quantitative, testable predictions about how patients are likely to behave that can be leveraged to provide insights into how to improve patient treatment."
    ]
   }
+ ],
+ "ship-from-store-optimization-for-a-leading-retailer": [
+  {
+   "heading": "The Background",
+   "paragraphs": [
+    "One of the largest clothing retailers in the U.S. wanted to transform the omnichannel order management process by using stores as a potential source of order fulfillment. The client wanted to build a robust optimization solution that identifies the best store to fulfill an online order."
+   ]
+  },
+  {
+   "heading": "The Challenge",
+   "paragraphs": [
+    "The business use case was not explored in depth as the client did not know what factors made a store a better option than a distribution center. A comprehensive collaboration to go from ideation to solution architecture and a global deployment friendly solution was needed."
+   ]
+  },
+  {
+   "heading": "The Solution",
+   "paragraphs": [
+    "Soothsayer’s approach to deliver value on this problem can be broken into the following steps."
+   ]
+  },
+  {
+   "heading": "Problem Framing & Data Assessment",
+   "paragraphs": [
+    "Soothsayer elicited qualitative factors that the business deemed important for store selection. Soothsayer worked with the client to get stakeholder consensus and set up the basis for data assessment. Soothsayer worked with various business units to synthesize quantitative metrics from the qualitative inputs. Soothsayer implemented a data preprocessing and quality assessment pipeline."
+   ]
+  },
+  {
+   "heading": "Solution Architecture",
+   "paragraphs": [
+    "In this stage we designed the technical details of the optimization algorithms that accounted for all the metrics. Soothsayer also designed the output formats and the mechanism for storing assignments being generated at an order level appropriate for being fed to the supply chain."
+   ]
+  },
+  {
+   "heading": "Implementation of State-of-the-Art Solution",
+   "paragraphs": [
+    "Soothsayer used open source technologies to implement and compare various metaheuristic optimization techniques. Soothsayer also designed tests to demonstrate the effectiveness of the solution."
+   ]
+  },
+  {
+   "heading": "Deploy & Operationalize",
+   "paragraphs": [
+    "Soothsayer built the connecting pieces around the algorithm to make the solution deployment ready. Soothsayer also educated the business user on how to properly utilize the application. An important feature of the solution was providing the business users the ability to adjust the relative priorities of the optimization constraints, which gave the end users the ability to adjust order fulfillment to current business needs. Soothsayer also scaled the application for peak demands (Christmas, Thanksgiving) and assisted in systematic global rollout of the solution."
+   ]
+  },
+  {
+   "heading": "The Value",
+   "paragraphs": [
+    "Our solution prevented the need to make enormous financial investments into new distribution centers. It enabled order fulfillment that is both more nimble and automated while being cost effective."
+   ]
+  }
  ]
 }
