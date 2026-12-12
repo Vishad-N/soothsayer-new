@@ -1,0 +1,13 @@
+export type Env = {
+  /** The R2 bucket the videos are served from. */
+  VIDEOS: R2Bucket;
+  DATABASE_URL: string;
+  LEADS_API_SECRET: string;
+  RESEND_API_KEY: string;
+  HASH_SALT: string;
+  ASSET_ORIGIN: string;
+  MAIL_FROM: string;
+  LEADS_TO: string;
+  JOBS_TO: string;
+  LEADS_CC?: string;
+};

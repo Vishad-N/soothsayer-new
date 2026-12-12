@@ -1,4 +1,5 @@
 import { LazyVideo } from "@/components/ui/LazyVideo";
+import { movedUrl } from "@/lib/video";
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
 import { JourneyPath } from "@/components/illustrations/JourneyPath";
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
   twitter: { title: TITLE, description: DESC, images: [OG] },
 };
 
-const VIDEO = (id: string) => `https://video.wixstatic.com/video/${id}/1080p/mp4/file.mp4`;
-const BANNER = `${WF_BASE}686fa65073c73c3cd80b029c_file%20%283%29-transcode.mp4`;
+const VIDEO = (id: string) => movedUrl(`https://video.wixstatic.com/video/${id}/1080p/mp4/file.mp4`);
+const BANNER = movedUrl(`${WF_BASE}686fa65073c73c3cd80b029c_file%20%283%29-transcode.mp4`);
 
 /** Framed, softly lit video used beside copy. */
 function Video({ src }: { src: string }) {

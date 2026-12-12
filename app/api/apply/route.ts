@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { deliver, isEmail, readForm, text } from "@/lib/form-guard";
+import { deliver, isEmail, rateLimited, readForm, text } from "@/lib/form-guard";
+import { forwardToWorker } from "@/lib/leads-api";
 
 /**
- * Job applications post here. They go to the Formspree form in FORMSPREE_CAREERS_ENDPOINT, or to the
- * one the other forms use (FORMSPREE_ENDPOINT) if that is not set.
+ * Job applications post here. They are stored by the Cloudflare Worker in LEADS_API_URL.
+ * With no worker configured they go to FORMSPREE_CAREERS_ENDPOINT, or FORMSPREE_ENDPOINT.
  */
 export const runtime = "nodejs";
 
@@ -35,6 +36,8 @@ export async function POST(req: Request) {
     return !LINKS_ONLY.includes(name) || /^https?:\/\//i.test(value);
   });
   if (!valid) return NextResponse.json({ error: "invalid" }, { status: 422 });
+  const limited = rateLimited(req);
+  if (limited) return limited;
 
   const application: Record<string, string> = {
     _subject: `Job application: ${text(body.jobTitle, 200)}`,
@@ -45,6 +48,25 @@ export async function POST(req: Request) {
     const value = text(body[name]);
     if (value) application[label] = value;
   }
+
+  const stored = await forwardToWorker(req, "/v1/applications", {
+    jobTitle: text(body.jobTitle, 200),
+    page: text(body.page, 300),
+    firstName: text(body.firstName),
+    lastName: text(body.lastName),
+    email: text(body.email),
+    phone: text(body.phone),
+    city: text(body.city),
+    state: text(body.state),
+    country: text(body.country),
+    linkedin: text(body.linkedin, 1000),
+    recentJobTitle: text(body.recentJobTitle),
+    source: text(body.source),
+    resumeLink: text(body.resumeLink, 1000),
+    additionalDocumentLink: text(body.additionalDocumentLink, 1000),
+    consent: "yes",
+  });
+  if (stored) return stored;
 
   return deliver(req, process.env.FORMSPREE_CAREERS_ENDPOINT || process.env.FORMSPREE_ENDPOINT, application, "apply");
 }

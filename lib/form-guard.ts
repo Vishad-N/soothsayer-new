@@ -49,12 +49,17 @@ export async function readForm(req: Request): Promise<Record<string, unknown> | 
   return body;
 }
 
-export async function deliver(req: Request, endpoint: string | undefined, fields: Record<string, string>, tag: string) {
-  const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
-  if (tooMany(ip)) {
-    return NextResponse.json({ error: "too_many" }, { status: 429, headers: { "Retry-After": String(WINDOW / 1000) } });
-  }
+export function clientIp(req: Request) {
+  return req.headers.get("x-real-ip") ?? (req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown");
+}
 
+/** One response when this visitor is over the limit, after counting the attempt. */
+export function rateLimited(req: Request) {
+  if (!tooMany(clientIp(req))) return null;
+  return NextResponse.json({ error: "too_many" }, { status: 429, headers: { "Retry-After": String(WINDOW / 1000) } });
+}
+
+export async function deliver(_req: Request, endpoint: string | undefined, fields: Record<string, string>, tag: string) {
   if (!endpoint) {
     console.warn(`[${tag}] no Formspree endpoint is set; the form was not delivered.`);
     return NextResponse.json({ error: "not_configured" }, { status: 503 });

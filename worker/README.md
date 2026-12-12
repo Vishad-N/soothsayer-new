@@ -1,0 +1,96 @@
+# Leads worker
+
+Cloudflare Worker that stores case-study, contact, and other leads, and job applications, in Postgres. It then emails the team and the visitor. The Next.js routes `/api/lead` and `/api/apply` forward here when `LEADS_API_URL` and `LEADS_API_SECRET` are set. Until then they still use Formspree.
+
+The database can be Neon or Supabase. Use the pooler connection string, not the direct one. The worker opens one short connection per request and does not hold a session.
+
+| Database | Connection string to put in `DATABASE_URL` |
+|---|---|
+| Neon | Pooled string. The host contains `-pooler`. |
+| Supabase | Transaction pooler, port `6543`. The user is `postgres.<project ref>`. |
+
+## Videos
+
+The same worker serves the site's videos from the R2 bucket `soothsayer-videos`, with no secret: `GET` and `HEAD` on `.mp4` files under `public/home/assets/videos/`, `webflow/` and `wix/`. Create the bucket before the first deploy, because the deploy fails without it:
+
+```powershell
+npx wrangler r2 bucket create soothsayer-videos
+```
+
+The bucket key of each file is its path inside the video folder. Upload the whole folder, and after deploying, check that every file is served at its full size:
+
+```powershell
+npm run videos -- <folder>
+```
+
+```powershell
+npm run videos -- <folder> --check <worker url>
+```
+
+Then set `NEXT_PUBLIC_VIDEO_BASE_URL` to the worker URL on the site and rebuild.
+
+## Deploy
+
+From this directory:
+
+```powershell
+npm install
+npx wrangler login
+npx wrangler secret put DATABASE_URL
+npx wrangler secret put LEADS_API_SECRET
+npx wrangler secret put HASH_SALT
+npx wrangler secret put RESEND_API_KEY
+npx wrangler deploy
+```
+
+`LEADS_API_SECRET` is a long random string. `HASH_SALT` is a second random string used so visitor addresses are not stored in the clear. Generate both locally. Do not commit them.
+
+`npx wrangler deploy` prints the worker URL. That URL is `LEADS_API_URL` on SiteGround, and the same secret is `LEADS_API_SECRET`.
+
+Create the tables once:
+
+```powershell
+curl -X POST "$url/v1/migrate" -H "Authorization: Bearer $secret"
+```
+
+Check the database:
+
+```powershell
+curl "$url/health" -H "Authorization: Bearer $secret"
+```
+
+A check without the secret only says the worker is up. It does not touch the database.
+
+Mail is sent with [Resend](https://resend.com). Verify the domain and add the DNS records Resend shows, then set `MAIL_FROM` in `wrangler.toml` to an address on that domain. `LEADS_TO` receives case-study and contact mail. `JOBS_TO` receives applications. Set `LEADS_CC` to the leads inbox if you want a copy. Redeploy after changing `wrangler.toml`.
+
+`ASSET_ORIGIN` is where the case-study PDFs are publicly served. The worker fetches the PDF for the page the visitor was on and attaches it to the visitor's email. Until the new site is on that domain, point `ASSET_ORIGIN` at the host that already has the files.
+
+## What the site sends
+
+The browser still posts to this site. The site checks the origin, the honeypot, and the fields, then calls:
+
+- `POST /v1/leads`
+- `POST /v1/applications`
+
+Both require `Authorization: Bearer <LEADS_API_SECRET>`. The lead is stored before the email is sent. If mail fails, the form still succeeds and the case-study download is shown. The failure is written to `email_sends`.
+
+Five accepts per visitor address and five per email are allowed in ten minutes. The count is in Postgres, so it holds across worker isolates.
+
+Export, with the same secret:
+
+- `GET /v1/export/leads`
+- `GET /v1/export/applications`
+- `GET /v1/export/sends` (mail outcomes: sent, failed, or skipped)
+
+Career resumes stay links, as the current form collects them. File upload is not part of this worker.
+
+## Local
+
+```powershell
+copy .dev.vars.example .dev.vars
+npm run dev
+```
+
+Put the real secrets in `.dev.vars`. That file is gitignored.
+
+`npm run test:flow` starts a temporary Postgres and the worker, then runs migrate, a case-study lead, a contact, an application, the three exports, and the five-attempt limit. It does not send email.

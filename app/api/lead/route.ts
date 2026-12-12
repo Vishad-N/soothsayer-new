@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
-import { deliver, isEmail, readForm, text } from "@/lib/form-guard";
+import { deliver, isEmail, rateLimited, readForm, text } from "@/lib/form-guard";
+import { forwardToWorker } from "@/lib/leads-api";
 
 /**
- * Every lead form on the site posts here. The submission is checked and forwarded to the Formspree
- * form in FORMSPREE_ENDPOINT (https://formspree.io/f/<id>).
+ * Every lead form on the site posts here. The submission is checked, then stored by the Cloudflare
+ * Worker in LEADS_API_URL. With no worker configured it is forwarded to Formspree instead.
  *
- * With no endpoint configured it answers 503, so the form tells the visitor delivery failed and offers
+ * With neither configured it answers 503, so the form tells the visitor delivery failed and offers
  * an e-mail address instead of claiming a submission that went nowhere.
  */
 export const runtime = "nodejs";
@@ -36,6 +37,8 @@ export async function POST(req: Request) {
     form && text(body.name) && text(body.company) && text(form === LETTER ? body.mobile : body.jobTitle) &&
     isEmail(text(body.email)) && body.consent === "yes";
   if (!valid) return NextResponse.json({ error: "invalid" }, { status: 422 });
+  const limited = rateLimited(req);
+  if (limited) return limited;
 
   const topic = text(body.topic, 200);
   const lead: Record<string, string> = {
@@ -48,6 +51,25 @@ export async function POST(req: Request) {
     const value = text(body[key]);
     if (value) lead[label] = value;
   }
+
+  const stored = await forwardToWorker(req, "/v1/leads", {
+    form,
+    topic,
+    page: text(body.page, 300),
+    name: text(body.name),
+    email: text(body.email),
+    company: text(body.company),
+    jobTitle: text(body.jobTitle),
+    mobile: text(body.mobile),
+    industry: text(body.industry),
+    goal: text(body.goal),
+    maturity: text(body.maturity),
+    hear: text(body.hear),
+    projects: text(body.projects),
+    comments: text(body.comments, 4000),
+    consent: "yes",
+  });
+  if (stored) return stored;
 
   return deliver(req, process.env.FORMSPREE_ENDPOINT, lead, "lead");
 }

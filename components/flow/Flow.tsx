@@ -159,7 +159,7 @@ function Eyebrow({ children, dark }: { children: React.ReactNode; dark?: boolean
 }
 
 function VideoFrame({ src, poster, className }: { src: string; poster?: string; className?: string }) {
-  const ambient = /wixstatic|Banner|banner/.test(src);
+  const ambient = /wixstatic|\/wix\/|banner/i.test(src);
   return (
     <LazyVideo
       className={cn("aspect-video w-full bg-ink object-cover", className)}

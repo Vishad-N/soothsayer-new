@@ -1,4 +1,4 @@
-import { VIDEO_PATH, videoUrl } from "@/lib/video";
+import { movedUrl, VIDEO_PATH, videoUrl } from "@/lib/video";
 import { LazyVideo } from "@/components/ui/LazyVideo";
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   twitter: { title: TITLE, description: DESC, images: [OG] },
 };
 
-const BANNER = `${WF_BASE}66881e933d75a27701aac5a3_Banner%20Video-transcode.mp4`;
+const BANNER = movedUrl(`${WF_BASE}66881e933d75a27701aac5a3_Banner%20Video-transcode.mp4`);
 const CASE_IMG = "/images/cdn/";
 const CASE = "/case-studies/";
 

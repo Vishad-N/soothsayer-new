@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import { STUDIES, findStudy } from "./catalog";
+import { careerMail, caseStudyMail } from "./copy";
+import { schemaStatements } from "./db";
+import worker from "./index";
+import { overLimit, readApplication, readLead } from "./validate";
+
+const ctx = { waitUntil() {}, passThroughOnException() {}, props: {} };
+
+const configured = {
+  DATABASE_URL: "postgres://user:pass@127.0.0.1:1/none",
+  LEADS_API_SECRET: "secret",
+  HASH_SALT: "salt",
+  RESEND_API_KEY: "",
+  ASSET_ORIGIN: "https://www.soothsayeranalytics.ai",
+  MAIL_FROM: "Soothsayer Analytics <info@example.com>",
+  LEADS_TO: "info@example.com",
+  JOBS_TO: "jobs@example.com",
+  LEADS_CC: "",
+};
+
+function call(path: string, init: RequestInit = {}, env: Record<string, string> = configured) {
+  return worker.fetch(new Request(`https://leads.example${path}`, init), env, ctx);
+}
+
+const health = await call("/health", {}, { ...configured, LEADS_API_SECRET: "", DATABASE_URL: "", HASH_SALT: "" });
+assert.equal(health.status, 200);
+
+const unconfigured = await call("/v1/leads", { method: "POST", body: "{}" }, { ...configured, DATABASE_URL: "" });
+assert.equal(unconfigured.status, 503);
+
+const denied = await call("/v1/leads", { method: "POST", headers: { authorization: "Bearer wrong" }, body: "{}" });
+assert.equal(denied.status, 401);
+
+const bot = await call("/v1/leads", {
+  method: "POST",
+  headers: { authorization: "Bearer secret", "content-type": "application/json" },
+  body: JSON.stringify({ website: "http://spam.example", consent: "yes" }),
+});
+assert.equal(bot.status, 200);
+
+const invalid = await call("/v1/leads", {
+  method: "POST",
+  headers: { authorization: "Bearer secret", "content-type": "application/json" },
+  body: JSON.stringify({ consent: "no" }),
+});
+assert.equal(invalid.status, 422);
+
+const lead = readLead({
+  form: "Case study download", name: "Ada", email: "ada@example.com", company: "Analytical Engines",
+  jobTitle: "Engineer", consent: "yes",
+});
+assert.ok(lead);
+
+const contact = readLead({
+  form: "Contact page enquiry", name: "Ada", email: "ada@example.com", company: "Analytical Engines",
+  jobTitle: "Engineer", consent: "yes",
+});
+assert.equal(contact, null);
+
+const application = readApplication({
+  jobTitle: "Engineer", firstName: "Ada", lastName: "Lovelace", email: "ada@example.com", phone: "15551212",
+  city: "London", state: "London", country: "UK", linkedin: "https://www.linkedin.com/in/ada",
+  recentJobTitle: "Mathematician", source: "Site", resumeLink: "https://files.example/resume.pdf", consent: "yes",
+});
+assert.ok(application);
+assert.equal(readApplication({ ...application, resumeLink: "not-a-url", consent: "yes" }), null);
+
+const study = findStudy(STUDIES, "/case-studies/ai-guided-idea-intake-for-a-global-manufacturing-group", "Wrong title");
+assert.equal(study?.slug, "ai-guided-idea-intake-for-a-global-manufacturing-group");
+assert.equal(findStudy(STUDIES, "/not-a-study", study?.title ?? "")?.slug, study?.slug);
+
+assert.match(caseStudyMail("Ada", "Ship from Store", true).text, /The case study PDF is attached/);
+assert.match(caseStudyMail("Ada", "Ship from Store", false).text, /download button/);
+assert.match(careerMail("Ada", "Lovelace", "Prompt Engineer").text, /role of Prompt Engineer/);
+assert.equal(overLimit(4, 4), false);
+assert.equal(overLimit(5, 1), true);
+
+const statements = schemaStatements();
+assert.equal(statements.length, 7);
+assert.match(statements[0], /^create table if not exists leads/);
+
+const clip = { size: 10, httpEtag: '"v1"', writeHttpMetadata() {} };
+const bucket = {
+  head: async (key: string) => (key === "wix/a b.mp4" ? clip : null),
+  get: async (key: string) => (key === "wix/a b.mp4" ? { ...clip, body: new Response("0123456789").body, range: { offset: 0, length: 4 } } : null),
+};
+const videoEnv = { ...configured, LEADS_API_SECRET: "", VIDEOS: bucket } as unknown as Record<string, string>;
+const part = await call("/wix/a%20b.mp4", { headers: { range: "bytes=0-3" } }, videoEnv);
+assert.equal(part.status, 206);
+assert.equal(part.headers.get("content-range"), "bytes 0-3/10");
+assert.equal((await call("/wix/a%20b.mp4", { method: "HEAD" }, videoEnv)).headers.get("content-length"), "10");
+assert.equal((await call("/wix/a%20b.mp4", { headers: { range: "bytes=10-" } }, videoEnv)).status, 416);
+assert.equal((await call("/wix/none.mp4", {}, videoEnv)).status, 404);
+assert.equal((await call("/private/a.mp4", {}, videoEnv)).status, 503);
+
+console.log("worker checks passed");

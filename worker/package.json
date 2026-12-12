@@ -1,0 +1,23 @@
+{
+  "name": "soothsayer-leads",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/run-check.mjs",
+    "test:flow": "node scripts/flow.mjs",
+    "videos": "node scripts/upload-videos.mjs"
+  },
+  "dependencies": {
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.54.0"
+  }
+}
