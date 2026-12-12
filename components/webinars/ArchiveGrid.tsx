@@ -31,7 +31,7 @@ export function ArchiveGrid({ items, years }: { items: ArchiveItem[]; years: num
               onClick={() => setYear(t)}
               className={cn(
                 "inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-[15px] font-medium transition-colors",
-                on ? "border-brand bg-brand text-white" : "border-line bg-white text-ink hover:border-brand hover:text-brand",
+                on ? "border-brand bg-brand text-on-brand" : "border-line bg-white text-ink hover:border-brand hover:text-brand",
               )}
             >
               {t === "all" ? "All sessions" : t}

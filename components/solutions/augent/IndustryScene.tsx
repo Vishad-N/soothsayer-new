@@ -199,10 +199,33 @@ function Healthcare({ on, play }: ArtProps) {
   );
 }
 
+function Finance({ on }: ArtProps) {
+  return (
+    <>
+      <path d="M40 66l60-34 60 34z" fill={TEAL} stroke={CREAM} strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="100" cy="54" r="7" fill={GOLD} />
+      <rect x="44" y="66" width="112" height="10" rx="2" fill={TEAL_DEEP} />
+      <rect x="50" y="76" width="100" height="52" fill="#f2e4cd" />
+      {[56, 80, 108, 132].map((x) => <rect key={x} x={x} y="76" width="12" height="52" rx="2" fill={CREAM} />)}
+      {[94, 121].map((x) => <rect key={x} x={x - 25} y="90" width="9" height="24" rx="4" {...glass(on)} />)}
+      <rect x="44" y="128" width="112" height="6" fill={CORAL} />
+      <rect x="36" y="134" width="128" height="6" rx="1" fill={TEAL_DEEP} />
+      {/* savings: a stack of coins that grows */}
+      {[0, 1, 2, 3, 4].map((k) => (
+        <motion.ellipse key={k} cx="174" cy={136 - k * 8} rx="17" ry="5.500" fill={GOLD} stroke={CORAL} strokeWidth="2"
+          initial={false} animate={{ opacity: on || k < 3 ? 1 : 0 }} transition={{ duration: 0.3, delay: on ? (k - 3) * 0.15 : 0 }} />
+      ))}
+      <motion.path d="M8 112l18-18 12 9 24-30M50 73h12v12" fill="none" stroke={PINK} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
+        initial={false} animate={{ x: on ? 4 : 0, y: on ? -10 : 0 }} transition={{ duration: 0.6, ease: EASE }} />
+    </>
+  );
+}
+
 /** Keyed by the menu label; `accent` marks the sign and the glow behind the landmark. */
 const ART: Record<string, { draw: (p: ArtProps) => React.ReactNode; accent: string }> = {
   "Manufacturing & Automotive": { draw: Factory, accent: "#8f2f6b" },
   "Supply Chain & Retail": { draw: Retail, accent: "#8d5a23" },
+  Finance: { draw: Finance, accent: "#96561f" },
   Insurance: { draw: Insurance, accent: "#7a2e96" },
   "Energy / Utilities": { draw: Energy, accent: "#451058" },
   Healthcare: { draw: Healthcare, accent: "#4b3a9e" },
@@ -228,34 +251,19 @@ export function IndustryScene() {
 
   // The landmark over the cursor is the one the robot is walking to.
   const pick = (e: React.PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const i = Math.floor(((e.clientX - r.left) / r.width) * INDUSTRIES.length);
-    setActive(Math.max(0, Math.min(INDUSTRIES.length - 1, i)));
+    const gaps = [...e.currentTarget.querySelectorAll("li")].map((li) => {
+      const r = li.getBoundingClientRect();
+      return Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+    });
+    setActive(gaps.indexOf(Math.min(...gaps)));
   };
 
   return (
     <div ref={ref} {...hold}>
-      <div className="container-page relative z-20">
-        <p id="hero-industries" className="text-center font-mono text-[12px] font-semibold uppercase tracking-[0.22em] text-[#2e013c]">Industries we serve</p>
-        <ul aria-labelledby="hero-industries" className="mt-3 flex flex-wrap justify-center gap-2 md:grid md:grid-cols-5 md:items-end">
-          {INDUSTRIES.map((it, i) => {
-            const on = active === i;
-            return (
-              <li key={it.label} className="flex justify-center">
-                <a {...linkProps(it.href)} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}
-                  className={cn("inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-3.5 py-1.5 text-center text-[13px] font-semibold leading-tight transition-[background-color,border-color,color,transform,box-shadow] duration-300 lg:text-[14px]",
-                    on ? "-translate-y-1 text-white shadow-[0_10px_22px_-10px_rgb(46_1_60/0.7)]" : "border-white bg-white/80 text-[#2e013c] hover:bg-white")}
-                  style={on ? { backgroundColor: ART[it.label]?.accent, borderColor: "#fff" } : undefined}>
-                  <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: on ? "#fff" : ART[it.label]?.accent }} />
-                  {it.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <p id="hero-industries" className="container-page relative z-20 text-center font-mono text-[12px] font-semibold uppercase tracking-[0.22em] text-[#2e013c]">Industries we serve</p>
 
-      <div onPointerMove={pick} onPointerDown={pick} className="relative h-[270px] sm:h-[340px] lg:h-[clamp(330px,calc(100svh-560px),440px)]">
+      {/* the content gives the landscape its height, so the landmarks can never ride up over one another */}
+      <div onPointerMove={pick} onPointerDown={pick} className="relative flex min-h-[270px] flex-col justify-end pb-[128px] pt-3 sm:min-h-[340px] sm:pb-[142px] lg:min-h-[clamp(330px,calc(100svh-560px),440px)] lg:pb-[132px]">
         <Cloud play={running} dur={19} className="bottom-[46%] left-[3%] w-[170px] lg:w-[250px]" />
         <Cloud play={running} dur={25} className="bottom-[56%] left-[61%] w-[110px] opacity-90 lg:w-[160px]" />
         <Cloud play={running} dur={22} className="bottom-[43%] right-[2%] w-[150px] lg:w-[220px]" />
@@ -272,30 +280,36 @@ export function IndustryScene() {
           <path d="M0 124c120-18 250 12 380 44s260-30 400-14H0z" fill="#7a3a91" />
         </svg>
 
-        {/* one landmark per industry, in the same five columns as the signs above */}
-        <div className="container-page absolute inset-x-0 bottom-[128px] sm:bottom-[142px] lg:bottom-[132px]">
-          <div className="grid grid-cols-5 items-end">
-            {INDUSTRIES.map((it, i) => {
-              const art = ART[it.label];
-              const on = active === i;
-              if (!art) return <span key={it.label} />;
-              const Draw = art.draw;
-              return (
-                <motion.a key={it.label} {...linkProps(it.href)} tabIndex={-1} aria-hidden onPointerEnter={() => setActive(i)}
-                  initial={{ opacity: 0, y: 30 }} animate={seen ? { opacity: 1, y: 0 } : undefined}
-                  transition={reduce ? { duration: 0 } : { duration: 0.6, delay: 0.15 + i * 0.09, ease: EASE }}
-                  className="relative mx-auto block w-full max-w-[220px]">
-                  <span className={cn("absolute inset-x-[4%] bottom-0 top-[-6%] rounded-full blur-2xl transition-opacity duration-500", on ? "opacity-90" : "opacity-0")}
-                    style={{ background: "radial-gradient(closest-side,#fff6c9,rgb(255 214 120 / 0))" }} />
-                  <svg viewBox="0 0 200 146" className={cn("relative h-auto w-full origin-bottom overflow-visible transition-transform duration-500 ease-out", on ? "scale-[1.35] sm:scale-[1.14]" : "scale-100")}>
-                    <ellipse cx="100" cy="141" rx="96" ry="6" fill="#2e013c" opacity="0.28" />
-                    <Draw on={on} play={running} />
-                  </svg>
-                </motion.a>
-              );
-            })}
-          </div>
-        </div>
+        {/* one column per industry: its sign, then its landmark */}
+        <ul aria-labelledby="hero-industries" className="container-page relative grid grid-cols-3 items-end gap-x-2 gap-y-4 lg:grid-cols-6">
+          {INDUSTRIES.map((it, i) => {
+            const on = active === i;
+            const art = ART[it.label];
+            const Draw = art?.draw;
+            return (
+              <motion.li key={it.label} initial={{ opacity: 0, y: 30 }} animate={seen ? { opacity: 1, y: 0 } : undefined}
+                transition={reduce ? { duration: 0 } : { duration: 0.6, delay: 0.15 + i * 0.09, ease: EASE }} className="min-w-0">
+                <a {...linkProps(it.href)} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}
+                  className="group flex flex-col items-center gap-3 rounded-[18px] sm:gap-6">
+                  <span className={cn("relative z-20 inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-[22px] border-2 px-2.5 py-1.5 text-center text-[12px] font-semibold leading-tight transition-[background-color,border-color,color,transform,box-shadow] duration-300 sm:gap-2 sm:px-3.5 sm:text-[13px] xl:text-[14px]",
+                    on ? "-translate-y-1 text-white shadow-[0_10px_22px_-10px_rgb(46_1_60/0.7)]" : "border-white bg-white/80 text-[#2e013c] group-hover:bg-white")}
+                    style={on ? { backgroundColor: art?.accent, borderColor: "#fff" } : undefined}>
+                    <span aria-hidden className="hidden size-2.5 shrink-0 rounded-full sm:block" style={{ backgroundColor: on ? "#fff" : art?.accent }} />
+                    {it.label}
+                  </span>
+                  <span aria-hidden className="relative block w-full max-w-[220px]">
+                    <span className={cn("absolute inset-x-[4%] bottom-0 top-[-6%] rounded-full blur-2xl transition-opacity duration-500", on ? "opacity-90" : "opacity-0")}
+                      style={{ background: "radial-gradient(closest-side,#fff6c9,rgb(255 214 120 / 0))" }} />
+                    <svg viewBox="0 0 200 146" className={cn("relative h-auto w-full origin-bottom overflow-visible transition-transform duration-500 ease-out", on ? "scale-[1.1]" : "scale-100")}>
+                      <ellipse cx="100" cy="141" rx="96" ry="6" fill="#2e013c" opacity="0.28" />
+                      {Draw && <Draw on={on} play={running} />}
+                    </svg>
+                  </span>
+                </a>
+              </motion.li>
+            );
+          })}
+        </ul>
 
         {/* foreground dunes and the road the robot walks */}
         <svg aria-hidden viewBox="0 0 1440 180" preserveAspectRatio="none" className={cn(LAND, "pointer-events-none h-[130px] sm:h-[158px] lg:h-[150px]")}>
@@ -311,6 +325,7 @@ export function IndustryScene() {
             <ClayRobot
               colors={{ clay: "#8e3cb0", visor: "#24002f", eyes: "#ffd873", trim: "#e9b445" }}
               background={{ shadow: "#2a0638", shadowDepth: 52 }}
+              emblem="/images/solutions/augent-emblem.png"
             />
           )}
         </div>

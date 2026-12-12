@@ -1,3 +1,4 @@
+import { VIDEO_PATH, videoUrl } from "@/lib/video";
 import { LazyVideo } from "@/components/ui/LazyVideo";
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
@@ -21,9 +22,8 @@ export const metadata: Metadata = {
 };
 
 const BANNER = `${WF_BASE}66881e933d75a27701aac5a3_Banner%20Video-transcode.mp4`;
-const COM_VIDEO = "https://soothsayeranalytics.com/public/home/assets/videos/";
 const CASE_IMG = "/images/cdn/";
-const CASE = "https://soothsayeranalytics.com/case-studies/";
+const CASE = "/case-studies/";
 
 const SUBNAV = [
   ["Benefits", "#benefits"], ["Modules", "#modules"], ["Case Studies", "#case-studies"],
@@ -299,7 +299,7 @@ export default function SoothGPTPage() {
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CASES.map(([slug, title, img]) => (
             <li key={slug}>
-              <a href={`${CASE}${slug}`} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+              <a href={`${CASE}${slug}`} className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
                 <span className="block overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`${CASE_IMG}${img}`} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -321,7 +321,7 @@ export default function SoothGPTPage() {
           {DEMOS.map(([file, title]) => (
             <li key={file} className="overflow-hidden rounded-[14px] border border-line bg-white shadow-card">
               {/* #t=0.5 makes the browser paint a preview frame instead of a black box */}
-              <LazyVideo controls src={`${COM_VIDEO}${file}#t=0.5`} className="aspect-video w-full bg-[linear-gradient(135deg,#0d2530,#0e5262)] object-cover" />
+              <LazyVideo controls src={videoUrl(`${VIDEO_PATH}${file}#t=0.5`)} className="aspect-video w-full bg-[linear-gradient(135deg,#0d2530,#0e5262)] object-cover" />
               <p className="p-5 font-display text-lg font-semibold leading-snug text-ink">{title}</p>
             </li>
           ))}

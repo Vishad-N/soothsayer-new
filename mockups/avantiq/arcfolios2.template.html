@@ -1,0 +1,130 @@
+<style>
+/* Hallmark · component: home product section, option 2 · brand: ArcFolios · signature: the radar sweep */
+:root {
+  --rb-bg: radial-gradient(900px 720px at 50% 38%, rgb(166 38 70 / 0.32), transparent 70%), linear-gradient(180deg, #2b2d30 0%, #202124 100%);
+  --rb-text: #d6d6d9;
+  --rb-line: rgb(168 169 173 / 0.28);
+  --rb-panel: rgb(255 255 255 / 0.05);
+}
+.rb { background: var(--rb-bg); color: var(--af-white); font-family: var(--body); overflow: clip; }
+.rb ::selection { background: var(--af-crimson); color: var(--af-white); }
+.rb :focus-visible { outline: 2px solid var(--af-white); outline-offset: 3px; }
+.rb-wrap { max-width: 1360px; margin: 0 auto; padding: 64px 16px; }
+@media (min-width: 640px) { .rb-wrap { padding: 96px 24px; } }
+.rb-head { text-align: center; max-width: 880px; margin: 0 auto; }
+.rb-logo { display: block; width: min(250px, 70%); height: auto; margin: 0 auto; }
+.rb-kicker { margin-top: 32px; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--af-grey); }
+.rb h2.rb-title { margin-top: 12px; font: 700 clamp(32px, 5vw, 60px)/1.12 var(--af-display); letter-spacing: -0.025em; text-wrap: balance; }
+.rb-sub { margin: 24px auto 0; max-width: 40em; font-size: 18px; line-height: 1.6; text-wrap: pretty; }
+
+.rb-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 48px; }
+@media (min-width: 1024px) { .rb-stage { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; } }
+.rb-art { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; font-family: var(--body); overflow: visible; }
+.rb-sweep { transform-origin: 300px 300px; animation: rb-spin 6s linear infinite; }
+@keyframes rb-spin { to { transform: rotate(360deg); } }
+.rb-find { opacity: 0.25; animation: rb-find 6s linear infinite; }
+@keyframes rb-find { 0% { opacity: 1; } 45% { opacity: 0.35; } 96% { opacity: 0; } 100% { opacity: 1; } }
+.rb-finds { transform-origin: 300px 300px; transition: transform 900ms var(--ease); }
+.rb-score { stroke-dasharray: 100; animation: rb-score 6s var(--ease) infinite both; }
+@keyframes rb-score { 0% { stroke-dashoffset: 100; } 35%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 100; } }
+.rb-ping { transform-origin: 300px 300px; animation: rb-ping 2.4s ease-out infinite; opacity: 0; }
+@keyframes rb-ping { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+
+.rb-body { font-size: 17px; line-height: 1.7; color: var(--rb-text); text-wrap: pretty; }
+.rb-label { margin-top: 32px; font-size: 14px; font-weight: 600; color: var(--af-grey); }
+.rb-tabs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rb-tabs button { min-height: 40px; padding: 0 16px; border: 1px solid var(--rb-line); border-radius: 8px; background: transparent; color: var(--af-white); font: 500 14px/1.3 var(--body); cursor: pointer; transition: transform 160ms var(--ease), background-color 200ms ease, border-color 200ms ease; }
+.rb-tabs button[aria-pressed="true"] { background: var(--af-crimson); border-color: var(--af-crimson); }
+.rb-tabs button:active { transform: scale(0.97); }
+.rb-cases { margin-top: 16px; padding: 24px; border: 1px solid var(--rb-line); border-radius: 16px; background: var(--rb-panel); }
+.rb-case + .rb-case { margin-top: 24px; }
+.rb-case div + div { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--rb-line); }
+.rb-case dt { font-size: 14px; font-weight: 600; color: var(--af-grey); }
+.rb-case dd { margin-top: 8px; font-size: 16px; line-height: 1.6; }
+.rb-case dd.rb-idea { font: 600 21px/1.4 var(--af-display); }
+.js .rb-case { display: none; margin-top: 0; }
+.js .rb-case.on { display: block; animation: rb-in 450ms var(--ease); }
+@keyframes rb-in { from { opacity: 0; transform: translateY(10px); } }
+.rb-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.rb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 28px; border: 2px solid transparent; border-radius: 8px; background: var(--af-fill); color: var(--af-white); font: 600 16px/1 var(--body); text-decoration: none; transition: transform 160ms var(--ease), filter 160ms ease, background-color 160ms ease, color 160ms ease; }
+.rb-btn.quiet { background: transparent; border-color: var(--af-white); }
+.rb-btn svg { width: 12px; height: 12px; fill: currentColor; }
+.rb-btn:active { transform: scale(0.97); }
+@media (max-width: 479px) { .rb-btn { width: 100%; } }
+@media (hover: hover) and (pointer: fine) {
+  .rb-btn:hover { filter: brightness(1.12); }
+  .rb-btn.quiet:hover { background: var(--af-white); color: var(--af-charcoal); filter: none; }
+  .rb-tabs button:hover { border-color: var(--af-white); }
+}
+
+.rb-stats { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 64px; border-top: 1px solid var(--rb-line); }
+.rb-stats li { display: flex; align-items: center; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--rb-line); }
+@media (min-width: 768px) { .rb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-bottom: 1px solid var(--rb-line); } .rb-stats li { border-bottom: 0; padding: 32px 0; } }
+.rb-stats b { font: 700 72px/1 var(--af-display); color: var(--af-white); text-decoration: underline; text-decoration-color: var(--af-crimson); text-decoration-thickness: 6px; text-underline-offset: 12px; }
+.rb-stats span { font-size: 15px; line-height: 1.5; color: var(--rb-text); }
+.rb-proof { margin-top: 32px; text-align: center; font-size: 16px; font-weight: 600; line-height: 1.5; }
+
+.rb.paused * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .rb * { animation: none !important; transition: none !important; }
+  .rb-find { opacity: 0.8; }
+  .rb-btn:active, .rb-tabs button:active { transform: none; }
+}
+</style>
+
+<section class="rb" id="arcfolios-2" aria-labelledby="rb-title">
+  <div class="rb-wrap">
+    <div class="rb-head">
+      <img class="rb-logo" src="%%LOGO%%" alt="ArcFolios" width="2252" height="527">
+      <p class="rb-kicker">ArcFolios: AI Idea Intake and Validation</p>
+      <h2 class="rb-title" id="rb-title">From a first conversation to a case a reviewer can act on.</h2>
+      <p class="rb-sub">ArcFolios researches every employee idea against your own documents, the outside market and your strategy, then hands reviewers an evidence-backed dossier.</p>
+    </div>
+
+    <div class="rb-stage">
+      %%RADAR%%
+      <div>
+        <p class="rb-body">Collecting ideas is the easy part. Each one still has to be checked for related work inside the company, similar work outside it and fit with your priorities. ArcFolios does that for every idea, so reviewer time goes to judgment.</p>
+        <p class="rb-label">Illustrative examples</p>
+        <ul class="rb-tabs" aria-label="Illustrative examples">%%TABS%%</ul>
+        <div class="rb-cases">%%CASES%%</div>
+        <div class="rb-actions">
+          <a class="rb-btn" href="/solutions/arcfolios#cta-form">Book a demo</a>
+          <a class="rb-btn quiet" href="/solutions/arcfolios#demo"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6-11 6z"/></svg>Watch the demo</a>
+        </div>
+      </div>
+    </div>
+
+    <ul class="rb-stats">
+      <li><b>6</b><span>stages from first conversation to reviewer dossier</span></li>
+      <li><b>3</b><span>checks run in parallel: internal, external and strategy</span></li>
+      <li><b>4</b><span>scores on every idea: originality, internal overlap, strategy fit and timing</span></li>
+    </ul>
+    <p class="rb-proof">In use for idea intake at a global industrial manufacturer since April 2026.</p>
+  </div>
+</section>
+
+<script>
+/* Picking an example turns the findings to a new arrangement. The examples change by themselves
+   until one is chosen. Nothing runs off screen or with reduced motion. */
+(() => {
+  const section = document.getElementById("arcfolios-2");
+  const tabs = [...section.querySelectorAll(".rb-tabs button")];
+  const cases = [...section.querySelectorAll(".rb-case")];
+  const finds = section.querySelector(".rb-finds");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0, timer = 0, auto = !still, visible = false;
+
+  function render() {
+    tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === current)));
+    cases.forEach((c, i) => c.classList.toggle("on", i === current));
+    finds.style.transform = `rotate(${current * 31}deg)`;
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (auto && visible) timer = setTimeout(() => { current = (current + 1) % tabs.length; render(); schedule(); }, 6000);
+  }
+  tabs.forEach((b, i) => b.addEventListener("click", () => { current = i; auto = false; render(); schedule(); }));
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; section.classList.toggle("paused", !visible); schedule(); }, { threshold: 0.15 }).observe(section);
+})();
+</script>

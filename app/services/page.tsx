@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   title: { absolute: HUB.metaTitle },
   description: HUB.metaDescription,
   alternates: { canonical: "/services" },
-  openGraph: { title: HUB.metaTitle, description: HUB.metaDescription, url: "/services" },
   twitter: { title: HUB.metaTitle, description: HUB.metaDescription },
 };
 

@@ -103,13 +103,26 @@ function Lab({ reduce }: { reduce: boolean }) {
 
 const SCENES = [Foundations, Integration, Lab];
 
-export function Enablement() {
-  const d = AVANTIQ_PAGE.enablement;
+type EnablementData = {
+  heading: string;
+  /** One sentence under the heading, opening with a link. The cards then carry only their names. */
+  intro?: { link: { label: string; href: string }; rest: string };
+  sessions: { tag?: string; title: string; text?: string }[];
+  link?: { label: string; href: string };
+};
+
+export function Enablement({ d = AVANTIQ_PAGE.enablement }: { d?: EnablementData }) {
   const { ref, seen, running, reduce } = useStage(0.2);
   const { active, setActive, hold } = useCycle(d.sessions.length, running, 4600);
   return (
     <div ref={ref}>
       <Heading className="max-w-[760px]">{d.heading}</Heading>
+      {d.intro && (
+        <p className="mt-6 max-w-[720px] text-lg leading-[1.7] text-ink-soft">
+          <Link href={d.intro.link.href} className="font-medium text-[#28574F] underline underline-offset-4 hover:text-ink">{d.intro.link.label}</Link>
+          {d.intro.rest}
+        </p>
+      )}
 
       {/* the line of progress, with a marker above each card */}
       <div aria-hidden className="relative mt-10 hidden lg:grid lg:grid-cols-3 lg:gap-5">
@@ -117,10 +130,10 @@ export function Enablement() {
           <motion.span className="block h-full rounded-full bg-[linear-gradient(90deg,#9DB9B1,#4F8A7E_50%,#28574F)]" style={{ originX: 0 }} initial={{ scaleX: 0 }} animate={seen ? { scaleX: active / 2 } : undefined} transition={dur(!!reduce, 0, 0.8)} />
         </span>
         {d.sessions.map((s, i) => (
-          <span key={s.tag} className="flex justify-center">
+          <span key={i} className="flex justify-center">
             <span className={cn("relative grid size-11 place-items-center rounded-full border-2 font-mono text-sm font-semibold transition-colors duration-500", i <= active ? "border-brand bg-brand text-white" : "border-line bg-white text-[#28574F]")}>
               {i === active && running && <motion.span className="absolute inset-0 rounded-full border-2 border-brand" animate={{ scale: [1, 1.6], opacity: [0.7, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }} />}
-              {i === 2 ? <Ico name="code" className="size-6" /> : i + 1}
+              {d.intro || i === 2 ? <Ico name={["teams", "plug", "code"][i]} className="size-6" /> : i + 1}
             </span>
           </span>
         ))}
@@ -132,7 +145,7 @@ export function Enablement() {
           const lab = i === 2;
           const Scene = SCENES[i];
           return (
-            <Rise as="li" key={s.tag} seen={seen} i={i * 1.5} y={32} className="flex">
+            <Rise as="li" key={i} seen={seen} i={i * 1.5} y={32} className="flex">
               <button type="button" aria-pressed={on} onClick={() => setActive(i)} onFocus={() => setActive(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
                 className={cn("flex w-full flex-col overflow-hidden rounded-[22px] border text-left transition-[transform,box-shadow,border-color] duration-300 ease-out",
                   lab ? "av-dark border-transparent bg-[linear-gradient(155deg,#28574F,#1B3F39)] text-white" : "border-line bg-white",
@@ -145,9 +158,9 @@ export function Enablement() {
                   </svg>
                 </span>
                 <span className="block flex-1 p-6 sm:p-7">
-                  <span className={cn("block font-mono text-[13px] uppercase tracking-[0.14em]", lab ? "text-brand-300" : "text-[#28574F]")}>{s.tag}</span>
-                  <span className={cn("mt-3 block font-display text-[23px] font-semibold leading-snug", lab ? "text-white" : "text-ink")}>{s.title}</span>
-                  <span className={cn("mt-3 block text-[16px] leading-[1.7]", lab ? "text-white/85" : "text-ink-soft")}>{s.text}</span>
+                  {s.tag && <span className={cn("mb-3 block font-mono text-[13px] uppercase tracking-[0.14em]", lab ? "text-brand-300" : "text-[#28574F]")}>{s.tag}</span>}
+                  <span className={cn("block font-display text-[23px] font-semibold leading-snug", lab ? "text-white" : "text-ink")}>{s.title}</span>
+                  {s.text && <span className={cn("mt-3 block text-[16px] leading-[1.7]", lab ? "text-white/85" : "text-ink-soft")}>{s.text}</span>}
                 </span>
                 <span aria-hidden className={cn("block h-1.5", lab ? "bg-white/10" : "bg-brand/15")}>
                   {on && <motion.span key={active} className="block h-full bg-brand" style={{ originX: 0 }} initial={{ scaleX: running ? 0 : 1 }} animate={{ scaleX: 1 }} transition={{ duration: running ? 4.6 : 0, ease: "linear" }} />}
@@ -157,12 +170,12 @@ export function Enablement() {
           );
         })}
       </ol>
-      <p className="mt-8">
+      {d.link && <p className="mt-8">
         <Link href={d.link.href} className="group inline-flex min-h-11 items-center gap-2 text-[17px] font-medium text-[#28574F] hover:text-ink">
           {d.link.label}
           <ArrowRight className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1" />
         </Link>
-      </p>
+      </p>}
     </div>
   );
 }

@@ -1,6 +1,9 @@
+import { VIDEO_PATH, videoUrl } from "@/lib/video";
 import { PODCASTS } from "@/data/content";
 import { ytThumb } from "@/data/images";
 import { LINKS } from "@/data/links";
+import { getCaseStudyList } from "@/lib/content";
+import { INDUSTRIES, caseHref } from "@/lib/data";
 import { WEBINARS, webinarHref } from "@/data/webinars";
 import { ActionRail, type ActionItem } from "./ActionRail";
 
@@ -9,19 +12,33 @@ import { ActionRail, type ActionItem } from "./ActionRail";
  * Built on the server so the full webinar archive never reaches the browser.
  */
 const CASE_IMG = "/images/cdn/";
-const VIDEOS = "https://soothsayeranalytics.com/public/home/assets/videos/";
 
-const cases: ActionItem[] = [
+/*
+ * CASE STUDIES (rule in AGENTS.md): the four below are in the client's order. A study added to
+ * content/caseStudies.json with an `order` above PICKED_UP_TO goes first by itself; the rail shows four.
+ */
+const PICKED_UP_TO = 57;
+
+const picked: ActionItem[] = [
   { slug: "ai-driven-demand-and-price-prediction-for-raw-materials-for-a-global-chemical-manufacturer", image: "66aa7e81f3ac15116bd70976_Revolutionizing-procurement.webp", title: "Demand and Price Prediction for Raw Materials", meta: "Global chemical manufacturer" },
   { slug: "ship-from-store-optimization-for-a-leading-retailer", image: "66aa7defb9d23aaf95a1c990_Avoiding-Major-Investment.webp", title: "Ship from Store Optimization", meta: "Leading retailer" },
   { slug: "ai-based-inventory-optimization-for-an-animal-health-distribution-company", image: "66aa7e961feab1726b5756fa_AI-Driven-Optimization-Saves.webp", title: "AI Based Inventory Optimization", meta: "Animal health distribution company" },
   { slug: "mro-spare-parts-deduplication-for-a-multinational-chemical-manufacturer", image: "66aa7f45e21597998eb58d6c_Approvel-how-our-model-saves.webp", title: "MRO Spare Parts Deduplication", meta: "Multinational chemical manufacturer" },
-].map((c) => ({ id: c.slug, kind: "case", title: c.title, meta: c.meta, image: `${CASE_IMG}${c.image}`, href: `/case-studies/${c.slug}` }));
+].map((c) => ({ id: c.slug, kind: "case", title: c.title, meta: c.meta, image: `${CASE_IMG}${c.image}`, href: caseHref(c.slug) }));
+
+/** Studies added since the four were picked, newest first, then the four. */
+async function caseItems(): Promise<ActionItem[]> {
+  const added = (await getCaseStudyList())
+    .filter((c) => c.order > PICKED_UP_TO)
+    .sort((a, b) => b.order - a.order)
+    .map((c): ActionItem => ({ id: c.slug, kind: "case", title: c.listTitle, meta: INDUSTRIES[c.industry].name, image: c.cover?.src, href: caseHref(c.slug) }));
+  return [...added, ...picked];
+}
 
 const demos: ActionItem[] = [
-  { id: "augent", title: "Procurement with AuGENT", meta: "Product demo", video: `${VIDEOS}augent/Procurement-AuGENT.mp4` },
-  { id: "demand", title: "Demand and Price Prediction Using Artificial Intelligence", meta: "Solution demo", video: `${VIDEOS}Demand%20and%20Price%20Prediction%20Using%20Artificial%20Intelligence_1080p.mp4` },
-  { id: "savings", title: "Digitally Enabled Savings Tracker for Procurement", meta: "Solution demo", video: `${VIDEOS}Digitally%20Enabled%20Savings%20Tracker%20for%20Procurement_1080p.mp4` },
+  { id: "augent", title: "Procurement with AuGENT", meta: "Product demo", video: videoUrl(`${VIDEO_PATH}augent/Procurement-AuGENT.mp4`) },
+  { id: "demand", title: "Demand and Price Prediction Using Artificial Intelligence", meta: "Solution demo", video: videoUrl(`${VIDEO_PATH}Demand%20and%20Price%20Prediction%20Using%20Artificial%20Intelligence_1080p.mp4`) },
+  { id: "savings", title: "Digitally Enabled Savings Tracker for Procurement", meta: "Solution demo", video: videoUrl(`${VIDEO_PATH}Digitally%20Enabled%20Savings%20Tracker%20for%20Procurement_1080p.mp4`) },
 ].map((d) => ({ ...d, kind: "demo" }));
 
 const podcasts: ActionItem[] = PODCASTS.episodes.map((e) => ({
@@ -41,12 +58,12 @@ function interleave(...lists: ActionItem[][]) {
   return out;
 }
 
-export function AIInAction() {
+export async function AIInAction() {
   return (
     <ActionRail
       title={PODCASTS.title}
       body={PODCASTS.body}
-      items={interleave(cases, podcasts, webinars, demos)}
+      items={interleave(await caseItems(), podcasts, webinars, demos)}
       sources={{
         case: LINKS.caseStudies,
         podcast: LINKS.podcasts,

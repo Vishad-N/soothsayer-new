@@ -23,10 +23,30 @@ const WEBINAR_REDIRECTS: [string, string][] = [
   ["/responsible-ai-webinar", "/webinars/responsible-ai-webinar"],
 ];
 
-/** Two pages that are not built here yet are served from the .com site, at the same address. */
-const COM_PAGES = [
-  { source: "/case-studies", destination: "https://soothsayeranalytics.com/case-studies" },
-  { source: "/contact", destination: "https://soothsayeranalytics.com/contact-us" },
+/** Old addresses of pages that now live elsewhere on this site. */
+const MOVED_REDIRECTS: [string, string][] = [
+  ["/about-us", "/about"],
+  ["/contact-us", "/contact"],
+  ["/bespoke-a-i-solutions", "/bespoke-ai"],
+  ["/augent", "/solutions/augent"],
+  ["/manufacturing-and-automotive", "/industries/manufacturing"],
+  ["/specialized-consulting-retail", "/industries/retail"],
+  ["/industries/supply-chain-retail", "/industries/retail"],
+  ["/insurance", "/industries/insurance"],
+  ["/specialized-consulting-energy", "/industries/energy"],
+  ["/specialized-consulting-utilities", "/industries/energy"],
+  ["/specialized-consulting-healthcare", "/industries/healthcare"],
+  // two case studies were published here under slightly different addresses
+  ["/case-studies/enterprise-chatgpt-for-largest-system-supplier-for-food-beverage-and-pharmaceutical-sectors", "/case-studies/enterprise-chat-gpt-for-largest-system-supplier-for-food-beverage-and-pharmaceutical-sectors"],
+  ["/case-studies/fine-tuned-llm-based-information-extractor-for-fintech-company", "/case-studies/fine-tuned-llm-based-information-extractor-for-fin-tech-company"],
+];
+
+/** Closed jobs from the old site. */
+const OLD_JOBS = [
+  "cloud-big-data-architect", "it-developers", "data-scientist-intern", "business-development-professional-michigan",
+  "business-development-executive", "business-development-professional", "technical-writer", "junior-data-scientist",
+  "computer-systems-analyst", "software-developer", "business-intelligence-analyst", "junior-data-scientist-hyderabad",
+  "it-openings-multiple-roles",
 ];
 
 /**
@@ -52,9 +72,6 @@ const nextConfig: NextConfig = {
       ...["/images/:path*", "/favicon/:path*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value }] })),
     ];
   },
-  async rewrites() {
-    return COM_PAGES;
-  },
   async redirects() {
     return [
       // one address for the site: the bare domain goes to www
@@ -64,9 +81,11 @@ const nextConfig: NextConfig = {
         destination: "https://www.soothsayeranalytics.ai/:path*",
         permanent: true,
       },
-      ...[...SERVICE_REDIRECTS, ...WEBINAR_REDIRECTS].map(([source, destination]) => ({ source, destination, statusCode: 301 })),
-      // The About page is not built here yet; send visitors to the live one rather than to a 404.
-      { source: "/about", destination: "https://soothsayeranalytics.com/about-us", permanent: false },
+      // the old site's addresses often carried /index.php in front
+      { source: "/index.php", destination: "/", statusCode: 301 },
+      { source: "/index.php/:path*", destination: "/:path*", statusCode: 301 },
+      ...OLD_JOBS.map((slug) => ({ source: `/careers/${slug}`, destination: "/careers", statusCode: 301 })),
+      ...[...SERVICE_REDIRECTS, ...WEBINAR_REDIRECTS, ...MOVED_REDIRECTS].map(([source, destination]) => ({ source, destination, statusCode: 301 })),
     ];
   },
   images: {

@@ -75,7 +75,7 @@ export function ScrollSpyNav({ items, ctaLast }: { items: readonly (readonly [st
                 className={cn(
                   "block whitespace-nowrap rounded-full px-4 py-2 font-medium transition-colors",
                   isCta
-                    ? "bg-brand text-white hover:bg-brand-600"
+                    ? "bg-brand text-on-brand hover:bg-brand-600"
                     : on
                       ? "bg-brand-50 text-[#007a96]"
                       : "text-ink-soft hover:bg-brand-50 hover:text-[#007a96]",
@@ -109,7 +109,7 @@ export function Tabs({ tabs, initial = 0, dark }: { tabs: { label: string; conte
             className={cn(
               "min-h-11 rounded-full border px-5 text-[15px] font-medium transition-colors",
               i === n
-                ? "border-brand bg-brand text-white"
+                ? "border-brand bg-brand text-on-brand"
                 : dark
                   ? "border-white/20 text-white/80 hover:border-brand hover:text-brand-300"
                   : "border-line text-ink-soft hover:border-brand hover:text-brand",
@@ -153,7 +153,7 @@ export function PillarTabs({ items, panels }: { items: { label: string; icon: Re
                 : "border-white/12 bg-white/[0.04] hover:border-brand/50 hover:bg-white/[0.07]",
             )}
           >
-            <span className={cn("grid size-12 shrink-0 place-items-center rounded-full border transition-colors", i === n ? "border-brand bg-brand text-white" : "border-brand-300/30 bg-brand-300/10 text-brand-300")}>
+            <span className={cn("grid size-12 shrink-0 place-items-center rounded-full border transition-colors", i === n ? "border-brand bg-brand text-on-brand" : "border-brand-300/30 bg-brand-300/10 text-brand-300")}>
               {it.icon}
             </span>
             <span className="min-w-0">

@@ -1,4 +1,5 @@
 import raw from "@/data/site-pages.json";
+import { VIDEO_PATH, videoUrl } from "@/lib/video";
 
 /** Inline text run. `br` is a line break; `href` marks a link. */
 export type Seg = { t?: string; href?: string; br?: 1 };
@@ -22,7 +23,10 @@ export type SitePage = {
   blocks: Block[];
 };
 
-export const PAGES = raw as unknown as Record<string, SitePage>;
+/* the data file names videos by their path; the address they play from is decided in lib/video.ts */
+export const PAGES = JSON.parse(JSON.stringify(raw), (key, value) =>
+  key === "src" && typeof value === "string" && value.startsWith(VIDEO_PATH) ? videoUrl(value) : value,
+) as Record<string, SitePage>;
 export const getPage = (key: string): SitePage => {
   const p = PAGES[key];
   if (!p) throw new Error(`No extracted content for "${key}"`);

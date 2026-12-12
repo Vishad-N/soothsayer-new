@@ -40,9 +40,11 @@ export const NAV: (NavGroup | NavItem)[] = [
   },
   {
     label: "Industries",
+    href: "/industries",
     items: [
       { label: "Manufacturing & Automotive", href: LINKS.manufacturing },
       { label: "Supply Chain & Retail", href: LINKS.supplyChainRetail },
+      { label: "Finance", href: LINKS.finance },
       { label: "Insurance", href: LINKS.insurance },
       { label: "Energy / Utilities", href: LINKS.utilities },
       { label: "Healthcare", href: LINKS.healthcare },
@@ -54,6 +56,7 @@ export const NAV: (NavGroup | NavItem)[] = [
     items: [
       { label: "AuGENT™", href: LINKS.augent },
       { label: "AvantiQ", href: "/solutions/avantiq" },
+      { label: "ArcFolios", href: "/solutions/arcfolios" },
       { label: "SoothMarket", href: "/solutions/soothmarket" },
       { label: "PrismAI", href: "/solutions/prismai" },
       { label: "SoothCRM", href: "/solutions/soothcrm" },
@@ -387,10 +390,10 @@ export const CASE_STUDIES = {
   viewAll: LINKS.caseStudies,
   items: [
     {
-      title: "Enterprise ChatGPT for the largest system supplier for food, beverage and pharmaceutical sectors",
+      title: "AI-Powered Invoice Processing for a Global Manufacturing Group",
       industry: "Manufacturing & Automotive",
       href: LINKS.caseStudy5,
-      image: CASE_STUDY_IMAGES.chatbot,
+      image: CASE_STUDY_IMAGES.invoices,
     },
     {
       title: "AI Driven Demand and Price Prediction for Raw Materials for a Global Chemical Manufacturer",
@@ -449,6 +452,7 @@ export const FOOTER = {
         { label: "AI Enablement", href: "/services/ai-enablement" },
         { label: "Fractional AI Leadership", href: "/services/ai-leadership" },
         { label: "AI Managed Services", href: "/services/ai-managed-services" },
+        { label: "Bespoke AI", href: LINKS.bespokeAI },
       ],
     },
     {
@@ -456,6 +460,7 @@ export const FOOTER = {
       links: [
         { label: "Manufacturing & Automotive", href: LINKS.manufacturing },
         { label: "Supply Chain & Retail", href: LINKS.supplyChainRetail },
+        { label: "Finance", href: LINKS.finance },
         { label: "Insurance", href: LINKS.insurance },
         { label: "Utilities", href: LINKS.utilities },
         { label: "Healthcare", href: LINKS.healthcare },

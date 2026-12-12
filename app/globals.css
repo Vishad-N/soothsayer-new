@@ -5,6 +5,7 @@
   --font-display: var(--font-general-sans), var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 
+  --color-on-brand: #04141a;
   --color-brand: #00b4d8;
   --color-brand-600: #009ec0;
   --color-brand-300: #6fdcf0;
@@ -13,7 +14,7 @@
 
   --color-ink: #0c2631;        /* headings on light */
   --color-ink-soft: #3d5560;   /* body on light */
-  --color-ink-mute: #6b7f88;
+  --color-ink-mute: #63767f;
   --color-line: #dfe6e9;
 
   --color-abyss: #061a20;      /* hero */
@@ -409,6 +410,7 @@
 .av {
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, Arial, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, Arial, sans-serif;
+  --color-on-brand: #fff;
   --color-brand: #28574f;
   --color-brand-600: #1e463f;
   --color-brand-300: #28574f;
@@ -427,6 +429,7 @@
 }
 .av ::selection { background: #ffcb05; color: #1b2b28; }
 .av-dark {
+  --color-on-brand: #04141a;
   --color-brand: #ffcb05;
   --color-brand-600: #e6b700;
   --color-brand-300: #ffcb05;
@@ -453,6 +456,7 @@
 /* AuGENT brand scope (components/solutions/augent). Palette from the AuGENT logo: plum #2E013C and
    the gold of the "Au". Purple is the accent on light surfaces; on plum ones the accent is gold. */
 .au {
+  --color-on-brand: #fff;
   --color-brand: #7a2e96;
   --color-brand-600: #611f7a;
   --color-brand-300: #ebbd68;
@@ -473,6 +477,7 @@
 .au ::selection { background: #ebbd68; color: #2e013c; }
 /* plum surfaces: the accent turns gold, and anything filled with it takes plum text */
 .au-dark, .au header, .au footer, .au .lead-dialog {
+  --color-on-brand: #04141a;
   --color-brand: #d6a758;
   --color-brand-600: #ebbd68;
 }
@@ -489,3 +494,59 @@
 .au .lead-dialog input[type="checkbox"] { accent-color: #d6a758; }
 .au .lead-dialog [role="status"] { background: #3d0f4f; }
 .au .lead-dialog [role="status"] span { box-shadow: 0 0 0 10px rgb(214 167 88 / 0.22); }
+
+/* ArcFolios brand scope (components/solutions/arcfolios). ArcFolios Brand Guidelines 1.0: Deep
+   Crimson #A62646, Charcoal #2B2D30, Cool Grey #A8A9AD, Off White #FAF9F9, about 60% white and
+   off white, 30% charcoal, 10% crimson. Every other value here is a mix of those and white.
+   No small crimson text on charcoal: on dark surfaces the text accent is white or cool grey. */
+.af {
+  --af-crimson: #a62646;
+  --af-charcoal: #2b2d30;
+  --af-grey: #a8a9ad;
+  --af-off: #faf9f9;
+  --af-white: #ffffff;
+  --af-tint: color-mix(in srgb, var(--af-crimson) 7%, var(--af-white));
+  --af-line: color-mix(in srgb, var(--af-grey) 40%, var(--af-white));
+  --af-text: color-mix(in srgb, var(--af-charcoal) 82%, var(--af-white));
+  --font-display: var(--font-jakarta), Arial, sans-serif;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --color-on-brand: #fff;
+  --color-brand: var(--af-crimson);
+  --color-brand-600: color-mix(in srgb, var(--af-crimson) 84%, var(--af-charcoal));
+  --color-brand-300: var(--af-crimson);
+  --color-brand-100: color-mix(in srgb, var(--af-crimson) 12%, var(--af-white));
+  --color-brand-50: var(--af-tint);
+  --color-ink: var(--af-charcoal);
+  --color-ink-soft: var(--af-text);
+  --color-ink-mute: color-mix(in srgb, var(--af-charcoal) 68%, var(--af-white));
+  --color-line: var(--af-line);
+  --color-deep: var(--af-charcoal);
+  --color-abyss: var(--af-charcoal);
+  --color-teal-night: var(--af-charcoal);
+  --color-coal: color-mix(in srgb, var(--af-charcoal) 88%, black);
+  --color-mist: var(--af-off);
+  --shadow-card: 0 1px 2px rgb(43 45 48 / 0.05), 0 8px 24px -12px rgb(43 45 48 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(43 45 48 / 0.06), 0 22px 40px -18px rgb(43 45 48 / 0.3);
+  font-family: var(--font-sans);
+}
+.af h1, .af h2, .af h3, .af h4 { font-weight: 700; }
+.af ::selection { background: var(--af-crimson); color: var(--af-white); }
+.af-dark, .af header, .af footer, .af .lead-dialog {
+  --color-brand-300: color-mix(in srgb, var(--af-grey) 55%, var(--af-white));
+}
+.af-dark :focus-visible, .af header :focus-visible, .af footer :focus-visible, .af .lead-dialog :focus-visible { outline-color: var(--af-white); }
+.af header ul :focus-visible { outline-color: var(--af-crimson); }
+.af header .bg-brand, .af .lead-dialog .bg-brand, .af .lead-dialog button[type="submit"] { color: var(--af-white); }
+/* shared pieces that carry a literal cyan */
+.af .text-\[\#007a96\], .af .hover\:text-\[\#007a96\]:hover { color: var(--color-brand); }
+.af header, .af header [class*="shadow-"] { --tw-shadow-color: rgb(43 45 48 / 0.28); }
+.af [class*="shadow-card"], .af [class*="shadow-lift"] { --tw-shadow-color: rgb(43 45 48 / 0.18); }
+.af .lead-dialog::backdrop { background: rgb(43 45 48 / 0.78); }
+.af [data-helix-host] { background: var(--af-charcoal); }
+.af [data-cta-glow] { background-image: radial-gradient(closest-side, var(--af-crimson) 0%, color-mix(in srgb, var(--af-crimson) 40%, transparent) 45%, transparent 100%); }
+.af [data-cta-shade] { background-image: radial-gradient(55% 60% at 50% 48%, rgb(43 45 48 / 0.8) 0%, transparent 100%); }
+.af .lead-dialog { background: var(--af-charcoal); }
+.af .lead-dialog input[type="checkbox"] { accent-color: var(--af-crimson); }
+.af .lead-dialog button[type="submit"] { box-shadow: none; }
+.af .lead-dialog [role="status"] { background: var(--af-charcoal); }
+.af .lead-dialog [role="status"] span { box-shadow: 0 0 0 10px rgb(166 38 70 / 0.3); }

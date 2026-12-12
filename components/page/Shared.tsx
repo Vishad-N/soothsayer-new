@@ -281,7 +281,7 @@ export function ContactBand({
         {writeToUs && <div className="mt-6"><WriteToUs /></div>}
         {secondary && !writeToUs && (
           <p className="mt-6">
-            <a href={secondary.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[15px] text-white/80 underline underline-offset-4 transition-colors hover:text-brand-300">{secondary.label}</a>
+            <a href={secondary.href} {...(secondary.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="inline-flex min-h-11 items-center text-[15px] text-white/80 underline underline-offset-4 transition-colors hover:text-brand-300">{secondary.label}</a>
           </p>
         )}
         {/* a lead form carries its own consent checkbox */}

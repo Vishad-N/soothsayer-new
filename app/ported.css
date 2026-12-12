@@ -1,0 +1,1219 @@
+/* Styles for the pages brought over from soothsayer-main, written once by a script and edited by hand
+   from here on. Everything is scoped to the .sm wrapper and sits in the "legacy" layer, below Tailwind's
+   utilities, so none of it reaches the header, the footer or any other page. */
+@layer theme, base, legacy, components, utilities;
+
+@layer legacy {
+:where(.sm) {
+  /* the old variable names, pointing at this site's tokens */
+  --text: var(--color-ink);
+  --ink: var(--color-ink);
+  --deep: var(--color-deep);
+  --night: var(--color-abyss);
+  --steel: #0f5568;
+  --sky: var(--color-brand);
+  --ice: var(--color-brand-300);
+  --mist: var(--color-mist);
+  --white: #fff;
+  --muted: var(--color-ink-soft);
+  --muted-d: rgb(255 255 255 / 0.78);
+  --line: var(--color-line);
+  --line-d: rgb(111 220 240 / 0.2);
+  --display: var(--font-display);
+  --body: var(--font-sans);
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --spring: cubic-bezier(0.23, 1, 0.32, 1);
+  --depth-glows:
+    radial-gradient(58% 62% at 74% 44%, rgb(0 180 216 / 0.2), transparent 70%),
+    radial-gradient(34% 40% at 92% 6%, rgb(111 220 240 / 0.14), transparent 72%),
+    radial-gradient(52% 55% at 4% 104%, rgb(16 150 150 / 0.2), transparent 70%);
+  --depth-night: linear-gradient(165deg, #0b323a 0%, var(--night) 58%, #04141a 100%);
+  --depth-soft:
+    radial-gradient(46% 55% at 88% 30%, rgb(0 180 216 / 0.15), transparent 70%),
+    radial-gradient(44% 52% at 2% 82%, rgb(16 150 150 / 0.14), transparent 70%);
+  --pad: 16px;
+  --sec: clamp(80px, 8vw, 112px);
+  font: 400 16px/1.6 var(--body);
+  color: var(--text);
+  background: var(--white);
+}
+@media (min-width: 40rem) { :where(.sm) { --pad: 24px; } }
+@media (min-width: 64rem) { :where(.sm) { --pad: 32px; } }
+
+:where(.sm) :is(h1, h2, h3, h4) { font-family: var(--display); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+:where(.sm) h1 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -0.025em; }
+:where(.sm) h2 { font-size: clamp(32px, 3.7vw, 52px); }
+:where(.sm) h3 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; letter-spacing: -0.005em; }
+:where(.sm) h4 { font-size: 17px; line-height: 1.25; letter-spacing: 0; }
+:where(.sm) p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
+:where(.sm) p:last-child { margin-bottom: 0; }
+:where(.sm) a { color: inherit; text-underline-offset: 3px; }
+:where(.sm) button { cursor: pointer; }
+:where(.sm) :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+:where(.sm) svg { display: block; }
+
+/* the divider between two sections: this site's signal lines, drawn up over the section above */
+:where(.sm) .sm-edge { position: relative; height: 0; z-index: 5; }
+/* the lines rise 64 to 120px, so the section above keeps that much of its foot clear */
+:where(.sm) .s:has(+ .sm-edge), :where(.sm) > .s:last-child { padding-bottom: calc(var(--sec) + 40px); }
+:where(.sm) .hero.hero:has(+ .sm-edge) { padding-bottom: clamp(72px, 9vw, 128px); }
+@media (prefers-reduced-motion: reduce) {
+  :where(.sm) *, :where(.sm) *::before, :where(.sm) *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
+
+:where(.sm) .s-white :focus-visible,
+:where(.sm) .s-mist :focus-visible {
+  outline-color: var(--steel);
+}
+:where(.sm) .sr {
+  position: absolute!important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+:where(.sm) .wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  position: relative;
+  z-index: 1;
+}
+:where(.sm) .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+:where(.sm) .s {
+  position: relative;
+  padding: var(--sec) 0;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+}
+:where(.sm) .s-white {
+  background: var(--white);
+}
+:where(.sm) .s-mist {
+  background: var(--mist);
+}
+:where(.sm) .s-ink {
+  background-color: var(--ink);
+  color: #fff;
+}
+:where(.sm) .s-deep {
+  background-color: var(--deep);
+  color: #fff;
+}
+:where(.sm) .s-steel {
+  background-color: var(--steel);
+  color: #fff;
+}
+:where(.sm) :where(.s-ink) { --depth-core: #092531; }
+:where(.sm) :where(.s-deep) { --depth-core: var(--night); }
+:where(.sm) :where(.s-steel) { --depth-core: #295766; }
+:where(.sm) :where(.s-ink, .s-deep, .s-steel) {
+  --fade: min(220px, 32%);
+  background-image:
+    linear-gradient(var(--surf), transparent var(--fade), transparent calc(100% - var(--fade)), var(--surf)),
+    var(--depth-soft),
+    linear-gradient(var(--depth-core), var(--depth-core));
+}
+:where(.sm) :where(.hero):where(.s-ink, .s-deep) {
+  background-image:
+    linear-gradient(transparent calc(100% - min(200px, 28%)), var(--surf)),
+    var(--depth-glows),
+    var(--depth-night);
+}
+:where(.sm) :where(.hero):where(.s-steel) {
+  background-image:
+    linear-gradient(transparent calc(100% - min(200px, 28%)), var(--surf)),
+    var(--depth-glows),
+    linear-gradient(165deg, #2f6475 0%, var(--depth-core) 58%, #224b59 100%);
+}
+:where(.sm) .s-ink p,
+:where(.sm) .s-deep p {
+  color: var(--muted-d);
+}
+:where(.sm) .s-white p,
+:where(.sm) .s-mist p {
+  color: var(--muted);
+}
+:where(.sm) .s-steel p {
+  color: #e3f5f8;
+}
+:where(.sm) .head {
+  margin-bottom: clamp(36px,5vw,64px);
+  display: grid;
+  grid-template-columns: minmax(0,7fr) minmax(0,5fr);
+  gap: 24px 56px;
+  align-items: end;
+}
+:where(.sm) .head p {
+  font-size: 19px;
+  margin: 0;
+}
+:where(.sm) .head.stack {
+  grid-template-columns: minmax(0,760px);
+}
+@keyframes sm-flow {
+  to { stroke-dashoffset: -280; }
+}
+:where(.sm) .grid-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: linear-gradient(var(--grid,rgba(15,85,104,.08)) 1px,transparent 1px),linear-gradient(90deg,var(--grid,rgba(15,85,104,.08)) 1px,transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(120% 90% at 70% 20%,#000 20%,transparent 75%);
+  mask-image: radial-gradient(120% 90% at 70% 20%,#000 20%,transparent 75%);
+}
+:where(.sm) .s-ink.grid-bg,
+:where(.sm) .s-deep.grid-bg {
+  --grid: rgba(152,203,219,.14);
+}
+:where(.sm) .hero {
+  position: relative;
+  padding-top: 120px;
+  overflow: hidden;
+  isolation: isolate;
+}
+:where(.sm) .hero .lede {
+  font-size: clamp(19px,1.6vw,22px);
+  max-width: 50ch;
+}
+:where(.sm) .note {
+  font-size: 14px!important;
+  opacity: .8;
+}
+:where(.sm) .cta h2 {
+  max-width: 14ch;
+}
+:where(.sm) .cta-in {
+  display: grid;
+  grid-template-columns: 13fr 11fr;
+  gap: 32px 64px;
+  align-items: end;
+}
+:where(.sm) .cta p {
+  font-size: 20px;
+  margin-bottom: 26px;
+}
+:where(.sm) .acc details {
+  border-top: 1px solid var(--line);
+}
+:where(.sm) .acc details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+:where(.sm) .s-ink .acc details,
+:where(.sm) .s-deep .acc details {
+  border-color: var(--line-d);
+}
+:where(.sm) .acc summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  font: 700 20px/1.3 var(--body);
+}
+:where(.sm) .acc summary::-webkit-details-marker {
+  display: none;
+}
+:where(.sm) .acc summary::after {
+  content: "+";
+  font: 400 28px/1 var(--body);
+  transition: rotate .4s var(--spring);
+}
+:where(.sm) .acc details[open] summary::after {
+  rotate: 45deg;
+}
+:where(.sm) .acc details>div {
+  padding: 0 0 24px;
+}
+:where(.sm) .rows li {
+  border-top: 1px solid var(--line);
+}
+:where(.sm) .rows li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+:where(.sm) .rows a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 19px 4px;
+  text-decoration: none;
+  transition: padding .35s var(--spring),background .2s;
+}
+:where(.sm) .rows a span {
+  flex: 1;
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.35;
+}
+:where(.sm) .rows em {
+  font-style: normal;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+:where(.sm) .rows svg {
+  width: 20px;
+  flex: none;
+  transition: rotate .35s var(--spring);
+}
+:where(.sm) .rows a:hover {
+  padding-left: 18px;
+  padding-right: 12px;
+  background: rgba(15,85,104,.07);
+}
+:where(.sm) .rows a:hover svg {
+  rotate: 45deg;
+}
+:where(.sm) .s-ink .rows li,
+:where(.sm) .s-deep .rows li {
+  border-color: var(--line-d);
+}
+:where(.sm) .s-ink .rows em,
+:where(.sm) .s-deep .rows em {
+  color: var(--muted-d);
+}
+:where(.sm) .s-ink .rows a:hover,
+:where(.sm) .s-deep .rows a:hover {
+  background: rgba(152,203,219,.13);
+}
+:where(.sm) .tabs [role=tablist] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 30px;
+}
+:where(.sm) .tabs [role=tab] {
+  border: 1.5px solid var(--line);
+  background: transparent;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-weight: 700;
+  font-size: 15px;
+  transition: .2s;
+}
+:where(.sm) .tabs [role=tab]:hover {
+  border-color: currentColor;
+}
+:where(.sm) .tabs [role=tab][aria-selected=true] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+:where(.sm) .s-ink .tabs [role=tab],
+:where(.sm) .s-deep .tabs [role=tab] {
+  border-color: var(--line-d);
+}
+:where(.sm) .s-ink .tabs [role=tab][aria-selected=true],
+:where(.sm) .s-deep .tabs [role=tab][aria-selected=true] {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: var(--text);
+}
+:where(.sm) .tabs [role=tabpanel][hidden] {
+  display: none;
+}
+:where(.sm) .marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image: linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+:where(.sm) .marquee ul {
+  display: flex;
+  width: max-content;
+  animation: sm-mq 46s linear infinite;
+}
+:where(.sm) .marquee li {
+  font: 600 clamp(22px,2.4vw,32px)/1 var(--display);
+  padding: 0 38px;
+  white-space: nowrap;
+  letter-spacing: -.008em;
+}
+:where(.sm) .marquee:hover ul {
+  animation-play-state: paused;
+}
+@keyframes sm-mq {
+  to { translate: -50% 0; }
+}
+:where(.sm) .flow {
+  display: grid;
+  grid-template-columns: repeat(var(--n,5),1fr);
+  position: relative;
+}
+:where(.sm) .flow li {
+  position: relative;
+  padding: 62px 22px 0 0;
+}
+:where(.sm) .flow li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 17px;
+  height: 2px;
+  background: linear-gradient(90deg,var(--steel),var(--ice));
+  transform-origin: left;
+  scale: var(--p,1) 1;
+}
+:where(.sm) .flow li::after {
+  content: counter(list-item);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sky);
+  color: var(--text);
+  font: 600 15px var(--display);
+}
+:where(.sm) .flow h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+:where(.sm) .flow p {
+  font-size: 16px;
+}
+@media (max-width:900px) {
+  :where(.sm) .head,
+  :where(.sm) .cta-in {
+    grid-template-columns: 1fr;
+  }
+  :where(.sm) .flow {
+    grid-template-columns: 1fr;
+  }
+  :where(.sm) .flow li {
+    padding: 2px 0 30px 58px;
+    min-height: 80px;
+  }
+  :where(.sm) .flow li::before {
+    left: 17px;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    height: auto;
+    scale: 1;
+  }
+}
+@media (max-width:560px) {
+  :where(.sm) .rows em {
+    display: none;
+  }
+  :where(.sm) .rows a span {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :where(.sm) .marquee ul {
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+    gap: 18px 0;
+  }
+  :where(.sm) .marquee li[aria-hidden] {
+    display: none;
+  }
+}
+:where(.sm) .s-white {
+  --surf: var(--white);
+}
+:where(.sm) .s-mist {
+  --surf: var(--mist);
+}
+:where(.sm) .s-ink {
+  --surf: var(--ink);
+}
+:where(.sm) .s-deep {
+  --surf: var(--deep);
+}
+:where(.sm) .s-steel {
+  --surf: var(--steel);
+}
+:where(.sm) .dots-bg::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: auto;
+  right: max(14px,2vw);
+  top: 28px;
+  width: 110px;
+  height: 162px;
+  background: var(--dotgrid) no-repeat;
+  opacity: .55;
+  pointer-events: none;
+}
+:where(.sm) .s-ink.dots-bg::after,
+:where(.sm) .s-deep.dots-bg::after,
+:where(.sm) .s-steel.dots-bg::after {
+  opacity: .4;
+}
+:where(.sm) .s-steel.cta p {
+  color: #fff;
+}
+@media (max-width:760px) {
+  :where(.sm) .dots-bg::after {
+    opacity: .25;
+  }
+}
+:where(.sm) .dots-bg::after {
+  -webkit-mask-image: linear-gradient(115deg,#000 35%,rgba(0,0,0,.2) 50%,#000 65%);
+  mask-image: linear-gradient(115deg,#000 35%,rgba(0,0,0,.2) 50%,#000 65%);
+  -webkit-mask-size: 320% 100%;
+  mask-size: 320% 100%;
+  animation: sm-sheen 7s steps(70) infinite;
+}
+@keyframes sm-sheen {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+:where(.sm) .vx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--o,1);
+  --l: #0f5568;
+  --n: #0f5568;
+  --a: #00B4D8;
+}
+:where(.sm) .s-ink .vx,
+:where(.sm) .s-deep .vx {
+  --l: #60a0b1;
+  --n: #6fdcf0;
+}
+:where(.sm) .s-steel .vx {
+  --l: #6fdcf0;
+  --n: #fff;
+  --a: #fff;
+}
+:where(.sm) .vx svg {
+  display: block;
+  position: absolute;
+  overflow: hidden;
+}
+:where(.sm) .vx.on svg {
+  will-change: transform;
+}
+:where(.sm) .vx .l {
+  fill: none;
+  stroke: var(--l);
+  stroke-width: 1;
+}
+:where(.sm) .vx .soft {
+  stroke-opacity: .45;
+}
+:where(.sm) .vx .a {
+  fill: var(--a);
+  stroke: none;
+}
+:where(.sm) .vx .f {
+  fill: var(--l);
+  fill-opacity: .09;
+  stroke: none;
+}
+:where(.sm) .vx .nd {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+:where(.sm) .vx .nd.lg {
+  stroke-width: 8.5;
+}
+:where(.sm) .vx .pk {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.sm) .vx .p {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: var(--len) var(--gap);
+  animation: sm-run 6s linear infinite;
+}
+@keyframes sm-run {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+:where(.sm) .vx .tw {
+  animation: sm-twinkle 4.2s steps(24) infinite;
+}
+:where(.sm) .vx .t1 {
+  animation-delay: -1.4s;
+}
+:where(.sm) .vx .t2 {
+  animation-delay: -2.8s;
+}
+@keyframes sm-twinkle {
+  50% { opacity: .25; }
+}
+:where(.sm) .vx .spin {
+  animation: sm-turn var(--d) steps(900) infinite;
+}
+@keyframes sm-turn {
+  to { rotate: 360deg; }
+}
+:where(.sm) .vx .fs-star {
+  fill: none;
+  stroke: var(--n);
+  stroke-linecap: round;
+  stroke-width: 1.6;
+  stroke-opacity: .75;
+}
+:where(.sm) .vx .fs-star.s1 {
+  stroke-width: 2.4;
+}
+:where(.sm) .vx .fs-star.s2 {
+  stroke-width: 3.4;
+  stroke-opacity: .55;
+}
+:where(.sm) .vx .fs-star.hush {
+  stroke-opacity: .28;
+}
+:where(.sm) .vx .fs-orbit {
+  fill: none;
+  stroke: var(--l);
+  stroke-width: 1;
+  stroke-opacity: .55;
+}
+:where(.sm) .vx .fs-orbit.far {
+  stroke-dasharray: 2 8;
+  stroke-opacity: .8;
+}
+:where(.sm) .vx .fs-orbit.marks {
+  stroke-opacity: .42;
+}
+:where(.sm) .vx .fs-go {
+  fill: none;
+  stroke: var(--a);
+  stroke-linecap: round;
+  stroke-dashoffset: var(--at);
+  animation: sm-fs-orbit linear infinite;
+}
+@keyframes sm-fs-orbit {
+  to { stroke-dashoffset: calc(var(--at) - 1000px); }
+}
+:where(.sm) .vx .fs-go.trail {
+  stroke-width: 1.8;
+  stroke-opacity: .34;
+}
+:where(.sm) .vx .fs-go.ahead {
+  stroke: var(--n);
+  stroke-width: 1.8;
+  stroke-opacity: .85;
+}
+:where(.sm) .vx .fs-go.halo {
+  stroke-width: 20;
+  stroke-opacity: .22;
+}
+:where(.sm) .vx .fs-go.now {
+  stroke: var(--n);
+  stroke-width: 7.5;
+}
+:where(.sm) .vx .fs-chart {
+  fill: none;
+  stroke: var(--l);
+  stroke-width: 1;
+  stroke-opacity: .2;
+}
+:where(.sm) .vx .fs-orbit.course {
+  stroke-opacity: .34;
+}
+:where(.sm) .vx .fs-orbit.band {
+  stroke: var(--n);
+  stroke-opacity: .55;
+}
+:where(.sm) .vx .fs-bead {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+:where(.sm) .vx-outcomes {
+  --o: .95;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 96px),transparent);
+  mask-image: linear-gradient(#000 calc(100% - 96px),transparent);
+}
+:where(.sm) .vx .oc-stars {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-opacity: .55;
+}
+:where(.sm) .vx .oc-course {
+  fill: none;
+  stroke: var(--l);
+  stroke-width: 1.4;
+}
+:where(.sm) .vx .oc-points {
+  fill: none;
+  stroke: #6fd2e4;
+  stroke-linecap: round;
+}
+:where(.sm) .vx .oc-peaks {
+  fill: none;
+  stroke: #BFF3FF;
+  stroke-linecap: round;
+}
+:where(.sm) .vx .oc-ridge {
+  fill: none;
+  stroke: #6fd2e4;
+  stroke-width: 1;
+}
+:where(.sm) .vx .oc-row {
+  animation: sm-oc-swell 4.5s ease-in-out infinite alternate;
+}
+@keyframes sm-oc-swell {
+  from { translate: 0 -5px; }
+  to { translate: 0 6px; }
+}
+:where(.sm) .vx .oc-glow {
+  fill: var(--a);
+  fill-opacity: .08;
+}
+:where(.sm) .vx .oc-ring {
+  fill: none;
+  stroke: var(--l);
+  stroke-width: 1;
+  stroke-opacity: .32;
+}
+:where(.sm) .vx .oc-ring.dashed {
+  stroke-dasharray: 2 8;
+  stroke-opacity: .7;
+}
+:where(.sm) .vx .oc-marks {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 1;
+  stroke-opacity: .32;
+}
+:where(.sm) .vx .oc-bead {
+  fill: none;
+  stroke: #BFF3FF;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+:where(.sm) .vx .oc-hex {
+  fill: #0f323e;
+  stroke: #6fdcf0;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+:where(.sm) .vx .oc-hex.inner {
+  fill: none;
+  stroke-width: 1;
+  stroke-opacity: .35;
+}
+:where(.sm) .vx .oc-icon {
+  fill: none;
+  stroke: #E6FAFF;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.sm) .vx-nexus {
+  --o: .9;
+}
+:where(.sm) .vx .nx-mesh {
+  fill: none;
+  stroke: var(--l);
+  stroke-width: 1;
+  stroke-opacity: .13;
+}
+:where(.sm) .vx .nx-speck {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-opacity: .3;
+}
+:where(.sm) .vx .nx-wire {
+  fill: none;
+  stroke: var(--l);
+  stroke-width: 1.3;
+  stroke-opacity: .6;
+}
+:where(.sm) .vx .nx-wire.faint {
+  stroke-opacity: .16;
+}
+:where(.sm) .vx .nx-glow {
+  fill: var(--a);
+  fill-opacity: .07;
+}
+:where(.sm) .vx .nx-orbit {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 1;
+  stroke-opacity: .34;
+  stroke-dasharray: 2 6;
+}
+:where(.sm) .vx .nx-bead {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+:where(.sm) .vx .nx-hex {
+  fill: #0f323e;
+  stroke: var(--n);
+  stroke-width: 1.3;
+  stroke-opacity: .75;
+  stroke-linejoin: round;
+}
+:where(.sm) .vx .nx-icon {
+  fill: none;
+  stroke: #DFF7FF;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.sm) .vx .nx-synapse {
+  fill: none;
+  stroke: var(--l);
+  stroke-width: .8;
+  stroke-opacity: .38;
+}
+:where(.sm) .vx .nx-synapse.strong {
+  stroke-width: 1.2;
+  stroke-opacity: .65;
+}
+:where(.sm) .vx .nx-neuron {
+  fill: #0f323e;
+  stroke: var(--n);
+  stroke-width: 1.2;
+  stroke-opacity: .8;
+}
+:where(.sm) .vx .nx-fire {
+  fill: #6fdcf0;
+  opacity: .5;
+  animation: sm-nx-fire 2.7s ease-in-out infinite;
+}
+@keyframes sm-nx-fire {
+  0%, 60%, 100% { opacity: .12; }
+  22% { opacity: 1; }
+}
+:where(.sm) .vx .nx-axis {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 1;
+  stroke-opacity: .4;
+}
+:where(.sm) .vx .nx-points {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-opacity: .75;
+}
+:where(.sm) .vx .nx-fit,
+:where(.sm) .vx .nx-branch {
+  fill: none;
+  stroke: #6fdcf0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.sm) .vx .nx-bar {
+  fill: var(--n);
+  fill-opacity: .42;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: sm-nx-bar 3.4s ease-in-out infinite alternate;
+}
+@keyframes sm-nx-bar {
+  to { scale: 1 .62; }
+}
+:where(.sm) .vx .nx-leaf {
+  fill: #0f323e;
+  stroke: var(--n);
+  stroke-width: 1.1;
+}
+:where(.sm) .vx .nx-leaf.hi {
+  fill: #6fdcf0;
+}
+:where(.sm) .vx .nx-cell {
+  fill: var(--n);
+  fill-opacity: .12;
+}
+:where(.sm) .vx .nx-cell.on {
+  fill: #6fdcf0;
+  fill-opacity: .7;
+}
+:where(.sm) .vx .fs-node {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+:where(.sm) .vx .fs-link {
+  fill: none;
+  stroke: var(--n);
+  stroke-width: 1;
+  stroke-opacity: .6;
+  stroke-dasharray: 1 1;
+  animation: sm-fs-trace 18s ease-in-out infinite;
+}
+@keyframes sm-fs-trace {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  6% { opacity: 1; }
+  30%, 80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+:where(.sm) .vx .fs-glint {
+  fill: var(--n);
+}
+:where(.sm) .vx .face {
+  fill: var(--surf,#061a20);
+  stroke: var(--l);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+:where(.sm) .vx .face.r {
+  stroke-opacity: .75;
+}
+:where(.sm) .vx .face.roof {
+  stroke: var(--n);
+  stroke-opacity: .8;
+}
+:where(.sm) .vx .win {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 2;
+}
+:where(.sm) .vx .dash {
+  stroke-dasharray: 2 7;
+  stroke-opacity: .6;
+}
+:where(.sm) .vx .web .l {
+  stroke-opacity: .5;
+}
+:where(.sm) .vx .rim {
+  stroke: var(--n);
+  stroke-width: 2;
+}
+:where(.sm) .vx .crease {
+  stroke: var(--n);
+  stroke-width: 1.4;
+  stroke-opacity: .85;
+}
+:where(.sm) .vx .vox {
+  fill: var(--n);
+  stroke: none;
+}
+:where(.sm) .vx .v0 {
+  fill: var(--l);
+  opacity: .35;
+}
+:where(.sm) .vx .v1 {
+  fill: var(--l);
+  opacity: .8;
+}
+:where(.sm) .vx .v2 {
+  opacity: .95;
+}
+:where(.sm) .vx .fl {
+  animation: sm-hover var(--d) steps(110) infinite alternate;
+}
+@keyframes sm-hover {
+  to { translate: -10px -14px; }
+}
+:where(.sm) .vx-plant svg .l {
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+:where(.sm) .vx .solid {
+  fill: var(--surf,#061a20);
+}
+:where(.sm) .vx .duct {
+  stroke-width: 7!important;
+  stroke-opacity: .35;
+  stroke-linejoin: round;
+}
+:where(.sm) .vx .stream {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 2.4;
+  stroke-dasharray: 9 15;
+  animation: sm-stream 1.6s steps(32) infinite;
+}
+@keyframes sm-stream {
+  to { stroke-dashoffset: -48; }
+}
+:where(.sm) .vx .lvl {
+  stroke: var(--a);
+  animation: sm-bob 3.5s steps(50) infinite alternate;
+}
+@keyframes sm-bob {
+  from { translate: 0 -14px; }
+  to { translate: 0 14px; }
+}
+:where(.sm) .vx .needle {
+  stroke: var(--a);
+  stroke-width: 2.4;
+  animation: sm-needle 4s steps(60) infinite alternate;
+}
+@keyframes sm-needle {
+  from { rotate: -75deg; }
+  to { rotate: 70deg; }
+}
+:where(.sm) .vx .smoke {
+  opacity: 0;
+  animation: sm-smoke 6.5s steps(130) infinite;
+}
+@keyframes sm-smoke {
+  15% { opacity: .7; }
+  to { translate: 34px -120px; scale: 1.15; opacity: 0; }
+}
+:where(.sm) .vx .smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+:where(.sm) .vx .land {
+  fill: none;
+  stroke: var(--l);
+  stroke-linecap: round;
+}
+:where(.sm) .vx .arc {
+  stroke: var(--a);
+  stroke-opacity: .45;
+  stroke-dasharray: 3 5;
+}
+:where(.sm) .vx .pin {
+  fill: var(--a);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+:where(.sm) .vx .ping {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 1.5;
+  animation: sm-ping 3s steps(45) infinite;
+}
+@keyframes sm-ping {
+  from { scale: 1; opacity: .9; }
+  to { scale: 4.2; opacity: 0; }
+}
+:where(.sm) .vx:not(.on) * {
+  animation-play-state: paused!important;
+}
+:where(.sm) .omap .vx {
+  position: relative;
+  z-index: 0;
+  aspect-ratio: 2.14/1;
+}
+:where(.sm) .s-ink .omap .vx {
+  --l: #849fa8;
+}
+:where(.sm) .vx .lead {
+  stroke: #0f5568;
+  stroke-width: 1.5;
+  fill: none;
+}
+:where(.sm) .vx .tag {
+  fill: #0f5568;
+}
+:where(.sm) .vx .tag.hq {
+  fill: #0c2631;
+}
+:where(.sm) .vx text {
+  fill: #fff;
+  font: 700 12.5px var(--mono);
+  text-anchor: middle;
+}
+:where(.sm) .vx-mesh {
+  --o: .72;
+}
+:where(.sm) .vx-mesh .l {
+  stroke-opacity: .5;
+}
+:where(.sm) .s-ink .vx-mesh,
+:where(.sm) .s-deep .vx-mesh,
+:where(.sm) .s-steel .vx-mesh {
+  --o: .6;
+}
+:where(.sm) .vx-rain {
+  --o: .45;
+}
+:where(.sm) .vx-foresight {
+  --o: .66;
+  -webkit-mask-image: linear-gradient(transparent 56px,#000 140px);
+  mask-image: linear-gradient(transparent 56px,#000 140px);
+}
+:where(.sm) .vx-city {
+  top: auto;
+  height: min(68%,430px);
+  --o: .6;
+  -webkit-mask-image: linear-gradient(transparent,#000 38%);
+  mask-image: linear-gradient(transparent,#000 38%);
+}
+:where(.sm) .vx-tunnel {
+  --o: .4;
+  -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 50%,transparent 18%,#000 92%);
+  mask-image: radial-gradient(ellipse 60% 62% at 50% 50%,transparent 18%,#000 92%);
+}
+:where(.sm) .vx-neural {
+  left: 40%;
+  --o: .8;
+  -webkit-mask-image: linear-gradient(90deg,transparent,#000 24%);
+  mask-image: linear-gradient(90deg,transparent,#000 24%);
+}
+:where(.sm) .vx-sphere {
+  left: 46%;
+  --o: .9;
+}
+:where(.sm) .vx-face {
+  bottom: auto;
+  height: 500px;
+}
+:where(.sm) .vx-side {
+  --o: .24;
+}
+:where(.sm) .vx-plant {
+  left: 54%;
+  bottom: auto;
+  height: 450px;
+  --o: .6;
+}
+:where(.sm) .vx-rings {
+  --o: .36;
+}
+:where(.sm) .vx-hero {
+  z-index: -2;
+}
+:where(.sm) .vx-grid {
+  z-index: -2;
+  --o: .42;
+}
+:where(.sm) .vx-grid .p {
+  stroke-width: 1.5;
+}
+:where(.sm) .vx-world {
+  top: auto;
+  height: min(460px,62%);
+  --o: .3;
+}
+:where(.sm) .vx-floor {
+  bottom: 0;
+}
+:where(.sm) .hero .vx-city {
+  height: min(30%,240px);
+  --o: .42;
+}
+:where(.sm) .cta .vx {
+  --o: .4;
+}
+:where(.sm) .cta .vx-tunnel {
+  --o: .34;
+}
+:where(.sm) .cta .vx-city {
+  --o: .55;
+  height: min(78%,340px);
+}
+:where(.sm) .cta .vx-mesh {
+  --o: .5;
+}
+@media (max-width:760px) {
+  :where(.sm) .vx-mesh {
+    --o: .45;
+  }
+  :where(.sm) .s-ink .vx-mesh,
+  :where(.sm) .s-deep .vx-mesh,
+  :where(.sm) .s-steel .vx-mesh {
+    --o: .35;
+  }
+  :where(.sm) .vx-neural,
+  :where(.sm) .vx-sphere,
+  :where(.sm) .vx-plant {
+    left: 0;
+    --o: .24;
+  }
+  :where(.sm) .vx-face {
+    height: 620px;
+  }
+  :where(.sm) .vx-foresight {
+    --o: .42;
+  }
+  :where(.sm) .vx-nexus {
+    --o: .55;
+  }
+  :where(.sm) .vx-outcomes {
+    --o: .7;
+  }
+  :where(.sm) .vx-city {
+    --o: .4;
+  }
+  :where(.sm) .cta .vx {
+    --o: .24;
+  }
+  :where(.sm) .cta .vx-city {
+    --o: .3;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :where(.sm) .vx .p,
+  :where(.sm) .vx .stream,
+  :where(.sm) .vx .ping {
+    display: none;
+  }
+  :where(.sm) .vx .oc-row,
+  :where(.sm) .vx-outcomes .spin,
+  :where(.sm) .vx .nx-fire,
+  :where(.sm) .vx .nx-bar,
+  :where(.sm) .vx-nexus .spin,
+  :where(.sm) .vx .fs-go,
+  :where(.sm) .vx .fs-link,
+  :where(.sm) .vx-foresight .spin,
+  :where(.sm) .vx .fs-glint {
+    animation: none;
+  }
+}
+:where(.sm) .label {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+:where(.sm) .note,
+:where(.sm) .h-home-cap .note {
+  font-family: var(--mono);
+  font-size: 12.5px !important;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+:where(.sm) .rows em {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+:where(.sm) .flow li::after {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+
+:where(.sm) .wrap { max-width: 1240px; }
+/* clear of this site's taller header */
+:where(.sm) .hero.hero { padding-top: 144px; }
+@media (min-width: 80rem) { :where(.sm) .wrap { padding-inline: 0; } }
+}

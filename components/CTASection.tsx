@@ -4,10 +4,12 @@ import { HelixField } from "./ui/HelixField";
 import { SignalEdge } from "./ui/SignalEdge";
 import { Reveal } from "./ui/Reveal";
 
-/** "Let's Talk" panel: horizon glow with a slow-drifting glyph helix. */
-export function CTASection() {
+/** "Let's Talk" panel: horizon glow with a slow-drifting glyph helix. Other pages pass their own words. */
+export function CTASection({
+  title = CTA.title, label = CTA.cta.label, formName = "Homepage enquiry",
+}: { title?: string; label?: string; formName?: string }) {
   return (
-    <section id="cta-form" aria-labelledby="cta-title" className="relative bg-coal px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
+    <section id="cta-form" aria-labelledby="cta-title" className="relative bg-coal px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <SignalEdge color="var(--color-coal)" />
       <Reveal data-helix-host className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[12px] border border-white/5 bg-[#071419] px-6 py-12 text-center text-white sm:py-14 lg:py-16">
         <div aria-hidden className="absolute inset-0 -z-10">
@@ -22,8 +24,8 @@ export function CTASection() {
           <span className="size-2 rounded-full bg-brand" />
           {CTA.pill}
         </span>
-        <h2 id="cta-title" className="h-section mx-auto mt-4 max-w-[600px] sm:text-[34px] lg:text-[40px]">{CTA.title}</h2>
-        <LeadDialog title={CTA.title} trigger={CTA.cta.label} form={{ form: "Homepage enquiry", submitLabel: CTA.cta.label }} />
+        <h2 id="cta-title" className="h-section mx-auto mt-4 max-w-[600px] sm:text-[34px] lg:text-[40px]">{title}</h2>
+        <LeadDialog title={title} trigger={label} form={{ form: formName, submitLabel: label }} />
       </Reveal>
     </section>
   );

@@ -2,13 +2,13 @@
 
 import { motion } from "framer-motion";
 import { AVANTIQ_PAGE } from "@/data/solutions";
+import { cn } from "@/lib/cn";
 import { box, iso, planeMatrix } from "@/lib/iso";
 import { Breadcrumb } from "../../services/ServicePage";
 import { EASE, Ico, loop, useCycle, useStage } from "../kit";
 import { GOLD, Logo, PALE, Tile } from "./brand";
+import { AgentBackdrop } from "./AgentBackdrop";
 import { HeroBackdrop } from "./HeroBackdrop";
-
-const H = AVANTIQ_PAGE.hero;
 
 function Slab({ x, y, z, w, d, h, top, left = "url(#av-l)", right = "url(#av-r)", lit }: {
   x: number; y: number; z: number; w: number; d: number; h: number; top: string; left?: string; right?: string; lit?: boolean;
@@ -110,22 +110,28 @@ function Estate({ beat, play, seen }: { beat: number; play: boolean; seen: boole
   );
 }
 
-export function AvantiqHero() {
+/** `pieces` is the draft page's web with six labelled tiles; without it, the agent network. */
+export function AvantiqHero({ d: H = AVANTIQ_PAGE.hero, pieces = true }: { d?: typeof AVANTIQ_PAGE.hero; pieces?: boolean }) {
   const { ref, seen, running, reduce } = useStage<HTMLDivElement>(0.15);
   const { active, setActive, hold } = useCycle(3, running, 3400);
 
   return (
     <section className="av-dark relative isolate overflow-hidden bg-abyss text-white">
       <div aria-hidden className="absolute inset-0 -z-10">
-        {/* a deep emerald ground with colour moving through it: cool teal high left, emerald right, a warm gold ember low centre behind the estate, a narrow beam of light from the top, and a fine grain so the gradients feel printed rather than flat */}
-        <div className="absolute inset-0 bg-[linear-gradient(165deg,#215249_0%,#153832_46%,#0B1F1B_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(55%_50%_at_18%_14%,rgb(88_176_157/0.62),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(50%_55%_at_86%_38%,rgb(52_140_118/0.5),transparent_72%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(34%_70%_at_50%_0%,rgb(205_242_230/0.2),transparent_78%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(48%_30%_at_50%_86%,rgb(255_203_5/0.17),rgb(214_160_0/0.06)_55%,transparent_78%)]" />
-        <HeroBackdrop />
-        {/* vignette: the same green, darker toward the corners and lighter in the centre, to draw the eye to the headline */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_58%_at_50%_42%,rgb(130_190_175/0.22)_0%,transparent_60%),radial-gradient(ellipse_100%_95%_at_50%_45%,transparent_25%,rgb(12_32_28/0.62)_62%,rgb(6_18_15/0.95)_100%)]" />
+        {!pieces && <AgentBackdrop paused={reduce} />}
+        {pieces && (
+          <>
+            {/* a deep emerald ground with colour moving through it: cool teal high left, emerald right, a warm gold ember low centre behind the estate, a narrow beam of light from the top, and a fine grain so the gradients feel printed rather than flat */}
+            <div className="absolute inset-0 bg-[linear-gradient(165deg,#215249_0%,#153832_46%,#0B1F1B_100%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(55%_50%_at_18%_14%,rgb(88_176_157/0.62),transparent_70%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(50%_55%_at_86%_38%,rgb(52_140_118/0.5),transparent_72%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(34%_70%_at_50%_0%,rgb(205_242_230/0.2),transparent_78%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(48%_30%_at_50%_86%,rgb(255_203_5/0.17),rgb(214_160_0/0.06)_55%,transparent_78%)]" />
+            <HeroBackdrop />
+            {/* vignette: the same green, darker toward the corners and lighter in the centre, to draw the eye to the headline */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_58%_at_50%_42%,rgb(130_190_175/0.22)_0%,transparent_60%),radial-gradient(ellipse_100%_95%_at_50%_45%,transparent_25%,rgb(12_32_28/0.62)_62%,rgb(6_18_15/0.95)_100%)]" />
+          </>
+        )}
         <div className="absolute inset-0 opacity-[0.16] mix-blend-overlay [background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22 stitchTiles=%22stitch%22/><feColorMatrix values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0%22/></filter><rect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/></svg>')]" />
       </div>
 
@@ -143,9 +149,9 @@ export function AvantiqHero() {
             {H.h1[0]} <br className="hidden sm:block" />
             {H.h1[1]}
           </h1>
-          <p className="mt-5 max-w-[760px] text-[17px] font-medium leading-[1.55] text-brand-100 sm:text-[20px]">{H.subhead}</p>
-          <p className="mt-4 max-w-[760px] text-[15.5px] leading-[1.7] text-white/75">{H.body}</p>
-          <div className="mt-6 flex w-full flex-col sm:w-auto sm:flex-row sm:items-center sm:gap-x-3">
+          <p className={cn("text-[17px] font-medium leading-[1.55] text-brand-100 sm:text-[20px]", pieces ? "mt-5 max-w-[760px]" : "mt-6 max-w-[700px] text-balance")}>{H.subhead}</p>
+          <p className={cn("text-[15.5px] leading-[1.7]", pieces ? "mt-4 max-w-[760px] text-white/75" : "mt-4 max-w-[640px] text-pretty text-white/80")}>{H.body}</p>
+          <div className={cn("flex w-full flex-col sm:w-auto sm:flex-row sm:items-center sm:gap-x-3", pieces ? "mt-6" : "mt-8")}>
             <a href="#cta-form" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[6px] bg-brand px-7 text-[15px] font-semibold text-ink transition-[background-color,transform] duration-200 ease-out hover:bg-[#FFD84A] active:scale-[0.97] sm:w-auto">{H.primary}</a>
             <a href="#how-it-works" className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] border border-white/40 px-6 sm:mt-0 text-[15px] font-medium text-white transition-[border-color,color,transform] duration-200 ease-out hover:border-brand hover:text-brand-300 active:scale-[0.97]">
               {H.secondary} <span aria-hidden>↓</span>
@@ -153,7 +159,7 @@ export function AvantiqHero() {
           </div>
         </div>
 
-        <div className="relative mx-auto mt-8 max-w-[1100px] max-sm:-mx-4 max-sm:my-10 max-sm:scale-[1.18]">
+        <div className={cn("relative mx-auto max-w-[1100px] max-sm:-mx-4 max-sm:my-10 max-sm:scale-[1.18]", pieces ? "mt-8" : "mt-10")}>
           <Estate beat={active} play={running} seen={seen} />
         </div>
 

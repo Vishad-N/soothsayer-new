@@ -72,8 +72,8 @@ Keep a copy of these values in a password manager. They are not in git or in the
 
 - [ ] Home page, `/services`, `/webinars`, a case study, `/solutions/augent`
 - [ ] Images appear and videos play
-- [ ] `/contact` and `/case-studies` show the `.com` pages, including their styling
-- [ ] `/about` redirects, and `/strategy-blueprint` goes to `/services/ai-strategy-roadmap`
+- [ ] `/about`, `/contact`, `/careers`, `/industries` and `/case-studies` load
+- [ ] `/about-us` goes to `/about`, and `/strategy-blueprint` goes to `/services/ai-strategy-roadmap`
 - [ ] Submit one lead form and confirm it arrives in Formspree
 - [ ] `/sitemap.xml` and `/robots.txt` load
 
@@ -191,5 +191,5 @@ and anything on SiteGround. SiteGround advertises daily backups; confirm they co
 
 The images are in this repository, but the **videos still load from Webflow, Wix and
 `soothsayeranalytics.com`**. Upload them to Cloudflare and switch the links first
-(`data/video-routes.json` maps each old link to its downloaded file). `/contact`, `/case-studies` and
-`/about` also depend on the `.com` site.
+Upload them keyed by their old path and set `NEXT_PUBLIC_VIDEO_BASE_URL` to the new address
+(`lib/video.ts`).

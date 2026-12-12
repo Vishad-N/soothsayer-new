@@ -2,13 +2,11 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn, linkProps } from "@/lib/cn";
-import { ArrowButton } from "./ui/Button";
 import { ArrowRight, Play } from "./ui/Icons";
 import { SignalEdge } from "./ui/SignalEdge";
 import { Reveal } from "./ui/Reveal";
-import { useCarousel } from "./ui/useCarousel";
 
 export type Kind = "case" | "podcast" | "webinar" | "demo";
 
@@ -32,6 +30,8 @@ const KINDS: Record<Kind, { one: string; many: string; all: string; action: stri
   demo: { one: "Video", many: "Videos", all: "All videos", action: "Watch video", icon: <path d="M4 6h16v12H4zM10 9.500v5l5-2.500zM8 21h8" /> },
 };
 const ORDER: Kind[] = ["case", "podcast", "webinar", "demo"];
+/* each kind shows this many cards, then a circle that opens its page */
+const SHOWN = 4;
 
 function KindIcon({ kind, className }: { kind: Kind; className?: string }) {
   return (
@@ -57,6 +57,19 @@ function DemoCover() {
         <path d="M0 142C60 122 100 162 160 142s100-20 160 0M0 158C60 138 100 178 160 158s100-20 160 0" strokeOpacity="0.2" />
       </g>
     </svg>
+  );
+}
+
+/** The circle after the last card. */
+function MoreCircle({ kind, href }: { kind: Kind; href: string }) {
+  return (
+    <a {...linkProps(href)} aria-label={`More ${KINDS[kind].many.toLowerCase()}`} className="group flex flex-col items-center gap-2 text-[13px] font-medium text-ink-soft">
+      <span className="grid size-24 place-content-center justify-items-center gap-1 rounded-full border border-brand/40 bg-white text-[#007a96] shadow-card transition-[transform,background-color,color] duration-200 ease-out group-hover:bg-[#0f5568] group-hover:text-white group-active:scale-[0.97]">
+        <span className="text-[14px] font-semibold">More</span>
+        <ArrowRight className="size-4" />
+      </span>
+      {KINDS[kind].many}
+    </a>
   );
 }
 
@@ -136,34 +149,29 @@ function ItemCard({ item }: { item: ActionItem }) {
 
 export function ActionRail({ title, body, items, sources }: { title: string; body: string; items: ActionItem[]; sources: Record<Kind, string> }) {
   const [filter, setFilter] = useState<Kind | "all">("all");
-  const { ref, atStart, atEnd, prev, next } = useCarousel<HTMLUListElement>();
+  const ref = useRef<HTMLUListElement>(null);
   const reduce = useReducedMotion();
-  const shown = filter === "all" ? items.filter((i) => i.kind !== "case") : items.filter((i) => i.kind === filter);
+  /* "All" leaves case studies to their own tab and the section above */
+  const kinds = filter === "all" ? ORDER.filter((k) => k !== "case") : [filter];
+  const seen: Partial<Record<Kind, number>> = {};
+  const shown = items.filter((i) => kinds.includes(i.kind) && (seen[i.kind] = (seen[i.kind] ?? 0) + 1) <= SHOWN);
 
-  // a new filter starts from the first card, and the arrows need re-measuring
+  // a new filter starts from the first card
   useEffect(() => {
     ref.current?.scrollTo({ left: 0 });
-    const t = setTimeout(() => window.dispatchEvent(new Event("resize")), 60);
-    return () => clearTimeout(t);
-  }, [filter, ref]);
+  }, [filter]);
 
   return (
     <section id="ai-in-action" aria-labelledby="action-title" className="relative overflow-x-clip bg-mist pb-20 pt-20 lg:pb-36 lg:pt-24 xl:pb-44">
       <SignalEdge color="var(--color-mist)" />
       <div className="container-page">
-        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 id="action-title" className="h-section">{title}</h2>
-            <p className="mt-4 max-w-[600px] text-base leading-[1.65] text-ink-soft lg:text-[15px]">{body}</p>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <ArrowButton dir="prev" label="Previous" onClick={prev} disabled={atStart} />
-            <ArrowButton dir="next" label="Next" onClick={next} disabled={atEnd} />
-          </div>
+        <Reveal>
+          <h2 id="action-title" className="h-section">{title}</h2>
+          <p className="mt-4 max-w-[600px] text-base leading-[1.65] text-ink-soft lg:text-[15px]">{body}</p>
         </Reveal>
 
         <div role="group" aria-label="Filter by type" className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
-          {(["all", "podcast", "webinar", "demo"] as const).map((f) => {
+          {(["all", ...ORDER] as const).map((f) => {
             const on = f === filter;
             return (
               <button
@@ -208,20 +216,11 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
                 <ItemCard item={item} />
               </motion.li>
             ))}
+            <motion.li key={`more-${filter}`} className="flex w-[150px] shrink-0 snap-start flex-col items-center justify-center gap-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }}>
+              {kinds.map((kind) => <MoreCircle key={kind} kind={kind} href={sources[kind]} />)}
+            </motion.li>
           </AnimatePresence>
         </ul>
-
-        {/* every source is one click away, whatever is showing */}
-        <nav aria-label="More from each source" className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-1 border-t border-line pt-4">
-          <span className="text-[14px] font-medium text-ink">Explore more</span>
-          {ORDER.map((kind) => (
-            <a key={kind} {...linkProps(sources[kind])} className="group inline-flex min-h-11 items-center gap-2 text-[14px] font-medium text-[#007a96] transition-colors hover:text-ink">
-              <KindIcon kind={kind} className="size-4" />
-              {KINDS[kind].all}
-              <ArrowRight className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1" />
-            </a>
-          ))}
-        </nav>
       </div>
     </section>
   );

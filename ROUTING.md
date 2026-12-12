@@ -1,8 +1,8 @@
 # Routing: how paths reach the right page
 
 Every page of the site is a native Next.js page. Nothing is proxied to the old
-`www.soothsayeranalytics.ai` Webflow site any more. The only external rewrites left
-in [`next.config.ts`](next.config.ts) go to the `.com` site, for two pages that are not built here yet.
+`soothsayeranalytics.ai` or `soothsayeranalytics.com` sites. The one thing still loaded from `.com`
+is the video files (see `lib/video.ts`).
 
 ## Native pages
 
@@ -12,27 +12,25 @@ in [`next.config.ts`](next.config.ts) go to the `.com` site, for two pages that 
 | Capabilities | `/capabilities`, `/capabilities/<slug>` (6) | `data/capabilities.ts`, `components/capability/` |
 | Services | `/services`, `/services/<slug>` (8) | `data/services.ts`, `components/services/` |
 | Webinars | `/webinars`, `/webinars/<slug>` (12) | `data/webinars.ts` + `data/webinars.json`, `components/webinars/` |
-| Solutions | `/solutions/augent`, `/solutions/avantiq` | `data/solutions.ts`, `components/solutions/` |
+| Solutions | `/solutions`, `/solutions/<product>`, `/solutions/esg-analytics` | `data/solutions.ts`, `data/productPages.ts`, `components/solutions/` |
+| Industries | `/industries`, `/industries/<slug>` (6) | `lib/industries.ts`, `lib/industry-copy.ts`, `components/ported/industry/` |
+| Bespoke AI | `/bespoke-ai` and its capability pages (`/generative-ai`, `/computer-vision`, ...) | `content/pages.json`, `app/[page]/` |
+| Company | `/about`, `/contact`, `/careers`, `/careers/<slug>` | `app/`, `content/jobs.json` |
+| Library | `/case-studies`, `/blog`, `/media` and their pages, `/videos`, `/podcasts` | `content/*.json`, `components/ported/` |
+| Legal | `/privacy-policy`, `/terms-conditions`, `/employee-referral-program` | `content/pages.json` |
 | Foundation | `/philanthropy` | `app/philanthropy/page.tsx` |
 | Guides and session pages | `/<slug>` (11 webinar session pages and the guides), `/uae/*` (4) | `data/site-pages.json`, `components/flow/` |
-| Case studies | `/case-studies/<slug>` (18) | `data/site-pages.json`, `components/flow/` |
 | Other | `/digital-twin-and-genai-a-manager-guide`, `/genai-adoption-strategies-for-leaders`, `/digital-competency`, `/procurement`, `/responsible-ai`, `/soothgpt` | `app/` |
 | Search engines | `/robots.txt`, `/sitemap.xml` | `app/robots.ts`, `app/sitemap.ts` (the sitemap lists every page under `app/` plus the data-driven ones) |
 | Forms | `POST /api/lead` | `app/api/lead/route.ts`, `components/forms/LeadForm.tsx` |
 
-## Rewrites that remain (`next.config.ts`)
-
-| Source | Destination | Why |
-|--------|-------------|-----|
-| `/case-studies` | `soothsayeranalytics.com/case-studies` | The listing of 57 studies is not built here; only 18 detail pages are |
-| `/contact` | `soothsayeranalytics.com/contact-us` | The contact form lives on the `.com` site |
-
 ## Redirects (`next.config.ts`)
 
-- **301, Services:** eight retired pages (`/strategy-blueprint`, `/corporate-training`, `/research-and-development`, ...) go to their `/services/...` replacement.
+- **301, moved pages:** addresses from the old `.com` site (`/about-us`, `/contact-us`, `/insurance`, ...) go to the page that replaces them, and anything under `/index.php/` loses that prefix.
+- **301, closed jobs:** old job addresses go to `/careers`.
+- **301, Services:** retired pages (`/strategy-blueprint`, `/corporate-training`, `/research-and-development`, ...) go to their `/services/...` replacement.
 - **301, Webinars:** `/responsible-ai-webinar`, which is blank on the live site, goes to its recap page under `/webinars/`.
 - **308:** the bare domain `soothsayeranalytics.ai` goes to `www.soothsayeranalytics.ai`.
-- **307:** `/about` goes to `soothsayeranalytics.com/about-us` until an About page is built here.
 
 Anything else that is not a page answers with a normal 404.
 
@@ -61,7 +59,7 @@ which checks the submission and forwards it to Formspree. Each lead carries a `F
 | Pages | `Form` value |
 |---|---|
 | `/` | Homepage enquiry |
-| `/case-studies/<slug>` | Case study enquiry |
+| `/case-studies/<slug>` | Case study download |
 | `/digital-competency`, `/procurement`, `/responsible-ai`, `/soothgpt` | `<page> enquiry` |
 | `/uae/procurement`, `/uae/soothgpt` | `UAE <page> enquiry` |
 | The 4 guide pages | Guide registration |
@@ -89,6 +87,11 @@ When re-auditing, add web-archive addresses to the sitemap and look for `data-se
 
 The script fails if any rewrite or redirect points at the old `.ai` host, or if a path from
 the old sitemap (`scripts/sitemap-paths.txt`) is no longer served.
+
+    node scripts/check-links.mjs http://localhost:3000   # follows every link on the running site
+
+It fails on a broken link or anchor, a link to an old site, or a sitemap page without one `h1`,
+a title and its own canonical address.
 
 ## Before pointing the real domain at this project
 

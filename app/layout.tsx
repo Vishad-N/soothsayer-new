@@ -54,18 +54,15 @@ export const metadata: Metadata = {
     shortcut: "/favicon/favicon.ico",
   },
   manifest: "/favicon/site.webmanifest",
+  // no title or description here: each page's own are used for its share card
   openGraph: {
     type: "website",
-    url: SITE,
+    url: "./",
     siteName: "Soothsayer Analytics",
-    title: TITLE,
-    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
     site: "@RealDataScience",
-    title: TITLE,
-    description: DESCRIPTION,
   },
   robots: { index: true, follow: true },
 };
@@ -104,7 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#main"
-          className="sr-only z-[100] rounded-md bg-brand px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[100] rounded-md bg-brand px-4 py-2 text-on-brand focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>

@@ -4,7 +4,7 @@ const SITE = "https://www.soothsayeranalytics.ai";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/api/internal/lead-export"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/"] }],
     sitemap: `${SITE}/sitemap.xml`,
   };
 }

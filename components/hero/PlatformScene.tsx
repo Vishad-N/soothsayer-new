@@ -379,8 +379,8 @@ export function PlatformScene({ visible, running, still }: Props) {
     const clamp = (v: number) => Math.max(-1, Math.min(1, v));
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      const r = canvas.getBoundingClientRect();
-      s.point(clamp(((e.clientX - r.left) / r.width) * 2 - 1), clamp(((e.clientY - r.top) / r.height) * 2 - 1));
+      /* measured from the centre of the screen, not of the drawing */
+      s.point(clamp((e.clientX / window.innerWidth) * 2 - 1), clamp((e.clientY / window.innerHeight) * 2 - 1));
     };
     const leave = () => s.point(0, 0);
     host.addEventListener("pointermove", move as EventListener);

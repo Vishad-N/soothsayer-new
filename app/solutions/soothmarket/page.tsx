@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: P.metaTitle },
   description: P.metaDescription,
   alternates: { canonical: soothmarketHref },
-  openGraph: { title: P.metaTitle, description: P.metaDescription, url: soothmarketHref },
   twitter: { title: P.metaTitle, description: P.metaDescription },
 };
 

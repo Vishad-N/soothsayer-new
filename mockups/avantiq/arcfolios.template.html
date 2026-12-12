@@ -1,0 +1,208 @@
+<style>
+/* Hallmark · component: home product section · brand: ArcFolios Brand Guidelines 1.0 (crimson, charcoal, grey, off white; Plus Jakarta Sans + Inter) · signature: one idea travelling the arc */
+:root {
+  --af-crimson: #a62646;
+  --af-crimson-deep: #861c37;
+  --af-charcoal: #2b2d30;
+  --af-grey: #a8a9ad;
+  --af-off: #faf9f9;
+  --af-white: #ffffff;
+  --af-text: #52545a;
+  --af-line: #e2e2e4;
+  --af-tint: #f6e9ec;
+  --af-bg: radial-gradient(900px 620px at 88% 18%, rgb(166 38 70 / 0.1), transparent 70%), radial-gradient(700px 520px at 0% 100%, rgb(43 45 48 / 0.07), transparent 70%), linear-gradient(180deg, #ffffff, #f5f3f3);
+  --af-fill: linear-gradient(115deg, #c03a59 0%, #a62646 48%, #7d1731 100%);
+  --af-shadow: 0 1px 2px rgb(43 45 48 / 0.06), 0 12px 32px rgb(43 45 48 / 0.07);
+  --af-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, Arial, sans-serif;
+}
+.af { position: relative; isolation: isolate; overflow: clip; background: var(--af-bg); color: var(--af-charcoal); font-family: var(--body); }
+.af ::selection { background: var(--af-crimson); color: var(--af-white); }
+.af :focus-visible { outline: 2px solid var(--af-crimson); outline-offset: 3px; }
+.af-wrap { max-width: 1360px; margin: 0 auto; padding: 64px 16px; }
+@media (min-width: 640px) { .af-wrap { padding: 96px 24px; } }
+.af-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
+@media (min-width: 1024px) { .af-grid { grid-template-columns: minmax(0, 10fr) minmax(0, 12fr); } }
+.af-logo { display: block; width: min(250px, 70%); height: auto; }
+.af-kicker { margin-top: 32px; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--af-crimson); }
+.af h2.af-title { margin-top: 12px; font: 700 clamp(32px, 4.2vw, 50px)/1.14 var(--af-display); letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
+.af-sub { margin-top: 20px; max-width: 34em; font-size: 18px; line-height: 1.6; }
+.af-body { margin-top: 16px; max-width: 38em; font-size: 16px; line-height: 1.7; color: var(--af-text); text-wrap: pretty; }
+.af-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.af-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 28px;
+  border: 2px solid transparent; border-radius: 8px; background: var(--af-fill); color: var(--af-white);
+  font: 600 16px/1 var(--body); text-decoration: none;
+  transition: transform 160ms var(--ease), filter 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+.af-btn.quiet { background: transparent; color: var(--af-charcoal); border-color: var(--af-charcoal); }
+.af-btn svg { width: 12px; height: 12px; fill: currentColor; }
+.af-btn:active { transform: scale(0.97); }
+@media (max-width: 479px) { .af-btn { width: 100%; } }
+
+/* ------------------------------------------------------------ the arc */
+.af-art { display: block; width: 100%; height: auto; font-family: var(--body); overflow: visible; }
+.af-progress { stroke-dasharray: 100; stroke-dashoffset: 99.9; transition: stroke-dashoffset 900ms var(--ease); }
+.af-rider { transform: rotate(-110deg); transition: transform 900ms var(--ease); }
+.af-node { cursor: pointer; }
+.af-halo { fill: none; stroke: var(--af-crimson); stroke-width: 2; opacity: 0; }
+.af-bead { fill: var(--af-white); stroke: var(--af-grey); stroke-width: 3; transition: fill 300ms ease, stroke 300ms ease; }
+.af-num { fill: var(--af-charcoal); font-size: 17px; font-weight: 600; }
+.af-tag rect { fill: var(--af-white); stroke: var(--af-line); transition: fill 300ms ease, stroke 300ms ease; }
+.af-tag text { fill: var(--af-charcoal); font-size: 16px; font-weight: 600; }
+.af-node.done .af-bead, .af-node.on .af-bead { fill: var(--af-crimson); stroke: var(--af-white); }
+.af-node.done .af-num, .af-node.on .af-num { fill: var(--af-white); }
+.af-node.on .af-tag rect { fill: var(--af-charcoal); stroke: var(--af-charcoal); }
+.af-node.on .af-tag text { fill: var(--af-white); }
+.af-node.on .af-halo { animation: af-ping 1.8s ease-out infinite; }
+@keyframes af-ping { 0% { opacity: 0.9; transform: scale(0.75); } 100% { opacity: 0; transform: scale(1.5); } }
+
+.af-fan { transform-origin: 320px 520px; animation: af-fan-left 7s ease-in-out infinite; }
+.af-fan.left { transform: rotate(-7deg); }
+.af-fan.right { transform: rotate(7deg); animation-name: af-fan-right; }
+@keyframes af-fan-left { 50% { transform: rotate(-10deg); } }
+@keyframes af-fan-right { 50% { transform: rotate(10deg); } }
+.af-turn { animation: af-spin 60s linear infinite; }
+.af-turn.back { animation-direction: reverse; animation-duration: 44s; }
+.af-breathe { animation: af-breathe 5s ease-in-out infinite; }
+@keyframes af-breathe { 50% { transform: scale(1.12); } }
+
+.af-scene { opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s 300ms; }
+.af-scene.on { opacity: 1; visibility: visible; transition: opacity 400ms ease 100ms; }
+.af-scene.on .af-pop { animation: af-pop 600ms var(--ease) backwards; }
+@keyframes af-pop { from { opacity: 0; transform: translateY(16px); } }
+.af-scene.on .af-stamp { animation: af-stamp 500ms var(--ease) backwards; }
+@keyframes af-stamp { from { opacity: 0; transform: scale(2.2); } }
+.af-scene.on .af-write { transform-box: fill-box; transform-origin: left; animation: af-write 700ms var(--ease) backwards; }
+@keyframes af-write { from { transform: scaleX(0); } }
+.af-scene.on .af-load { transform-box: fill-box; transform-origin: left; animation: af-write 2.2s var(--ease) backwards; }
+.af-scene.on .af-ring { animation: af-ring 1.4s var(--ease) backwards; }
+@keyframes af-ring { from { stroke-dasharray: 0 100; } }
+.af-dot { animation: af-dot 1.1s ease-in-out infinite; }
+@keyframes af-dot { 40% { transform: translateY(-7px); } }
+.af-bob { animation: af-breathe 1.8s ease-in-out infinite; }
+.af-gap { animation: af-march 1.4s linear infinite; }
+.af-march { animation: af-march 0.7s linear infinite; }
+@keyframes af-march { to { stroke-dashoffset: -26; } }
+.af-spin { animation: af-spin 3s linear infinite; }
+@keyframes af-spin { to { transform: rotate(360deg); } }
+.af-send { animation: af-send 2.4s ease-in-out infinite; }
+@keyframes af-send { 50% { transform: translateX(10px); } }
+
+.af-lines { margin: 8px auto 0; max-width: 34em; min-height: 3.2em; text-align: center; font-size: 16px; line-height: 1.6; }
+.js .af-line { display: none; }
+.js .af-line.on { display: block; animation: af-pop 400ms var(--ease); }
+.af-tabs { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.af-tabs button {
+  position: relative; overflow: hidden; min-height: 40px; padding: 0 16px; border: 1px solid var(--af-line); border-radius: 8px;
+  background: var(--af-white); color: var(--af-charcoal); font: 500 14px/1 var(--body); cursor: pointer;
+  transition: transform 160ms var(--ease), border-color 200ms ease;
+}
+.af-tabs button[aria-pressed="true"] { border-color: var(--af-crimson); color: var(--af-crimson); background: var(--af-tint); }
+.af-tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--af-crimson); transform: scaleX(0); transform-origin: left; }
+.af.auto .af-tabs button[aria-pressed="true"]::after { animation: fill 3.6s linear forwards; }
+.af-tabs button:active { transform: scale(0.97); }
+
+/* ------------------------------------------------------------ figures */
+.af-stats { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 56px; }
+@media (min-width: 768px) { .af-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.af-stats li { display: flex; align-items: center; gap: 20px; padding: 20px; border: 1px solid var(--af-line); border-radius: 16px; background: var(--af-white); box-shadow: var(--af-shadow); }
+.af-stats svg { width: 96px; height: 56px; flex: none; }
+.af-stats .c { fill: var(--af-charcoal); animation: af-count 3s ease-in-out infinite; }
+@keyframes af-count { 20% { fill: var(--af-crimson); } }
+.af-stats p { min-width: 0; }
+.af-stats b { display: block; font: 700 36px/1 var(--af-display); }
+.af-stats span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--af-text); }
+.af-proof { display: flex; align-items: flex-start; justify-content: center; gap: 12px; margin-top: 24px; text-align: center; font-size: 16px; font-weight: 600; line-height: 1.5; }
+.af-proof::before { content: ""; flex: none; width: 24px; height: 2px; margin-top: 12px; background: var(--af-crimson); }
+
+@media (hover: hover) and (pointer: fine) {
+  .af-btn:hover { filter: brightness(1.1); }
+  .af-btn.quiet:hover { background: var(--af-charcoal); color: var(--af-white); filter: none; }
+  .af-tabs button:hover { border-color: var(--af-crimson); }
+}
+/* on phones the names are in the buttons below, so the drawing zooms in on the folio */
+@media (max-width: 639px) { .af-tag { display: none; } }
+.af.paused *, .af.paused *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .af *, .af *::before, .af *::after { animation: none !important; transition: none !important; }
+  .af-btn:active, .af-tabs button:active { transform: none; }
+}
+</style>
+
+<section class="af" id="arcfolios" aria-labelledby="af-title">
+  <div class="af-wrap">
+    <div class="af-grid">
+      <div>
+        <img class="af-logo" src="%%LOGO%%" alt="ArcFolios" width="2252" height="527">
+        <p class="af-kicker">ArcFolios: AI Idea Intake and Validation</p>
+        <h2 class="af-title" id="af-title">From a first conversation to a case a reviewer can act on.</h2>
+        <p class="af-sub">ArcFolios researches every employee idea against your own documents, the outside market and your strategy, then hands reviewers an evidence-backed dossier.</p>
+        <p class="af-body">Collecting ideas is the easy part. Each one still has to be checked for related work inside the company, similar work outside it and fit with your priorities. ArcFolios does that for every idea, so reviewer time goes to judgment.</p>
+        <div class="af-actions">
+          <a class="af-btn" href="/solutions/arcfolios#cta-form">Book a demo</a>
+          <a class="af-btn quiet" href="/solutions/arcfolios#demo"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6-11 6z"/></svg>Watch the demo</a>
+        </div>
+      </div>
+      <div>
+        %%DRAWING%%
+        <div class="af-lines">%%LINES%%</div>
+        <ul class="af-tabs" aria-label="Six stages">%%TABS%%</ul>
+      </div>
+    </div>
+
+    <ul class="af-stats">
+      <li><svg viewBox="0 0 96 56" aria-hidden="true">%%C6%%</svg><p><b>6</b><span>stages from first conversation to reviewer dossier</span></p></li>
+      <li><svg viewBox="0 0 96 56" aria-hidden="true">%%C3%%</svg><p><b>3</b><span>checks run in parallel: internal, external and strategy</span></p></li>
+      <li><svg viewBox="0 0 96 56" aria-hidden="true">%%C4%%</svg><p><b>4</b><span>scores on every idea: originality, internal overlap, strategy fit and timing</span></p></li>
+    </ul>
+    <p class="af-proof">In use for idea intake at a global industrial manufacturer since April 2026.</p>
+  </div>
+</section>
+
+<script>
+/* The idea walks the six stages. Choosing a stage by hand stops the walk.
+   Nothing runs off screen or with reduced motion. */
+(() => {
+  const section = document.getElementById("arcfolios");
+  const art = section.querySelector(".af-art");
+  const progress = art.querySelector(".af-progress");
+  const rider = art.querySelector(".af-rider");
+  const scenes = [...art.querySelectorAll(".af-scene")];
+  const nodes = [...art.querySelectorAll(".af-node")];
+  const tabs = [...section.querySelectorAll(".af-tabs button")];
+  const lines = [...section.querySelectorAll(".af-line")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const phone = matchMedia("(max-width: 639px)");
+  let stage = 0, timer = 0, auto = !still, visible = false;
+
+  const frame = () => art.setAttribute("viewBox", phone.matches ? "20 28 600 520" : "-60 0 760 560");
+  phone.addEventListener("change", frame);
+  frame();
+
+  function render() {
+    scenes.forEach((s, i) => s.classList.toggle("on", i === stage));
+    nodes.forEach((n, i) => { n.classList.toggle("on", i === stage); n.classList.toggle("done", i < stage); });
+    tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === stage)));
+    lines.forEach((l, i) => l.classList.toggle("on", i === stage));
+    progress.style.strokeDashoffset = String(Math.min(99.9, 100 - stage * 20));
+    rider.style.transform = `rotate(${-110 + stage * 44}deg)`;
+  }
+  function schedule() {
+    clearTimeout(timer);
+    section.classList.toggle("auto", auto && visible);
+    if (auto && visible) timer = setTimeout(() => { stage = (stage + 1) % 6; render(); schedule(); }, 3600);
+  }
+  const choose = (i) => { stage = i; auto = false; render(); schedule(); };
+  tabs.forEach((b, i) => b.addEventListener("click", () => choose(i)));
+  nodes.forEach((n, i) => n.addEventListener("click", () => choose(i)));
+
+  render();
+  if (still) art.pauseAnimations();
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    section.classList.toggle("paused", !visible);
+    if (!still) visible ? art.unpauseAnimations() : art.pauseAnimations();
+    schedule();
+  }, { threshold: 0.15 }).observe(section);
+})();
+</script>

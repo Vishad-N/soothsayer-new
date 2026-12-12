@@ -21,6 +21,10 @@ export type LeadFormProps = {
   submitLabel?: string;
   /** No surrounding card, for use inside the pop-up. */
   bare?: boolean;
+  /** Called once the lead has been accepted, e.g. to hand over a download. */
+  onSuccess?: () => void;
+  /** Puts * after the required fields, for pages whose text refers to it. */
+  starRequired?: boolean;
 };
 
 const field = "w-full rounded-[8px] border border-white/15 bg-white/[0.06] px-4 py-3 text-[16px] text-white placeholder:text-white/40 transition-colors focus:border-brand-300 focus:bg-white/[0.09] focus:outline-none aria-[invalid=true]:border-[#ffb4a8]";
@@ -41,7 +45,7 @@ const MESSAGES: Record<Required, string> = {
  * The site's one lead form. It sends to /api/lead, which forwards to Formspree; if delivery fails
  * the visitor is told so and given an email address instead, never a false "received".
  */
-export function LeadForm({ form, variant = "contact", topic, heading, submitLabel = "Submit", bare }: LeadFormProps) {
+export function LeadForm({ form, variant = "contact", topic, heading, submitLabel = "Submit", bare, onSuccess, starRequired }: LeadFormProps) {
   const uid = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
@@ -74,6 +78,7 @@ export function LeadForm({ form, variant = "contact", topic, heading, submitLabe
       if (!res.ok) throw new Error(String(res.status));
       setStatus("done");
       el.reset();
+      onSuccess?.();
     } catch {
       setStatus("error");
     }
@@ -87,6 +92,7 @@ export function LeadForm({ form, variant = "contact", topic, heading, submitLabe
     <div>
       <label htmlFor={id(name)} className={labelCls}>
         {text}
+        {isRequired && starRequired && <span aria-hidden> *</span>}
         {!isRequired && <span className="font-normal text-white/55"> (optional)</span>}
       </label>
       <input id={id(name)} name={name} type={type} autoComplete={autoComplete} required={isRequired} className={field} {...(isRequired ? aria(name) : {})} />
@@ -180,7 +186,7 @@ export function LeadForm({ form, variant = "contact", topic, heading, submitLabe
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[6px] bg-brand px-6 py-2 text-[16px] font-medium text-[#04141a] shadow-[0_8px_20px_-10px_rgb(0_180_216/0.8)] transition-[background-color,transform] duration-150 ease-out hover:bg-brand-300 active:scale-[0.97] disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-[220px]"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[6px] bg-brand px-6 py-2 text-[16px] font-medium text-on-brand shadow-[0_8px_20px_-10px_rgb(0_180_216/0.8)] transition-[background-color,transform] duration-150 ease-out hover:bg-brand-300 active:scale-[0.97] disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-[220px]"
         >
           {status === "sending" ? "Sending…" : submitLabel}
         </button>

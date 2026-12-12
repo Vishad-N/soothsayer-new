@@ -12,6 +12,19 @@ import { AppArt } from "./AppArt";
 import { IdpStage } from "./IdpScenes";
 import { PlaneRings } from "./PlaneRings";
 import { RunLoop } from "./RunLoop";
+import { IdpResult } from "./DataArt";
+
+type Apps = { heading: string; apps: { art: string; title: string; text: string; link?: { label: string; href: string } }[]; note: string };
+type Planes = { heading: string; intro: string; items: { name: string; role?: string; text: string }[]; closing?: string };
+type IdpData = {
+  heading: string;
+  intro?: string;
+  steps: { title: string; text: string }[];
+  features?: typeof AUGENT_PAGE.idp.features;
+  where?: typeof AUGENT_PAGE.idp.where;
+  /** A line on its own is drawn; the older form carries its own title and figures. */
+  results: string | typeof AUGENT_PAGE.idp.results;
+};
 
 /* ---------------------------------------------------- why a platform --- */
 
@@ -67,8 +80,7 @@ function StackDiagram({ shared, play, seen }: { shared: boolean; play: boolean; 
   );
 }
 
-export function WhyPlatform() {
-  const d = AUGENT_PAGE.why;
+export function WhyPlatform({ d = AUGENT_PAGE.why }: { d?: typeof AUGENT_PAGE.why }) {
   const { ref, seen, running } = useStage(0.2);
   return (
     <div ref={ref}>
@@ -114,8 +126,7 @@ export function WhyPlatform() {
 
 /* ------------------------------------------------ what you can run --- */
 
-export function RunOn() {
-  const d = AUGENT_PAGE.run;
+export function RunOn({ d = AUGENT_PAGE.run }: { d?: Apps }) {
   const { ref, seen, running } = useStage(0.1);
   return (
     <div ref={ref}>
@@ -130,7 +141,7 @@ export function RunOn() {
             <div className="flex flex-1 flex-col p-6">
               <h3 className={cn("font-semibold leading-snug text-ink", i < 2 ? "text-[23px]" : "text-[19px]")}>{a.title}</h3>
               <p className="mt-3 text-[15.5px] leading-[1.65] text-ink-soft">{a.text}</p>
-              {"link" in a && a.link && (
+              {a.link && (
                 <a href={a.link.href} className="mt-auto inline-flex min-h-11 items-center gap-2 pt-3 text-[15px] font-medium text-[#7a2e96] hover:text-ink">
                   {a.link.label} <ArrowRight className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1" />
                 </a>
@@ -149,8 +160,7 @@ export function RunOn() {
 /** Ring colours, matching PlaneRings. */
 const PLANE_COLORS = ["#ebbd68", "#d7a9ea", "#fbf0d4"];
 
-export function ThreePlanes() {
-  const d = AUGENT_PAGE.planes;
+export function ThreePlanes({ d = AUGENT_PAGE.planes }: { d?: Planes }) {
   const { ref, seen, running } = useStage(0.25);
   const { active, setActive, hold } = useCycle(3, running, 5200);
   return (
@@ -170,7 +180,7 @@ export function ThreePlanes() {
                   className={cn("w-full rounded-[16px] border p-5 text-left transition-[background-color,border-color,transform] duration-200 ease-out active:scale-[0.99] sm:p-6", on ? "border-brand bg-brand/10" : "border-white/12 bg-white/[0.04]")}>
                   <span className="flex items-baseline gap-3">
                     <span aria-hidden className={cn("size-3 shrink-0 self-center rounded-full")} style={{ background: PLANE_COLORS[i], boxShadow: on ? `0 0 0 4px ${PLANE_COLORS[i]}33` : "none" }} />
-                    <span className="font-display text-[20px] font-semibold leading-snug text-white">{p.name}: <span className="text-brand-300">{p.role}.</span></span>
+                    <span className="font-display text-[20px] font-semibold leading-snug text-white">{p.name}{p.role && <>: <span className="text-brand-300">{p.role}.</span></>}</span>
                   </span>
                   <span className="mt-3 block text-[15.5px] leading-[1.7] text-white/80">{p.text}</span>
                 </button>
@@ -179,24 +189,25 @@ export function ThreePlanes() {
           })}
         </ol>
       </div>
-      <p className="mt-12 inline-flex items-center gap-3 rounded-full border border-brand-300/30 bg-brand-300/10 px-5 py-3 text-[16px] font-medium text-brand-100">
-        <Ico name="shield" className="size-5 shrink-0 text-brand-300" />
-        {d.closing}
-      </p>
+      {d.closing && (
+        <p className="mt-12 inline-flex items-center gap-3 rounded-full border border-brand-300/30 bg-brand-300/10 px-5 py-3 text-[16px] font-medium text-brand-100">
+          <Ico name="shield" className="size-5 shrink-0 text-brand-300" />
+          {d.closing}
+        </p>
+      )}
     </div>
   );
 }
 
 /* --------------------------------------------------------------- IDP --- */
 
-export function Idp() {
-  const d = AUGENT_PAGE.idp;
+export function Idp({ d = AUGENT_PAGE.idp }: { d?: IdpData }) {
   const { ref, seen, running } = useStage(0.15);
   const { active, setActive, hold } = useCycle(d.steps.length, running, 5600);
   return (
     <div ref={ref}>
       <Heading className="max-w-[820px]">{d.heading}</Heading>
-      <p className="mt-6 max-w-[760px] text-lg leading-[1.7] text-ink-soft">{d.intro}</p>
+      {d.intro && <p className="mt-6 max-w-[760px] text-lg leading-[1.7] text-ink-soft">{d.intro}</p>}
 
       <div {...hold} className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
         <ol className="space-y-2">
@@ -231,7 +242,7 @@ export function Idp() {
         </div>
       </div>
 
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {d.features && <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {d.features.map((f, i) => (
           <Rise as="li" key={f.title} seen={seen} i={i} className="rounded-[16px] border border-line bg-white p-6 shadow-card">
             <Tile name={f.icon} />
@@ -239,9 +250,9 @@ export function Idp() {
             <p className="mt-2 text-[15px] leading-[1.6] text-ink-soft">{f.text}</p>
           </Rise>
         ))}
-      </ul>
+      </ul>}
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      {typeof d.results === "string" ? <IdpResult text={d.results} /> : d.where && <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="rounded-[20px] border border-line bg-white p-6 shadow-card sm:p-8">
           <h3 className="text-[22px] font-semibold text-ink">{d.where.title}</h3>
           <ul className="mt-5 grid gap-x-6 gap-y-6 sm:grid-cols-2">
@@ -272,15 +283,14 @@ export function Idp() {
           </div>
           <p className="mt-6 text-[16.5px] leading-[1.7] text-white/90">{d.results.text}</p>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }
 
 /* -------------------------------------------- built for the enterprise --- */
 
-export function Enterprise() {
-  const d = AUGENT_PAGE.enterprise;
+export function Enterprise({ d = AUGENT_PAGE.enterprise }: { d?: typeof AUGENT_PAGE.enterprise }) {
   const { ref, seen, running } = useStage(0.2);
   return (
     <div ref={ref} className="grid gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14">
@@ -319,8 +329,7 @@ export function Enterprise() {
 
 /* -------------------------------------------- we build it and we run it --- */
 
-export function BuildAndRun() {
-  const d = AUGENT_PAGE.together;
+export function BuildAndRun({ d = AUGENT_PAGE.together }: { d?: typeof AUGENT_PAGE.together }) {
   const { ref, seen, running, reduce } = useStage(0.3);
   const { active, setActive, hold } = useCycle(3, running, 3400);
   const icons = ["deploy", "build", "gauge"];

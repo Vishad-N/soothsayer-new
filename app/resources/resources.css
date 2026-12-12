@@ -1,0 +1,67 @@
+/* The Resources hub: one tile for each place under Resources in the navigation. */
+@layer legacy {
+  :where(.p-resources) .rs-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+  }
+  :where(.p-resources) .rs-tile { grid-column: span 12; min-width: 0; }
+  :where(.p-resources) .rs-link {
+    display: flex; flex-direction: column; height: 100%;
+    overflow: hidden; border-radius: 20px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none;
+    transition: transform .18s cubic-bezier(.23,1,.32,1), border-color .18s ease-out, box-shadow .18s ease-out;
+  }
+  :where(.p-resources) .rs-link:active { transform: scale(.99); }
+  :where(.p-resources) .rs-link:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; }
+  :where(.p-resources) .rs-pic { display: block; overflow: hidden; background: var(--mist); aspect-ratio: 16/10; }
+  :where(.p-resources) .rs-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .24s cubic-bezier(.23,1,.32,1); }
+  :where(.p-resources) .rs-body { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 24px; }
+  :where(.p-resources) .rs-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+  :where(.p-resources) .rs-top h3 { margin: 0; font-size: 28px; line-height: 1.1; }
+  :where(.p-resources) .rs-count { font: 400 13px var(--mono); color: var(--steel); }
+  :where(.p-resources) .rs-text { margin: 0; font-size: 16px; line-height: 1.55; max-width: 52ch; }
+  :where(.p-resources) .rs-latest { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+  :where(.p-resources) .rs-lab { font: 400 12px var(--mono); color: var(--steel); }
+  :where(.p-resources) .rs-latest strong { font-size: 17px; line-height: 1.35; font-weight: 600; }
+  :where(.p-resources) .rs-date { font: 400 12px var(--mono); color: var(--steel); }
+  :where(.p-resources) .rs-go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; font-weight: 600; color: var(--steel); }
+  :where(.p-resources) .rs-go svg { width: 16px; height: 16px; transition: transform .18s cubic-bezier(.23,1,.32,1); }
+
+  :where(.p-resources) .rs-groups { display: flex; flex-direction: column; margin-top: 4px; }
+  :where(.p-resources) .rs-groups > span { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line-d); font-weight: 600; }
+
+  /* the two with no cover sit on the dark surface */
+  :where(.p-resources) .rs-plain .rs-link { background: var(--ink); border-color: var(--ink); color: #fff; }
+  :where(.p-resources) .rs-plain .rs-text { color: rgb(255 255 255 / .78); }
+  :where(.p-resources) .rs-plain :is(.rs-go, .rs-count, .rs-lab, .rs-date) { color: var(--sky); }
+  :where(.p-resources) .rs-plain .rs-latest { border-color: var(--line-d); }
+  :where(.p-resources) .rs-plain .rs-body { min-height: 220px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(.p-resources) .rs-link:hover { transform: translateY(-3px); border-color: var(--sky); box-shadow: 0 18px 40px -24px rgb(7 40 52 / .35); }
+    :where(.p-resources) .rs-plain .rs-link:hover { border-color: var(--sky); }
+    :where(.p-resources) .rs-link:hover .rs-pic img { transform: scale(1.035); }
+    :where(.p-resources) .rs-link:hover .rs-go svg { transform: translateX(4px); }
+  }
+
+  @media (min-width: 900px) {
+    :where(.p-resources) .rs-lead { grid-column: span 7; grid-row: span 2; }
+    :where(.p-resources) .rs-lead .rs-pic { aspect-ratio: 16/9; }
+    :where(.p-resources) .rs-lead .rs-top h3 { font-size: 40px; }
+    :where(.p-resources) .rs-wide { grid-column: span 5; }
+    :where(.p-resources) .rs-wide .rs-link { flex-direction: row; }
+    :where(.p-resources) .rs-wide .rs-pic { flex: 0 0 38%; aspect-ratio: auto; }
+    :where(.p-resources) .rs-std { grid-column: span 4; }
+    :where(.p-resources) .rs-plain { grid-column: span 4; }
+  }
+  @media (max-width: 899px) {
+    :where(.p-resources) .rs-std, :where(.p-resources) .rs-plain, :where(.p-resources) .rs-wide { grid-column: span 12; }
+  }
+  @media (min-width: 560px) and (max-width: 899px) {
+    :where(.p-resources) .rs-std, :where(.p-resources) .rs-plain { grid-column: span 6; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.p-resources) :is(.rs-link, .rs-pic img, .rs-go svg) { transition: none; transform: none !important; }
+  }
+}

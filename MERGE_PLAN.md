@@ -314,8 +314,8 @@ Keep soothsayer-main's component names as thin adapters, so page files need few 
 | `components/ui/Button` | Adapter over `KeycapButton` (on dark) and `LinkButton` (on light) |
 | `components/ui/Head` | Adapter over `Heading` from `components/page/Shared.tsx` |
 | `components/Divider` | Adapter that renders `SignalEdge` in the lower section's colour. Delete `lib/art/dividers.ts` once unused. Give the section above extra bottom padding (as `beforeDark` does). No divider between two sections of the same colour |
-| `components/Cta` | `ContactBand`, with the same title, text and button labels |
-| `components/Cta` with `city` (industry pages) | Keep the city drawing; use this project's buttons and fonts |
+| `components/Cta` | `ContactBand` or `CTASection`, with the same title, text and button labels |
+| `components/Cta` with `city` (industry pages) | `components/CTASection.tsx` (the home page panel) with the page's own headline and button text. Do not port the city drawing |
 | `components/content/PageHero` | `PageHero` look; put the drawing in its `art` slot with `split` |
 | `components/ui/Accordion` | Match the style of `Faqs` in `components/services/ServicePage.tsx` |
 | `components/layout/SiteShell` | `PageShell` |

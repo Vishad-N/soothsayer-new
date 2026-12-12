@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: P.metaTitle },
   description: P.metaDescription,
   alternates: { canonical: prismaiHref },
-  openGraph: { title: P.metaTitle, description: P.metaDescription, url: prismaiHref },
   twitter: { title: P.metaTitle, description: P.metaDescription },
 };
 

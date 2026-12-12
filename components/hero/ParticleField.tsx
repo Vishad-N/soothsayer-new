@@ -422,7 +422,7 @@ function start(canvas: HTMLCanvasElement) {
   let time = 0;
   let last = 0;
   let raf = 0;
-  const mouse = { x: 0, y: 0, in: false, near: false };
+  const mouse = { x: 0, y: 0, in: false, near: false, px: 0, py: 0 };
   const turn = { x: 0, y: 0 };
   const speed = { x: 0, y: 0 };
   let deep = 1;
@@ -448,8 +448,8 @@ function start(canvas: HTMLCanvasElement) {
     /* the cursor anywhere over the hero turns the picture; without one it sways slowly on its own */
     const clamp = (v: number) => Math.max(-1, Math.min(1, v));
     const aim = {
-      x: mouse.near ? -clamp(mouse.y) * 0.24 : Math.sin(time * 0.27) * 0.05,
-      y: mouse.near ? clamp(mouse.x * 0.65) * 0.46 : Math.sin(time * 0.4) * 0.17,
+      x: mouse.near ? -clamp(mouse.py) * 0.24 : Math.sin(time * 0.27) * 0.05,
+      y: mouse.near ? clamp(mouse.px) * 0.46 : Math.sin(time * 0.4) * 0.17,
     };
     /* a critically damped spring: it follows closely and never overshoots */
     for (const k of ["x", "y"] as const) {
@@ -509,9 +509,12 @@ function start(canvas: HTMLCanvasElement) {
       last = performance.now();
       raf = requestAnimationFrame(tick);
     },
-    point(x: number, y: number, inside: boolean, near: boolean) {
+    /** x and y are measured on the canvas, for the bulge under the cursor; px and py from the centre of the screen, for the turn. */
+    point(x: number, y: number, inside: boolean, near: boolean, px = 0, py = 0) {
       mouse.x = x;
       mouse.y = y;
+      mouse.px = px;
+      mouse.py = py;
       mouse.in = inside;
       mouse.near = near;
     },
@@ -542,7 +545,9 @@ export function ParticleField({ shape, visible, running, still, onUnsupported }:
       const r = canvas.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width) * 2 - 1;
       const y = 1 - ((e.clientY - r.top) / r.height) * 2;
-      f.point(x, y, Math.abs(x) <= 1 && Math.abs(y) <= 1, true);
+      const px = (e.clientX / window.innerWidth) * 2 - 1;
+      const py = 1 - (e.clientY / window.innerHeight) * 2;
+      f.point(x, y, Math.abs(x) <= 1 && Math.abs(y) <= 1, true, px, py);
     };
     const leave = () => f.point(0, 0, false, false);
     host.addEventListener("pointermove", move as EventListener);

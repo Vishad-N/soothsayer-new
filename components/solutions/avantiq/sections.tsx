@@ -14,8 +14,7 @@ const CARD = "rounded-[18px] border border-line bg-white shadow-card";
 
 /* ------------------------------------------------------- why avantiq --- */
 
-export function Why() {
-  const d = AVANTIQ_PAGE.why;
+export function Why({ d = AVANTIQ_PAGE.why }: { d?: typeof AVANTIQ_PAGE.why }) {
   const { ref, seen, running } = useStage(0.2);
   return (
     <div ref={ref}>
@@ -48,8 +47,7 @@ export function Why() {
 
 /* ------------------------------------------------------ how it works --- */
 
-export function How() {
-  const d = AVANTIQ_PAGE.how;
+export function How({ d = AVANTIQ_PAGE.how }: { d?: typeof AVANTIQ_PAGE.how }) {
   const { ref, seen, running } = useStage(0.3);
   const { active, setActive, hold } = useCycle(d.steps.length, running, 2800);
   return (
@@ -209,7 +207,7 @@ export function Govern() {
       {/* a request has to pass every gate */}
       <svg aria-hidden viewBox="0 0 1200 130" className="mt-10 hidden h-auto w-full md:block">
         <path d="M20 65H1180" stroke={PALE} strokeOpacity="0.3" strokeWidth="3" />
-        {running && <motion.circle cx="20" cy="65" r="9" fill={PALE} animate={{ cx: [20, 1180] }} transition={{ duration: 7, repeat: Infinity, ease: "linear" }} />}
+        {running && <motion.circle cx="20" cy="65" r="9" fill={PALE} initial={{ cx: 20 }} animate={{ cx: [20, 1180] }} transition={{ duration: 7, repeat: Infinity, ease: "linear" }} />}
         {d.items.map((it, i) => {
           const x = 120 + i * 240;
           const on = i === active;
@@ -326,8 +324,7 @@ export function OwnershipBackdrop() {
   );
 }
 
-export function Ownership() {
-  const d = AVANTIQ_PAGE.ownership;
+export function Ownership({ d = AVANTIQ_PAGE.ownership }: { d?: typeof AVANTIQ_PAGE.ownership }) {
   const { ref, seen, running } = useStage(0.2);
   return (
     <div ref={ref} className="av-dark">

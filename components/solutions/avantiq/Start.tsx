@@ -16,7 +16,7 @@ const TEAL = "#28574F";
 const BRAND = "#4F8A7E";
 const SOFT = "#D5DFDB";
 
-type SceneProps = { instant: boolean };
+type SceneProps = { instant: boolean; namedUsers?: boolean };
 
 /** Shared entrance: rise and fade, or appear at once for reduced motion. */
 function In({ i = 0, x = 0, y = 14, instant, children }: { i?: number; x?: number; y?: number; instant: boolean; children: React.ReactNode }) {
@@ -52,7 +52,7 @@ function Tick({ x, y, i, instant }: { x: number; y: number; i: number; instant: 
 }
 
 /* 1 · many candidates, one problem chosen, with the people who have it */
-function Select({ instant }: SceneProps) {
+function Select({ instant, namedUsers }: SceneProps) {
   const tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
   const pos = (i: number) => ({ x: 40 + (i % 3) * 166, y: 40 + Math.floor(i / 3) * 94 });
   const chosen = pos(4);
@@ -86,14 +86,14 @@ function Select({ instant }: SceneProps) {
         style={{ transformOrigin: `${chosen.x + 74}px ${chosen.y + 38}px`, transformBox: "view-box" }} />
       <In i={11} instant={instant}>
         <path d="M280 250v52" stroke={BRAND} strokeWidth="2" strokeDasharray="4 6" />
-        <Panel x={164} y={304} w={232} h={64} r={32} />
+        <Panel x={namedUsers ? 164 : 214} y={304} w={namedUsers ? 232 : 132} h={64} r={32} />
         {[0, 1, 2].map((k) => (
           <g key={k}>
-            <circle cx={200 + k * 28} cy="336" r="19" fill={["#1B3F39", "#28574F", "#4F8A7E"][k]} stroke="#fff" strokeWidth="3" />
-            <Icon name="human" x={200 + k * 28} y={336} s={21} color="#fff" />
+            <circle cx={(namedUsers ? 200 : 252) + k * 28} cy="336" r="19" fill={["#1B3F39", "#28574F", "#4F8A7E"][k]} stroke="#fff" strokeWidth="3" />
+            <Icon name="human" x={(namedUsers ? 200 : 252) + k * 28} y={336} s={21} color="#fff" />
           </g>
         ))}
-        <Text x={287} y={341} size={15}>Named users</Text>
+        {namedUsers && <Text x={287} y={341} size={15}>Named users</Text>}
       </In>
     </g>
   );
@@ -205,8 +205,9 @@ function Enable({ instant }: SceneProps) {
 
 const SCENES = [Select, MapIt, Demonstrate, Enable];
 
-export function Start() {
-  const d = AVANTIQ_PAGE.start;
+type StartData = { heading: string; steps: { title: string; text: string }[]; note?: string };
+
+export function Start({ d = AVANTIQ_PAGE.start, namedUsers = true }: { d?: StartData; namedUsers?: boolean }) {
   const { ref, seen, running, reduce } = useStage(0.25);
   const { active, setActive, hold } = useCycle(d.steps.length, running, 4800);
   const Scene = SCENES[active];
@@ -243,10 +244,16 @@ export function Start() {
             </defs>
             <rect width="560" height="440" fill="url(#st-dots)" />
             {/* remounting on `seen` replays the first scene as it scrolls into view */}
-            <g key={seen ? active : "waiting"}><Scene instant={!!reduce} /></g>
+            <g key={seen ? active : "waiting"}><Scene instant={!!reduce} namedUsers={namedUsers} /></g>
           </svg>
         </div>
       </div>
+      {d.note && (
+        <p className="mt-8 flex items-start gap-3 text-[16.5px] font-medium leading-[1.6] text-ink">
+          <Ico name="shield" className="mt-0.5 size-6 shrink-0 text-brand" />
+          <span className="max-w-[760px]">{d.note}</span>
+        </p>
+      )}
     </div>
   );
 }

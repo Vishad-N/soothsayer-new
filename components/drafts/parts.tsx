@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import raw from "@/data/drafts.json";
-import { PAGES, segText, type Block } from "@/components/flow/types";
+import caseStudies from "@/content/caseStudies.json";
 import { ytThumb } from "@/data/images";
 import { cn, linkProps } from "@/lib/cn";
 import { LinkButton } from "../ui/Button";
@@ -156,12 +156,7 @@ export function MediaTabs({ tabs, name }: { tabs: { label: string; items: Media[
 /* the live draft's "Know More" links are empty, so a card links only when this project has that study */
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const LOCAL_CASES = new Map(
-  Object.entries(PAGES)
-    .filter(([k]) => k.startsWith("case-studies/"))
-    .map(([k, page]) => {
-      const h = page.blocks.find((b) => b.k === "h") as Extract<Block, { k: "h" }> | undefined;
-      return [key(h ? segText(h.s) : k), `/${k}`] as const;
-    }),
+  caseStudies.flatMap((c) => [c.title, c.listTitle].map((t) => [key(t), `/case-studies/${c.slug}`] as const)),
 );
 
 export function CaseCards({ items }: { items: CaseCard[] }) {

@@ -1,0 +1,11 @@
+/* Forty threads: the script reweaves them; CSS only carries their colour and which of them are showing. */
+.scene { font-family: var(--font-sans); touch-action: pan-y; }
+.thread { transition: stroke 700ms ease 200ms, opacity 700ms ease 200ms; shape-rendering: geometricPrecision; }
+.words { animation: words 400ms cubic-bezier(0.23, 1, 0.32, 1) 950ms backwards; }
+.words text { paint-order: stroke; stroke: var(--af-charcoal); stroke-width: 7px; stroke-linejoin: round; }
+@keyframes words { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .thread { transition: none; }
+  .words { animation: none; }
+}

@@ -5,7 +5,7 @@ Checks that nothing on this site depends on the old soothsayeranalytics.ai site 
     python scripts/check-routes.py --base http://localhost:3000   # also requests every path
 
 What it proves:
-  1. next.config.ts sends no page to the old `.ai` host (the only rewrites go to the .com site).
+  1. next.config.ts sends no page to the old `.ai` host.
   2. Every path in scripts/sitemap-paths.txt (a snapshot of the old .ai sitemap) is now served here:
      by a page in app/ or by a redirect in next.config.ts.
 """
@@ -21,6 +21,11 @@ DYNAMIC = {
     "/services/": "data/services.ts",
     "/capabilities/": "data/capabilities.ts",
     "/soothsayer-new/": "data/drafts.json",
+    "/case-studies/": "content/caseStudies.json",
+    "/blog/": "content/blogPosts.json",
+    "/media/": "content/mediaArticles.json",
+    "/careers/": "content/jobs.json",
+    "/industries/": "lib/industries.ts",
 }
 
 fails = []

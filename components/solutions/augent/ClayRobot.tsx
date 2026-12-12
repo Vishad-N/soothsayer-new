@@ -2,8 +2,8 @@
 // Clay Robot — Originkit
 // Local change (appearance only): the studio backdrop is not painted. The canvas
 // is transparent apart from the robot and its floor shadow, so it can stand in any
-// scene. A second colour, `trim`, paints the visor rim, ears, arms and a chest
-// spark. Motion and interaction are as supplied.
+// scene. A second colour, `trim`, paints the visor rim, ears and arms, and
+// `emblem` prints an image on the chest. Motion and interaction are as supplied.
 
 "use client"
 
@@ -200,7 +200,7 @@ export interface ClayRobotColors {
     visor?: string
     /** The two eyes shown on the screen. */
     eyes?: string
-    /** Metal accents: visor rim, ears, arms and the chest spark. Left out, they match the clay. */
+    /** Metal accents: visor rim, ears and arms. Left out, they match the clay. */
     trim?: string
 }
 
@@ -239,6 +239,8 @@ export interface ClayRobotAdvanced {
 export interface ClayRobotProps {
     background?: ClayRobotBackground
     colors?: ClayRobotColors
+    /** Image printed on the chest, kept in its own colours (needs transparency). */
+    emblem?: string
     /** How big the robot draws in its frame, 100% = the reference. */
     scale?: number
     placement?: ClayRobotPlacement
@@ -344,6 +346,8 @@ uniform vec3 uVisor;
 uniform vec3 uEyeCol;   // sRGB, emissive
 uniform vec3 uTrim;     // linear albedo of the accents
 uniform float uTrimOn;  // 0 = no accents
+uniform sampler2D uMark;    // chest emblem, premultiplied
+uniform float uMarkAspect;  // its width / height, 0 until it has loaded
 uniform float uGlow;
 uniform float uWalkX;   // robot's walk along the floor, scene units
 uniform vec2 uFeet;     // lift of the left and right foot
@@ -354,6 +358,7 @@ uniform int uSamples;
 
 out vec4 fragColor;
 
+#define CLAY_LIN vec3(${CLAY_LIN.join(", ")})
 #define CAM_Y ${CAM_Y.toFixed(3)}
 #define FRAME_UNITS ${FRAME_UNITS.toFixed(3)}
 #define ROLL_CY ${ROLL_CY.toFixed(3)}
@@ -717,6 +722,7 @@ void main() {
                 float id = hitD.y;
                 vec3 alb = id > 1.5 ? uVisor : uClay;
                 float trim = 0.0;
+                vec4 mark = vec4(0.0);
                 if (id < 1.5 && uTrimOn > 0.5) {
                     vec3 pr = toBody(uW2S * p);
                     vec3 ph = toHead(pr);
@@ -728,12 +734,23 @@ void main() {
                         trim = max(ears, rim);
                     } else {
                         float arms = smoothstep(-aa, aa, abs(pr.x) - 1.04);
-                        // the four-point spark from the AuGENT mark
-                        vec2 k = abs(pr.xy - vec2(0.0, 1.15)) / 0.46;
-                        float spark = (pow(k.x, 0.62) + pow(k.y, 0.62) - 1.0) * 0.4;
-                        trim = max(arms, (1.0 - smoothstep(-aa, aa, spark)) * step(0.4, pr.z));
+                        trim = arms;
+                        if (uMarkAspect > 0.0 && pr.z > 0.4) {
+                            vec2 size = vec2(1.5, 1.5 / uMarkAspect);
+                            vec2 uv = vec2(pr.x, 1.15 - pr.y) / size + 0.5;
+                            if (uv == clamp(uv, 0.0, 1.0)) {
+                                // explicit mip level: there are no derivatives in this loop
+                                float lod = log2(max(aa / size.x * float(textureSize(uMark, 0).x), 1.0));
+                                mark = textureLod(uMark, uv, lod);
+                            }
+                        }
                     }
                     alb = mix(alb, uTrim, trim);
+                    if (mark.a > 0.0) {
+                        vec3 ink = pow(mark.rgb / mark.a, vec3(2.2)) / CLAY_LIN;
+                        alb = mix(alb, ink, mark.a);
+                        trim = max(trim, mark.a);
+                    }
                 }
                 vec2 sxz = normalize(uSun.xz + 1e-5);
                 // Sky dome as a linear fit in the normal: a flat fill, a
@@ -798,11 +815,8 @@ function compile(gl: WebGL2RenderingContext, type: number, src: string): WebGLSh
     const sh = gl.createShader(type)
     if (!sh) return null
     gl.shaderSource(sh, src)
+    // no status check here: asking for it makes the page wait for the compiler (the link check covers it)
     gl.compileShader(sh)
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-        gl.deleteShader(sh)
-        return null
-    }
     return sh
 }
 
@@ -900,6 +914,7 @@ function landPose(l: number): { lift: number; squash: number; done: boolean } {
 export default function ClayRobot({
     background = {"top":"#909EA9","bottom":"#CCD0D3","shadow":"#2E4D6A","shadowDepth":24},
     colors = {"clay":"#B5A1FF","eyes":"#FFFFFF","visor":"#22225E"},
+    emblem,
     scale = DEFAULTS.scale,
     placement = {"x":0,"y":0,"tilt":0,"angle":0},
     animate = DEFAULTS.animate,
@@ -945,6 +960,7 @@ export default function ClayRobot({
         let buffer: WebGLBuffer | null = null
         let vao: WebGLVertexArrayObject | null = null
         const uni: Record<string, WebGLUniformLocation | null> = {}
+        let texture: WebGLTexture | null = null
         let timerExt: { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number } | null = null
         const queries: { q: WebGLQuery; level: number }[] = []
 
@@ -1031,6 +1047,9 @@ export default function ClayRobot({
         const tA = new Float32Array(9)
         const tB = new Float32Array(9)
 
+        // set while the shader is still compiling in the background
+        let linking: (() => void) | null = null
+
         function init(): boolean {
             const ctx = canvas!.getContext("webgl2", {
                 alpha: true,
@@ -1054,7 +1073,20 @@ export default function ClayRobot({
             gl.linkProgram(prog)
             gl.deleteShader(vs)
             gl.deleteShader(fs)
-            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false
+            // Compiling this shader can take seconds on some graphics cards. Where the browser
+            // can do it in the background, ask whether it is done instead of waiting for it.
+            const parallel = gl.getExtension("KHR_parallel_shader_compile")
+            if (!parallel) return finishInit(prog)
+            linking = () => {
+                if (!gl || !gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) return
+                linking = null
+                if (!finishInit(prog)) setFailed(true)
+            }
+            return true
+        }
+
+        function finishInit(prog: WebGLProgram): boolean {
+            if (!gl || !gl.getProgramParameter(prog, gl.LINK_STATUS)) return false
             program = prog
             gl.useProgram(prog)
             vao = gl.createVertexArray()
@@ -1068,14 +1100,34 @@ export default function ClayRobot({
                 "uRes", "uS", "uOff", "uRoll", "uD", "uW2S", "uScale", "uHop", "uSq",
                 "uBody", "uHead", "uEye", "uBoxMin", "uBoxMax", "uSun", "uSunCol", "uSky",
                 "uSkyUp", "uSkySide", "uSkyAway", "uSoft", "uAO", "uShadowCol", "uShDepth", "uClay",
-                "uVisor", "uEyeCol", "uTrim", "uTrimOn", "uGlow", "uSamples", "uWalkX", "uFeet", "uArms", "uArmExt", "uBodyBox",
+                "uVisor", "uEyeCol", "uTrim", "uTrimOn", "uMarkAspect", "uGlow", "uSamples", "uWalkX", "uFeet", "uArms", "uArmExt", "uBodyBox",
             ]
             for (const n of names) uni[n] = gl.getUniformLocation(prog, n)
+            if (emblem) loadEmblem(emblem, prog)
             timerExt = gl.getExtension("EXT_disjoint_timer_query_webgl2") as typeof timerExt
             queries.length = 0
             needResize = true
             dirty = true
             return true
+        }
+
+        function loadEmblem(src: string, prog: WebGLProgram) {
+            const img = new Image()
+            img.onload = () => {
+                // gone, or rebuilt after a lost context, while the image was loading
+                if (disposed || !gl || program !== prog) return
+                texture = gl.createTexture()
+                gl.bindTexture(gl.TEXTURE_2D, texture)
+                gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img)
+                gl.generateMipmap(gl.TEXTURE_2D)
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+                gl.useProgram(prog)
+                gl.uniform1f(uni.uMarkAspect, img.width / img.height)
+                wake()
+            }
+            img.src = src
         }
 
         /** Applied right before a draw, so a wiped buffer is never shown. */
@@ -1408,6 +1460,10 @@ export default function ClayRobot({
                 lastDraw = 0
                 return
             }
+            if (linking) {
+                linking()
+                return
+            }
             // Display cadence = median tick gap; draw every Nth vsync.
             if (tickGap > 2 && tickGap < 100) {
                 gaps[gapN % 15] = tickGap
@@ -1687,6 +1743,7 @@ export default function ClayRobot({
             cancelAnimationFrame(raf)
             gl = null
             program = null
+            linking = null
         }
         const onRestored = () => {
             if (disposed) return
@@ -1720,6 +1777,7 @@ export default function ClayRobot({
             if (gl) {
                 for (const q of queries) gl.deleteQuery(q.q)
                 if (buffer) gl.deleteBuffer(buffer)
+                if (texture) gl.deleteTexture(texture)
                 if (vao) gl.deleteVertexArray(vao)
                 if (program) gl.deleteProgram(program)
             }

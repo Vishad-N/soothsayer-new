@@ -1,0 +1,84 @@
+/* Home page AuGENT section only. The platform drawing is shared with /procurement, so instead of
+   editing it, its colours are repainted here (CSS beats SVG presentation attributes).
+   Palette sampled from the AuGENT logo files: plum #2E013C; gold gradient #8E5A25, #A27034,
+   #BE8C44, #D1A254, #DFB260, #E2C871, #F7E689. */
+
+/* Vessel floor, glass and core: teal becomes the logo plum and its shades */
+.art [stop-color="#1d6471"] { stop-color: #4a1260; }
+.art [stop-color="#12424d"] { stop-color: #34064a; }
+.art [stop-color="#0a2a33"] { stop-color: #24012f; }
+.art [stop-color="#2a7d8b"] { stop-color: #6a2a82; }
+.art [stop-color="#0b333c"] { stop-color: #2e013c; }
+.art [stop-color="#12505c"] { stop-color: #4a1260; }
+.art [stop-color="#06222a"] { stop-color: #1c0025; }
+.art [stop-color="#0b3a44"] { stop-color: #390b4a; }
+.art [stop-color="#041a20"] { stop-color: #15001c; }
+.art [stroke="#04181d"] { stroke: #17001f; }
+.art [fill="#0f1a1d"] { fill: #1f0029; }
+.art [fill="#070d0f"] { fill: #10001a; }
+.art [fill="#0c2229"] { fill: #2a0137; }
+.art [fill="#061418"] { fill: #17001f; }
+.art [fill="#0d3a44"] { fill: #451058; }
+.art [fill="#0a2a31"] { fill: #2e013c; }
+
+/* Circuitry and light: cyan becomes the gold of the mark */
+.art [stop-color="#2fe0f0"] { stop-color: #e2c871; }
+.art [stroke="#2fe0f0"] { stroke: #e2c871; }
+.art [stop-color="#4fb9c7"] { stop-color: #7d3a94; }
+.art [stroke="#7fe8f5"] { stroke: #e2c871; }
+.art [stroke="#b8f6ff"] { stroke: #f7e689; }
+.art [fill="#bdf8ff"] { fill: #f7e689; }
+.art [stroke="#bdf8ff"] { stroke: #f7e689; }
+.art [fill="#1b6b78"] { fill: #e2c871; }
+.art [fill="#5fd0e0"] { fill: #dfb260; }
+.art [fill="#1f8ea0"] { fill: #a27034; }
+.art [fill="#136a7a"] { fill: #8e5a25; }
+.art [fill="#7fe0ee"] { fill: #f7e689; }
+.art [fill="#2aa0b2"] { fill: #d1a254; }
+.art [fill="#177586"] { fill: #a27034; }
+
+/* Copper and brass: matched to the logo's gold gradient */
+.art [stop-color="#f6dba0"] { stop-color: #f7e689; }
+.art [stroke="#f6dba0"] { stroke: #f7e689; }
+.art [fill="#f3d6a3"] { fill: #f7e689; }
+.art [fill="#f6dfb0"] { fill: #f7e689; }
+.art [stop-color="#e3b378"] { stop-color: #e2c871; }
+.art [stop-color="#e9c487"] { stop-color: #dfb260; }
+.art [stroke="#e5c18a"] { stroke: #dfb260; }
+.art [fill="#c99556"] { fill: #d1a254; }
+.art [stop-color="#c99556"] { stop-color: #d1a254; }
+.art [stroke="#c99556"] { stroke: #d1a254; }
+.art [fill="#d3a15f"] { fill: #d1a254; }
+.art [stroke="#d9a566"] { stroke: #d1a254; }
+.art [stop-color="#b9854a"] { stop-color: #be8c44; }
+.art [stop-color="#b57f47"] { stop-color: #be8c44; }
+.art [stop-color="#6e4a24"] { stop-color: #8e5a25; }
+.art [stop-color="#6b4325"] { stop-color: #8e5a25; }
+.art [fill="#8a5d2b"] { fill: #8e5a25; }
+.art [stop-color="#5a3820"] { stop-color: #6b431c; }
+
+/* Chrome and glass edges: cool silver becomes the lilac greys of the outlined logo */
+.art [stop-color="#f2f7f8"] { stop-color: #f6f3f7; }
+.art [stop-color="#9fb4ba"] { stop-color: #b2a0b8; }
+.art [stop-color="#dfeaec"] { stop-color: #e6dfe9; }
+.art [stop-color="#7c9298"] { stop-color: #97809e; }
+.art [stop-color="#c9d8db"] { stop-color: #cbc0cf; }
+.art [stop-color="#6f858b"] { stop-color: #62416d; }
+.art [stop-color="#d6e3e5"] { stop-color: #d8cfdc; }
+.art [stop-color="#566a70"] { stop-color: #62416d; }
+.art [stop-color="#bdf1f8"] { stop-color: #e4d7ea; }
+.art [stroke="#bdf1f8"] { stroke: #e4d7ea; }
+.art [stop-color="#6fd0de"] { stop-color: #b79ac4; }
+.art [stroke="#dff7fb"] { stroke: #f1ebf3; }
+.art [stroke="#e9f3f5"] { stroke: #f6f3f7; }
+.art [stroke="#f4fafb"] { stroke: #f6f3f7; }
+.art [stroke="#f2fbfd"] { stroke: #f6f3f7; }
+.art [stroke="#e9fbff"] { stroke: #f6f3f7; }
+.art [stroke="#f1f6f7"] { stroke: #f6f3f7; }
+.art [stroke="#8ea0a5"] { stroke: #97809e; }
+.art [fill="#8fa0a5"] { fill: #97809e; }
+.art [fill="#a2b5ba"] { fill: #cbc0cf; }
+.art [fill="#a5b4b8"] { fill: #cbc0cf; }
+.art [fill="#d6e3e6"] { fill: #e0d9e3; }
+.art [fill="#e7eef0"] { fill: #efeaf1; }
+.art [fill="#fafcfc"] { fill: #fdfcfd; }

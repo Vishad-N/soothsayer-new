@@ -22,14 +22,16 @@ const PIECES = [
   { label: "Agents", icon: "agent", x: 1248, y: 652 },
 ];
 
-export function HeroBackdrop() {
+const NONE: typeof PIECES = [];
+
+export function HeroBackdrop({ tiles = true }: { tiles?: boolean }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-[56px] h-[860px] overflow-hidden">
       {/* the light the web is spun around */}
       <div className="absolute left-1/2 top-[400px] h-[780px] w-[1280px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(74_138_125/0.5),rgb(40_87_79/0.25)_45%,transparent)]" />
-      <SpiderWeb anchors={PIECES} centerY={CY} width={CX * 2} />
+      <SpiderWeb anchors={tiles ? PIECES : NONE} centerY={CY} width={CX * 2} />
       <svg viewBox="0 0 1440 860" width="1440" height="860" className="absolute left-1/2 top-0 max-w-none -translate-x-1/2 max-xl:hidden">
-        {PIECES.map((p) => (
+        {(tiles ? PIECES : NONE).map((p) => (
           <g key={p.label}>
             <circle cx={p.x} cy={p.y} r="44" fill="#FFCB05" opacity="0.08" />
             <rect x={p.x - 28} y={p.y - 28} width="56" height="56" rx="17" fill="#1B3F39" stroke="#FFCB05" strokeOpacity="0.6" />

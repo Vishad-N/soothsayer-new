@@ -3,7 +3,7 @@
  * data/image-routes.json maps each original address to its local path.
  */
 export const IMAGES = {
-  logoWhite: "/images/site/soothsayer-lockup.webp",
+  logoWhite: "/images/site/soothsayer-logo-white.webp",
   augentLogo: "/images/site/6a79c9db5bf2abbaa6f61680_Augent-Logo.svg",
 };
 
@@ -28,7 +28,7 @@ export const CLIENT_LOGOS: ClientLogo[] = [
  * 266 × 384 thumbnail almost 3×.
  */
 export const CASE_STUDY_IMAGES = {
-  chatbot: "/images/site/66acbf25f6dde35184e29f66_Chat-bot.jpg",
+  invoices: "/images/site/invoice-processing-case-study.jpg",
   rawMaterials: "/images/site/66acbef0184b4ec374b23fd9_AI-Driven-Demand-And-Price-Prediction-For-Raw-Materials-For-A-Global-Chemical-Manufacturer.jpg",
   underwriting: "/images/site/66acbf031f85f7fd3415a7d1_Al-Based-Underwriting-model.jpg",
   revenue: "/images/site/66ab53b4b0019e2854ffc70e_3.webp",

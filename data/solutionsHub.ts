@@ -4,7 +4,7 @@ import { LINKS } from "./links";
 /** The /solutions index. Descriptions are condensed from each solution's own page. */
 export const solutionsHref = "/solutions";
 
-export type SolutionKey = "augent" | "avantiq" | "prismai" | "soothmarket" | "soothcrm" | "esg";
+export type SolutionKey = "augent" | "avantiq" | "prismai" | "soothmarket" | "soothcrm" | "esg" | "arcfolios";
 
 export type Solution = {
   key: SolutionKey;
@@ -15,6 +15,13 @@ export type Solution = {
   points: string[];
   /** The job a buyer arrives with, used in the "which one" list. */
   need: string;
+};
+
+/** The products' own logos: `dark` is for dark surfaces, `light` for white ones. Sizes are the files' own. */
+export const SOLUTION_LOGOS: Partial<Record<SolutionKey, { light: string; dark: string; width: number; height: number }>> = {
+  arcfolios: { light: "/images/solutions/arcfolios-logo.svg", dark: "/images/solutions/arcfolios-logo-reverse.svg", width: 2252, height: 527 },
+  augent: { light: "/images/solutions/augent-logo.png", dark: "/images/solutions/augent-logo-light.png", width: 898, height: 140 },
+  avantiq: { light: "/images/solutions/avantiq-logo.svg", dark: "/images/solutions/avantiq-logo-reverse.svg", width: 1489, height: 271 },
 };
 
 export const SOLUTIONS_HUB = {
@@ -28,6 +35,15 @@ export const SOLUTIONS_HUB = {
   needHeading: "Which solution fits your problem?",
   closing: { heading: "See a solution working on your problem", button: "Book a walkthrough" },
   items: [
+    {
+      key: "arcfolios",
+      name: "ArcFolios",
+      href: "/solutions/arcfolios",
+      kind: "AI Idea Intake and Validation",
+      summary: "ArcFolios researches every employee idea against your own documents, the outside market and your strategy, then hands reviewers an evidence-backed dossier.",
+      points: ["Internal check", "External check", "Strategy check"],
+      need: "From a first conversation to a case a reviewer can act on",
+    },
     {
       key: "augent",
       name: "AuGENT",

@@ -270,8 +270,9 @@ const STAGES = [INPUTS, REASONING, OUTPUTS];
 
 /* --------------------------------------------------------- the section --- */
 
-export function References() {
-  const d = AVANTIQ_PAGE.references;
+type ReferencesData = { heading: string; intro?: string; items: { name: string; flow: string[] }[]; extra?: { name: string; text: string } };
+
+export function References({ d = AVANTIQ_PAGE.references }: { d?: ReferencesData }) {
   const { ref, seen, running, reduce } = useStage(0.2);
   const { active, setActive, hold } = useCycle(d.items.length, running, HOLD);
   const app = d.items[active];
@@ -297,7 +298,7 @@ export function References() {
   return (
     <div ref={ref}>
       <Heading className="max-w-[760px]">{d.heading}</Heading>
-      <p className="mt-6 max-w-[720px] text-lg leading-[1.7] text-ink-soft">{d.intro}</p>
+      {d.intro && <p className="mt-6 max-w-[720px] text-lg leading-[1.7] text-ink-soft">{d.intro}</p>}
 
       <Rise seen={seen} className="mt-10">
         <div {...hold} className="overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_50px_90px_-55px_rgb(27_43_40/0.4)]">
@@ -372,7 +373,7 @@ export function References() {
       </Rise>
 
       {/* domain-aware research: two things combined into one */}
-      <Rise seen={seen} i={3} className="mt-5 flex flex-col gap-4 rounded-[22px] border border-dashed border-brand/55 bg-white p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
+      {d.extra && <Rise seen={seen} i={3} className="mt-5 flex flex-col gap-4 rounded-[22px] border border-dashed border-brand/55 bg-white p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
         <span aria-hidden className="flex shrink-0 items-center gap-2">
           <span className="grid size-12 place-items-center rounded-[14px] bg-brand-50 text-[#28574F]"><Ico name="bank" className="size-7" /></span>
           <span className="font-mono text-lg text-brand">+</span>
@@ -384,7 +385,7 @@ export function References() {
           <h3 className="text-[19px] font-semibold text-ink">{d.extra.name}</h3>
           <p className="mt-1 text-[16px] leading-[1.65] text-ink-soft">{d.extra.text}</p>
         </div>
-      </Rise>
+      </Rise>}
     </div>
   );
 }

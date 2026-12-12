@@ -1,0 +1,78 @@
+/** Checks shared by the endpoints that receive forms, and the hand-off to Formspree. */
+import { NextResponse } from "next/server";
+
+export const text = (v: unknown, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+export const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+/**
+ * Abuse limit: LIMIT deliveries per visitor address in WINDOW. Held in memory, so each server
+ * instance counts on its own and a restart clears it. It stops simple floods; a firewall rule at the
+ * host is the stronger guard.
+ */
+const LIMIT = 5;
+const WINDOW = 10 * 60_000;
+const hits = new Map<string, number[]>();
+
+function tooMany(ip: string) {
+  const now = Date.now();
+  if (hits.size > 5000) for (const [k, t] of hits) if (now - t[t.length - 1] >= WINDOW) hits.delete(k);
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW);
+  const over = recent.length >= LIMIT;
+  if (!over) recent.push(now);
+  hits.set(ip, recent);
+  return over;
+}
+
+/** Browsers send Origin on every POST; another website's page is refused. */
+function foreignOrigin(req: Request) {
+  const origin = req.headers.get("origin");
+  if (!origin) return false;
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  try {
+    return new URL(origin).host !== host;
+  } catch {
+    return true;
+  }
+}
+
+/** The request body, or the answer to give instead. */
+export async function readForm(req: Request): Promise<Record<string, unknown> | Response> {
+  if (foreignOrigin(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  let body: Record<string, unknown>;
+  try {
+    body = (await req.json()) ?? {};
+  } catch {
+    return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  }
+  // Honeypot: bots fill the hidden field. Answer as if it worked and drop the message.
+  if (text(body.website)) return NextResponse.json({ ok: true });
+  return body;
+}
+
+export async function deliver(req: Request, endpoint: string | undefined, fields: Record<string, string>, tag: string) {
+  const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  if (tooMany(ip)) {
+    return NextResponse.json({ error: "too_many" }, { status: 429, headers: { "Retry-After": String(WINDOW / 1000) } });
+  }
+
+  if (!endpoint) {
+    console.warn(`[${tag}] no Formspree endpoint is set; the form was not delivered.`);
+    return NextResponse.json({ error: "not_configured" }, { status: 503 });
+  }
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      // Accept: JSON makes Formspree report the result, not redirect to its thank-you page
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ ...fields, Consent: "Agreed to the Privacy Policy and Terms & Conditions", "Submitted at": new Date().toISOString() }),
+      redirect: "error",
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new Error(`formspree ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    return NextResponse.json({ ok: true });
+  } catch (e) {
+    console.error(`[${tag}] delivery failed:`, e);
+    return NextResponse.json({ error: "delivery_failed" }, { status: 502 });
+  }
+}

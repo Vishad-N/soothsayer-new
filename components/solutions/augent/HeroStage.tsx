@@ -7,13 +7,16 @@ import { KeycapButton } from "../../ui/KeycapButton";
 import { Breadcrumb } from "../../services/ServicePage";
 import { EASE, Ico, useCycle, useStage } from "../kit";
 import { IndustryScene } from "./IndustryScene";
-
-const H = AUGENT_PAGE.hero;
+import { StatArt } from "./DataArt";
 
 /** One marker colour per headline phrase. */
 const MARKS = ["#f2cd75", "#dcb4ee", "#f8e68a"];
 
-export function AugentHero() {
+type HeroData = { hero: typeof AUGENT_PAGE.hero; links: { suite: string } };
+
+/** `graphics` swaps each figure's icon for a small drawing of the figure itself. */
+export function AugentHero({ d = AUGENT_PAGE, graphics }: { d?: HeroData; graphics?: boolean }) {
+  const H = d.hero;
   const { ref, seen, running, reduce } = useStage<HTMLDivElement>(0.2);
   const { active, setActive, hold } = useCycle(H.h1.length, running, 3200);
 
@@ -53,7 +56,7 @@ export function AugentHero() {
 
           <div className="mt-4 flex flex-col items-stretch justify-center sm:flex-row sm:items-center sm:gap-x-4">
             <KeycapButton href="#cta-form" fullWidthMobile>{H.primary}</KeycapButton>
-            <a href={AUGENT_PAGE.links.suite} target="_blank" rel="noopener noreferrer"
+            <a href={d.links.suite} target="_blank" rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] border-2 border-[#2e013c] bg-white/50 px-6 sm:mb-3 text-[15px] font-semibold text-[#2e013c] transition-[background-color,transform] duration-200 ease-out hover:bg-white active:scale-[0.97]">
               {H.secondary} <span aria-hidden>↗</span>
             </a>
@@ -76,9 +79,11 @@ export function AugentHero() {
                 <motion.li key={s.label} className="flex items-center gap-4 rounded-[18px] border-2 bg-white p-5" style={{ borderColor: `${color}33` }}
                   initial={{ opacity: 0, y: 14 }} animate={seen ? { opacity: 1, y: 0 } : undefined}
                   transition={reduce ? { duration: 0 } : { duration: 0.5, delay: 0.4 + i * 0.1, ease: EASE }}>
-                  <span className="grid size-14 shrink-0 place-items-center rounded-[16px] text-white" style={{ backgroundColor: color }}>
-                    <Ico name={s.icon} className={cn("size-7")} />
-                  </span>
+                  {graphics ? <StatArt i={i} color={color} seen={seen} play={running} /> : (
+                    <span className="grid size-14 shrink-0 place-items-center rounded-[16px] text-white" style={{ backgroundColor: color }}>
+                      <Ico name={s.icon} className={cn("size-7")} />
+                    </span>
+                  )}
                   <p className="min-w-0">
                     <span className="block font-display text-[26px] font-semibold leading-tight text-[#2e013c]">
                       {/* always the real figure: a count-up would show zeros until scrolled well into view */}

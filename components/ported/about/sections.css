@@ -1,0 +1,311 @@
+@layer legacy {
+/* ---------- clients ---------- */
+:where(.p-about) .clienttiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+:where(.p-about) .clienttiles li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  padding: 18px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  /* solid enough that the rings behind do not run through the names */
+  background: linear-gradient(160deg, #123c48, #0a262f);
+  text-align: center;
+  font: 600 clamp(17px, 1.6vw, 22px)/1.2 var(--display);
+  transition: transform .22s cubic-bezier(.23, 1, .32, 1), border-color .22s ease;
+}
+:where(.p-about) .clienttiles li::after {
+  content: "";
+  position: absolute;
+  inset: auto 22% 0;
+  height: 2px;
+  background: var(--sky);
+  box-shadow: 0 0 18px 3px rgba(0, 180, 216, .55);
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+@media (hover: hover) {
+  :where(.p-about) .clienttiles li:hover {
+    transform: translateY(-4px);
+    border-color: rgba(111, 220, 240, .55);
+  }
+  :where(.p-about) .clienttiles li:hover::after {
+    opacity: 1;
+  }
+}
+
+:where(.p-about) .belts {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+:where(.p-about) .belt ul {
+  display: flex;
+  width: max-content;
+  animation: sm-belt var(--time) linear infinite;
+}
+:where(.p-about) .belt:nth-child(2) ul {
+  animation-direction: reverse;
+}
+:where(.p-about) .belts:hover ul {
+  animation-play-state: paused;
+}
+:where(.p-about) .belt li {
+  margin-right: 10px;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 99px;
+  background: rgba(6, 28, 35, .55);
+  color: rgba(255, 255, 255, .82);
+  font-size: 15px;
+  white-space: nowrap;
+}
+@keyframes sm-belt {
+  to { transform: translateX(-50%); }
+}
+
+:where(.p-about) .roster {
+  margin-top: 32px;
+  text-align: center;
+}
+:where(.p-about) .roster summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+:where(.p-about) .roster summary::-webkit-details-marker {
+  display: none;
+}
+:where(.p-about) .roster summary::after {
+  content: "+";
+  color: var(--ice);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+:where(.p-about) .roster[open] summary::after {
+  transform: rotate(45deg);
+}
+:where(.p-about) .roster summary:hover {
+  border-color: var(--sky);
+  color: var(--ice);
+}
+/* with the whole list open, the running rows would only repeat it */
+:where(.p-about) .clients:has(.roster[open]) .belts {
+  display: none;
+}
+:where(.p-about) .rolls {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+  text-align: left;
+}
+:where(.p-about) .rolls > div {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  background: #0b2a33;
+}
+:where(.p-about) .rolls h3 {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+  font: 600 19px/1.3 var(--display);
+}
+:where(.p-about) .rolls ul {
+  columns: 200px;
+  column-gap: 28px;
+}
+:where(.p-about) .rolls li {
+  break-inside: avoid;
+  padding: 5px 0;
+  color: rgba(255, 255, 255, .84);
+  font-size: 15px;
+}
+
+/* ---------- partnerships and milestones ---------- */
+:where(.p-about) .miles {
+  max-width: 940px;
+  margin-inline: auto;
+}
+:where(.p-about) .miles li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: 52px;
+  padding-bottom: 16px;
+}
+/* the line, and a mark on it level with the middle of each card */
+:where(.p-about) .miles li::before {
+  content: "";
+  position: absolute;
+  left: 137px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+:where(.p-about) .miles li:first-child::before {
+  top: 66px;
+}
+:where(.p-about) .miles li:last-child::before {
+  bottom: calc(100% - 66px);
+}
+:where(.p-about) .miles li::after {
+  content: "";
+  position: absolute;
+  left: 132px;
+  top: 60px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--sky);
+  border-radius: 50%;
+  background: #fff;
+}
+:where(.p-about) .miles li.opens::after {
+  background: var(--sky);
+  box-shadow: 0 0 0 5px rgba(0, 180, 216, .18);
+}
+:where(.p-about) .miles-year {
+  align-self: start;
+  padding-top: 49px;
+  text-align: right;
+  color: var(--deep);
+  font: 600 30px/1.15 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+:where(.p-about) .miles a {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  min-height: 132px;
+  padding: 12px 24px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--text);
+  transition: transform .22s cubic-bezier(.23, 1, .32, 1), border-color .22s ease, box-shadow .22s ease;
+}
+:where(.p-about) .miles-shot {
+  aspect-ratio: 31 / 20;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--mist);
+}
+:where(.p-about) .miles-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s cubic-bezier(.23, 1, .32, 1);
+}
+:where(.p-about) .miles-text {
+  display: grid;
+  gap: 8px;
+}
+:where(.p-about) .miles time {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+:where(.p-about) .miles strong {
+  font: 600 clamp(17px, 1.6vw, 21px)/1.35 var(--display);
+  text-wrap: balance;
+}
+:where(.p-about) .miles a > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--steel);
+  transition: transform .22s cubic-bezier(.23, 1, .32, 1);
+}
+@media (hover: hover) {
+  :where(.p-about) .miles a:hover {
+    transform: translateX(4px);
+    border-color: var(--sky);
+    box-shadow: 0 18px 36px -24px rgba(10, 60, 75, .55);
+  }
+  :where(.p-about) .miles a:hover .miles-shot img {
+    transform: scale(1.06);
+  }
+  :where(.p-about) .miles a:hover > svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (max-width: 860px) {
+  :where(.p-about) .clienttiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  :where(.p-about) .clienttiles li {
+    min-height: 82px;
+  }
+  :where(.p-about) .rolls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.p-about) .rolls ul {
+    columns: 150px;
+  }
+}
+@media (max-width: 700px) {
+  /* the year moves above its cards and the line to the left edge */
+  :where(.p-about) .miles li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 28px;
+  }
+  :where(.p-about) .miles li::before,
+  :where(.p-about) .miles li:first-child::before {
+    left: 5px;
+    top: 0;
+  }
+  :where(.p-about) .miles li:last-child::before {
+    bottom: calc(100% - 20px);
+  }
+  :where(.p-about) .miles li::after {
+    left: 0;
+    top: 14px;
+  }
+  :where(.p-about) .miles-year {
+    padding: 4px 0 10px;
+    text-align: left;
+    font-size: 24px;
+  }
+  :where(.p-about) .miles-year:empty {
+    display: none;
+  }
+  :where(.p-about) .miles a {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+    min-height: 0;
+    padding: 10px;
+  }
+  :where(.p-about) .miles a > svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* the rows stand still and wrap; nothing is cut off because the full list is one press away */
+  :where(.p-about) .belts {
+    display: none;
+  }
+}
+}

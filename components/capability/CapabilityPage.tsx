@@ -194,7 +194,7 @@ function Faqs({ page }: { page: Page }) {
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
       <div className="lg:sticky lg:top-32 lg:self-start">
-        <Heading>Questions we get asked</Heading>
+        <Heading>Questions we are asked</Heading>
       </div>
       <div className="border-t border-line">
         {page.faqs.map((f) => (

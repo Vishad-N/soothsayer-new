@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: "/philanthropy" },
-  openGraph: { title: TITLE, description: DESC, url: "/philanthropy" },
   twitter: { title: TITLE, description: DESC },
 };
 

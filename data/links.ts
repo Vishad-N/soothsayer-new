@@ -1,7 +1,7 @@
 /**
- * Every outbound destination on the landing page lives here.
- * These are the exact URLs the current site uses. Do not invent new ones:
- * when a page migrates, change its constant and every link follows.
+ * Every shared destination on the site lives here. Pages of this site are paths;
+ * only other sites (social profiles, augent.ai) are full addresses.
+ * When a page moves, change its constant and every link follows.
  */
 export const LINKS = {
   // Contact
@@ -9,73 +9,74 @@ export const LINKS = {
   email: "mailto:info@soothsayeranalytics.com",
 
   // Top bar / Company
-  about: "https://soothsayeranalytics.com/about-us",
-  contact: "https://soothsayeranalytics.com/contact-us",
+  about: "/about",
+  contact: "/contact",
   // TODO: replace with the booking calendar link that accompanies the Services content document.
   // Every main button on the Services pages uses this; until the real link is set it opens the contact form.
-  booking: "https://soothsayeranalytics.com/contact-us",
-  careers: "https://soothsayeranalytics.com/careers",
+  booking: "/contact",
+  careers: "/careers",
 
   // Capabilities
-  generativeAI: "https://soothsayeranalytics.com/generative-ai",
-  patternRecognition: "https://soothsayeranalytics.com/pattern-recognition",
-  predictiveAnalytics: "https://soothsayeranalytics.com/predictive-analytics",
-  optimization: "https://soothsayeranalytics.com/optimization",
-  unstructuredData: "https://soothsayeranalytics.com/unstructured-data",
-  textAnalyticsNLP: "https://soothsayeranalytics.com/text-analytics-nlp",
-  computerVision: "https://soothsayeranalytics.com/computer-vision",
-  iotBigData: "https://soothsayeranalytics.com/iot-big-data",
-  dataScienceConsulting: "https://soothsayeranalytics.com/data-science-consulting",
-  strategyBlueprint: "https://soothsayeranalytics.com/strategy-blueprint",
-  researchDevelopment: "https://soothsayeranalytics.com/research-and-development",
-  corporateTraining: "https://soothsayeranalytics.com/corporate-training",
-  aiDlCourse: "https://soothsayeranalytics.com/artificial-intelligence-deep-learning-accelerated-certificate-course",
-  advancedCertificate: "https://soothsayeranalytics.com/education-certification-advanced-certification-program",
-  blockchainWorkshop: "https://soothsayeranalytics.com/blockchain-for-cxos-workshop",
-  iotLeadership: "https://soothsayeranalytics.com/leadership-seminar-internet-of-things-iot",
+  generativeAI: "/generative-ai",
+  patternRecognition: "/pattern-recognition",
+  predictiveAnalytics: "/predictive-analytics",
+  optimization: "/optimization",
+  unstructuredData: "/unstructured-data",
+  textAnalyticsNLP: "/text-analytics-nlp",
+  computerVision: "/computer-vision",
+  iotBigData: "/iot-big-data",
+  dataScienceConsulting: "/services",
+  strategyBlueprint: "/services/ai-strategy-roadmap",
+  researchDevelopment: "/services/applied-ai-research",
+  corporateTraining: "/services/ai-enablement",
+  aiDlCourse: "/services/ai-enablement",
+  advancedCertificate: "/services/ai-enablement",
+  blockchainWorkshop: "/services/ai-enablement",
+  iotLeadership: "/services/ai-enablement",
 
   // Industries
-  manufacturing: "https://soothsayeranalytics.com/manufacturing-and-automotive",
-  supplyChainRetail: "https://soothsayeranalytics.com/specialized-consulting-retail",
-  insurance: "https://soothsayeranalytics.com/insurance",
-  utilities: "https://soothsayeranalytics.com/specialized-consulting-utilities",
-  healthcare: "https://soothsayeranalytics.com/specialized-consulting-healthcare",
+  manufacturing: "/industries/manufacturing",
+  supplyChainRetail: "/industries/retail",
+  insurance: "/industries/insurance",
+  utilities: "/industries/energy",
+  healthcare: "/industries/healthcare",
+  finance: "/industries/finance",
 
   // Solutions
   augent: "/solutions/augent",
-  esgAnalytics: "https://soothsayeranalytics.com/solutions",
-  genAIBusiness: "https://soothsayeranalytics.com/gen-ai-for-business-transformation",
-  multilingualVA: "https://soothsayeranalytics.com/multilingual-virtual-assistant",
+  esgAnalytics: "/solutions/esg-analytics",
+  genAIBusiness: "/gen-ai-for-business-transformation",
+  multilingualVA: "/multilingual-virtual-assistant",
 
   // Resources
-  media: "https://soothsayeranalytics.com/media",
-  videos: "https://soothsayeranalytics.com/videos",
-  blog: "https://soothsayeranalytics.com/blog",
-  caseStudies: "https://soothsayeranalytics.com/case-studies",
-  podcasts: "https://soothsayeranalytics.com/podcasts",
+  media: "/media",
+  videos: "/videos",
+  blog: "/blog",
+  caseStudies: "/case-studies",
+  podcasts: "/podcasts",
   webinars: "/webinars",
   philanthropy: "/philanthropy",
 
   // Homepage CTAs
-  services: "https://soothsayeranalytics.com/services",
-  bespokeAI: "https://soothsayeranalytics.com/bespoke-a-i-solutions",
+  services: "/services",
+  bespokeAI: "/bespoke-ai",
   digitalCompetency: "/services/ai-enablement",
   responsibleAI: "/responsible-ai",
   augentExternal: "https://www.augent.ai/",
   idp: "https://www.augent.ai/intelligent-document-processing",
 
   // Case study cards
-  caseStudy1: "https://soothsayeranalytics.com/case-studies/ai-driven-demand-and-price-prediction-for-raw-materials-for-a-global-chemical-manufacturer",
-  caseStudy2: "https://soothsayeranalytics.com/case-studies/ai-based-underwriting-model-forecasting-claim-expenses-for-a-leading-healthcare-insurance-provider",
-  caseStudy3: "https://soothsayeranalytics.com/case-studies/artificial-intelligence-ai-driven-multivariate-revenue-forecasting-for-a-very-large-fiber-composites-manufacturer",
-  caseStudy4: "https://soothsayeranalytics.com/case-studies/ship-from-store-optimization-for-a-leading-retailer",
-  caseStudy5: "https://soothsayeranalytics.com/case-studies/enterprise-chat-gpt-for-largest-system-supplier-for-food-beverage-and-pharmaceutical-sectors",
-  caseStudy6: "https://soothsayeranalytics.com/case-studies/increasing-efficiency-of-furnaces-and-quench-towers-for-a-fortune-500-chemical-manufacturer",
+  caseStudy1: "/case-studies/ai-driven-demand-and-price-prediction-for-raw-materials-for-a-global-chemical-manufacturer",
+  caseStudy2: "/case-studies/ai-based-underwriting-model-forecasting-claim-expenses-for-a-leading-healthcare-insurance-provider",
+  caseStudy3: "/case-studies/artificial-intelligence-ai-driven-multivariate-revenue-forecasting-for-a-very-large-fiber-composites-manufacturer",
+  caseStudy4: "/case-studies/ship-from-store-optimization-for-a-leading-retailer",
+  caseStudy5: "/case-studies/ai-powered-invoice-processing-for-a-large-manufacturing-group",
+  caseStudy6: "/case-studies/increasing-efficiency-of-furnaces-and-quench-towers-for-a-fortune-500-chemical-manufacturer",
 
   // Legal
-  privacy: "https://soothsayeranalytics.com/privacy-policy/",
-  terms: "https://soothsayeranalytics.com/terms-conditions/",
-  employeeReferral: "https://soothsayeranalytics.com/employee-referral-program",
+  privacy: "/privacy-policy",
+  terms: "/terms-conditions",
+  employeeReferral: "/employee-referral-program",
 
   // Social
   facebook: "https://www.facebook.com/SoothsayerAnalytics",

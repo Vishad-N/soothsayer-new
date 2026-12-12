@@ -96,7 +96,7 @@ export const CAPABILITY_PAGES: CapabilityPage[] = [
       {
         name: "Fortune 500 chemical manufacturer.",
         text: "Opportunity assessment across furnace and quench tower operations, sequenced into an optimization program.",
-        href: "https://soothsayeranalytics.com/case-studies/increasing-efficiency-of-furnaces-and-quench-towers-for-a-fortune-500-chemical-manufacturer",
+        href: "/case-studies/increasing-efficiency-of-furnaces-and-quench-towers-for-a-fortune-500-chemical-manufacturer",
       },
       {
         name: "Global manufacturing group.",
@@ -280,12 +280,12 @@ export const CAPABILITY_PAGES: CapabilityPage[] = [
       {
         name: "Food, beverage and pharmaceutical systems supplier.",
         text: "Enterprise ChatGPT deployment and a multilingual legal assistance chatbot built over internal document sets.",
-        href: `${CASES}/enterprise-chatgpt-for-largest-system-supplier-for-food-beverage-and-pharmaceutical-sectors`,
+        href: `${CASES}/enterprise-chat-gpt-for-largest-system-supplier-for-food-beverage-and-pharmaceutical-sectors`,
       },
       {
         name: "Fintech company.",
         text: "Fine-tuned LLM extractor pulling structured fields out of unstructured financial documents.",
-        href: `${CASES}/fine-tuned-llm-based-information-extractor-for-fintech-company`,
+        href: `${CASES}/fine-tuned-llm-based-information-extractor-for-fin-tech-company`,
       },
     ],
     tools: [

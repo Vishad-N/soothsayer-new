@@ -1,4 +1,4 @@
-import type { SolutionKey } from "@/data/solutionsHub";
+import { SOLUTION_LOGOS, type SolutionKey } from "@/data/solutionsHub";
 import { cn } from "@/lib/cn";
 
 /**
@@ -186,6 +186,33 @@ function Esg() {
   );
 }
 
+/* one idea, checked three ways at once, comes out as a case */
+function Arcfolios() {
+  return (
+    <>
+      <Floor y={80} />
+      {[-62, 0, 62].map((y) => (
+        <Flow key={y} d={`M-112 0C-80 0 -76 ${y} -44 ${y}H-20C8 ${y} 8 0 40 0`} />
+      ))}
+      <g transform="translate(-126 12)"><Box x={-15} y={-15} w={30} d={30} h={26} tone="bright" /></g>
+      {[-62, 0, 62].map((y) => (
+        <g key={y} transform={`translate(-32 ${y + 8})`}><Box x={-14} y={-14} w={28} d={28} h={12} /></g>
+      ))}
+      <g className="sol-float">
+        <rect x="50" y="-62" width="96" height="124" rx="12" fill="#083a47" />
+        <rect x="42" y="-68" width="96" height="124" rx="12" fill="url(#s-glass)" stroke={PALE} strokeOpacity="0.65" strokeWidth="1.4" />
+        <rect x="56" y="-53" width="46" height="9" rx="4.5" fill="url(#s-lit)" />
+        {[-24, -2, 20, 42].map((y) => (
+          <g key={y}>
+            <circle cx="62" cy={y - 4} r="6" fill="url(#s-lit)" />
+            <path d={`M76 ${y - 4}H122`} stroke={PALE} strokeOpacity="0.7" strokeWidth="4.5" strokeLinecap="round" />
+          </g>
+        ))}
+      </g>
+    </>
+  );
+}
+
 const DRAWINGS: Record<SolutionKey, () => React.ReactNode> = {
   augent: Augent,
   avantiq: Avantiq,
@@ -193,6 +220,7 @@ const DRAWINGS: Record<SolutionKey, () => React.ReactNode> = {
   soothmarket: Soothmarket,
   soothcrm: Soothcrm,
   esg: Esg,
+  arcfolios: Arcfolios,
 };
 
 export function SolutionArt({ name, className }: { name: SolutionKey; className?: string }) {
@@ -204,11 +232,12 @@ export function SolutionArt({ name, className }: { name: SolutionKey; className?
   );
 }
 
-/** The hero: all six solutions standing on one foundation, joined to a core. */
+/** The hero: all seven solutions standing on one foundation, joined to a core. */
 export function HubArt({ labels }: { labels: { name: string; key: SolutionKey; href: string }[] }) {
-  const spots: [number, number][] = [[0, -168], [196, -84], [196, 84], [0, 160], [-196, 84], [-196, -84]];
+  /* in order of priority: the first stands at the top, the next two beside it */
+  const spots: [number, number][] = [[0, -190], [-196, -104], [196, -104], [206, 42], [96, 170], [-96, 170], [-206, 42]];
   return (
-    <svg viewBox="-290 -250 580 500" className="h-auto w-full" role="group" aria-label="Soothsayer AI solutions">
+    <svg viewBox="-290 -250 580 500" className="h-auto w-full overflow-visible" role="group" aria-label="Soothsayer AI solutions">
       <ellipse aria-hidden cx="0" cy="20" rx="270" ry="190" fill="url(#s-floor)" />
       <g aria-hidden fill="none" stroke={CY}>
         <ellipse rx="196" ry="150" strokeOpacity="0.28" />
@@ -224,14 +253,25 @@ export function HubArt({ labels }: { labels: { name: string; key: SolutionKey; h
       </g>
       {labels.map((l, i) => {
         const [x, y] = spots[i];
+        const logo = SOLUTION_LOGOS[l.key];
         return (
-          <a key={l.key} href={l.href} className="group outline-none" {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+          <a key={l.key} href={l.href} aria-label={l.name} className="group outline-none" {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
             <g transform={`translate(${x} ${y})`}>
-              <rect x="-72" y="-44" width="144" height="94" rx="14" fill="#07252d" stroke={BR} strokeOpacity="0.5" className="transition-[stroke-opacity,fill] group-hover:fill-[#0b3a46] group-hover:[stroke-opacity:1] group-focus-visible:fill-[#0b3a46] group-focus-visible:stroke-white" />
-              <g transform="translate(0 -9) scale(0.22)">
-                {DRAWINGS[l.key]()}
-              </g>
-              <text y="39" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="600">{l.name}</text>
+              {/* the products with their own logo stand out on white; the rest are drawn on the dark tile */}
+              {logo ? (
+                <>
+                  <rect x="-72" y="-44" width="144" height="94" rx="14" fill="#fff" stroke={BR} strokeWidth="3" className="drop-shadow-[0_0_14px_rgb(0_180_216/0.55)] transition-[fill,stroke] group-hover:fill-[#e6f9fd] group-focus-visible:fill-[#e6f9fd] group-focus-visible:stroke-white" />
+                  <image href={logo.light} x="-62" y="-17" width="124" height="40" preserveAspectRatio="xMidYMid meet" />
+                </>
+              ) : (
+                <>
+                  <rect x="-72" y="-44" width="144" height="94" rx="14" fill="#07252d" stroke={BR} strokeOpacity="0.5" className="transition-[stroke-opacity,fill] group-hover:fill-[#0b3a46] group-hover:[stroke-opacity:1] group-focus-visible:fill-[#0b3a46] group-focus-visible:stroke-white" />
+                  <g transform="translate(0 -9) scale(0.22)">
+                    {DRAWINGS[l.key]()}
+                  </g>
+                  <text y="39" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="600">{l.name}</text>
+                </>
+              )}
             </g>
           </a>
         );

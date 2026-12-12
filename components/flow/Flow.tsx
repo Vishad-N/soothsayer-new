@@ -22,7 +22,7 @@ const CONSULT = /^(schedule a consultation|register now|contact us)$/i;
 
 /**
  * Links to other .ai pages stay internal. Consultation/registration CTAs go to `contact`:
- * the page's own lead form when it has one, otherwise the .com contact page.
+ * the page's own lead form when it has one, otherwise the contact page.
  */
 function mapHref(href: string, label?: string, contact: string = LINKS.contact) {
   if (label && CONSULT.test(label.trim())) return contact;
@@ -853,8 +853,8 @@ export function flowMetadata(key: string, path: string): Metadata {
     title: { absolute: p.title },
     description,
     alternates: { canonical: path },
-    openGraph: { title: p.title, description, url: path, images: p.og ? [p.og] : undefined },
-    twitter: { title: p.title, description, images: p.og ? [p.og] : undefined },
+    openGraph: { title: p.title, description, url: path, images: [p.og ?? "/opengraph-image.jpg"] },
+    twitter: { title: p.title, description, images: [p.og ?? "/opengraph-image.jpg"] },
   };
 }
 

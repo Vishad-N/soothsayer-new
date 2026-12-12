@@ -270,7 +270,7 @@ export function ToolsArt() {
   );
 }
 
-/** "Questions we get asked": ripples spreading from the empty space under the heading. */
+/** "Questions we are asked": ripples spreading from the empty space under the heading. */
 export function FaqArt() {
   return (
     <Layer className="text-brand">

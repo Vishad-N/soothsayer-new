@@ -44,11 +44,11 @@ export function Navbar({ homeHref = "#top" }: { homeHref?: string }) {
           <Image
             src={IMAGES.logoWhite}
             alt="Soothsayer Analytics"
-            width={536}
-            height={165}
+            width={746}
+            height={192}
             priority
             unoptimized
-            className="h-[50px] w-auto max-lg:h-[43px] lg:h-14"
+            className="h-9 w-auto max-lg:h-[34px] lg:h-10"
           />
         </a>
 
@@ -237,7 +237,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           />
 
           <div className="relative mx-3 mt-3 flex h-[68px] shrink-0 items-center justify-between rounded-full border border-brand-300/25 bg-white/[0.03] pl-5 pr-2">
-            <Image src={IMAGES.logoWhite} alt="Soothsayer Analytics" width={536} height={165} unoptimized className="h-[43px] w-auto" />
+            <Image src={IMAGES.logoWhite} alt="Soothsayer Analytics" width={746} height={192} unoptimized className="h-[34px] w-auto" />
             <button
               type="button"
               aria-label="Close menu"

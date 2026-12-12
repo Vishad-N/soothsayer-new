@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: "/capabilities" },
-  openGraph: { title: TITLE, description: DESC, url: "/capabilities" },
   twitter: { title: TITLE, description: DESC },
 };
 
@@ -33,7 +32,7 @@ export default function CapabilitiesHubPage() {
           ))}
         </ul>
       </Section>
-      <ContactBand title="Tell us the problem and we will point you to the right capability." />
+      <ContactBand title="Tell us the problem and we will point you to the right capability." secondary={{ label: "Bespoke AI", href: LINKS.bespokeAI }} />
     </PageShell>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageShell } from "@/components/page/PageShell";
 import { ContactBand, Heading, Section } from "@/components/page/Shared";
 import { Breadcrumb, Faqs, SITE, schemaFor } from "@/components/services/ServicePage";
@@ -7,14 +8,13 @@ import { LinkButton } from "@/components/ui/Button";
 import { ArrowRight } from "@/components/ui/Icons";
 import { KeycapButton } from "@/components/ui/KeycapButton";
 import { Reveal } from "@/components/ui/Reveal";
-import { SOLUTIONS_HUB as P, solutionsHref, type Solution } from "@/data/solutionsHub";
+import { SOLUTION_LOGOS, SOLUTIONS_HUB as P, solutionsHref, type Solution } from "@/data/solutionsHub";
 import { cn, linkProps } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: { absolute: P.metaTitle },
   description: P.metaDescription,
   alternates: { canonical: solutionsHref },
-  openGraph: { title: P.metaTitle, description: P.metaDescription, url: solutionsHref },
   twitter: { title: P.metaTitle, description: P.metaDescription },
 };
 
@@ -33,37 +33,45 @@ const listSchema = {
   })),
 };
 
-/* wide and narrow tiles trade sides on each row; the first row is the flagship, in dark */
-const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5"];
+/* the first is the flagship, across the full width; the two beside it in priority share a row, and
+   wide and narrow tiles trade sides below them */
+const SPANS = ["md:col-span-2 lg:col-span-12", "lg:col-span-6", "lg:col-span-6", "lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
+/* logos are set by height, so that their lettering looks the same size */
+const LOGO_HEIGHT: Partial<Record<Solution["key"], string>> = { arcfolios: "h-14", augent: "h-7", avantiq: "h-9" };
 
 function Tile({ s, i }: { s: Solution; i: number }) {
   const dark = i === 0 || i === 3;
+  const lead = i === 0;
+  const logo = SOLUTION_LOGOS[s.key];
   return (
     <li id={s.key} className={cn("scroll-mt-28", SPANS[i])}>
       <article
         className={cn(
           "group relative flex h-full flex-col overflow-hidden rounded-[14px] border shadow-card transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-lift",
           dark ? "border-white/10 bg-deep text-white hover:border-brand-300/60" : "border-line bg-white hover:border-brand/50",
+          lead && "lg:flex-row",
         )}
       >
-        <div className="relative h-[220px] bg-[radial-gradient(85%_100%_at_50%_45%,#0e4a59_0%,#072a33_60%,#05191f_100%)] sm:h-[260px]">
-          <SolutionArt name={s.key} className="p-3 transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+        <div className={cn("relative h-[220px] bg-[radial-gradient(85%_100%_at_50%_45%,#0e4a59_0%,#072a33_60%,#05191f_100%)] sm:h-[260px]", lead && "lg:h-auto lg:min-h-[420px] lg:w-[55%]")}>
+          <SolutionArt name={s.key} className="absolute inset-0 p-3 transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
         </div>
-        <div className="flex flex-1 flex-col p-6 sm:p-8">
+        <div className={cn("flex flex-1 flex-col p-6 sm:p-8", lead && "lg:justify-center lg:p-12")}>
           <h3 className="text-[26px] font-semibold leading-tight tracking-[-0.01em]">
             {/* the title's link covers the whole tile */}
             <a {...linkProps(s.href)} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-[14px] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-brand">
-              {s.name}
+              {logo ? (
+                <Image src={dark ? logo.dark : logo.light} alt={s.name} width={logo.width} height={logo.height} unoptimized className={cn("w-auto max-w-full", LOGO_HEIGHT[s.key])} />
+              ) : s.name}
             </a>
           </h3>
-          <p className={cn("mt-1.5 text-[15px] font-medium", dark ? "text-brand-300" : "text-[#007a96]")}>{s.kind}</p>
+          <p className={cn("text-[15px] font-medium", logo ? "mt-4" : "mt-1.5", dark ? "text-brand-300" : "text-[#007a96]")}>{s.kind}</p>
           <p className={cn("mt-4 max-w-[560px] text-base leading-[1.7]", dark ? "text-white/80" : "text-ink-soft")}>{s.summary}</p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {s.points.map((p) => (
               <li key={p} className={cn("rounded-full border px-3 py-1 text-[13px] font-medium", dark ? "border-white/20 text-white/85" : "border-brand/25 bg-brand-50 text-ink")}>{p}</li>
             ))}
           </ul>
-          <span aria-hidden className={cn("mt-auto flex items-center gap-2 pt-6 text-[15px] font-semibold", dark ? "text-brand-300" : "text-[#007a96]")}>
+          <span aria-hidden className={cn("flex items-center gap-2 pt-6 text-[15px] font-semibold", lead ? "lg:pt-8" : "mt-auto", dark ? "text-brand-300" : "text-[#007a96]")}>
             Explore {s.name}
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
           </span>

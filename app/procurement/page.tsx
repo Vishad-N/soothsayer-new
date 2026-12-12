@@ -1,3 +1,4 @@
+import { VIDEO_PATH, videoUrl } from "@/lib/video";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -94,14 +95,13 @@ const IMPACT = [
   { art: "time", stat: "Cycle times slashed", text: "through leakage prevention and duplicate detection" },
 ] as const;
 
-const VIDEOS = "https://soothsayeranalytics.com/public/home/assets/videos/";
 const STORY_VIDEOS = [
-  { title: "Procurement with AuGENT", src: `${VIDEOS}augent/Procurement-AuGENT.mp4` },
-  { title: "Demand and Price Prediction Using Artificial Intelligence", src: `${VIDEOS}Demand%20and%20Price%20Prediction%20Using%20Artificial%20Intelligence_1080p.mp4` },
-  { title: "AI Based Supplier Management for One of the Largest Global Chemical Manufacturing Companies", src: `${VIDEOS}AI%20Based%20Supplier%20Management%20for%20One%20of%20the%20largest%20Global%20Chemical%20Manufacturing%20Companies.mp4` },
-  { title: "MRO Spare Parts Deduplication via AI & Natural Language Processing", src: `${VIDEOS}MRO%20Spare%20Parts%20Deduplication%20via%20AI%20&%20Natural%20Language%20Processing.mp4` },
-  { title: "Digitally Enabled Savings Tracker for Procurement", src: `${VIDEOS}Digitally%20Enabled%20Savings%20Tracker%20for%20Procurement_1080p.mp4` },
-  { title: "AI Driven Electricity and Gas Price Forecasting", src: `${VIDEOS}AI%20Driven%20Electricity%20and%20Gas%20Price%20Forecasting%20_%20Soothsayer%20Analytics.mp4` },
+  { title: "Procurement with AuGENT", src: videoUrl(`${VIDEO_PATH}augent/Procurement-AuGENT.mp4`) },
+  { title: "Demand and Price Prediction Using Artificial Intelligence", src: videoUrl(`${VIDEO_PATH}Demand%20and%20Price%20Prediction%20Using%20Artificial%20Intelligence_1080p.mp4`) },
+  { title: "AI Based Supplier Management for One of the Largest Global Chemical Manufacturing Companies", src: videoUrl(`${VIDEO_PATH}AI%20Based%20Supplier%20Management%20for%20One%20of%20the%20largest%20Global%20Chemical%20Manufacturing%20Companies.mp4`) },
+  { title: "MRO Spare Parts Deduplication via AI & Natural Language Processing", src: videoUrl(`${VIDEO_PATH}MRO%20Spare%20Parts%20Deduplication%20via%20AI%20&%20Natural%20Language%20Processing.mp4`) },
+  { title: "Digitally Enabled Savings Tracker for Procurement", src: videoUrl(`${VIDEO_PATH}Digitally%20Enabled%20Savings%20Tracker%20for%20Procurement_1080p.mp4`) },
+  { title: "AI Driven Electricity and Gas Price Forecasting", src: videoUrl(`${VIDEO_PATH}AI%20Driven%20Electricity%20and%20Gas%20Price%20Forecasting%20_%20Soothsayer%20Analytics.mp4`) },
 ];
 
 const RESULTS: [MarkName, string, string][] = [
