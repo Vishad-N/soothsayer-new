@@ -151,6 +151,15 @@ jobs:
             git tag "$tag" "$previous"
             git push origin "refs/tags/$tag"
           fi
-          # no --force: this fails instead of rewriting history
-          git push origin "$GITHUB_SHA:refs/heads/production"
+          # production also holds the live backend's D1 code, which main does not, so main is merged in.
+          # A conflict stops the release here. No --force: history is never rewritten.
+          if [ -n "${previous:-}" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout --quiet --detach "$previous"
+            git merge --no-edit -m "Release $GITHUB_SHA" "$GITHUB_SHA"
+            git push origin HEAD:refs/heads/production
+          else
+            git push origin "$GITHUB_SHA:refs/heads/production"
+          fi
           echo "Released \`$GITHUB_SHA\` to \`production\`. SiteGround builds it next; check its build log." >> "$GITHUB_STEP_SUMMARY"

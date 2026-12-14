@@ -15,7 +15,8 @@ They have not been tried against this account, so some labels may differ.
 | Branch | Purpose |
 |---|---|
 | `main` | Where work is merged. Never deployed directly. |
-| `production` | What is live. Only the CI workflow moves it, and only after every check passes. **Do not commit to it.** |
+| `production` | What is live. The CI workflow merges `main` into it, only after every check passes. It also holds the live backend's D1 code from `d1-production`. **Do not commit to it.** |
+| `d1-production` | The live Cloudflare backend (D1). Change and deploy the worker from here. |
 
 **Verify** runs: install, type check, route check, production build, start the site, request every old
 address, test the lead form endpoint (nothing is sent), and check that stored image paths exist.
