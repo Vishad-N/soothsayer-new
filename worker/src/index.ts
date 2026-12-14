@@ -13,7 +13,7 @@ export default {
     const video = await serveVideo(request, env, url);
     if (video) return video;
     if (request.method === "GET" && url.pathname === "/health") return health(request, env, ctx);
-    if (!env.LEADS_API_SECRET || !env.DATABASE_URL || !env.HASH_SALT) return json({ error: "not_configured" }, 503);
+    if (!env.LEADS_API_SECRET || !env.DB || !env.HASH_SALT) return json({ error: "not_configured" }, 503);
     if (!safeEqual(bearer(request), env.LEADS_API_SECRET)) return json({ error: "unauthorized" }, 401);
 
     if (request.method === "POST" && url.pathname === "/v1/migrate") return withDb(env, ctx, (db) => migrate(db).then(() => json({ ok: true })));
@@ -38,7 +38,7 @@ function csv(body: string, filename: string) {
 
 async function health(request: Request, env: Env, ctx: ExecutionContext) {
   if (!bearer(request)) return json({ ok: true });
-  if (!env.DATABASE_URL || !env.LEADS_API_SECRET || !safeEqual(bearer(request), env.LEADS_API_SECRET)) return json({ error: "unauthorized" }, 401);
+  if (!env.DB || !env.LEADS_API_SECRET || !safeEqual(bearer(request), env.LEADS_API_SECRET)) return json({ error: "unauthorized" }, 401);
   return withDb(env, ctx, async (db) => {
     await ping(db);
     return json({ ok: true, database: true });
@@ -108,9 +108,9 @@ function defer(ctx: ExecutionContext, db: ReturnType<typeof openDb>, work: () =>
   return json({ ok: true }, 200, { [HOLD]: "1" });
 }
 
-/** Opens one Postgres connection and closes it when the handler finishes, unless `defer` owns the close. */
+/** Runs a handler against the database and turns its errors into an answer. */
 async function withDb(env: Env, ctx: ExecutionContext, run: (db: ReturnType<typeof openDb>) => Promise<Response>) {
-  const db = openDb(env.DATABASE_URL);
+  const db = openDb(env.DB);
   try {
     const response = await run(db);
     if (response.headers.get(HOLD) === "1") {

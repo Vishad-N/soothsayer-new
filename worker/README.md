@@ -1,13 +1,8 @@
 # Leads worker
 
-Cloudflare Worker that stores case-study, contact, and other leads, and job applications, in Postgres. It then emails the team and the visitor. The Next.js routes `/api/lead` and `/api/apply` forward here when `LEADS_API_URL` and `LEADS_API_SECRET` are set. Until then they still use Formspree.
+Cloudflare Worker that stores case-study, contact, and other leads, and job applications, in Cloudflare D1. It then emails the team and the visitor. The Next.js routes `/api/lead` and `/api/apply` forward here when `LEADS_API_URL` and `LEADS_API_SECRET` are set. Until then they still use Formspree.
 
-The database can be Neon or Supabase. Use the pooler connection string, not the direct one. The worker opens one short connection per request and does not hold a session.
-
-| Database | Connection string to put in `DATABASE_URL` |
-|---|---|
-| Neon | Pooled string. The host contains `-pooler`. |
-| Supabase | Transaction pooler, port `6543`. The user is `postgres.<project ref>`. |
+The database is the D1 database `soothsayer-leads`, bound to the worker as `DB` in `wrangler.toml`. There is no connection string or password. (The `main` branch keeps a Postgres version of this worker.)
 
 ## Videos
 
@@ -36,7 +31,6 @@ From this directory:
 ```powershell
 npm install
 npx wrangler login
-npx wrangler secret put DATABASE_URL
 npx wrangler secret put LEADS_API_SECRET
 npx wrangler secret put HASH_SALT
 npx wrangler secret put RESEND_API_KEY
@@ -50,7 +44,7 @@ npx wrangler deploy
 Create the tables once:
 
 ```powershell
-curl -X POST "$url/v1/migrate" -H "Authorization: Bearer $secret"
+npx wrangler d1 execute soothsayer-leads --remote --file schema.sql
 ```
 
 Check the database:
@@ -74,7 +68,7 @@ The browser still posts to this site. The site checks the origin, the honeypot, 
 
 Both require `Authorization: Bearer <LEADS_API_SECRET>`. The lead is stored before the email is sent. If mail fails, the form still succeeds and the case-study download is shown. The failure is written to `email_sends`.
 
-Five accepts per visitor address and five per email are allowed in ten minutes. The count is in Postgres, so it holds across worker isolates.
+Five accepts per visitor address and five per email are allowed in ten minutes. The count is in the database, so it holds across worker isolates.
 
 Export, with the same secret:
 
@@ -93,4 +87,4 @@ npm run dev
 
 Put the real secrets in `.dev.vars`. That file is gitignored.
 
-`npm run test:flow` starts a temporary Postgres and the worker, then runs migrate, a case-study lead, a contact, an application, the three exports, and the five-attempt limit. It does not send email.
+`npm run test:flow` starts the worker with a temporary local D1 database, then runs migrate, a case-study lead, a contact, an application, the three exports, and the five-attempt limit. It does not send email.

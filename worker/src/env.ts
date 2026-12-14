@@ -1,7 +1,8 @@
 export type Env = {
   /** The R2 bucket the videos are served from. */
   VIDEOS: R2Bucket;
-  DATABASE_URL: string;
+  /** The D1 database for leads and applications. */
+  DB: D1Database;
   LEADS_API_SECRET: string;
   RESEND_API_KEY: string;
   HASH_SALT: string;

@@ -8,7 +8,6 @@ await esbuild.build({
   platform: "node",
   format: "esm",
   outfile: "dist-check.mjs",
-  external: ["postgres"],
   loader: { ".sql": "text" },
 });
 

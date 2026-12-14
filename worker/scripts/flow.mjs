@@ -1,45 +1,29 @@
 /**
- * Boots a temporary Postgres and the Worker in the same runtime Cloudflare uses locally,
+ * Boots the Worker with a temporary D1 database in the same runtime Cloudflare uses locally,
  * then walks the production requests: migrate, lead, application, export, and the rate limit.
  */
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import EmbeddedPostgres from "embedded-postgres";
 import { unstable_dev } from "wrangler";
 
 const secret = "test-secret";
+// an empty local database each run, so an earlier run cannot trip the rate limit
 const dir = await mkdtemp(join(tmpdir(), "soothsayer-leads-"));
-const port = 55432;
-const pg = new EmbeddedPostgres({
-  databaseDir: dir,
-  port,
-  user: "postgres",
-  password: "password",
-  persistent: false,
-  onLog: () => {},
-  onError: (message) => console.error("[postgres]", message),
-});
 
 let worker;
-let started = false;
 
 try {
-  await pg.initialise();
-  await pg.start();
-  started = true;
-  await pg.createDatabase("leads_test");
-
   worker = await unstable_dev("src/index.ts", {
     config: "wrangler.toml",
     envFiles: [],
     local: true,
+    persistTo: dir,
     ip: "127.0.0.1",
     port: 8791,
     inspectorPort: 9239,
     logLevel: "error",
     vars: {
-      DATABASE_URL: `postgres://postgres:password@127.0.0.1:${port}/leads_test`,
       LEADS_API_SECRET: secret,
       HASH_SALT: "test-salt",
       RESEND_API_KEY: "",
@@ -149,6 +133,16 @@ try {
   const applications = await call("/v1/export/applications", { headers: auth });
   expect(applications.text.includes(applicant) && applications.text.includes("https://files.example/resume.pdf"), applications);
 
+  expect(/"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z"/.test(exported.text), exported);
+  const formula = await call("/v1/leads", {
+    method: "POST",
+    headers: { ...auth, "content-type": "application/json", "x-visitor-ip": "203.0.113.13" },
+    body: JSON.stringify({ form: "Guide registration", name: "=1+1", email: "formula@example.com", company: 'Quo"te', jobTitle: "Role", comments: "it's; drop table leads;--", consent: "yes", page: "/guide" }),
+  });
+  expect(formula.status === 200, formula);
+  const after = await call("/v1/export/leads", { headers: auth });
+  expect(after.text.includes(`"'=1+1"`) && after.text.includes('"Quo""te"') && after.text.includes("it's; drop table leads;--"), after);
+
   const flood = `flood.${Date.now()}@example.com`;
   for (let i = 0; i < 5; i++) {
     const accepted = await call("/v1/leads", {
@@ -184,8 +178,8 @@ try {
   console.log("flow passed");
 } finally {
   if (worker) await worker.stop().catch(() => undefined);
-  if (started) await pg.stop().catch(() => undefined);
-  await rm(dir, { recursive: true, force: true });
+  // Windows can hold the database file for a moment after the worker stops
+  await rm(dir, { recursive: true, force: true, maxRetries: 5 }).catch(() => undefined);
 }
 
 function expect(condition, detail) {

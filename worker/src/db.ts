@@ -1,33 +1,23 @@
-import postgres from "postgres";
 import schemaSql from "../schema.sql";
 import type { ApplicationInput, LeadInput } from "./validate";
 import { WINDOW_MINUTES } from "./validate";
 
-export function openDb(url: string) {
-  // Neon and Supabase poolers require TLS. A local test database does not.
-  const local = /127\.0\.0\.1|localhost/.test(url) || /sslmode=disable/.test(url);
-  return postgres(url, {
-    max: 1,
-    prepare: false,
-    fetch_types: false,
-    ssl: local ? false : "require",
-    connect_timeout: 10,
-    idle_timeout: 5,
-  });
+/** The database is Cloudflare D1 (SQLite), bound to the worker as DB. It holds no connection open. */
+export type Db = D1Database;
+
+export function openDb(db: D1Database): Db {
+  return db;
 }
 
-export type Db = ReturnType<typeof openDb>;
-
-export function endDb(db: Db) {
-  return db.end({ timeout: 5 });
-}
+export async function endDb(_db: Db) {}
 
 export function isMissingTable(error: unknown) {
-  return typeof error === "object" && error !== null && "code" in error && (error as { code: string }).code === "42P01";
+  return error instanceof Error && /no such table/i.test(error.message);
 }
 
+/** The SQLite code only: an error message can quote what was being written. */
 export function dbCode(error: unknown) {
-  return typeof error === "object" && error !== null && "code" in error ? String((error as { code: unknown }).code) : "unknown";
+  return error instanceof Error ? /SQLITE_[A-Z_]+/.exec(error.message)?.[0] ?? "unknown" : "unknown";
 }
 
 /** Statements from schema.sql. Comment-only chunks are dropped. */
@@ -39,27 +29,28 @@ export function schemaStatements() {
 }
 
 export async function migrate(db: Db) {
-  for (const statement of schemaStatements()) await db.unsafe(statement);
+  for (const statement of schemaStatements()) await db.prepare(statement).run();
 }
 
 export async function ping(db: Db) {
-  await db`select 1`;
+  await db.prepare("select 1").first();
 }
 
 export async function rateCounts(db: Db, ipHash: string, emailHash: string) {
-  const rows = await db<{ by_ip: number; by_email: number }[]>`
+  // created_at is stored as ISO text in UTC, so it compares as text with a time written the same way
+  const row = await db.prepare(`
     select
-      (count(*) filter (where ip_hash = ${ipHash}))::int as by_ip,
-      (count(*) filter (where email_hash = ${emailHash}))::int as by_email
+      sum(ip_hash = ?1) as by_ip,
+      sum(email_hash = ?2) as by_email
     from (
       select ip_hash, email_hash, created_at from leads
       union all
       select ip_hash, email_hash, created_at from applications
     ) recent
-    where created_at > now() - (${WINDOW_MINUTES} || ' minutes')::interval
-      and (ip_hash = ${ipHash} or email_hash = ${emailHash})
-  `;
-  return { byIp: Number(rows[0]?.by_ip ?? 0), byEmail: Number(rows[0]?.by_email ?? 0) };
+    where created_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', ?3)
+      and (ip_hash = ?1 or email_hash = ?2)
+  `).bind(ipHash, emailHash, `-${WINDOW_MINUTES} minutes`).first<{ by_ip: number | null; by_email: number | null }>();
+  return { byIp: Number(row?.by_ip ?? 0), byEmail: Number(row?.by_email ?? 0) };
 }
 
 export async function insertLead(db: Db, id: string, kind: string, lead: LeadInput, slug: string | null, ipHash: string, emailHash: string) {
@@ -71,29 +62,29 @@ export async function insertLead(db: Db, id: string, kind: string, lead: LeadInp
     projects: lead.projects,
     comments: lead.comments,
   };
-  await db`
+  await db.prepare(`
     insert into leads (
       id, kind, form, page, topic, name, email, company, phone, job_title,
       payload, case_study_slug, ip_hash, email_hash
-    ) values (
-      ${id}::uuid, ${kind}, ${lead.form}, ${lead.page || null}, ${lead.topic || null},
-      ${lead.name}, ${lead.email}, ${lead.company}, ${lead.mobile || null}, ${lead.jobTitle || null},
-      ${db.json(payload)}, ${slug}, ${ipHash}, ${emailHash}
-    )
-  `;
+    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).bind(
+    id, kind, lead.form, lead.page || null, lead.topic || null,
+    lead.name, lead.email, lead.company, lead.mobile || null, lead.jobTitle || null,
+    JSON.stringify(payload), slug, ipHash, emailHash,
+  ).run();
 }
 
 export async function insertApplication(db: Db, id: string, app: ApplicationInput, ipHash: string, emailHash: string) {
-  await db`
+  await db.prepare(`
     insert into applications (
       id, job_title, page, first_name, last_name, email, phone, city, state, country,
       linkedin, recent_job_title, source, resume_link, additional_document_link, ip_hash, email_hash
-    ) values (
-      ${id}::uuid, ${app.jobTitle}, ${app.page || null}, ${app.firstName}, ${app.lastName}, ${app.email},
-      ${app.phone}, ${app.city}, ${app.state}, ${app.country}, ${app.linkedin}, ${app.recentJobTitle},
-      ${app.source}, ${app.resumeLink}, ${app.additionalDocumentLink || null}, ${ipHash}, ${emailHash}
-    )
-  `;
+    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).bind(
+    id, app.jobTitle, app.page || null, app.firstName, app.lastName, app.email,
+    app.phone, app.city, app.state, app.country, app.linkedin, app.recentJobTitle,
+    app.source, app.resumeLink, app.additionalDocumentLink || null, ipHash, emailHash,
+  ).run();
 }
 
 export async function insertSend(db: Db, row: {
@@ -106,16 +97,13 @@ export async function insertSend(db: Db, row: {
   providerId?: string;
   error?: string;
 }) {
-  await db`
+  await db.prepare(`
     insert into email_sends (id, lead_id, application_id, role, to_address, subject, status, provider_id, error)
-    values (
-      ${crypto.randomUUID()}::uuid,
-      ${row.leadId ?? null}::uuid,
-      ${row.applicationId ?? null}::uuid,
-      ${row.role}, ${row.to}, ${row.subject}, ${row.status},
-      ${row.providerId ?? null}, ${row.error ?? null}
-    )
-  `;
+    values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).bind(
+    crypto.randomUUID(), row.leadId ?? null, row.applicationId ?? null,
+    row.role, row.to, row.subject, row.status, row.providerId ?? null, row.error ?? null,
+  ).run();
 }
 
 function csvCell(value: unknown) {
@@ -127,28 +115,16 @@ function csvCell(value: unknown) {
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
-export async function exportCsv(db: Db, which: "leads" | "applications" | "sends") {
-  const rows = which === "leads"
-    ? await db<Record<string, unknown>[]>`
-        select id, created_at, kind, form, page, topic, name, email, company, phone, job_title, case_study_slug, payload
-        from leads order by created_at desc limit 5000
-      `
-    : which === "applications"
-    ? await db<Record<string, unknown>[]>`
-        select id, created_at, job_title, page, first_name, last_name, email, phone, city, state, country,
-               linkedin, recent_job_title, source, resume_link, additional_document_link
-        from applications order by created_at desc limit 5000
-      `
-    : await db<Record<string, unknown>[]>`
-        select id, created_at, lead_id, application_id, role, to_address, subject, status, provider_id, error
-        from email_sends order by created_at desc limit 5000
-      `;
-  const header = rows[0] ? Object.keys(rows[0]) : which === "leads"
-    ? ["id", "created_at", "kind", "form", "page", "topic", "name", "email", "company", "phone", "job_title", "case_study_slug", "payload"]
-    : which === "applications"
-    ? ["id", "created_at", "job_title", "page", "first_name", "last_name", "email", "phone", "city", "state", "country", "linkedin", "recent_job_title", "source", "resume_link", "additional_document_link"]
-    : ["id", "created_at", "lead_id", "application_id", "role", "to_address", "subject", "status", "provider_id", "error"];
+const EXPORTS = {
+  leads: ["leads", ["id", "created_at", "kind", "form", "page", "topic", "name", "email", "company", "phone", "job_title", "case_study_slug", "payload"]],
+  applications: ["applications", ["id", "created_at", "job_title", "page", "first_name", "last_name", "email", "phone", "city", "state", "country", "linkedin", "recent_job_title", "source", "resume_link", "additional_document_link"]],
+  sends: ["email_sends", ["id", "created_at", "lead_id", "application_id", "role", "to_address", "subject", "status", "provider_id", "error"]],
+} as const;
+
+export async function exportCsv(db: Db, which: keyof typeof EXPORTS) {
+  const [table, header] = EXPORTS[which];
+  const { results } = await db.prepare(`select ${header.join(", ")} from ${table} order by created_at desc limit 5000`).all<Record<string, unknown>>();
   const lines = [header.join(",")];
-  for (const row of rows) lines.push(header.map((key) => csvCell(row[key])).join(","));
+  for (const row of results) lines.push(header.map((key) => csvCell(row[key])).join(","));
   return lines.join("\r\n");
 }

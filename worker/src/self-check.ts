@@ -8,7 +8,8 @@ import { overLimit, readApplication, readLead } from "./validate";
 const ctx = { waitUntil() {}, passThroughOnException() {}, props: {} };
 
 const configured = {
-  DATABASE_URL: "postgres://user:pass@127.0.0.1:1/none",
+  // the checks below never reach the database: the binding only has to be there or not
+  DB: "bound",
   LEADS_API_SECRET: "secret",
   HASH_SALT: "salt",
   RESEND_API_KEY: "",
@@ -23,10 +24,10 @@ function call(path: string, init: RequestInit = {}, env: Record<string, string> 
   return worker.fetch(new Request(`https://leads.example${path}`, init), env, ctx);
 }
 
-const health = await call("/health", {}, { ...configured, LEADS_API_SECRET: "", DATABASE_URL: "", HASH_SALT: "" });
+const health = await call("/health", {}, { ...configured, LEADS_API_SECRET: "", DB: "", HASH_SALT: "" });
 assert.equal(health.status, 200);
 
-const unconfigured = await call("/v1/leads", { method: "POST", body: "{}" }, { ...configured, DATABASE_URL: "" });
+const unconfigured = await call("/v1/leads", { method: "POST", body: "{}" }, { ...configured, DB: "" });
 assert.equal(unconfigured.status, 503);
 
 const denied = await call("/v1/leads", { method: "POST", headers: { authorization: "Bearer wrong" }, body: "{}" });
