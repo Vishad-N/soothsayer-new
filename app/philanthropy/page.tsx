@@ -134,7 +134,7 @@ export default function PhilanthropyPage() {
       {/* get involved */}
       <Section tone="dark" edge>
         <div className="mx-auto max-w-[820px] text-center">
-          <h2 className="h-section text-white">We are currently rebuilding this page.</h2>
+          <h2 className="h-section text-white">Be part of the Foundation’s work.</h2>
           <p className="mx-auto mt-6 max-w-[680px] text-lg leading-[1.7] text-white/80 sm:text-xl">
             To learn more about the Foundation or to get involved, reach us at{" "}
             <a href={`mailto:${EMAIL}`} className="[overflow-wrap:anywhere] text-brand-300 underline underline-offset-4 hover:text-white">{EMAIL}</a>.
