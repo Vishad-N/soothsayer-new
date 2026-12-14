@@ -14,7 +14,7 @@ import { Reveal } from "../ui/Reveal";
 import { ServiceArt } from "./ServiceArt";
 import type { ArtKey } from "@/data/services";
 
-export const SITE = "https://www.soothsayeranalytics.ai";
+export const SITE = "https://soothsayeranalytics.com";
 export const pad = (n: number) => String(n).padStart(2, "0");
 
 export type Crumb = { name: string; href?: string };

@@ -16,7 +16,7 @@ import { CalendarArt } from "./CalendarArt";
 import { QuickAnswers } from "./QuickAnswers";
 import { QA } from "@/data/webinars";
 
-const SITE = "https://www.soothsayeranalytics.ai";
+const SITE = "https://soothsayeranalytics.com";
 
 export function WebinarsHubView() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Webinars" }];

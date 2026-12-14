@@ -10,7 +10,7 @@ import jobs from "@/content/jobs.json";
 import { isHidden } from "@/lib/hidden";
 import { INDUSTRY_PAGES } from "@/lib/industries";
 
-const SITE = "https://www.soothsayeranalytics.ai";
+const SITE = "https://soothsayeranalytics.com";
 
 export const dynamic = "force-static";
 
@@ -41,5 +41,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/text-analytics-nlp", "/computer-vision", "/iot-big-data",
     "/gen-ai-for-business-transformation", "/multilingual-virtual-assistant",
   ]);
-  return [...paths].filter((p) => !isHidden(p)).sort().map((p) => ({ url: `${SITE}${p === "/" ? "" : p}` }));
+  // only articles carry a real date; a made-up one is worse than none
+  const dated = new Map<string, string>([
+    ...blogPosts.map((a) => [`/blog/${a.slug}`, a.publishedAt] as const),
+    ...mediaArticles.map((a) => [`/media/${a.slug}`, a.publishedAt] as const),
+  ]);
+  return [...paths]
+    .filter((p) => !isHidden(p))
+    .sort()
+    .map((p) => ({ url: `${SITE}${p === "/" ? "" : p}`, ...(dated.get(p) ? { lastModified: dated.get(p) } : {}) }));
 }

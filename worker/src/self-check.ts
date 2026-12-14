@@ -12,7 +12,7 @@ const configured = {
   LEADS_API_SECRET: "secret",
   HASH_SALT: "salt",
   RESEND_API_KEY: "",
-  ASSET_ORIGIN: "https://www.soothsayeranalytics.ai",
+  ASSET_ORIGIN: "https://soothsayeranalytics.com",
   MAIL_FROM: "Soothsayer Analytics <info@example.com>",
   LEADS_TO: "info@example.com",
   JOBS_TO: "jobs@example.com",

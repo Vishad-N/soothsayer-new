@@ -36,7 +36,8 @@ button and content link (`lib/hidden.ts`). To bring one back, remove it from tha
 - **301, closed jobs:** old job addresses go to `/careers`.
 - **301, Services:** retired pages (`/strategy-blueprint`, `/corporate-training`, `/research-and-development`, ...) go to their `/services/...` replacement.
 - **301, Webinars:** `/responsible-ai-webinar`, which is blank on the live site, goes to its recap page under `/webinars/`.
-- **308:** the bare domain `soothsayeranalytics.ai` goes to `www.soothsayeranalytics.ai`.
+- **308:** the site's one address is `https://soothsayeranalytics.com`. `www.soothsayeranalytics.com` and both `.ai` hostnames go to it.
+- **301, press releases:** old `.com` addresses made from the article title (with spaces) go to the article.
 
 Anything else that is not a page answers with a normal 404.
 

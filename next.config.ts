@@ -41,6 +41,21 @@ const MOVED_REDIRECTS: [string, string][] = [
   ["/case-studies/fine-tuned-llm-based-information-extractor-for-fintech-company", "/case-studies/fine-tuned-llm-based-information-extractor-for-fin-tech-company"],
 ];
 
+/** Press releases on the old site were addressed by their title. */
+const OLD_PRESS: [string, string][] = [
+  ["Round Table Discussion With Lt. Governor Gilchrist", "round-table-discussion-with-lt-governor-gilchrist"],
+  ["Soothsayer Analytics Expands To Canada", "soothsayer-analytics-expands-to-canada"],
+  ["Three Unique Masters Programs Launched That Synthesize Core Engineering And Data Science", "three-unique-masters-programs-launched-that-synthesize-core-engineering-and-data-science"],
+  ["Soothsayer To Expo At Mxd Event", "soothsayer-to-expo-at-mxd-event"],
+  ["Deep Learning And Artificial Intelligence What Leaders And Practitioners Need To Succeed", "deep-learning-and-artificial-intelligence-what-leaders-and-practitioners-need-to-succeed"],
+  ["Soothsayer To Expo At Technology In Industry Reveal Event", "soothsayer-to-expo-at-technology-in-industry-reveal-event"],
+  ["Prime3sg Partners With Soothsayer Analytics To Complement Its Industry Leading Engineering Services Portfolio", "prime3sg-partners-with-soothsayer-analytics-to-complement-its-industry-leading-engineering-services-portfolio"],
+  ["Soothsayer Analytics Making A Difference For Businesses And The Community", "soothsayer-analytics-making-a-difference-for-businesses-and-the-community"],
+  ["Insofe And Soothsayer Analytics Announce An Advanced 6 Month Big Data Analytics Certificate Program For Us Citizens", "insofe-and-soothsayer-analytics-announce-an-advanced-6-month-big-data-analytics-certificate-program-for-us-citizens"],
+  ["German delegation from the state of thuringia visits soothsayer analytics", "german-delegation-from-the-state-of-thuringia-visits-soothsayer-analytics"],
+  ["Solidthinking Partners With Soothsayer Analytics To Expand Its Envision Platform", "insofe-and-soothsayer-analytics-announce-an-advanced-6-month-big-data-analytics-certificate-program-for-us-citizens"],
+];
+
 /** Closed jobs from the old site. */
 const OLD_JOBS = [
   "cloud-big-data-architect", "it-developers", "data-scientist-intern", "business-development-professional-michigan",
@@ -74,13 +89,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // one address for the site: the bare domain goes to www
-      {
+      // one address for the site: https://soothsayeranalytics.com, without www
+      ...["www.soothsayeranalytics.com", "soothsayeranalytics.ai", "www.soothsayeranalytics.ai"].map((value) => ({
         source: "/:path*",
-        has: [{ type: "host" as const, value: "soothsayeranalytics.ai" }],
-        destination: "https://www.soothsayeranalytics.ai/:path*",
+        has: [{ type: "host" as const, value }],
+        destination: "https://soothsayeranalytics.com/:path*",
         permanent: true,
-      },
+      })),
+      ...OLD_PRESS.map(([title, slug]) => ({ source: `/media/${encodeURIComponent(title)}`, destination: `/media/${slug}`, statusCode: 301 })),
       // the old site's addresses often carried /index.php in front
       { source: "/index.php", destination: "/", statusCode: 301 },
       { source: "/index.php/:path*", destination: "/:path*", statusCode: 301 },

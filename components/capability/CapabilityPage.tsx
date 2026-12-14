@@ -12,7 +12,7 @@ import { ArrowRight, Chevron, LINE_ICONS } from "../ui/Icons";
 import { CornerRings } from "../ui/CornerRings";
 import { Reveal } from "../ui/Reveal";
 
-const SITE = "https://www.soothsayeranalytics.ai";
+const SITE = "https://soothsayeranalytics.com";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /* ------------------------------------------------------------- hero --- */

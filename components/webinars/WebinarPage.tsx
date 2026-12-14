@@ -14,7 +14,7 @@ import { LeadForm } from "../forms/LeadForm";
 import { QuickAnswers } from "./QuickAnswers";
 import { WebinarCover } from "./WebinarCover";
 
-const SITE = "https://www.soothsayeranalytics.ai";
+const SITE = "https://soothsayeranalytics.com";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const initials = (name: string) =>
