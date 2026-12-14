@@ -1,4 +1,6 @@
-name = "soothsayer-leads"
+# The Postgres version, for testing. The live worker, "soothsayer-leads", is the D1 version on the
+# d1-production branch: keep this name different so a deploy from main can never replace it.
+name = "soothsayer-leads-demo"
 main = "src/index.ts"
 compatibility_date = "2026-01-15"
 compatibility_flags = ["nodejs_compat"]
@@ -7,7 +9,7 @@ rules = [{ type = "Text", globs = ["**/*.sql"], fallthrough = false }]
 
 # Public routing. Secrets are NOT here: DATABASE_URL, LEADS_API_SECRET, RESEND_API_KEY, HASH_SALT.
 [vars]
-ASSET_ORIGIN = "https://www.soothsayeranalytics.ai"
+ASSET_ORIGIN = "https://soothsayeranalytics.com"
 MAIL_FROM = "Soothsayer Analytics <info@soothsayeranalytics.com>"
 LEADS_TO = "info@soothsayeranalytics.com"
 JOBS_TO = "jobs@soothsayeranalytics.com"

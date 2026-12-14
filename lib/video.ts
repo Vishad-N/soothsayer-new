@@ -1,14 +1,13 @@
 /**
- * Where a video file plays from. The files are not part of this site. Until they are uploaded to
- * Cloudflare R2 they play from the old server, the last thing this site still needs from it; set
- * NEXT_PUBLIC_VIDEO_BASE_URL to the R2 address to move them. content/video-urls.json can give a
- * single video its own address.
+ * Where a video file plays from. The files are not part of this site: they are in a Cloudflare R2
+ * bucket and the leads worker serves them. NEXT_PUBLIC_VIDEO_BASE_URL can name another address, and
+ * content/video-urls.json can give a single video its own.
  */
 import ADDRESSES from "@/content/video-urls.json";
 
 export const VIDEO_PATH = "/public/home/assets/videos/";
 
-const BASE = (process.env.NEXT_PUBLIC_VIDEO_BASE_URL || "https://soothsayeranalytics.com").replace(/\/+$/, "");
+const BASE = (process.env.NEXT_PUBLIC_VIDEO_BASE_URL || "https://soothsayer-leads.soothsayer-leads.workers.dev").replace(/\/+$/, "");
 
 const WEBFLOW = "https://cdn.prod.website-files.com/6687c738a732506c2bf59c22/";
 const wix = (id: string) => [`https://video.wixstatic.com/video/${id}/1080p/mp4/file.mp4`, `wix/${id}.mp4`];
@@ -30,7 +29,7 @@ const ELSEWHERE = Object.fromEntries([
 /** A video from another host: it plays from the bucket once NEXT_PUBLIC_VIDEO_BASE_URL is set. */
 export function movedUrl(url: string): string {
   const key = ELSEWHERE[url];
-  return key && process.env.NEXT_PUBLIC_VIDEO_BASE_URL ? `${BASE}/${key}` : url;
+  return key ? `${BASE}/${key}` : url;
 }
 
 /** `path` is the file's path on the old site, encoded or not, with any ?query or #fragment it needs. */
