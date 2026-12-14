@@ -1,4 +1,5 @@
 import type { Faq } from "./services";
+import { shown } from "@/lib/hidden";
 import { LINKS } from "./links";
 
 /** The /solutions index. Descriptions are condensed from each solution's own page. */
@@ -34,7 +35,7 @@ export const SOLUTIONS_HUB = {
   listIntro: "Pick a solution to see what it does and how to get started.",
   needHeading: "Which solution fits your problem?",
   closing: { heading: "See a solution working on your problem", button: "Book a walkthrough" },
-  items: [
+  items: shown([
     {
       key: "arcfolios",
       name: "ArcFolios",
@@ -98,7 +99,7 @@ export const SOLUTIONS_HUB = {
       points: ["Environmental", "Social", "Governance"],
       need: "Make sense of environmental, social and governance data",
     },
-  ] satisfies Solution[],
+  ] satisfies Solution[]),
   faqs: [
     {
       q: "What AI solutions does Soothsayer Analytics offer?",

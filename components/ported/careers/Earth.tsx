@@ -25,7 +25,7 @@ export function Earth({ city }: { city: string | null }) {
   );
 }
 
-const GROUP_CITY: Record<string, string> = { Michigan: "Livonia", Ohio: "Dublin", India: "Hyderabad", UAE: "Abu Dhabi" };
+const GROUP_CITY: Record<string, string> = { Michigan: "Livonia", India: "Hyderabad", UAE: "Abu Dhabi" };
 
 /** On the careers page the globe follows the location filter. */
 export function BoardEarth() {

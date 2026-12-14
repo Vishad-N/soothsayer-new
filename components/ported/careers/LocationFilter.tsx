@@ -3,7 +3,7 @@
 import { useRoleFilter } from "./RoleFilter";
 
 /* an office without openings keeps its button, which says so */
-const GROUPS = ["Michigan", "India", "UAE", "Offshore", "Ohio"];
+const GROUPS = ["Michigan", "India", "UAE", "Offshore"];
 
 export function LocationFilter() {
   const { roles, group, setGroup } = useRoleFilter();

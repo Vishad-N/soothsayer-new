@@ -241,6 +241,13 @@
 :where(.p-contact) .partners h3 {
   margin-bottom: 12px;
 }
+:where(.p-contact) .partners small {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #4b5f68;
+}
 :where(.p-contact) .partners p {
   font-size: 18px;
   overflow-wrap: anywhere;
@@ -284,4 +291,15 @@
   font-weight: 500;
   letter-spacing: -0.01em;
 }
+}
+/* a card left alone on the last row takes the whole row */
+@media (min-width:901px) {
+  :where(.p-contact) .offs li:last-child:nth-child(3n+1) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width:581px) and (max-width:900px) {
+  :where(.p-contact) .offs li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }

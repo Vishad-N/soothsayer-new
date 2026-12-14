@@ -14,6 +14,7 @@ import { Head } from "@/components/ported/ui/Head";
 import { SmartLink } from "@/components/ported/ui/SmartLink";
 import { getCases } from "@/lib/content";
 import { CAPABILITIES } from "@/lib/data";
+import { robotsFor } from "@/lib/hidden";
 import "../ported.css";
 import "./bespoke-ai.css";
 
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
   title: "Bespoke AI solutions",
   description: "Custom end-to-end AI: data engineering, modelling, application development and MLOps across cloud and on-premise.",
   alternates: { canonical: "/bespoke-ai" },
+  ...robotsFor("/bespoke-ai"),
 };
 
 /* seeds for the moving backgrounds, in the order they appear on the page */

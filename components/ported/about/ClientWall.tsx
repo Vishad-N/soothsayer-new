@@ -1,7 +1,14 @@
 import type { CSSProperties } from "react";
+import { CLIENT_WALL_LOGOS } from "@/data/client-logos";
 import "./sections.css";
 
 type Region = readonly [title: string, names: readonly string[]];
+
+/** The company's logo, or its name where the project has no logo for it. */
+function Mark({ name }: { name: string }) {
+  const logo = CLIENT_WALL_LOGOS[name];
+  return logo ? <img src={logo.src} width={logo.width} height={logo.height} alt={name} loading="lazy" decoding="async" /> : <>{name}</>;
+}
 
 /**
  * The clients: the best-known names as tiles, every other name running past underneath, and the
@@ -16,7 +23,7 @@ export function ClientWall({ featured, regions }: { featured: readonly string[];
   return (
     <div className="clients">
       <ul className="clienttiles">
-        {featured.map((name) => <li key={name}>{name}</li>)}
+        {featured.map((name) => <li key={name}><Mark name={name} /></li>)}
       </ul>
 
       <div className="belts" aria-hidden="true">
@@ -24,7 +31,7 @@ export function ClientWall({ featured, regions }: { featured: readonly string[];
           <div className="belt" key={i}>
             {/* the names twice over, so the row can loop without a gap */}
             <ul style={{ "--time": `${names.length * 3.5}s` } as CSSProperties}>
-              {[...names, ...names].map((name, j) => <li key={j}>{name}</li>)}
+              {[...names, ...names].map((name, j) => <li key={j}><Mark name={name} /></li>)}
             </ul>
           </div>
         ))}

@@ -388,7 +388,7 @@ export const KIND: Record<VxKind, Draw> = {
 
   /* dotted world map with the offices on it */
   world(w, h, _r, v, { pins: given }) {
-    const pins: readonly (readonly (string | number)[])[] = v === 'offices' && given ? given : [['', 42.4, -83.3], ['', 17.4, 78.35], ['', 24.45, 54.38], ['', 26.2, 50.2], ['', 29.33, 48.08]];
+    const pins: readonly (readonly (string | number)[])[] = v === 'offices' && given ? given : [['', 42.4, -83.3], ['', 17.4, 78.35], ['', 24.45, 54.38], ['', 24.7, 46.7], ['', 26.07, 50.56]];
     const my = (la: number) => 1.25 * Math.asinh(Math.tan(.8 * la * Math.PI / 180)), yT = my(80), yB = my(-56), ratio = (yT - yB) / TAU;
     const mw = Math.min(w, h / ratio), mh = mw * ratio, ox = (w - mw) / 2, oy = (h - mh) / 2;
     const pr = (la: number, lo: number): Point => [ox + (lo + 180) / 360 * mw, oy + (yT - my(la)) / (yT - yB) * mh];
@@ -409,7 +409,7 @@ export const KIND: Record<VxKind, Draw> = {
       }
     }
     let out = path('land', dots, ` style="stroke-width:${f(step * .52)}"`);
-    const home = pins[v === 'offices' ? 1 : 0];
+    const home = pins[0];
       const hq = pr(Number(home[1]), Number(home[2]));
     pins.forEach(([, la, lo], i) => {
       const p = pr(Number(la), Number(lo)), d = len(p, hq); if (d < mw * .08) return;

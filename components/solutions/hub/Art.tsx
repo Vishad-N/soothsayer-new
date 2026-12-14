@@ -169,10 +169,15 @@ export function SolutionArt({ name, className }: { name: SolutionKey; className?
   );
 }
 
-/** The hero: all seven solutions standing on one foundation, joined to a core. */
+/* where each tile stands, in order of priority: the first at the top, the next two beside it */
+const SPOTS: Record<number, [number, number][]> = {
+  6: [[0, -190], [-196, -104], [196, -104], [196, 82], [-196, 82], [0, 170]],
+  7: [[0, -190], [-196, -104], [196, -104], [206, 42], [96, 170], [-96, 170], [-206, 42]],
+};
+
+/** The hero: the listed solutions standing on one foundation, joined to a core. */
 export function HubArt({ labels }: { labels: { name: string; key: SolutionKey; href: string }[] }) {
-  /* in order of priority: the first stands at the top, the next two beside it */
-  const spots: [number, number][] = [[0, -190], [-196, -104], [196, -104], [206, 42], [96, 170], [-96, 170], [-206, 42]];
+  const spots = SPOTS[labels.length] ?? SPOTS[7];
   return (
     <svg viewBox="-290 -250 580 500" className="h-auto w-full overflow-visible" role="group" aria-label="Soothsayer AI solutions">
       <ellipse aria-hidden cx="0" cy="20" rx="270" ry="190" fill="url(#s-floor)" />

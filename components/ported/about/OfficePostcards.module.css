@@ -1,0 +1,106 @@
+/* A fan of postcards. Each card's place in the fan comes from --at (…-2 -1 0 1 2) and --far. */
+.stage {
+  --silhouette: var(--color-abyss, #061a20);
+  --window: #ffd873;
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 1 / 0.84;
+  justify-self: end;
+}
+.card {
+  position: absolute;
+  top: 6%;
+  left: 22%;
+  width: 56%;
+  height: 88%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.75);
+  cursor: pointer;
+  z-index: calc(10 - var(--far));
+  transform: translate(calc(var(--at) * 20%), calc(var(--far) * 3%)) rotate(calc(var(--at) * 6deg)) scale(calc(1 - var(--far) * 0.08));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+.card:not([data-front]) { filter: brightness(calc(1 - var(--far) * 0.22)) saturate(0.8); }
+.card:not([data-front]):hover { filter: brightness(1); }
+.card[data-front] { cursor: default; }
+
+.sky {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(#5cc8ea, #d9f5fb);
+}
+[data-sky="dusk"] .sky { background: linear-gradient(#3b4a86, #d97a7a 62%, #ffc27a); }
+[data-sky="night"] .sky {
+  background:
+    radial-gradient(1.5px 1.5px at 16% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 34% 9%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 62% 17%, #fff, transparent),
+    radial-gradient(1px 1px at 82% 34%, #fff, transparent),
+    radial-gradient(1px 1px at 48% 30%, #fff, transparent),
+    linear-gradient(#061a2e, #14506a);
+}
+.orb {
+  position: absolute;
+  width: 13%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #ffe9a3;
+  box-shadow: 0 0 34px 10px rgb(255 233 163 / 0.55);
+}
+[data-sky="night"] .orb {
+  background: transparent;
+  box-shadow: inset -9px -5px 0 0 #eef7ff;
+}
+.skyline {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 80%;
+  fill: var(--silhouette);
+}
+.lit { fill: var(--window); opacity: 0; }
+[data-sky="dusk"] .lit { opacity: 0.7; }
+[data-sky="night"] .lit { opacity: 1; }
+.turbine { animation: spin 5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  column-gap: 12px;
+  padding: 12px 8px 4px;
+  color: var(--color-ink, #0c2631);
+}
+.foot p { margin: 0; }
+.name {
+  font: 700 clamp(19px, 2.2vw, 30px) / 1.1 var(--display, var(--font-sans));
+  letter-spacing: -0.015em;
+}
+.region {
+  grid-column: 1;
+  font-size: clamp(11px, 1vw, 13px);
+  color: var(--color-ink-soft, #3d5560);
+}
+.time {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font: 500 clamp(17px, 1.9vw, 24px) / 1 var(--mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .stage { max-width: 520px; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .turbine { animation: none; }
+}

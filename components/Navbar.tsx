@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { NAV, isGroup, type NavGroup } from "@/data/content";
 import { LINKS } from "@/data/links";
-import { IMAGES } from "@/data/images";
+import { Logo } from "./ui/Logo";
 import { cn, linkProps } from "@/lib/cn";
 import { LinkButton } from "./ui/Button";
 import { ArrowRight, Chevron, Close, Menu } from "./ui/Icons";
@@ -41,15 +40,7 @@ export function Navbar({ homeHref = "#top" }: { homeHref?: string }) {
     >
       <nav aria-label="Main" className="container-page flex h-20 items-center justify-between gap-6 max-lg:h-[68px] max-lg:pl-5 max-lg:pr-2 lg:h-24">
         <a href={homeHref} className="relative z-10 shrink-0" aria-label="Soothsayer Analytics home">
-          <Image
-            src={IMAGES.logoWhite}
-            alt="Soothsayer Analytics"
-            width={746}
-            height={192}
-            priority
-            unoptimized
-            className="h-9 w-auto max-lg:h-[34px] lg:h-10"
-          />
+          <Logo eager sizes="(max-width: 1023px) 180px, 155px" className="w-[155px] max-lg:w-[min(46vw,180px)]" />
         </a>
 
         <ul className="hidden items-center gap-1 xl:flex">
@@ -237,7 +228,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           />
 
           <div className="relative mx-3 mt-3 flex h-[68px] shrink-0 items-center justify-between rounded-full border border-brand-300/25 bg-white/[0.03] pl-5 pr-2">
-            <Image src={IMAGES.logoWhite} alt="Soothsayer Analytics" width={746} height={192} unoptimized className="h-[34px] w-auto" />
+            <Logo sizes="180px" className="w-[min(46vw,180px)]" />
             <button
               type="button"
               aria-label="Close menu"

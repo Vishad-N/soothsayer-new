@@ -1,4 +1,5 @@
 import { WriteToUs } from "../forms/WriteToUs";
+import { isHidden } from "@/lib/hidden";
 import { LINKS } from "@/data/links";
 import { cn } from "@/lib/cn";
 import { LeadDialog } from "../forms/LeadDialog";
@@ -279,7 +280,7 @@ export function ContactBand({
           <KeycapButton href={href} fullWidthMobile className="mt-9">{cta}</KeycapButton>
         )}
         {writeToUs && <div className="mt-6"><WriteToUs /></div>}
-        {secondary && !writeToUs && (
+        {secondary && !writeToUs && !isHidden(secondary.href) && (
           <p className="mt-6">
             <a href={secondary.href} {...(secondary.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="inline-flex min-h-11 items-center text-[15px] text-white/80 underline underline-offset-4 transition-colors hover:text-brand-300">{secondary.label}</a>
           </p>

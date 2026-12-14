@@ -1,6 +1,7 @@
 import { BoardEarth } from "@/components/ported/careers/Earth";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { isHidden } from "@/lib/hidden";
 import { Backdrop } from "@/components/ported/Backdrop";
 import { PageShell } from "@/components/page/PageShell";
 import { ContactBand } from "@/components/page/Shared";
@@ -73,7 +74,11 @@ export default async function CareersPage() {
         <div className="wrap">
           <Head title="What you would work on" lede="Problems drawn from our delivered work, for clients including SABIC, Ford and DHL." />
           <ul className="quad">
-            {WORK.map((w) => <li key={w.id}><Link href={`/bespoke-ai#${w.id}`}><h3>{w.name}</h3><p>{w.text}</p></Link></li>)}
+            {WORK.map((w) => {
+              const href = `/bespoke-ai#${w.id}`;
+              const words = <><h3>{w.name}</h3><p>{w.text}</p></>;
+              return <li key={w.id}>{isHidden(href) ? <div>{words}</div> : <Link href={href}>{words}</Link>}</li>;
+            })}
           </ul>
         </div>
       </section>

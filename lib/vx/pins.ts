@@ -1,10 +1,8 @@
-/** label, latitude, longitude, label offset x, label offset y: the markers on the original site's map. */
+/** label, latitude, longitude, label offset x, label offset y: the same offices as the footer's map. */
 export type Pin = readonly [string, number, number, number, number];
 
 export const OFFICE_PINS: readonly Pin[] = [
-  ["Toronto & Windsor, Canada", 43.65, -79.38, 46, -62],
   ["Detroit, Michigan (HQ)", 42.37, -83.35, -50, -62],
-  ["Columbus, Ohio", 40.1, -83.12, -52, 40],
   ["UAE", 24.45, 54.38, 46, -46],
   ["Bahrain", 26.22, 50.58, -24, -70],
   ["Saudi Arabia", 24.7, 46.7, -48, 44],

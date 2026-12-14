@@ -3,7 +3,6 @@
  * data/image-routes.json maps each original address to its local path.
  */
 export const IMAGES = {
-  logoWhite: "/images/site/soothsayer-logo-white.webp",
   augentLogo: "/images/site/6a79c9db5bf2abbaa6f61680_Augent-Logo.svg",
 };
 

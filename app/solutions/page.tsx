@@ -37,9 +37,12 @@ const listSchema = {
   })),
 };
 
-/* the first is the flagship, across the full width; the two beside it in priority share a row, and
-   wide and narrow tiles trade sides below them */
-const SPANS = ["md:col-span-2 lg:col-span-12", "lg:col-span-6", "lg:col-span-6", "lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
+/* the first is the flagship, across the full width; the two beside it in priority share a row. Below
+   them, four tiles trade wide and narrow sides; three (ESG Analytics hidden) share one row */
+const TOP = ["md:col-span-2 lg:col-span-12", "lg:col-span-6", "lg:col-span-6"];
+const SPANS = [...TOP, ...(P.items.length === 7
+  ? ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"]
+  : ["lg:col-span-4", "lg:col-span-4", "md:col-span-2 lg:col-span-4"])];
 /* logos are set by height, so that their lettering looks the same size */
 const LOGO_HEIGHT: Partial<Record<Solution["key"], string>> = { arcfolios: "h-14", augent: "h-7", avantiq: "h-9" };
 

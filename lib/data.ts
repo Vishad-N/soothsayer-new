@@ -117,8 +117,6 @@ export const CLIENTS_EMEA: readonly string[] = [
 
 export const OFFICES: readonly Office[] = [
   { name: "Livonia", region: "Michigan, USA (global HQ)", address: "20361 Middlebelt Rd, Livonia, MI 48152", lat: 42.37, lon: -83.35, timeZone: "America/Detroit" },
-  { name: "Dublin", region: "Ohio, USA", address: "565 Metro Place South, Dublin, Ohio 43017", lat: 40.1, lon: -83.12, timeZone: "America/New_York" },
-  { name: "Windsor", region: "Ontario, Canada", address: "3475 Wheelton Dr., Windsor, Ontario N8W 0A6", lat: 42.31, lon: -83.0, timeZone: "America/Toronto" },
   { name: "Hyderabad", region: "India", address: "2nd Floor, Jyothi Imperial, above South India Shopping Mall, Gachibowli, Hyderabad 500032", lat: 17.44, lon: 78.35, timeZone: "Asia/Kolkata" },
   { name: "Abu Dhabi", region: "United Arab Emirates", address: "7th and 8th Floors, Tower 3, Mazyad Mall Business Towers, Mohamed Bin Zayed City, PO Box 109806", lat: 24.45, lon: 54.38, timeZone: "Asia/Dubai" },
   { name: "Al-Khobar", region: "Saudi Arabia", address: "Azizia, P.O. Box 4068, Al-Khobar 31952", lat: 26.22, lon: 50.2, timeZone: "Asia/Riyadh" },

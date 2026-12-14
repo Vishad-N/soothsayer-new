@@ -4,9 +4,12 @@
  *     node scripts/check-links.mjs http://localhost:3000
  *
  * Fails on an internal link that does not end at a working page, an #anchor with no matching id,
- * a link to the old sites, or a page in the sitemap without exactly one h1, a title and its own
+ * a link to the old sites, a link to a page in data/hidden-pages.json, or a page in the sitemap without exactly one h1, a title and its own
  * canonical address.
  */
+import { readFileSync } from "node:fs";
+
+const HIDDEN = new Set(JSON.parse(readFileSync(new URL("../data/hidden-pages.json", import.meta.url), "utf8")));
 const BASE = (process.argv[2] || "http://localhost:3000").replace(/\/+$/, "");
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
 
@@ -32,6 +35,7 @@ while (queue.length) {
     if (/^https?:\/\/(www\.)?soothsayeranalytics\.(com|ai)/i.test(href)) fails.push(`${path} links to the old site: ${href}`);
     if (!/^[/#]/.test(href) || href.startsWith("//")) continue;
     const url = new URL(href, BASE + path);
+    if (HIDDEN.has(url.pathname) && !HIDDEN.has(path)) fails.push(`${path} links to a hidden page: ${url.pathname}`);
     links.push({ from: path, to: url.pathname, hash: decodeURIComponent(url.hash.slice(1)) });
     queue.push(url.pathname);
   }

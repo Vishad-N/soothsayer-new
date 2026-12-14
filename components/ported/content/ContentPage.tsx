@@ -22,6 +22,7 @@ import { EnquirySection } from "./EnquirySection";
 import { PageHero } from "./PageHero";
 import { RichText } from "./RichText";
 import { Section } from "./Sections";
+import { robotsFor } from "@/lib/hidden";
 import "../../../app/ported.css";
 import "./content.css";
 import "../predictive/predictive.css";
@@ -35,7 +36,7 @@ export function contentMetadata(path: string, address = path): Metadata {
   if (!doc) return {};
   const title = doc.seoTitle || `${doc.title} | Soothsayer Analytics`;
   const description = doc.seoDescription || undefined;
-  return { title: { absolute: title }, description, alternates: { canonical: address } };
+  return { title: { absolute: title }, description, alternates: { canonical: address }, ...robotsFor(address) };
 }
 
 /** A short opening paragraph moves up under the page title. */

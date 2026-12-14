@@ -3,6 +3,7 @@
  * touching components. Copy follows the Figma file; where Figma only shows
  * one state (tabs, stepper), the other states use the live site's wording.
  */
+import { shown } from "@/lib/hidden";
 import { LINKS } from "./links";
 import { CASE_STUDY_IMAGES } from "./images";
 
@@ -53,7 +54,7 @@ export const NAV: (NavGroup | NavItem)[] = [
   {
     label: "Solutions",
     href: "/solutions",
-    items: [
+    items: shown([
       { label: "AuGENT™", href: LINKS.augent },
       { label: "AvantiQ", href: "/solutions/avantiq" },
       { label: "ArcFolios", href: "/solutions/arcfolios" },
@@ -61,7 +62,7 @@ export const NAV: (NavGroup | NavItem)[] = [
       { label: "PrismAI", href: "/solutions/prismai" },
       { label: "SoothCRM", href: "/solutions/soothcrm" },
       { label: "ESG Analytics", href: LINKS.esgAnalytics },
-    ],
+    ]),
   },
   {
     label: "Resources",
@@ -445,7 +446,7 @@ export const FOOTER = {
   columns: [
     {
       title: "Services",
-      links: [
+      links: shown([
         { label: "AI Strategy and Roadmap", href: "/services/ai-strategy-roadmap" },
         { label: "Proof of Value", href: "/services/proof-of-value" },
         { label: "Pilot to Production", href: "/services/pilot-to-production" },
@@ -454,7 +455,7 @@ export const FOOTER = {
         { label: "Fractional AI Leadership", href: "/services/ai-leadership" },
         { label: "AI Managed Services", href: "/services/ai-managed-services" },
         { label: "Bespoke AI", href: LINKS.bespokeAI },
-      ],
+      ]),
     },
     {
       title: "Industries",

@@ -1,4 +1,5 @@
 /** One rule for every link that comes from old or edited content. */
+import { isHidden } from "@/lib/hidden";
 
 /** Pages that do not exist, so their links are dropped and only the words are kept. */
 const DEAD = new Set(["/events", "/text-analaytics-nlp", "/case-studies-data", "/contact-data"]);
@@ -32,7 +33,7 @@ export const MOVED: readonly (readonly [from: string, to: string])[] = [
 ];
 
 /**
- * Returns the address to use, or null when the link has to go.
+ * Returns the address to use, or null when the link has to go (dead, unsafe or hidden).
  * Links to the old domain become paths on this site. Only web, mail and phone links survive.
  */
 export function cleanHref(raw: string | undefined | null): string | null {
@@ -54,7 +55,7 @@ export function cleanHref(raw: string | undefined | null): string | null {
   if (DEAD.has(path)) return null;
   path = path.replace(/^\/index\.php(?=\/|$)/, "") || "/";
   path = MOVED.find(([from]) => from === path)?.[1] ?? path;
-  return path + url.search + url.hash;
+  return isHidden(path) ? null : path + url.search + url.hash;
 }
 
 export function youTubeId(address: string): string | null {

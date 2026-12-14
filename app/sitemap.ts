@@ -7,6 +7,7 @@ import caseStudies from "@/content/caseStudies.json";
 import blogPosts from "@/content/blogPosts.json";
 import mediaArticles from "@/content/mediaArticles.json";
 import jobs from "@/content/jobs.json";
+import { isHidden } from "@/lib/hidden";
 import { INDUSTRY_PAGES } from "@/lib/industries";
 
 const SITE = "https://www.soothsayeranalytics.ai";
@@ -40,5 +41,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/text-analytics-nlp", "/computer-vision", "/iot-big-data",
     "/gen-ai-for-business-transformation", "/multilingual-virtual-assistant",
   ]);
-  return [...paths].sort().map((p) => ({ url: `${SITE}${p === "/" ? "" : p}` }));
+  return [...paths].filter((p) => !isHidden(p)).sort().map((p) => ({ url: `${SITE}${p === "/" ? "" : p}` }));
 }

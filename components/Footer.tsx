@@ -1,6 +1,5 @@
-import Image from "next/image";
 import { FOOTER } from "@/data/content";
-import { IMAGES } from "@/data/images";
+import { Logo } from "./ui/Logo";
 import { linkProps } from "@/lib/cn";
 import { LocationFlags, LocationHighlight, Locations } from "./Locations";
 import { SOCIAL_ICONS } from "./ui/Icons";
@@ -15,7 +14,7 @@ export function Footer({ homeHref = "#top" }: { homeHref?: string }) {
         <div data-fg className="container-page relative z-10 grid gap-12 pb-12 pt-16 lg:grid-cols-[340px_1fr] lg:gap-16 lg:pt-20">
           <div>
             <a href={homeHref} aria-label="Back to top">
-              <Image src={IMAGES.logoWhite} alt="Soothsayer Analytics" width={746} height={192} unoptimized className="h-14 w-auto" />
+              <Logo sizes="218px" className="w-[218px]" />
             </a>
             <p className="mt-8 max-w-[300px] text-base leading-[1.7] text-white/75 md:text-[14.5px]">{FOOTER.blurb}</p>
             <ul className="mt-6 space-y-1.5 text-base text-white/75 md:text-[14px]">

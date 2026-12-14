@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 const seed = (n: number) => n * 37 + 914;
 
 const PARTNERS = [
-  { name: "Axis", phone: "+966 13 890 3019", email: "info@axis-inspection.com" },
-  { name: "Mazrui", phone: "+971 2 513 9000", email: "info@mazruiinternational.ae" },
+  { name: "Axis Inspection", note: "(Saudi Arabia, Qatar)", phone: "+966 13 890 3019", email: "info@axis-inspection.com" },
+  { name: "Soothsayer Mazrui AI", note: "(UAE joint venture with Mazrui Energy Services)", phone: "+971 2 513 9000", email: "info@mazruiinternational.ae" },
 ];
 
 const ROUTES = [
@@ -65,7 +65,7 @@ export default function ContactPage() {
         <Backdrop kind="mesh" seed={seed(2)} variant="left" className="vx-left" />
         <div className="wrap">
           <Head title="Find the office nearest you" lede="Hands on each clock show the local time now." />
-          <figure className="omap" role="img" aria-label="World map marking Toronto and Windsor, Detroit (headquarters), Columbus, the UAE, Bahrain, Saudi Arabia, and Hyderabad">
+          <figure className="omap" role="img" aria-label="World map marking Detroit (headquarters), the UAE, Bahrain, Saudi Arabia, and Hyderabad">
             <Backdrop kind="world" seed={seed(3)} variant="offices" className="vx-offices" pins={OFFICE_PINS} />
           </figure>
           <ul className="offs">
@@ -96,7 +96,7 @@ export default function ContactPage() {
           <div className="partners">
             {PARTNERS.map((p) => (
               <div key={p.name}>
-                <h3>{p.name}</h3>
+                <h3>{p.name} <small>{p.note}</small></h3>
                 <p><a href={`tel:${p.phone.replace(/ /g, "")}`}>{p.phone}</a><br /><a href={`mailto:${p.email}`}>{p.email}</a></p>
               </div>
             ))}

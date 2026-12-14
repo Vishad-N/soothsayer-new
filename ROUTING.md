@@ -24,6 +24,12 @@ is the video files (see `lib/video.ts`).
 | Search engines | `/robots.txt`, `/sitemap.xml` | `app/robots.ts`, `app/sitemap.ts` (the sitemap lists every page under `app/` plus the data-driven ones) |
 | Forms | `POST /api/lead` | `app/api/lead/route.ts`, `components/forms/LeadForm.tsx` |
 
+## Hidden pages
+
+The paths in `data/hidden-pages.json` are built but not wanted on the site for now. They answer at
+their own address and are marked `noindex`, left out of the sitemap, and dropped from every menu,
+button and content link (`lib/hidden.ts`). To bring one back, remove it from that list.
+
 ## Redirects (`next.config.ts`)
 
 - **301, moved pages:** addresses from the old `.com` site (`/about-us`, `/contact-us`, `/insurance`, ...) go to the page that replaces them, and anything under `/index.php/` loses that prefix.
