@@ -106,22 +106,25 @@ function Ways() {
     <>
       <Heading>{heading}</Heading>
       <p className="mt-5 max-w-[760px] text-lg leading-[1.65] text-ink-soft">{intro}</p>
-      <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4 lg:gap-6">
+      {/* each card is a subgrid of four rows (icon, title and line, points, link), so the same part of every card in a row sits at the same height */}
+      <ul className="mt-12 grid gap-5 sm:grid-cols-2 sm:gap-y-0 lg:gap-x-6 xl:grid-cols-4 sm:-mb-5 lg:-mb-6">
         {items.map((w) => {
           const p = getService(w.slug)!;
           const Icon = LINE_ICONS[p.icon];
           return (
-            <li key={w.slug} className="group">
+            <li key={w.slug} className="group sm:row-span-4 sm:grid sm:grid-rows-subgrid sm:pb-5 lg:pb-6">
               <Link
                 href={serviceHref(w.slug)}
-                className="flex h-full flex-col rounded-[12px] border border-line bg-white p-6 shadow-card transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-lift"
+                className="flex h-full flex-col rounded-[12px] border border-line bg-white p-6 shadow-card sm:row-span-4 sm:grid sm:grid-rows-subgrid transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-lift"
               >
                 <div className="flex items-start justify-between gap-3">
                   <span className="grid size-12 place-items-center rounded-full border border-brand/40 text-brand transition-transform duration-300 group-hover:scale-105"><Icon className="size-[22px]" /></span>
                   <span className="rounded-full bg-brand-50 px-3 py-1 text-[13px] font-medium text-[#007a96] ring-1 ring-brand/20">{w.stage}</span>
                 </div>
-                <h3 className="mt-5 text-[21px] font-semibold leading-[1.2] tracking-[-0.01em] text-ink">{p.name}</h3>
-                <p className="mt-3 text-base leading-[1.6] text-ink-soft">{w.line}</p>
+                <div>
+                  <h3 className="mt-5 text-[21px] font-semibold leading-[1.2] tracking-[-0.01em] text-ink">{p.name}</h3>
+                  <p className="mt-3 text-base leading-[1.6] text-ink-soft">{w.line}</p>
+                </div>
                 <ul className="mt-5 border-t border-line pt-1">
                   {w.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-3 border-b border-dashed border-line py-2.5 text-[15px] leading-snug text-ink last:border-b-0">
@@ -179,38 +182,14 @@ function Figures() {
     <>
       <ul className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
         {HUB.proof.figures.map((f) => (
-          <li key={f.label} className="relative overflow-hidden rounded-[14px] border border-line bg-white p-6 shadow-card sm:p-7">
-            <svg aria-hidden viewBox="0 0 80 80" className="pointer-events-none absolute right-0 top-0 size-20 text-brand opacity-15"><g fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="80" cy="0" r="30" /><circle cx="80" cy="0" r="50" /><circle cx="80" cy="0" r="70" /></g></svg>
+          <li key={f.label} className="group relative overflow-hidden rounded-[14px] border border-line bg-white p-6 shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand/40 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7">
+            <svg aria-hidden viewBox="0 0 80 80" className="pointer-events-none absolute right-0 top-0 size-20 origin-top-right text-brand opacity-15 transition-[transform,opacity] duration-300 ease-out group-hover:scale-110 group-hover:opacity-35 motion-reduce:transition-none"><g fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="80" cy="0" r="30" /><circle cx="80" cy="0" r="50" /><circle cx="80" cy="0" r="70" /></g></svg>
             <p className="font-display text-[34px] font-semibold leading-none tracking-[-0.02em] text-ink sm:text-[44px]">{f.value}</p>
             <p className="mt-3 text-[15px] leading-snug text-ink-soft sm:text-base">{f.label}</p>
           </li>
         ))}
       </ul>
     </>
-  );
-}
-
-/* ----------------------------------------------- services vs capabilities --- */
-
-function Split() {
-  const { services, capabilities } = HUB.split;
-  return (
-    <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
-      <div className="rounded-[14px] border border-line bg-white p-7 shadow-card sm:p-9">
-        <span className="grid size-12 place-items-center rounded-full border border-brand/40 text-brand"><LINE_ICONS.users className="size-[22px]" /></span>
-        <h3 className="mt-5 text-[26px] font-semibold leading-tight text-ink">{services.title}</h3>
-        <p className="mt-3 text-base leading-[1.7] text-ink-soft sm:text-[17px]">{services.text}</p>
-      </div>
-      <Link href="/capabilities" className="group flex flex-col rounded-[14px] border border-brand/30 bg-brand-50 p-7 shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-9">
-        <span className="grid size-12 place-items-center rounded-full border border-brand/40 bg-white text-brand"><LINE_ICONS.layers className="size-[22px]" /></span>
-        <h3 className="mt-5 text-[26px] font-semibold leading-tight text-ink">{capabilities.title}</h3>
-        <p className="mt-3 text-base leading-[1.7] text-ink-soft sm:text-[17px]">{capabilities.text}</p>
-        <span className="mt-auto flex items-center gap-2 pt-6 text-[15px] font-medium text-[#007a96] group-hover:text-brand-600">
-          {capabilities.link}
-          <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-        </span>
-      </Link>
-    </div>
   );
 }
 
@@ -242,7 +221,6 @@ export function ServicesHubView() {
         afterDark={false}
         nodes={[
           { key: "stories", node: <div><Stories stories={HUB.proof.stories} heading="Short stories" /><p className="mt-6 text-[15px] text-ink-soft">{HUB.proof.note}</p></div> },
-          { key: "split", node: <Split /> },
           { key: "faqs", node: <Faqs faqs={HUB.faqs} /> },
         ]}
       />

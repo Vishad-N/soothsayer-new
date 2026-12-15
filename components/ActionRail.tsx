@@ -30,8 +30,11 @@ const KINDS: Record<Kind, { one: string; many: string; all: string; action: stri
   demo: { one: "Video", many: "Videos", all: "All videos", action: "Watch video", icon: <path d="M4 6h16v12H4zM10 9.500v5l5-2.500zM8 21h8" /> },
 };
 const ORDER: Kind[] = ["case", "podcast", "webinar", "demo"];
-/* each kind shows this many cards, then a circle that opens its page */
+/* each tab of one kind shows this many cards, then a circle that opens its page */
 const SHOWN = 4;
+/* "All" is a sampler: one of each kind, then one circle to the resources page */
+const SAMPLE = 1;
+const ALL_HREF = "/resources";
 
 function KindIcon({ kind, className }: { kind: Kind; className?: string }) {
   return (
@@ -61,14 +64,15 @@ function DemoCover() {
 }
 
 /** The circle after the last card. */
-function MoreCircle({ kind, href }: { kind: Kind; href: string }) {
+function MoreCircle({ kind, href }: { kind: Kind | "all"; href: string }) {
+  const name = kind === "all" ? "Resources" : KINDS[kind].many;
   return (
-    <a {...linkProps(href)} aria-label={`More ${KINDS[kind].many.toLowerCase()}`} className="group flex flex-col items-center gap-2 text-[13px] font-medium text-ink-soft">
+    <a {...linkProps(href)} aria-label={kind === "all" ? "More resources" : `More ${name.toLowerCase()}`} className="group flex flex-col items-center gap-2 text-[13px] font-medium text-ink-soft">
       <span className="grid size-24 place-content-center justify-items-center gap-1 rounded-full border border-brand/40 bg-white text-[#007a96] shadow-card transition-[transform,background-color,color] duration-200 ease-out group-hover:bg-[#0f5568] group-hover:text-white group-active:scale-[0.97]">
         <span className="text-[14px] font-semibold">More</span>
         <ArrowRight className="size-4" />
       </span>
-      {KINDS[kind].many}
+      {name}
     </a>
   );
 }
@@ -151,10 +155,10 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
   const [filter, setFilter] = useState<Kind | "all">("all");
   const ref = useRef<HTMLUListElement>(null);
   const reduce = useReducedMotion();
-  /* "All" leaves case studies to their own tab and the section above */
-  const kinds = filter === "all" ? ORDER.filter((k) => k !== "case") : [filter];
+  const kinds = filter === "all" ? ORDER : [filter];
+  const limit = filter === "all" ? SAMPLE : SHOWN;
   const seen: Partial<Record<Kind, number>> = {};
-  const shown = items.filter((i) => kinds.includes(i.kind) && (seen[i.kind] = (seen[i.kind] ?? 0) + 1) <= SHOWN);
+  const shown = items.filter((i) => kinds.includes(i.kind) && (seen[i.kind] = (seen[i.kind] ?? 0) + 1) <= limit);
 
   // a new filter starts from the first card
   useEffect(() => {
@@ -198,7 +202,7 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
 
         <ul
           ref={ref}
-          aria-label={filter === "all" ? "Podcasts, shorts and videos" : KINDS[filter].many}
+          aria-label={filter === "all" ? "A case study, a podcast, a short and a video" : KINDS[filter].many}
           tabIndex={0}
           className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-pl-4 gap-4 overflow-x-auto px-4 pb-6 pt-1.5 sm:mx-0 sm:scroll-pl-0 sm:px-0 xl:-mr-[calc((100vw-1240px)/2)] xl:pr-[calc((100vw-1240px)/2)]"
         >
@@ -217,7 +221,7 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
               </motion.li>
             ))}
             <motion.li key={`more-${filter}`} className="flex w-[150px] shrink-0 snap-start flex-col items-center justify-center gap-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }}>
-              {kinds.map((kind) => <MoreCircle key={kind} kind={kind} href={sources[kind]} />)}
+              {filter === "all" ? <MoreCircle kind="all" href={ALL_HREF} /> : <MoreCircle kind={filter} href={sources[filter]} />}
             </motion.li>
           </AnimatePresence>
         </ul>

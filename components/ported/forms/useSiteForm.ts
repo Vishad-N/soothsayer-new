@@ -19,6 +19,26 @@ function problem(el: Control, message: string): string | undefined {
   return el.validity.valid ? undefined : message;
 }
 
+/** Where the form was sent from, and what the browser volunteers: no address, no cookies, no ids. */
+function visitFields() {
+  let referrer = "";
+  try {
+    /* the page it came from, without its query string, which can carry tokens */
+    if (document.referrer) {
+      const r = new URL(document.referrer);
+      referrer = `${r.origin}${r.pathname}`;
+    }
+  } catch {
+    /* an unreadable referrer is left out */
+  }
+  return {
+    page: `${window.location.pathname}${window.location.search}`,
+    referrer,
+    language: navigator.language,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  };
+}
+
 /**
  * Sends a form to one of this site's endpoints without leaving the page. A field is checked when the
  * visitor leaves it having typed in it, its error goes as soon as it is put right, and a failed send
@@ -99,7 +119,7 @@ export function useSiteForm(endpoint: string, payload: (data: Record<string, str
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload(data), page: window.location.pathname }),
+        body: JSON.stringify({ ...payload(data), ...visitFields() }),
         signal: AbortSignal.timeout(30_000),
       });
       if (res.ok) {

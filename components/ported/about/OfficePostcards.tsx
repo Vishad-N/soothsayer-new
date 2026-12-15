@@ -4,11 +4,10 @@ import { useEffect, useState } from "react";
 import type { Office } from "@/lib/data";
 import s from "./OfficePostcards.module.css";
 
-/* One landmark for each office, drawn on a 200 x 150 ground. Livonia is part of Detroit's metro area,
-   so it shows Detroit's riverfront. `.lit` marks windows that come on after dark. */
+/* One landmark for each office, drawn on a 200 x 150 ground. Detroit shows its riverfront. `.lit` marks windows that come on after dark. */
 const SKYLINES: Record<string, React.ReactNode> = {
   /* the Renaissance Center */
-  Livonia: (
+  Detroit: (
     <>
       <path d="M8 150V104h22v46zM34 150V86h16v64zM152 150V92h20v58zM176 150v-34h18v34z" opacity=".55" />
       <path d="M68 150V62q9-8 18 0v88zM114 150V62q9-8 18 0v88zM82 150V34q18-12 36 0v116z" />
@@ -26,7 +25,7 @@ const SKYLINES: Record<string, React.ReactNode> = {
     </>
   ),
   /* the World Trade Center's two sails and three turbines */
-  Bahrain: (
+  Manama: (
     <>
       <path d="M36 150Q44 66 88 14v136zM164 150Q156 66 112 14v136z" />
       <path d="M86 52h28v3H86zM86 84h28v3H86zM86 116h28v3H86z" />
@@ -116,7 +115,7 @@ export function OfficePostcards({ places, selected, onSelect }: { places: readon
             </div>
             <div className={s.foot}>
               <p className={s.name}>{p.name}</p>
-              <p className={s.region}>{p.region}</p>
+              <p className={s.region}>{p.hq ? `${p.region} (Headquarters)` : p.region}</p>
               <p className={s.time}>{time?.text ?? "--:--"}</p>
             </div>
           </div>

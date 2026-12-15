@@ -7,7 +7,7 @@ export type IndustryKey = "mfg" | "retail" | "ins" | "energy" | "health" | "cros
 
 export interface CaseStudy { title: string; industry: IndustryKey; slug: string; order: number }
 export interface Capability { id: string; name: string; summary: string; path: string }
-export interface Office { name: string; region: string; address: string; lat: number; lon: number; timeZone: string }
+export interface Office { name: string; region: string; address: string; lat: number; lon: number; timeZone: string; hq?: boolean }
 export interface Role { slug: string; title: string; group: string; city: string; experience: string; board: string }
 export interface TeamMember { name: string; role: string }
 export interface TitledPath { title: string; path: string }
@@ -125,11 +125,30 @@ export const OFFICES: readonly Office[] = [
   { name: "Bahrain", region: "Kingdom of Bahrain", address: "Office 41, Mandarine Business Suites", lat: 26.22, lon: 50.58, timeZone: "Asia/Bahrain" },
 ];
 
+const officeNamed = (name: string) => OFFICES.find((o) => o.name === name)!;
+
+/**
+ * The one list of places for the About page (hero, "Where we work") and the footer's map: cities, in this order.
+ * The Contact page keeps its own full list above, with the headquarters street address.
+ */
+export const WORK_OFFICES: readonly Office[] = [
+  { name: "Detroit", region: "USA", address: "", lat: 42.33, lon: -83.05, timeZone: "America/Detroit", hq: true },
+  { ...officeNamed("Abu Dhabi"), region: "UAE" },
+  { ...officeNamed("Al-Khobar") },
+  { ...officeNamed("Bahrain"), name: "Manama", region: "Bahrain", lat: 26.22, lon: 50.58 },
+  { ...officeNamed("Hyderabad"), region: "India" },
+];
+
+/** Shown only in the "Partner offices" row of the About page. */
+export const PARTNER_OFFICES: readonly Office[] = [officeNamed("Al-Khor"), officeNamed("Salmiya")];
+
 export const TEAM: readonly TeamMember[] = [
   { name: "Gaurav Agrawal", role: "Chief Executive Officer" },
   { name: "Ritu Agrawal", role: "President" },
-  { name: "Dr. Dakshinamurthy Kolluru", role: "Chief Scientist" },
   { name: "Akshay Deshpande", role: "Senior Director, Artificial Intelligence" },
+  { name: "Shravan Adapa", role: "Director of AI" },
+  { name: "Anuradha Sharma", role: "AI Strategy" },
+  { name: "Anuj Bhargava", role: "Director of Data Science and Advanced Analytics" },
 ];
 
 export const TRAINING: readonly TitledPath[] = [

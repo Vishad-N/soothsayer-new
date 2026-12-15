@@ -39,8 +39,8 @@ export default async function CaseStudiesPage() {
           <Backdrop kind="mesh" seed={seed(0)} variant="right" className="vx-right" />
           <div className="wrap">
             <div className="cs-top">
-              <h1>{cases.length} problems we have worked on</h1>
-              <p className="lede">Each dot is one case study. Filter by industry, point at a dot to read it, and select it to open.</p>
+              <h1>Our Case Studies</h1>
+              <p className="lede">{cases.length} projects across {new Set(cases.map((c) => c.industry)).size} industries. Point at a dot to preview a study, then select it to read it in full.</p>
             </div>
             <HeroSearch />
             <Chips />

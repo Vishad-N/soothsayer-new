@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Rule: case studies on the home page, "AI in Action"
 
-- The section shows four case studies, then a More circle to /case-studies. Podcasts and Shorts also show four, then their own circle.
+- The "All" tab shows one case study, one podcast, one short and one video, then a single More circle to /resources (`SAMPLE` in `components/ActionRail.tsx`). The Case studies, Podcasts, Shorts and Videos tabs each show four, then their own circle.
 - The four are, in this order (the client's; do not reorder or swap them unasked): Demand and Price Prediction for Raw Materials; Ship from Store Optimization; AI Based Inventory Optimization; MRO Spare Parts Deduplication.
 - A newly added case study takes first place automatically: give it an `order` above 57 in `content/caseStudies.json`. The others move down one and the fourth is no longer shown. Of several new ones, the highest `order` comes first.
 - Code: `components/AIInAction.tsx` (`PICKED_UP_TO`) and `components/ActionRail.tsx` (`SHOWN`).
