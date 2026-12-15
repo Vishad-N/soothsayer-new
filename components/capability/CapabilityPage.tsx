@@ -11,8 +11,8 @@ import { KeycapButton } from "../ui/KeycapButton";
 import { ArrowRight, Chevron, LINE_ICONS } from "../ui/Icons";
 import { CornerRings } from "../ui/CornerRings";
 import { Reveal } from "../ui/Reveal";
+import { SITE } from "@/lib/site";
 
-const SITE = "https://soothsayeranalytics.com";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /* ------------------------------------------------------------- hero --- */

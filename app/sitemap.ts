@@ -9,8 +9,8 @@ import mediaArticles from "@/content/mediaArticles.json";
 import jobs from "@/content/jobs.json";
 import { isHidden } from "@/lib/hidden";
 import { INDUSTRY_PAGES } from "@/lib/industries";
+import { SITE } from "@/lib/site";
 
-const SITE = "https://soothsayeranalytics.com";
 
 export const dynamic = "force-static";
 

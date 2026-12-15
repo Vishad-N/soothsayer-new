@@ -1,5 +1,5 @@
 """
-Checks that nothing on this site depends on the old soothsayeranalytics.ai site any more.
+Checks that nothing on this site depends on the old (pre-launch) site any more.
 
     python scripts/check-routes.py                      # offline: reads next.config.ts and app/
     python scripts/check-routes.py --base http://localhost:3000   # also requests every path
@@ -13,7 +13,7 @@ import re, sys, urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OLD_HOST = "soothsayeranalytics.ai"
+OLD_HOST = "soothsayeranalytics.invalid-old-host"  # the .ai domain is now this site itself
 
 # Dynamic routes: prefix -> file that lists the valid slugs
 DYNAMIC = {

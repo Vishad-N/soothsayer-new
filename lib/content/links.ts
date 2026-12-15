@@ -1,9 +1,10 @@
 /** One rule for every link that comes from old or edited content. */
 import { isHidden } from "@/lib/hidden";
+import { SITE } from "@/lib/site";
 
 /** Pages that do not exist, so their links are dropped and only the words are kept. */
 const DEAD = new Set(["/events", "/text-analaytics-nlp", "/case-studies-data", "/contact-data"]);
-const OWN = /^(www\.)?soothsayeranalytics\.com$/i;
+const OWN = /^(www\.)?soothsayeranalytics\.(ai|com)$/i;
 
 /** Old addresses that now live elsewhere. Links in content go straight to the new address. */
 export const MOVED: readonly (readonly [from: string, to: string])[] = [
@@ -44,7 +45,7 @@ export function cleanHref(raw: string | undefined | null): string | null {
   if (/^[a-z][a-z0-9+.-]*:/i.test(href) && !/^https?:/i.test(href)) return null;
   let url: URL;
   try {
-    url = new URL(href, "https://soothsayeranalytics.com/");
+    url = new URL(href, `${SITE}/`);
   } catch {
     return null;
   }

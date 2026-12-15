@@ -5,6 +5,7 @@ import Script from "next/script";
 import { ContactNode } from "@/components/ContactNode";
 import { PauseOffscreen } from "@/components/ui/PauseOffscreen";
 import "./globals.css";
+import { SITE } from "@/lib/site";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -26,7 +27,6 @@ const generalSans = localFont({
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-const SITE = "https://soothsayeranalytics.com";
 const TITLE = "Soothsayer Analytics | Enterprise AI from Strategy to Production";
 const DESCRIPTION =
   "Bespoke AI and data science solutions that turn complex challenges into better business decisions. Strategy, generative and agentic AI, LLMOps, and responsible AI governance.";

@@ -81,7 +81,7 @@ Keep a copy of these values in a password manager. They are not in git or in the
 - [ ] `/sitemap.xml` and `/robots.txt` load
 
 Page addresses in the sitemap, canonical tags and link previews are fixed to
-`https://www.soothsayeranalytics.ai`, so link previews are only correct after the domain is connected.
+`https://soothsayeranalytics.ai` (the address is set once, in `lib/site.ts`), so link previews are only correct after the domain is connected.
 
 ## Connecting the domain
 
@@ -130,7 +130,10 @@ Changes often show within an hour, but SiteGround says to allow up to 72 hours.
    or choose Let's Encrypt and install it. Make sure it covers both `www` and the bare domain.
 2. Turn on **Security > HTTPS Enforce**.
 
-The app itself redirects `soothsayeranalytics.ai` to `www.soothsayeranalytics.ai`.
+The app itself redirects `www.soothsayeranalytics.ai`, `soothsayeranalytics.com` and `www.soothsayeranalytics.com`
+to `https://soothsayeranalytics.ai` (301, path kept; see `REDIRECTED_HOSTS` in `lib/site.ts`). For that to happen
+the `.com` domain must also be added to the same project and its DNS (`@` and `www`) pointed at the same host.
+Email on `.com` is not affected: leave its MX, SPF, DKIM and DMARC records as they are.
 
 ### 4. Check
 
@@ -138,6 +141,7 @@ The app itself redirects `soothsayeranalytics.ai` to `www.soothsayeranalytics.ai
     nslookup www.soothsayeranalytics.ai
     curl -I http://soothsayeranalytics.ai
     curl -I https://www.soothsayeranalytics.ai
+    curl -I https://soothsayeranalytics.com/about    # expect 301 to https://soothsayeranalytics.ai/about
 
 Both names should show SiteGround, the first `curl` should redirect, and the second should answer 200.
 Then repeat the test list, and submit the sitemap in Google Search Console.

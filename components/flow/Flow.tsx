@@ -26,7 +26,7 @@ const CONSULT = /^(schedule a consultation|register now|contact us)$/i;
  */
 function mapHref(href: string, label?: string, contact: string = LINKS.contact) {
   if (label && CONSULT.test(label.trim())) return contact;
-  const m = href.match(/^https?:\/\/(?:www\.)?soothsayeranalytics\.ai(\/.*)?$/);
+  const m = href.match(/^https?:\/\/(?:www\.)?soothsayeranalytics\.(?:ai|com)(\/.*)?$/);
   if (m) return m[1] || "/";
   if (href.startsWith("#")) return contact;
   return href;
