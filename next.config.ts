@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { REDIRECTED_HOSTS, SITE } from "./lib/site";
 
 /** 301s for the pages the Services section replaces (Services pages content, 11-25-2026). */
 const SERVICE_REDIRECTS: [string, string][] = [
@@ -70,6 +71,8 @@ const OLD_JOBS = [
 const buildCpus = Number(process.env.BUILD_CPUS) || undefined;
 
 const nextConfig: NextConfig = {
+  // do not announce the framework in every response
+  poweredByHeader: false,
   ...(buildCpus ? { experimental: { cpus: buildCpus } } : {}),
   async headers() {
     const value = "public, max-age=604800, stale-while-revalidate=2592000";
@@ -88,11 +91,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // one address for the site: https://soothsayeranalytics.com, without www
-      ...["www.soothsayeranalytics.com", "soothsayeranalytics.ai", "www.soothsayeranalytics.ai"].map((value) => ({
+      // one address for the site: https://soothsayeranalytics.ai, without www.
+      // The .com domain and every www host send visitors (and search engines) here.
+      ...REDIRECTED_HOSTS.map((value) => ({
         source: "/:path*",
         has: [{ type: "host" as const, value }],
-        destination: "https://soothsayeranalytics.com/:path*",
+        destination: `${SITE}/:path*`,
         permanent: true,
       })),
       ...OLD_PRESS.map(([title, slug]) => ({ source: `/media/${encodeURIComponent(title)}`, destination: `/media/${slug}`, statusCode: 301 })),

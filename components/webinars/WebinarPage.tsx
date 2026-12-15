@@ -13,8 +13,8 @@ import { LINKS } from "@/data/links";
 import { LeadForm } from "../forms/LeadForm";
 import { QuickAnswers } from "./QuickAnswers";
 import { WebinarCover } from "./WebinarCover";
+import { SITE } from "@/lib/site";
 
-const SITE = "https://soothsayeranalytics.com";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const initials = (name: string) =>

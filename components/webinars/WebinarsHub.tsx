@@ -15,8 +15,8 @@ import { ArchiveGrid, type ArchiveItem } from "./ArchiveGrid";
 import { CalendarArt } from "./CalendarArt";
 import { QuickAnswers } from "./QuickAnswers";
 import { QA } from "@/data/webinars";
+import { SITE } from "@/lib/site";
 
-const SITE = "https://soothsayeranalytics.com";
 
 export function WebinarsHubView() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Webinars" }];
