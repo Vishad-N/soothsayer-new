@@ -78,7 +78,7 @@ assert.equal(overLimit(4, 4), false);
 assert.equal(overLimit(5, 1), true);
 
 const statements = schemaStatements();
-assert.equal(statements.length, 7);
+assert.equal(statements.length, 11);
 assert.match(statements[0], /^create table if not exists leads/);
 
 const clip = { size: 10, httpEtag: '"v1"', writeHttpMetadata() {} };

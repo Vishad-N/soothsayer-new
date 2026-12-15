@@ -13,8 +13,20 @@ create table if not exists leads (
   case_study_slug text,
   ip_hash text,
   email_hash text,
+  referrer text,
+  city text,
+  region text,
+  country text,
   created_at text not null default (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
+
+alter table leads add column referrer text;
+
+alter table leads add column city text;
+
+alter table leads add column region text;
+
+alter table leads add column country text;
 
 create index if not exists leads_rate_ip on leads (ip_hash, created_at desc);
 

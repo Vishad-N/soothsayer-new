@@ -25,11 +25,19 @@ export function schemaStatements() {
   return schemaSql
     .split(/;\s*(?:\r?\n|$)/)
     .map((part) => part.trim())
-    .filter((part) => /create /i.test(part));
+    .filter((part) => /^(create|alter) /i.test(part));
 }
 
 export async function migrate(db: Db) {
-  for (const statement of schemaStatements()) await db.prepare(statement).run();
+  for (const statement of schemaStatements()) {
+    try {
+      await db.prepare(statement).run();
+    } catch (error) {
+      // SQLite has no "add column if not exists": a column that is already there is not a failure
+      if (/^alter /i.test(statement) && error instanceof Error && /duplicate column/i.test(error.message)) continue;
+      throw error;
+    }
+  }
 }
 
 export async function ping(db: Db) {
@@ -61,16 +69,27 @@ export async function insertLead(db: Db, id: string, kind: string, lead: LeadInp
     hear: lead.hear,
     projects: lead.projects,
     comments: lead.comments,
+    visit: {
+      device: lead.device,
+      browser: lead.browser,
+      os: lead.os,
+      language: lead.language,
+      timezone: lead.timezone,
+      utm_source: lead.utmSource,
+      utm_medium: lead.utmMedium,
+      utm_campaign: lead.utmCampaign,
+    },
   };
   await db.prepare(`
     insert into leads (
       id, kind, form, page, topic, name, email, company, phone, job_title,
-      payload, case_study_slug, ip_hash, email_hash
-    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      payload, case_study_slug, ip_hash, email_hash, referrer, city, region, country
+    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).bind(
     id, kind, lead.form, lead.page || null, lead.topic || null,
     lead.name, lead.email, lead.company, lead.mobile || null, lead.jobTitle || null,
     JSON.stringify(payload), slug, ipHash, emailHash,
+    lead.referrer || null, lead.city || null, lead.region || null, lead.country || null,
   ).run();
 }
 
@@ -116,7 +135,7 @@ function csvCell(value: unknown) {
 }
 
 const EXPORTS = {
-  leads: ["leads", ["id", "created_at", "kind", "form", "page", "topic", "name", "email", "company", "phone", "job_title", "case_study_slug", "payload"]],
+  leads: ["leads", ["id", "created_at", "kind", "form", "page", "referrer", "city", "region", "country", "topic", "name", "email", "company", "phone", "job_title", "case_study_slug", "payload"]],
   applications: ["applications", ["id", "created_at", "job_title", "page", "first_name", "last_name", "email", "phone", "city", "state", "country", "linkedin", "recent_job_title", "source", "resume_link", "additional_document_link"]],
   sends: ["email_sends", ["id", "created_at", "lead_id", "application_id", "role", "to_address", "subject", "status", "provider_id", "error"]],
 } as const;

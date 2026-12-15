@@ -39,6 +39,12 @@ async function loadPdf(origin: string, pdfPath: string) {
   return { filename, content: btoa(binary) };
 }
 
+/** A comma-separated list of addresses as the list Resend wants, or nothing. */
+function addresses(list?: string) {
+  const found = [...new Set((list ?? "").split(",").map((a) => a.trim()).filter(Boolean))];
+  return found.length ? found : undefined;
+}
+
 async function postResend(apiKey: string, from: string, message: Outbound) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -46,7 +52,7 @@ async function postResend(apiKey: string, from: string, message: Outbound) {
     body: JSON.stringify({
       from,
       to: [message.to],
-      cc: message.cc ? [message.cc] : undefined,
+      cc: addresses(message.cc),
       subject: message.subject,
       text: message.text,
       reply_to: message.replyTo,
@@ -99,6 +105,9 @@ export async function mailLead(db: Db, env: Env, id: string, lead: LeadInput) {
     ["Heard from", lead.hear],
     ["Projects", lead.projects],
     ["Comments", lead.comments],
+    ["Location", [lead.city, lead.region, lead.country].filter(Boolean).join(", ")],
+    ["Came from", lead.referrer],
+    ["Device", [lead.device, lead.browser, lead.os].filter(Boolean).join(", ")],
   ]);
   await sendOne(db, env, { leadId: id }, {
     role: "team",
@@ -119,7 +128,8 @@ export async function mailLead(db: Db, env: Env, id: string, lead: LeadInput) {
 
 export async function mailApplication(db: Db, env: Env, id: string, app: ApplicationInput) {
   const visitor = careerMail(app.firstName, app.lastName, app.jobTitle);
-  const cc = env.LEADS_CC?.trim() || undefined;
+  // JOBS_TO gets the application; JOBS_CC (info@ and Gaurav) are told of it too
+  const cc = [env.LEADS_CC, env.JOBS_CC].filter(Boolean).join(",") || undefined;
   const teamText = teamLeadText([
     ["Job", app.jobTitle],
     ["Page", app.page],

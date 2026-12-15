@@ -23,6 +23,19 @@ export type LeadInput = {
   hear: string;
   projects: string;
   comments: string;
+  /** Where and how the form was sent. Coarse by design: no address, no exact position. */
+  referrer: string;
+  city: string;
+  region: string;
+  country: string;
+  device: string;
+  browser: string;
+  os: string;
+  language: string;
+  timezone: string;
+  utmSource: string;
+  utmMedium: string;
+  utmCampaign: string;
 };
 
 export type ApplicationInput = {
@@ -62,6 +75,18 @@ export function readLead(body: Record<string, unknown>): LeadInput | null {
     hear: clip(body.hear),
     projects: clip(body.projects),
     comments: clip(body.comments, 4000),
+    referrer: clip(body.referrer, 300),
+    city: clip(body.city, 100),
+    region: clip(body.region, 100),
+    country: clip(body.country, 100),
+    device: clip(body.device, 20),
+    browser: clip(body.browser, 30),
+    os: clip(body.os, 30),
+    language: clip(body.language, 35),
+    timezone: clip(body.timezone, 60),
+    utmSource: clip(body.utmSource, 100),
+    utmMedium: clip(body.utmMedium, 100),
+    utmCampaign: clip(body.utmCampaign, 100),
   };
   if (clip(body.website)) return null;
   const contact = lead.form === CONTACT_FORM;
