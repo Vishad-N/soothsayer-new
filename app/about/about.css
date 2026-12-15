@@ -25,6 +25,12 @@
   font-size: clamp(36px,4.4vw,64px);
   margin-bottom: 22px;
 }
+:where(.p-about) .h-about .sub {
+  font-size: clamp(19px,1.9vw,24px);
+  font-weight: 700;
+  color: var(--ice);
+  margin: 0 0 14px;
+}
 :where(.p-about) .h-about .lede {
   color: var(--muted-d);
   margin-bottom: 30px;
@@ -77,7 +83,7 @@
 }
 :where(.p-about) .orbits {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(5,1fr);
   gap: 20px;
   margin: 0;
 }
@@ -121,10 +127,16 @@
   :where(.p-about) .orbits {
     grid-template-columns: 1fr 1fr;
   }
+  /* the fifth circle sits alone on the last row, centred at the same size as the others */
+  :where(.p-about) .orbits div:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 10px);
+  }
 }
 :where(.p-about) .team {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 20px;
 }
 :where(.p-about) .team li {
@@ -279,9 +291,33 @@
   :where(.p-about) .offices li:last-child:nth-child(3n+1) {
     grid-column: 1 / -1;
   }
+  :where(.p-about) .offices:not(.partner-offices) li:last-child:nth-child(3n+2) {
+    grid-column: span 2;
+  }
 }
 @media (min-width:561px) and (max-width:860px) {
   :where(.p-about) .offices li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
+  }
+}
+/* the partner offices: their own smaller row under the main list */
+:where(.p-about) .partner-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 40px 0 14px;
+}
+:where(.p-about) .partner-offices {
+  grid-template-columns: repeat(2,1fr);
+  max-width: 720px;
+}
+:where(.p-about) .partner-offices li {
+  padding: 20px 24px;
+}
+:where(.p-about) .partner-offices time {
+  font-size: 22px;
+}
+@media (max-width:560px) {
+  :where(.p-about) .partner-offices {
+    grid-template-columns: 1fr;
   }
 }

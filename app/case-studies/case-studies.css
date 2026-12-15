@@ -5,18 +5,22 @@
 }
 :where(.p-case-studies) .cs-top {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 20px 56px;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: 16px 64px;
   align-items: end;
   padding-top: 16px;
   margin-bottom: 28px;
 }
 :where(.p-case-studies) .cs-top h1 {
-  font-size: clamp(38px,4.6vw,66px);
+  font-size: clamp(40px,5.2vw,76px);
+  line-height: 1.02;
+  margin: 0;
 }
 :where(.p-case-studies) .cs-top .lede {
   color: var(--muted);
-  margin: 0;
+  margin: 0 0 6px;
+  max-width: 34em;
+  justify-self: end;
 }
 :where(.p-case-studies) .k-mfg {
   --c: #0f5568;
@@ -134,8 +138,11 @@
   :where(.p-case-studies) .cs-top {
     grid-template-columns: 1fr;
   }
+  :where(.p-case-studies) .cs-top .lede {
+    justify-self: start;
+  }
   :where(.p-case-studies) .field {
-    height: 520px;
+    height: 560px;
     --s: 18px;
   }
   :where(.p-case-studies) .dot {
@@ -357,7 +364,7 @@
 }
 :where(.p-case-studies) .labels span {
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }

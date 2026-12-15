@@ -29,6 +29,12 @@ const PARTNERS = [
   { name: "Soothsayer Mazrui AI", note: "(UAE joint venture with Mazrui Energy Services)", phone: "+971 2 513 9000", email: "info@mazruiinternational.ae" },
 ];
 
+/* Direct contacts: each card is a mailto link. */
+const PEOPLE: { name: string; role: string; email: string }[] = [
+  { name: "Gaurav Agrawal", role: "CEO", email: "gaurav@soothsayeranalytics.com" },
+  { name: "Eric", role: "", email: "eric@soothsayeranalytics.com" },
+];
+
 const ROUTES = [
   ["Looking for a job", "See open roles and apply.", "/careers"],
   ["Media and announcements", "Read the newsroom.", "/media"],
@@ -44,18 +50,29 @@ export default function ContactPage() {
         <Backdrop kind="foresight" seed={seed(0)} className="vx-hero" />
         <div className="wrap">
           <h1>Tell us what you want to predict, explain or improve</h1>
-          <EnquiryForm />
+          <div className="direct">
+            <a href={`tel:${TEL}`}><span>Call us</span><strong>{PHONE}</strong><em>844-447-6684</em></a>
+            <a href={`mailto:${EMAIL}`}><span>Email us</span><strong className="long">{EMAIL}</strong><em>General enquiries</em></a>
+            <a href="mailto:info_ME@SoothsayerAnalytics.com"><span>Middle East</span><strong className="long">info_ME@<wbr />SoothsayerAnalytics.com</strong><em>Regional enquiries</em></a>
+          </div>
+          <p className="direct-label">Or reach our leadership directly</p>
+          <div className="direct people">
+            {PEOPLE.map((p) => (
+              <a key={p.name} href={p.email ? `mailto:${p.email}` : undefined}>
+                <span>Email</span>
+                <strong className="long">{p.name}</strong>
+                {p.role && <em>{p.role}</em>}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
-      <Divider to="white" />
+      <Divider to="mist" />
 
-      <section className="s s-white grid-bg">
-        <Backdrop kind="grid" seed={seed(1)} />
-        <div className="wrap direct">
-          <a href={`tel:${TEL}`}><span>Call us</span><strong>{PHONE}</strong><em>844-447-6684</em></a>
-          <a href={`mailto:${EMAIL}`}><span>Email us</span><strong className="long">{EMAIL}</strong><em>General enquiries</em></a>
-          <a href="mailto:info_ME@SoothsayerAnalytics.com"><span>Middle East</span><strong className="long">info_ME@<wbr />SoothsayerAnalytics.com</strong><em>Regional enquiries</em></a>
+      <section className="s s-mist">
+        <div className="wrap">
+          <EnquiryForm />
         </div>
       </section>
 
@@ -65,7 +82,7 @@ export default function ContactPage() {
         <Backdrop kind="mesh" seed={seed(2)} variant="left" className="vx-left" />
         <div className="wrap">
           <Head title="Find the office nearest you" lede="Hands on each clock show the local time now." />
-          <figure className="omap" role="img" aria-label="World map marking Detroit (headquarters), the UAE, Bahrain, Saudi Arabia, and Hyderabad">
+          <figure className="omap" role="img" aria-label="World map marking Detroit (headquarters), Abu Dhabi, Al-Khobar, Manama and Hyderabad">
             <Backdrop kind="world" seed={seed(3)} variant="offices" className="vx-offices" pins={OFFICE_PINS} />
           </figure>
           <ul className="offs">

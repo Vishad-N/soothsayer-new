@@ -10,7 +10,7 @@ import { AboutHero } from "@/components/ported/about/AboutHero";
 import { Button } from "@/components/ported/ui/Button";
 import { Head } from "@/components/ported/ui/Head";
 import { SmartLink } from "@/components/ported/ui/SmartLink";
-import { CLIENTS, CLIENTS_AMERICAS, CLIENTS_EMEA, OFFICES, TEAM } from "@/lib/data";
+import { CLIENTS, CLIENTS_AMERICAS, CLIENTS_EMEA, PARTNER_OFFICES, TEAM, WORK_OFFICES } from "@/lib/data";
 import { getArticleList } from "@/lib/content";
 import { getPublishedNews } from "@/lib/news";
 import { ClientWall } from "@/components/ported/about/ClientWall";
@@ -21,7 +21,7 @@ import "./about.css";
 export const metadata: Metadata = {
   title: { absolute: "About us | Soothsayer Analytics" },
   alternates: { canonical: "/about" },
-  description: "An AI and data science company working since 2014, with a global headquarters in Livonia, Michigan.",
+  description: "An AI and data science company working since 2014, with its headquarters in Detroit.",
 };
 
 /* seeds for the moving backgrounds, in the order they appear on the page */
@@ -68,15 +68,20 @@ export default async function AboutPage() {
           <h2>We see AI as the biggest opportunity to create competitive advantage</h2>
           <div>
             <p>That belief shapes how we work. A model is only useful when the people it was built for trust it and use it, so we plan for adoption from the first conversation.</p>
-            <p>Our work spans consulting, strategy, research and training, along with the AuGENT platform and solutions for ESG analytics and multilingual assistance.</p>
+            <p>
+              Our work runs from AI strategy and Proof of Value to delivery, managed services and training for your teams. We also build our own platforms,{" "}
+              <SmartLink href="/solutions/augent">AuGENT</SmartLink>, <SmartLink href="/solutions/avantiq">AvantiQ</SmartLink> and{" "}
+              <SmartLink href="/solutions/arcfolios">ArcFolios</SmartLink>, so every engagement starts on a foundation that already works.
+            </p>
           </div>
         </div>
         <div className="wrap">
           <dl className="orbits">
-            <div><dd>50+</dd><dt>clients</dt></div>
-            <div><dd>120+</dd><dt>professionals</dt></div>
-            <div><dd>65+</dd><dt>case studies</dt></div>
-            <div><dd>25,000+</dd><dt>people trained</dt></div>
+            <div><dd>12+</dd><dt>years in business</dt></div>
+            <div><dd>75+</dd><dt>global clients</dt></div>
+            <div><dd>100+</dd><dt>AI solutions deployed</dt></div>
+            <div><dd>120+</dd><dt>AI engineers</dt></div>
+            <div><dd>5+</dd><dt>countries we operate from</dt></div>
           </dl>
         </div>
       </section>
@@ -100,7 +105,7 @@ export default async function AboutPage() {
       <section className="s s-steel" id="clients">
         <Backdrop kind="rings" seed={seed(3)} variant="center" className="vx-center" />
         <div className="wrap">
-          <Head title="Some of the companies we have helped" lede="Across the Americas, Europe, the Middle East and Africa." />
+          <Head title="Companies we helped" lede="Across the Americas, Europe, the Middle East and Africa." />
           <ClientWall featured={CLIENTS} regions={ROLLS} />
         </div>
       </section>
@@ -122,9 +127,15 @@ export default async function AboutPage() {
       <section className="s s-ink">
         <Backdrop kind="world" seed={seed(4)} className="vx-floor" />
         <div className="wrap">
-          <Head title="Offices and partner locations" lede="Local time shown at each. Middle East locations include partner offices." />
+          <Head title="Where we work" lede="Local time shown at each." />
           <ul className="offices">
-            {OFFICES.map((o) => (
+            {WORK_OFFICES.map((o) => (
+              <li key={o.name}><h3>{o.name}</h3><span>{o.hq ? `${o.region} (Headquarters)` : o.region}</span>{o.address && <address>{o.address}</address>}<LocalTime timeZone={o.timeZone} /></li>
+            ))}
+          </ul>
+          <h3 className="partner-title">Partner offices</h3>
+          <ul className="offices partner-offices">
+            {PARTNER_OFFICES.map((o) => (
               <li key={o.name}><h3>{o.name}</h3><span>{o.region}</span><address>{o.address}</address><LocalTime timeZone={o.timeZone} /></li>
             ))}
           </ul>
@@ -137,7 +148,7 @@ export default async function AboutPage() {
         <div className="wrap give">
           <div>
             <h2>Beyond client work</h2>
-            <p>Our philanthropy and community initiatives have their own page, including work with education-focused organisations.</p>
+            <p>Our philanthropy and community initiatives have their own page, including work with education-focused organizations.</p>
           </div>
           <div className="row">
             <Button href="/philanthropy">Read about philanthropy</Button>

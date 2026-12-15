@@ -4,7 +4,6 @@ import type { NextConfig } from "next";
 const SERVICE_REDIRECTS: [string, string][] = [
   ["/data-science-consulting", "/services"],
   ["/strategy-blueprint", "/services/ai-strategy-roadmap"],
-  ["/digital-competency", "/services/ai-enablement"],
   ["/corporate-training", "/services/ai-enablement"],
   ["/artificial-intelligence-deep-learning-accelerated-certificate-course", "/services/ai-enablement"],
   ["/education-certification-advanced-certification-program", "/services/ai-enablement"],

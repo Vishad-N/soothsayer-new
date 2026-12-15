@@ -35,7 +35,7 @@ export function schemaStatements() {
   return schemaSql
     .split(/;\s*(?:\r?\n|$)/)
     .map((part) => part.trim())
-    .filter((part) => /create /i.test(part));
+    .filter((part) => /^(create|alter) /i.test(part));
 }
 
 export async function migrate(db: Db) {
@@ -70,15 +70,26 @@ export async function insertLead(db: Db, id: string, kind: string, lead: LeadInp
     hear: lead.hear,
     projects: lead.projects,
     comments: lead.comments,
+    visit: {
+      device: lead.device,
+      browser: lead.browser,
+      os: lead.os,
+      language: lead.language,
+      timezone: lead.timezone,
+      utm_source: lead.utmSource,
+      utm_medium: lead.utmMedium,
+      utm_campaign: lead.utmCampaign,
+    },
   };
   await db`
     insert into leads (
       id, kind, form, page, topic, name, email, company, phone, job_title,
-      payload, case_study_slug, ip_hash, email_hash
+      payload, case_study_slug, ip_hash, email_hash, referrer, city, region, country
     ) values (
       ${id}::uuid, ${kind}, ${lead.form}, ${lead.page || null}, ${lead.topic || null},
       ${lead.name}, ${lead.email}, ${lead.company}, ${lead.mobile || null}, ${lead.jobTitle || null},
-      ${db.json(payload)}, ${slug}, ${ipHash}, ${emailHash}
+      ${db.json(payload)}, ${slug}, ${ipHash}, ${emailHash},
+      ${lead.referrer || null}, ${lead.city || null}, ${lead.region || null}, ${lead.country || null}
     )
   `;
 }
@@ -130,7 +141,7 @@ function csvCell(value: unknown) {
 export async function exportCsv(db: Db, which: "leads" | "applications" | "sends") {
   const rows = which === "leads"
     ? await db<Record<string, unknown>[]>`
-        select id, created_at, kind, form, page, topic, name, email, company, phone, job_title, case_study_slug, payload
+        select id, created_at, kind, form, page, referrer, city, region, country, topic, name, email, company, phone, job_title, case_study_slug, payload
         from leads order by created_at desc limit 5000
       `
     : which === "applications"
@@ -144,7 +155,7 @@ export async function exportCsv(db: Db, which: "leads" | "applications" | "sends
         from email_sends order by created_at desc limit 5000
       `;
   const header = rows[0] ? Object.keys(rows[0]) : which === "leads"
-    ? ["id", "created_at", "kind", "form", "page", "topic", "name", "email", "company", "phone", "job_title", "case_study_slug", "payload"]
+    ? ["id", "created_at", "kind", "form", "page", "referrer", "city", "region", "country", "topic", "name", "email", "company", "phone", "job_title", "case_study_slug", "payload"]
     : which === "applications"
     ? ["id", "created_at", "job_title", "page", "first_name", "last_name", "email", "phone", "city", "state", "country", "linkedin", "recent_job_title", "source", "resume_link", "additional_document_link"]
     : ["id", "created_at", "lead_id", "application_id", "role", "to_address", "subject", "status", "provider_id", "error"];

@@ -9,7 +9,7 @@ type Point = [number, number];
 
 /* cluster centres as fractions of the field: wide screens, then narrow */
 const WIDE: Record<IndustryKey, Point> = { mfg: [0.2, 0.5], retail: [0.49, 0.27], ins: [0.5, 0.73], cross: [0.75, 0.47], energy: [0.92, 0.24], health: [0.92, 0.76] };
-const TALL: Record<IndustryKey, Point> = { mfg: [0.5, 0.2], retail: [0.26, 0.52], ins: [0.74, 0.52], cross: [0.26, 0.78], energy: [0.72, 0.75], health: [0.72, 0.92] };
+const TALL: Record<IndustryKey, Point> = { mfg: [0.5, 0.17], retail: [0.26, 0.47], ins: [0.77, 0.43], cross: [0.26, 0.74], energy: [0.77, 0.68], health: [0.77, 0.88] };
 const KEYS = Object.keys(WIDE) as IndustryKey[];
 const CENTRE: Point = [0.5, 0.47];
 

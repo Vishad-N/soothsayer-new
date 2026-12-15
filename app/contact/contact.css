@@ -98,6 +98,8 @@
 }
 :where(.p-contact) .direct a {
   background: var(--mist);
+  /* the cards now sit in the dark hero, which sets white text */
+  color: var(--text);
   border-radius: 24px;
   padding: 30px;
   text-decoration: none;
@@ -107,7 +109,7 @@
   min-width: 0;
   transition: background .25s,color .25s,translate .45s var(--spring);
 }
-:where(.p-contact) .direct a:hover {
+:where(.p-contact) .direct a[href]:hover {
   background: var(--ink);
   color: #fff;
   translate: 0 -6px;
@@ -116,7 +118,7 @@
   font-weight: 700;
   color: var(--steel);
 }
-:where(.p-contact) .direct a:hover span {
+:where(.p-contact) .direct a[href]:hover span {
   color: var(--sky);
 }
 :where(.p-contact) .direct strong {
@@ -131,8 +133,21 @@
   margin-top: auto;
   opacity: .75;
 }
+:where(.p-contact) .direct-label {
+  margin: 36px 0 14px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 12px rgb(6 34 42 / .7);
+}
+:where(.p-contact) .direct.people {
+  grid-template-columns: repeat(2,1fr);
+}
+:where(.p-contact) .direct.people a {
+  padding: 24px 30px;
+}
 @media (max-width:860px) {
-  :where(.p-contact) .direct {
+  :where(.p-contact) .direct,
+  :where(.p-contact) .direct.people {
     grid-template-columns: 1fr;
   }
 }

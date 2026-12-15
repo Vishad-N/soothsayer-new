@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { deliver, isEmail, rateLimited, readForm, text } from "@/lib/form-guard";
 import { forwardToWorker } from "@/lib/leads-api";
+import { visitMeta } from "@/lib/visitor-meta";
 
 /**
  * Every lead form on the site posts here. The submission is checked, then stored by the Cloudflare
@@ -41,11 +42,15 @@ export async function POST(req: Request) {
   if (limited) return limited;
 
   const topic = text(body.topic, 200);
+  const visit = await visitMeta(req, body);
+  const place = [visit.city, visit.region, visit.country].filter(Boolean).join(", ");
   const lead: Record<string, string> = {
     _subject: `New lead: ${form}${topic ? ` (${topic})` : ""}`,
     Form: form,
     ...(topic ? { Topic: topic } : {}),
-    Page: text(body.page, 300),
+    Page: visit.page,
+    ...(place ? { Location: place } : {}),
+    ...(visit.referrer ? { Referrer: visit.referrer } : {}),
   };
   for (const [key, label] of Object.entries(FIELDS)) {
     const value = text(body[key]);
@@ -55,7 +60,7 @@ export async function POST(req: Request) {
   const stored = await forwardToWorker(req, "/v1/leads", {
     form,
     topic,
-    page: text(body.page, 300),
+    ...visit,
     name: text(body.name),
     email: text(body.email),
     company: text(body.company),

@@ -10,4 +10,6 @@ export type Env = {
   LEADS_TO: string;
   JOBS_TO: string;
   LEADS_CC?: string;
+  /** Also told of every job application, comma-separated. */
+  JOBS_CC?: string;
 };

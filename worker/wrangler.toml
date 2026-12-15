@@ -14,6 +14,7 @@ MAIL_FROM = "Soothsayer Analytics <info@soothsayeranalytics.com>"
 LEADS_TO = "info@soothsayeranalytics.com"
 JOBS_TO = "jobs@soothsayeranalytics.com"
 LEADS_CC = ""
+JOBS_CC = "info@soothsayeranalytics.com,gaurav@soothsayeranalytics.com"
 
 # The site's videos. Create it once: npx wrangler r2 bucket create soothsayer-videos
 [[r2_buckets]]

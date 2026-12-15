@@ -22,7 +22,6 @@ export const MOVED: readonly (readonly [from: string, to: string])[] = [
   ["/data-science-consulting", "/services"],
   ["/strategy-blueprint", "/services/ai-strategy-roadmap"],
   ["/research-and-development", "/services/applied-ai-research"],
-  ["/digital-competency", "/services/ai-enablement"],
   ["/corporate-training", "/services/ai-enablement"],
   ["/artificial-intelligence-deep-learning-accelerated-certificate-course", "/services/ai-enablement"],
   ["/education-certification-advanced-certification-program", "/services/ai-enablement"],

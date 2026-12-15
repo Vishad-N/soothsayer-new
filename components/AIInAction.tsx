@@ -4,12 +4,10 @@ import { ytThumb } from "@/data/images";
 import { LINKS } from "@/data/links";
 import { getCaseStudyList } from "@/lib/content";
 import { INDUSTRIES, caseHref } from "@/lib/data";
-import { WEBINARS, webinarHref } from "@/data/webinars";
 import { ActionRail, type ActionItem } from "./ActionRail";
 
 /**
- * "AI in Action": case studies, podcasts, webinars and demos in one mixed rail.
- * Built on the server so the full webinar archive never reaches the browser.
+ * "AI in Action": case studies, podcasts, shorts and demos in one mixed rail.
  */
 const CASE_IMG = "/images/cdn/";
 
@@ -45,9 +43,16 @@ const podcasts: ActionItem[] = PODCASTS.episodes.map((e) => ({
   id: e.id, kind: "podcast", title: e.title, meta: `${e.guest} · ${e.role}`, image: ytThumb(e.id), youtube: e.id,
 }));
 
-const webinars: ActionItem[] = WEBINARS.filter((w) => w.hero)
-  .slice(0, 4)
-  .map((w) => ({ id: w.slug, kind: "webinar", title: w.title, meta: w.date, image: w.hero!, href: webinarHref(w.slug) }));
+/** The channel's own shorts: each card opens the short on YouTube, with no preview in the card. */
+const SHORTS: [id: string, title: string][] = [
+  ["T1T72anllTw", "Data Management: Key to AI Success"],
+  ["35lr6og-mFs", "AI Magic: Transforming Data Science Productivity!"],
+  ["KoBXnqSX1_U", "Overcoming Latency: Industrial IoT in Manufacturing"],
+  ["HN6PA_wzPC0", "What is the most exciting development in the Global AI Landscape"],
+];
+const shorts: ActionItem[] = SHORTS.map(([id, title]) => ({
+  id, kind: "webinar", title, meta: "Short on YouTube", image: ytThumb(id), href: `https://www.youtube.com/shorts/${id}`,
+}));
 
 /** One of each in turn, so the first screenful already shows the mix. */
 function interleave(...lists: ActionItem[][]) {
@@ -63,11 +68,11 @@ export async function AIInAction() {
     <ActionRail
       title={PODCASTS.title}
       body={PODCASTS.body}
-      items={interleave(await caseItems(), podcasts, webinars, demos)}
+      items={interleave(await caseItems(), podcasts, shorts, demos)}
       sources={{
         case: LINKS.caseStudies,
         podcast: LINKS.podcasts,
-        webinar: LINKS.webinars,
+        webinar: `${LINKS.youtube}/shorts`,
         demo: LINKS.videos,
       }}
     />
