@@ -3,6 +3,7 @@ import { STUDIES, findStudy } from "./catalog";
 import { careerMail, caseStudyMail, contactMail, easternTime, teamCareerMail, teamContactMail } from "./copy";
 import { schemaStatements } from "./db";
 import worker from "./index";
+import { findPdf } from "./mail";
 import { overLimit, readApplication, readLead } from "./validate";
 
 const ctx = { waitUntil() {}, passThroughOnException() {}, props: {} };
@@ -108,5 +109,16 @@ assert.equal((await call("/wix/a%20b.mp4", { method: "HEAD" }, videoEnv)).header
 assert.equal((await call("/wix/a%20b.mp4", { headers: { range: "bytes=10-" } }, videoEnv)).status, 416);
 assert.equal((await call("/wix/none.mp4", {}, videoEnv)).status, 404);
 assert.equal((await call("/private/a.mp4", {}, videoEnv)).status, 503);
+
+// case-study PDFs: the main origin first, the fallback only when it has no file
+const realFetch = globalThis.fetch;
+const pdfFrom = async (has: string[]) => {
+  globalThis.fetch = (async (input: unknown) => (has.includes(new URL(String(input)).host) ? new Response("%PDF-1.4 test") : new Response("no", { status: 404 }))) as typeof fetch;
+  return (await findPdf(["https://main.test", "https://spare.test"], "/a.pdf"))?.href ?? null;
+};
+assert.equal(await pdfFrom(["main.test", "spare.test"]), "https://main.test/a.pdf");
+assert.equal(await pdfFrom(["spare.test"]), "https://spare.test/a.pdf");
+assert.equal(await pdfFrom([]), null);
+globalThis.fetch = realFetch;
 
 console.log("worker checks passed");

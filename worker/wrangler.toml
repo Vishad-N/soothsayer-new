@@ -10,11 +10,13 @@ rules = [{ type = "Text", globs = ["**/*.sql"], fallthrough = false }]
 # Public routing. Secrets are NOT here: DATABASE_URL, LEADS_API_SECRET, RESEND_API_KEY, HASH_SALT.
 [vars]
 ASSET_ORIGIN = "https://soothsayeranalytics.ai"
+# case-study PDFs come from here until the site is live on the .ai domain
+ASSET_FALLBACK_ORIGIN = "https://gaurava5.sg-host.com"
 MAIL_FROM = "Soothsayer Analytics <info@soothsayeranalytics.com>"
 LEADS_TO = "info@soothsayeranalytics.com,eric@soothsayeranalytics.com"
 JOBS_TO = "jobs@soothsayeranalytics.com"
 LEADS_CC = ""
-JOBS_CC = ""
+JOBS_CC = "info@soothsayeranalytics.com,gaurav@soothsayeranalytics.com"
 
 # The site's videos. Create it once: npx wrangler r2 bucket create soothsayer-videos
 [[r2_buckets]]

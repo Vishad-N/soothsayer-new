@@ -5,16 +5,45 @@ import type { Db } from "./db";
 import { insertSend } from "./db";
 import { leadKind, type ApplicationInput, type LeadInput } from "./validate";
 
+const PDF_CAP = 8 * 1024 * 1024;
+
 type Outbound = Mail & {
   role: "team" | "visitor";
   to: string;
   cc?: string;
   replyTo?: string;
+  attachment?: { filename: string; content: string };
 };
 
 function assetHref(origin: string, path: string) {
   const base = origin.endsWith("/") ? origin : `${origin}/`;
   return new URL(path, base).href;
+}
+
+/** The PDF from the first origin that has it, with the address it came from. */
+export async function findPdf(origins: (string | undefined)[], pdfPath: string) {
+  for (const origin of origins) {
+    if (!origin) continue;
+    const file = await loadPdf(origin, pdfPath).catch(() => null);
+    if (file) return { file, href: assetHref(origin, pdfPath) };
+  }
+  return null;
+}
+
+async function loadPdf(origin: string, pdfPath: string) {
+  const href = assetHref(origin, pdfPath);
+  const res = await fetch(href, { signal: AbortSignal.timeout(10_000) });
+  if (!res.ok) return null;
+  const buf = await res.arrayBuffer();
+  if (buf.byteLength < 5 || buf.byteLength > PDF_CAP) return null;
+  if (new TextDecoder().decode(buf.slice(0, 5)) !== "%PDF-") return null;
+  const bytes = new Uint8Array(buf);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x2000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x2000));
+  }
+  const filename = decodeURIComponent(new URL(href).pathname.split("/").pop() || "case-study.pdf");
+  return { filename, content: btoa(binary) };
 }
 
 /** The full address of the page a form was sent from. Only ever an address on the site itself. */
@@ -42,6 +71,7 @@ async function postResend(apiKey: string, from: string, message: Outbound) {
       text: message.text,
       html: message.html,
       reply_to: message.replyTo,
+      attachments: message.attachment ? [message.attachment] : undefined,
     }),
     signal: AbortSignal.timeout(15_000),
   });
@@ -69,18 +99,22 @@ export async function mailLead(db: Db, env: Env, id: string, lead: LeadInput) {
   const at = new Date();
   const page = pageHref(env.ASSET_ORIGIN, lead.page);
   let team: Mail, visitor: Mail;
+  let attachment: Outbound["attachment"];
   if (leadKind(lead.form) === "case_study") {
     const study = findStudy(STUDIES, lead.page, lead.topic);
     const title = study?.title || lead.topic || "our case study";
     team = teamCaseStudyMail(lead, title, page, at);
-    visitor = caseStudyMail(lead.name, title, study?.pdf ? assetHref(env.ASSET_ORIGIN, study.pdf) : "");
+    // attached, and linked at whichever origin has the file today
+    const found = study?.pdf ? await findPdf([env.ASSET_ORIGIN, env.ASSET_FALLBACK_ORIGIN], study.pdf) : null;
+    attachment = found?.file;
+    visitor = caseStudyMail(lead.name, title, found?.href ?? (study?.pdf ? assetHref(env.ASSET_ORIGIN, study.pdf) : ""));
   } else {
     team = teamContactMail(lead, page, at);
     visitor = contactMail(lead.name);
   }
   const cc = env.LEADS_CC?.trim() || undefined;
   await sendOne(db, env, { leadId: id }, { role: "team", to: env.LEADS_TO, cc, ...team, replyTo: lead.email });
-  await sendOne(db, env, { leadId: id }, { role: "visitor", to: lead.email, ...visitor });
+  await sendOne(db, env, { leadId: id }, { role: "visitor", to: lead.email, ...visitor, attachment });
 }
 
 export async function mailApplication(db: Db, env: Env, id: string, app: ApplicationInput) {
