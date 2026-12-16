@@ -118,7 +118,8 @@ export async function mailLead(db: Db, env: Env, id: string, lead: LeadInput) {
 }
 
 export async function mailApplication(db: Db, env: Env, id: string, app: ApplicationInput) {
-  const cc = [env.LEADS_CC, env.JOBS_CC].filter(Boolean).join(",") || undefined;
+  // applications go to JOBS_TO alone unless JOBS_CC names someone; LEADS_CC is for enquiries only
+  const cc = env.JOBS_CC?.trim() || undefined;
   await sendOne(db, env, { applicationId: id }, { role: "team", to: env.JOBS_TO, cc, ...teamCareerMail(app, new Date()), replyTo: app.email });
   await sendOne(db, env, { applicationId: id }, { role: "visitor", to: app.email, ...careerMail(app.firstName, app.jobTitle) });
 }

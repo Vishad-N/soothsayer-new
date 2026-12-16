@@ -1,7 +1,7 @@
 /**
  * The six form emails, from the client's document "Soothsayer Website Form Emails" (15 December 2026).
- * Each form sends one to the visitor and one to the team. Every visitor email ends with the same two
- * contact cards.
+ * Each form sends one to the visitor and one to the team. Visitor emails end with contact cards: both
+ * people, except the reply to a job application, which has Gaurav's alone.
  *
  * A field left blank shows "Not provided" in a team email and is left out of a visitor email.
  */
@@ -18,7 +18,7 @@ const greeting = (first: string) => (first ? [`Hi ${first},`, ""] : []);
 const escape = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-/** The two people every visitor email offers as a direct contact. */
+/** The people a visitor email can offer as a direct contact. */
 const PEOPLE = [
   { name: "Gaurav Agrawal", role: "Chief Executive Officer", email: "gaurav@soothsayeranalytics.com" },
   { name: "Eric Christopher", role: "AI Strategy and Growth Lead", email: "eric@soothsayeranalytics.com" },
@@ -49,18 +49,19 @@ function card(person: (typeof PEOPLE)[number], subject: string) {
 }
 
 /** An email to a visitor, as plain text and as HTML: the message, then the two contact cards. */
-function visitorMail(subject: string, first: string, paragraphs: string[], link?: { label: string; href: string }): Mail {
+function visitorMail(subject: string, first: string, paragraphs: string[], link?: { label: string; href: string }, people = PEOPLE): Mail {
+  const reach = people.length === 1 ? `If you would like to reach us sooner, write to ${firstOf(people[0].name)} directly.` : REACH;
   const p = (inner: string) => `<p style="margin:0 0 16px">${inner}</p>`;
   return {
     subject,
     text: [
       ...greeting(first),
       ...paragraphs.flatMap((paragraph, i) => [paragraph, "", ...(i === 0 && link ? [link.href, ""] : [])]),
-      REACH,
+      reach,
       "",
       "Best regards,",
       "",
-      ...PEOPLE.flatMap((person) => [person.name, person.role, person.email, ""]),
+      ...people.flatMap((person) => [person.name, person.role, person.email, ""]),
       "Soothsayer Analytics",
       "www.soothsayeranalytics.ai",
     ].join("\n"),
@@ -73,9 +74,9 @@ function visitorMail(subject: string, first: string, paragraphs: string[], link?
       ...paragraphs.map((paragraph, i) => p(escape(paragraph)) + (i === 0 && link
         ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px"><tr><td bgcolor="#0c2631" style="border-radius:999px;background:#0c2631"><a href="${escape(link.href)}" style="display:inline-block;padding:12px 24px;font-size:14.5px;font-weight:bold;color:#ffffff;text-decoration:none">${escape(link.label)}</a></td></tr></table>`
         : "")),
-      p(escape(REACH)),
+      p(escape(reach)),
       `</td></tr>`,
-      `<tr><td align="center" style="padding:4px 16px 12px;text-align:center;font-size:0">${PEOPLE.map((person) => card(person, subject)).join("")}</td></tr>`,
+      `<tr><td align="center" style="padding:4px 16px 12px;text-align:center;font-size:0">${people.map((person) => card(person, subject)).join("")}</td></tr>`,
       `<tr><td style="padding:8px 26px 26px;font-size:13.5px;line-height:1.6;color:#50666f">Best regards,<br>The Soothsayer Analytics Team<br><a href="https://www.soothsayeranalytics.ai" style="color:#00657d">www.soothsayeranalytics.ai</a></td></tr>`,
       `</table>`,
       `</div>`,
@@ -86,7 +87,7 @@ function visitorMail(subject: string, first: string, paragraphs: string[], link?
 export function careerMail(first: string, position: string): Mail {
   return visitorMail("Thank you for applying to Soothsayer Analytics", first, [
     `Thank you for applying for the ${position} role at Soothsayer Analytics. We have received your application, and a member of our team will be in touch soon.`,
-  ]);
+  ], undefined, PEOPLE.slice(0, 1));
 }
 
 export function contactMail(name: string): Mail {
