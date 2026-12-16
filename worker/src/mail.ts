@@ -1,4 +1,5 @@
-import { careerMail, caseStudyMail, contactMail, teamCareerMail, teamCaseStudyMail, teamContactMail, type Mail } from "./copy";
+import { careerMail, caseStudyMail, contactMail, teamCareerMail, teamCaseStudyMail, teamContactMail, webinarMail, type Mail } from "./copy";
+import { findRegistration } from "./webinars";
 import { findStudy, STUDIES } from "./catalog";
 import type { Env } from "./env";
 import type { Db } from "./db";
@@ -110,7 +111,8 @@ export async function mailLead(db: Db, env: Env, id: string, lead: LeadInput) {
     visitor = caseStudyMail(lead.name, title, found?.href ?? (study?.pdf ? assetHref(env.ASSET_ORIGIN, study.pdf) : ""));
   } else {
     team = teamContactMail(lead, page, at);
-    visitor = contactMail(lead.name);
+    const registration = findRegistration(lead.form, lead.page, env);
+    visitor = registration ? webinarMail(lead.name, registration) : contactMail(lead.name);
   }
   const cc = env.LEADS_CC?.trim() || undefined;
   await sendOne(db, env, { leadId: id }, { role: "team", to: env.LEADS_TO, cc, ...team, replyTo: lead.email });

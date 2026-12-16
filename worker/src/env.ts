@@ -15,4 +15,7 @@ export type Env = {
   LEADS_CC?: string;
   /** Also told of every job application, comma-separated. */
   JOBS_CC?: string;
+  /** Join links for the upcoming webinars, sent in the registration confirmation. */
+  JOIN_LINK_MISSING_AI_BRIEF?: string;
+  JOIN_LINK_AGENTS?: string;
 };

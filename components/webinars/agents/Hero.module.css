@@ -1,0 +1,49 @@
+/* Entrance for the hero copy: each block rises in turn. Pure CSS, so it needs no JavaScript and ends visible. */
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* A highlight that crosses the register button now and then. */
+.shine {
+  animation: shine 4.8s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%, 62% { transform: translateX(-160%) skewX(-18deg); }
+  88%, 100% { transform: translateX(520%) skewX(-18deg); }
+}
+
+/* Light travelling along the circuit traces. */
+.pulse {
+  stroke-dasharray: 7 93;
+  animation: pulse 7s linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes pulse {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.mote {
+  animation: mote var(--time, 9s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes mote {
+  0%, 100% { transform: translateY(0); opacity: 0.15; }
+  50% { transform: translateY(-26px); opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .shine, .pulse, .mote { animation: none; }
+  .shine, .pulse { opacity: 0; }
+}

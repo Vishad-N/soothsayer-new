@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LINKS } from "@/data/links";
+import { AGENTS_WEBINAR } from "@/data/agents-webinar";
+import { BRIEF_WEBINAR } from "@/data/brief-webinar";
 import { ADVISORY, HUB, WEBINARS, YEARS, pastWebinars, upcomingWebinars, webinarHref } from "@/data/webinars";
 import { PageShell } from "../page/PageShell";
 import { ContactBand, Heading, Section } from "../page/Shared";
@@ -20,7 +22,12 @@ import { SITE } from "@/lib/site";
 
 export function WebinarsHubView() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Webinars" }];
-  const upcoming = upcomingWebinars();
+  // soonest first; this session is listed from its own file and comes after the others
+  const upcoming = [
+    { href: BRIEF_WEBINAR.href, title: BRIEF_WEBINAR.title, date: BRIEF_WEBINAR.hubDate },
+    ...upcomingWebinars().map((w) => ({ href: webinarHref(w.slug), title: w.title, date: w.date })),
+    { href: AGENTS_WEBINAR.href, title: AGENTS_WEBINAR.title, date: AGENTS_WEBINAR.date },
+  ];
   const past = pastWebinars();
   const items: ArchiveItem[] = past.map(({ slug, title, date, year, subtitle, hero, cover }) => ({ slug, title, date, year, subtitle, hero, cover }));
   const jsonLd = {
@@ -89,8 +96,8 @@ export function WebinarsHubView() {
             ) : (
               <ul className="mt-8 space-y-3">
                 {upcoming.map((w) => (
-                  <li key={w.slug}>
-                    <Link href={webinarHref(w.slug)} className="group flex min-h-[64px] items-center justify-between gap-4 rounded-[12px] border border-line bg-white px-5 py-3 shadow-card transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift">
+                  <li key={w.href}>
+                    <Link href={w.href} className="group flex min-h-[64px] items-center justify-between gap-4 rounded-[12px] border border-line bg-white px-5 py-3 shadow-card transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift">
                       <span><span className="block font-mono text-[12px] uppercase tracking-[0.14em] text-[#007a96]">{w.date}</span><span className="block text-[17px] font-semibold text-ink">{w.title}</span></span>
                       <ArrowRight className="size-4 shrink-0 text-[#007a96] transition-transform group-hover:translate-x-1" />
                     </Link>
