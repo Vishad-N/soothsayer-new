@@ -5,7 +5,6 @@ import { LinkButton } from "@/components/ui/Button";
 import { ContactBand } from "@/components/page/Shared";
 import { CtaCity } from "@/components/ported/CtaCity";
 import { Divider } from "@/components/ported/Divider";
-import { LocalTime } from "@/components/ported/LocalTime";
 import { AboutHero } from "@/components/ported/about/AboutHero";
 import { Button } from "@/components/ported/ui/Button";
 import { Head } from "@/components/ported/ui/Head";
@@ -129,16 +128,16 @@ export default async function AboutPage() {
       <section className="s s-ink">
         <Backdrop kind="world" seed={seed(4)} className="vx-floor" />
         <div className="wrap">
-          <Head title="Where we work" lede="Local time shown at each." />
+          <Head title="Where we work" />
           <ul className="offices">
             {WORK_OFFICES.map((o) => (
-              <li key={o.name}><h3>{o.name}</h3><span>{o.hq ? `${o.region} (Headquarters)` : o.region}</span>{o.address && <address>{o.address}</address>}<LocalTime timeZone={o.timeZone} /></li>
+              <li key={o.name}><h3>{o.name}</h3><span>{o.hq ? `${o.region} (Headquarters)` : o.region}</span>{o.address && <address>{o.address}</address>}</li>
             ))}
           </ul>
           <h3 className="partner-title">Partner offices</h3>
           <ul className="offices partner-offices">
             {PARTNER_OFFICES.map((o) => (
-              <li key={o.name}><h3>{o.name}</h3><span>{o.region}</span><address>{o.address}</address><LocalTime timeZone={o.timeZone} /></li>
+              <li key={o.name}><h3>{o.name}</h3><span>{o.region}</span><address>{o.address}</address></li>
             ))}
           </ul>
         </div>
