@@ -105,6 +105,20 @@ export function caseStudyMail(name: string, title: string, link: string): Mail {
   ], link ? { label: "Open the case study", href: link } : undefined);
 }
 
+/** The confirmation a visitor gets for registering for an upcoming webinar. */
+export function webinarMail(name: string, webinar: { title: string; when?: { date: string; time: string }; link: string }): Mail {
+  const { title, when, link } = webinar;
+  const booked = when
+    ? `Thank you for registering for our webinar, ${title}. Your place is confirmed for ${when.date} at ${when.time}, live online.`
+    : `Thank you for registering for our webinar, ${title}. Your place is confirmed. We will email you the date and time as soon as they are set.`;
+  return visitorMail(oneLine(`You're registered: ${title}`), firstOf(name), [
+    link ? `${booked} Join on the day with this link:` : booked,
+    link
+      ? "Please keep this email, so you have the link to hand when the webinar starts."
+      : when ? "We will email you the join link before the webinar." : "We will send the join link with them.",
+  ], link ? { label: "Join the webinar", href: link } : undefined);
+}
+
 /** A team email: one opening line, then the Field / Value table, as HTML and as plain text. */
 function teamMail(subject: string, intro: string, fields: [string, string][]): Mail {
   const rows = fields.map(([label, value]) => [label, value.trim() || "Not provided"]);

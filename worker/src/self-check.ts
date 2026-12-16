@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { STUDIES, findStudy } from "./catalog";
-import { careerMail, caseStudyMail, contactMail, easternTime, teamCareerMail, teamContactMail } from "./copy";
+import { careerMail, caseStudyMail, contactMail, easternTime, teamCareerMail, teamContactMail, webinarMail } from "./copy";
+import { findRegistration } from "./webinars";
 import { schemaStatements } from "./db";
 import worker from "./index";
 import { findPdf } from "./mail";
@@ -93,6 +94,19 @@ assert.match(teamCareerMail(application, at).text, /^Message: Not provided$/m);
 const teamContact = teamContactMail({ ...lead, form: "Contact page enquiry", comments: "<b>hi</b>" }, "", at);
 assert.match(teamContact.text, /^Page submitted from: Not provided$/m);
 assert.match(teamContact.html ?? "", /&lt;b&gt;hi&lt;\/b&gt;/);
+const briefPage = "/webinars/the-missing-ai-brief";
+const joinEnv = { JOIN_LINK_MISSING_AI_BRIEF: "https://meet.example/brief" };
+const withLink = webinarMail("Ada Lovelace", findRegistration("Webinar registration", briefPage, joinEnv)!);
+assert.match(withLink.subject, /^You're registered: The missing AI brief/);
+assert.match(withLink.text, /Wednesday, January 27, 2027 at 10:00 am EST[\s\S]*\n\nhttps:\/\/meet\.example\/brief\n/);
+assert.match(withLink.html ?? "", /href="https:\/\/meet\.example\/brief"[^>]*>Join the webinar</);
+const noLink = webinarMail("Ada", findRegistration("Webinar registration", `${briefPage}/`, {})!);
+assert.match(noLink.text, /We will email you the join link before the webinar/);
+assert.doesNotMatch(noLink.text, /with this link/);
+assert.equal(findRegistration("Webinar registration", briefPage, { JOIN_LINK_MISSING_AI_BRIEF: "javascript:alert(1)" })?.link, "");
+assert.match(webinarMail("Ada", findRegistration("Webinar registration", "/webinars/agents-that-click-call-and-buy", joinEnv)!).text, /date and time as soon as they are set/);
+assert.equal(findRegistration("Webinar presentation request", briefPage, joinEnv), null);
+assert.equal(findRegistration("Webinar registration", "/webinars/some-other", joinEnv), null);
 assert.equal(overLimit(4, 4), false);
 assert.equal(overLimit(5, 1), true);
 
