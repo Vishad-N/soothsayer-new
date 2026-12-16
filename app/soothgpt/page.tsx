@@ -352,7 +352,7 @@ export default function SoothGPTPage() {
         title="Our global presence"
         paras={["Soothsayer Analytics has a global presence, providing advanced Data Science & AI solutions to Fortune 1000 & Global 2000 companies in over a dozen countries."]}
       />
-      <ContactBand title="Schedule a consultation" form={{ form: "SoothGPT enquiry" }} />
+      <ContactBand title="Schedule a consultation" form={{ form: "SoothGPT inquiry" }} />
     </PageShell>
   );
 }

@@ -60,7 +60,7 @@ export const PREDICTIVE_EXAMPLES: PredictiveExample[] = [
   },
   {
     title: "Asset failure", art: svg(failure()),
-    label: "Illustration: wear rising towards a failure limit, with the period when it is likely to cross marked.",
+    label: "Illustration: wear rising toward a failure limit, with the period when it is likely to cross marked.",
     keys: [["k-past", "Wear so far"], ["k-limit", "Failure limit"], ["k-range", "Likely failure window"]],
   },
   {

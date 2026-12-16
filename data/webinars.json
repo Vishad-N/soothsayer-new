@@ -44,7 +44,7 @@
     },
     {
      "title": "From Automation to Agentic AI",
-     "text": "Explore how Agentic AI differs from conventional security automation by enabling systems to reason, adapt, prioritise, and act autonomously across complex cyber environments."
+     "text": "Explore how Agentic AI differs from conventional security automation by enabling systems to reason, adapt, prioritize, and act autonomously across complex cyber environments."
     },
     {
      "title": "Continuous Autonomous Defense",
@@ -52,7 +52,7 @@
     },
     {
      "title": "Reasoning Through Threat Scenarios",
-     "text": "Learn how AI-driven systems analyse context, correlate signals, and reason through evolving attack patterns, vulnerabilities, and multi-stage threat scenarios in real time."
+     "text": "Learn how AI-driven systems analyze context, correlate signals, and reason through evolving attack patterns, vulnerabilities, and multi-stage threat scenarios in real time."
     },
     {
      "title": "Continuous Attack Surface Visibility",
@@ -64,11 +64,11 @@
     },
     {
      "title": "Operational and Economic Impact",
-     "text": "Evaluate how AI-enabled security programs improve operational efficiency, reduce response times, optimise analyst workloads, and strengthen overall cyber resilience."
+     "text": "Evaluate how AI-enabled security programs improve operational efficiency, reduce response times, optimize analyst workloads, and strengthen overall cyber resilience."
     },
     {
      "title": "Responsible Adoption Roadmap",
-     "text": "Develop a practical approach for adopting continuous AI-driven cyber defense responsibly, balancing automation, risk management, compliance, and organisational readiness."
+     "text": "Develop a practical approach for adopting continuous AI-driven cyber defense responsibly, balancing automation, risk management, compliance, and organizational readiness."
     }
    ],
    "who": [
@@ -523,7 +523,7 @@
     },
     {
      "title": "Control Plane Fundamentals",
-     "text": "Define what an Enterprise AI Control Plane is and how it standardises model access, orchestration, and policy enforcement across the organisation."
+     "text": "Define what an Enterprise AI Control Plane is and how it standardizes model access, orchestration, and policy enforcement across the organization."
     },
     {
      "title": "Model Routing in Practice",
@@ -836,11 +836,11 @@
     },
     {
      "title": "Measure It in a Unit Finance Accepts",
-     "text": "Learn how to measure AI-driven productivity gains in terms thaHow to turn \"it saves us time\" into hours, headcount or cost that your CFO will not argue with.t finance leaders can validate and accept."
+     "text": "How to turn \"it saves us time\" into hours, headcount or cost that your CFO will not argue with."
     },
     {
      "title": "Find the Spend You Are Not Seeing",
-     "text": "Identify where AI costs quietly accumulate across teams Where the money hides. Expensed seats, dormant licenses, pilots nobody switched off, inference buried in the cloud bill.and what it takes to bring fragmented spending under control."
+     "text": "Where the money hides. Expensed seats, dormant licenses, pilots nobody switched off, inference buried in the cloud bill."
     },
     {
      "title": "Set Standards Without Becoming the Police",
@@ -848,7 +848,7 @@
     },
     {
      "title": "Have the Return Case Ready Before They Ask",
-     "text": "Learn how to connect AI tooling decisions to business outcomes and build a creHow to tie tooling decisions to business outcomes so the number already exists when the board asks for it.dible return case that can withstand scrutiny from finance and the board."
+     "text": "How to tie tooling decisions to business outcomes so the number already exists when the board asks for it."
     }
    ],
    "who": [
@@ -884,16 +884,16 @@
   "title": "Trustworthy AI by Design",
   "dateLabel": "Wednesday, May 6, 2026",
   "subtitle": "Guardrails, Governance, and Responsible Deployment",
-  "description": "A practitioner-led session on securing AI systems, embedding safety controls, and operationalising governance frameworks that hold up in real enterprise environments — not just in theory.",
+  "description": "A practitioner-led session on securing AI systems, embedding safety controls, and operationalizing governance frameworks that hold up in real enterprise environments — not just in theory.",
   "about": null,
   "hero": "/images/webinars/trustworthy-ai-by-design.webp",
   "landingPath": "/trustworthy-ai-by-design",
   "landing": {
    "abstract": [
-    "AI security is no longer a niche concern for security teams. As organisations move AI from experimentation into production — processing real data, automating real decisions, and operating with increasing autonomy — the risks are no longer theoretical. Yet most deployments still lack the controls, oversight structures, and governance frameworks needed to manage those risks responsibly.",
+    "AI security is no longer a niche concern for security teams. As organizations move AI from experimentation into production — processing real data, automating real decisions, and operating with increasing autonomy — the risks are no longer theoretical. Yet most deployments still lack the controls, oversight structures, and governance frameworks needed to manage those risks responsibly.",
     "This session takes a grounded, practical look at what securing AI in production actually requires. We examine how AI systems fail differently from traditional software, walk through the most critical threats facing LLM and agentic deployments today, and explore how to build layered guardrails that address those threats — covering input controls, processing constraints, and output validation.",
     "We also examine the governance layer. This includes how to apply frameworks such as NIST AI RMF and the EU AI Act as engineering decisions rather than compliance exercises, what meaningful human oversight looks like in practice, and how agentic AI specifically changes the risk profile and the controls that autonomous systems require.",
-    "Participants will leave with a clear view of where their AI systems are most exposed, how to prioritise the controls that matter most, and a practical action framework for next steps."
+    "Participants will leave with a clear view of where their AI systems are most exposed, how to prioritize the controls that matter most, and a practical action framework for next steps."
    ],
    "dateLong": "Wednesday, May 6, 2026",
    "time": [
@@ -910,7 +910,7 @@
      ],
      "bio": [
       "Jeevan Sreerama is the Principal AI Architect at Soothsayer Analytics, with nearly two decades of experience spanning software engineering, artificial intelligence and machine learning, and enterprise-scale system design. His technical depth covers the full AI stack — from classical machine learning, deep learning, natural language processing, and computer vision through to Generative AI and Agentic AI — with a core strength in engineering-first AI: building systems that are reliable, observable, secure, and scalable in real production environments, not merely correct in isolation.",
-      "As an architect who has delivered across Azure, AWS, and GCP, Jeevan specialises in embedding safety controls, evaluation pipelines, and model-risk governance into AI systems that operate under demanding enterprise requirements — including alignment with GDPR, SOC 2, and the NIST AI Risk Management Framework. His work makes AI trustworthy by design, not by afterthought. A BCS Fellow and IEEE Senior Member, he is recognised for combining engineering rigour with strategic clarity."
+      "As an architect who has delivered across Azure, AWS, and GCP, Jeevan specializes in embedding safety controls, evaluation pipelines, and model-risk governance into AI systems that operate under demanding enterprise requirements — including alignment with GDPR, SOC 2, and the NIST AI Risk Management Framework. His work makes AI trustworthy by design, not by afterthought. A BCS Fellow and IEEE Senior Member, he is recognized for combining engineering rigor with strategic clarity."
      ]
     }
    ],
@@ -928,10 +928,10 @@
     },
     {
      "title": "Layered Guardrails",
-     "text": "Design input, processing, and output controls that enforce safe model behaviour without compromising system utility."
+     "text": "Design input, processing, and output controls that enforce safe model behavior without compromising system utility."
     },
     {
-     "title": "Governance Without the Theatre",
+     "title": "Governance Without the Theater",
      "text": "Understand how to apply NIST AI RMF, the EU AI Act, and ISO 42001 as practical engineering decisions, including what meaningful human oversight requires."
     },
     {
@@ -954,7 +954,7 @@
     },
     {
      "title": "CXOs and Senior Executives",
-     "text": "Executives seeking clarity on what responsible AI deployment requires and how to establish accountability structures across their organisations."
+     "text": "Executives seeking clarity on what responsible AI deployment requires and how to establish accountability structures across their organizations."
     },
     {
      "title": "IT and Digital Transformation Leaders",
@@ -976,7 +976,7 @@
     ]
    },
    "h1": "Trustworthy AI by Design: Guardrails, Governance, and Responsible Deployment",
-   "sub": "A practitioner-led session on securing AI systems, embedding safety controls, and operationalising governance frameworks that hold up in real enterprise environments — not just in theory."
+   "sub": "A practitioner-led session on securing AI systems, embedding safety controls, and operationalizing governance frameworks that hold up in real enterprise environments — not just in theory."
   }
  },
  "why-ai-projects-fail-and-what-to-do-about-it": {

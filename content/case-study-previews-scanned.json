@@ -32,7 +32,7 @@
   {
    "heading": "The Value",
    "paragraphs": [
-    "AuGENT Idea Intake helped the organisation capture more ideas and, just as importantly, better ones:",
+    "AuGENT Idea Intake helped the organization capture more ideas and, just as importantly, better ones:",
     "Broader participation. A friendly, guided conversation made contributing approachable, so more people felt able to take part.",
     "Higher-quality, better-reasoned ideas. Contextual prompts and coaching lifted the depth and completeness of what people submitted.",
     "From concerns to solutions. By guiding people to think an issue through and propose a fix, the platform turned everyday observations into constructive, actionable ideas.",
@@ -61,9 +61,9 @@
   {
    "heading": "The Solution",
    "paragraphs": [
-    "Soothsayer Analytics designed and delivered AuGENT Invoice Processing, a platform that reads each incoming document end to end and produces a finished accounts payable record automatically. It runs on a set schedule and can be triggered on demand for any region. The approach centred on a few principles:",
+    "Soothsayer Analytics designed and delivered AuGENT Invoice Processing, a platform that reads each incoming document end to end and produces a finished accounts payable record automatically. It runs on a set schedule and can be triggered on demand for any region. The approach centered on a few principles:",
     "Sorts documents before processing. It sorts each document by type first, so invoices and statements are each handled the right way and unrelated correspondence is set aside, and nothing is mis-processed.",
-    "Reads any layout, in either language. It detects each document's language automatically, English or French, and pairs general AI reading with tailored handlingforthe highest-volume vendors, so documents are read correctly whatever their layout, including multi-page and scanned ones, with line items that continue past a page break stitched back together.",
+    "Reads any layout, in either language. It detects each document's language automatically, English or French, and pairs general AI reading with tailored handling for the highest-volume vendors, so documents are read correctly whatever their layout, including multi-page and scanned ones, with line items that continue past a page break stitched back together.",
     "Extracts to the client's rules. Specific fields are pulled out following the client's own business rules, and every value is reformatted into exactly the shape the client's systems need, so the output is ready to use rather than needing cleanup.",
     "Validated against the client's records. Extracted details are checked against the client's own master data, such as vendors and receiving branches, so each record is tied to the right entities. Where something does not match or looks off, it is flagged for a person to review rather than pushed through.",
     "Delivered into the client's systems. Finished records are written straight into the client's downstream finance applications for review and posting, traceable back to the document they came from, with an automated notification when each run completes.",
@@ -74,7 +74,7 @@
    "heading": "The Value",
    "paragraphs": [
     "AuGENT Invoice Processing gives finance an automated, dependable path from incoming document to system-ready record:",
-    "Straight-through processing. Most documents complete without anyone touching them, leaving people to handle only the cases that need a judgement call.",
+    "Straight-through processing. Most documents complete without anyone touching them, leaving people to handle only the cases that need a judgment call.",
     "• Confidence in the numbers. Finance works from data that has been checked and can be audited, rather than taken on trust.",
     "Scales with volume. The platform absorbs busy periods and grows with the business without adding",
     "Fits the existing systems. It slots into the client's current finance and reporting setup instead of replacing it."
@@ -85,7 +85,7 @@
   {
    "heading": "The Background",
    "paragraphs": [
-    "The client is a global manufacturing group with a busy order intake operation across several regions. Its customers send pu rchase orders as email attachments every day, arriving from many different customers and in many different layouts.",
+    "The client is a global manufacturing group with a busy order intake operation across several regions. Its customers send purchase orders as email attachments every day, arriving from many different customers and in many different layouts.",
     "The client wanted these purchase orders captured accurately and automatically, at the volumes they receive, and written into their system ready for the order desk to review and release."
    ]
   },
@@ -147,9 +147,9 @@
    "heading": "The Solution",
    "paragraphs": [
     "Soothsayer Analytics implemented a comprehensive AI document automation framework that handled the complete lifecycle of invoice processing, from inbox to ERP.",
-    "AI models classify documents by type Crticial data points before routing.",
+    "AI models classify documents by type Critical data points before routing.",
     "Data is mapped to a structured format aligned with the client schema.",
-    "Detailed logs track docments status and accuracy for audits.",
+    "Detailed logs track documents status and accuracy for audits.",
     "Email Monitoring and Document Capture The system continuously monitored finance inboxes and automatically retrieved invoices and related attachments the moment they arrived.",
     "Intelligent Document Classification AI models scanned the files and determined the document type, such as invoice, credit memo, or non-relevant content, before routing them appropriately for processing.",
     "Each field was validated against client-defined business rules and existing vendor records to ensure accuracy.",
@@ -174,7 +174,7 @@
    "heading": "The Background",
    "paragraphs": [
     "The client is a multinational chemical manufacturing company and a global market leader of petrochemicals such as ethylene, ethylene glycol, and other olefins. Ethylene forms the building block of the petrochemical industry and serves as the feedstock for various products in other industries.",
-    "Global ethylene production was forecasted to be 165 million metric tonnes in 2020 and is forecasted to grow to 207 million metric tonnes in 2022-2025 (source: Global News Wire). To meet dynamic global demand, industry players are increasing the production capacity of their ethylene plants and are making huge investments."
+    "Global ethylene production was forecasted to be 165 million metric tons in 2020 and is forecasted to grow to 207 million metric tons in 2022-2025 (source: Global News Wire). To meet dynamic global demand, industry players are increasing the production capacity of their ethylene plants and are making huge investments."
    ]
   },
   {
@@ -184,7 +184,7 @@
     "The feedstock (naphtha or natural gas) undergoes pyrolysis (thermal cracking with steam) in the Furnace at very high temperatures (900-1300F) to produce ethylene and co-products. Maximum ethylene production requires highly saturated feedstock and high energy rates in the furnace. The cracked gases (at temperatures of 1400 — 16000F) from the furnace are then sent to the quench tower for immediate cooling to prevent undesirable reactions and to maintain the composition of ethylene gas.",
     "Unpredictable Stack temperature in the furnace leads to more energy consumption and affects energy efficiency. Current industrial practices to control stack temperature include usage of manual air register adjustment and stack damper. Excess of air (Oxygen) in the furnace causes more energy consumption, high crossover, coils temperature affecting the convection section's metallurgy. On the other hand, lower quantities of air result in incomplete combustion and create safety issues.",
     "High emissions of harmful Nitrogen Oxides (NOx) in the furnace cause negative impact on the environment and create regulatory compliance issues. Low steam generation at the furnace leads to reductions in plant load and capacity. Current industry practice to compensate for this is to import high and very high-pressure steam from the grid. This has negative impacts on sustainability. Higher overhead temperature in the quench tower impacts the efficiency of the Cracked Gas Compressor (CGC) and increases the fouling of the intercooler. Lower pH in the quench tower affects the metallurgy of the downstream equipment. The current industry practice to address this is to reduce the plant load.",
-    "These issues create bottlenecks in production, increase energy and operational costs, and decrease overall yield and plant efficiency. Unresolved issues lead to operating at reduced rates, taking plants offline, and/or undergoing turnarounds. Ethylene production must also meet strict health, safety, and environmental (HSE) norms such as minimizing and operating the plant between regulated permissible levels of emissions. The current redressal mechanisms approach adopted by the client and the industry at large are inefficient and unsustainable in the long run."
+    "These issues create bottlenecks in production, increase energy and operational costs, and decrease overall yield and plant efficiency. Unresolved issues lead to operating at reduced rates, taking plants offline, and/or undergoing turnarounds. Ethylene production must also meet strict health, safety, and environmental (HSE) norms such as minimizing and operating the plant between regulated permissible levels of emissions. The current redress mechanisms approach adopted by the client and the industry at large are inefficient and unsustainable in the long run."
    ]
   },
   {
@@ -377,7 +377,7 @@
   {
    "heading": "The Solution",
    "paragraphs": [
-    "Soothsayer Analytics mrked in collaboration with the client to build a comprehensive revenue forecasting framework through the approach outlined here: • Understanding the business and reporting structure at agranular level - business segment, end user market, geography etc, End use markets that drove the sales in each of the business segments and regions være identified.",
+    "Soothsayer Analytics worked in collaboration with the client to build a comprehensive revenue forecasting framework through the approach outlined here: • Understanding the business and reporting structure at a granular level - business segment, end user market, geography etc, End use markets that drove the sales in each of the business segments and regions were identified.",
     "• The data shared by the client was ingested, preprocessed, transformed, and thoroughly analyzed to understand the trends and seasonality.",
     "• Correlation analysis was performed to identify the relationships among the interacting indicators as well as with the Sales, This led to the identification of potential indicators that can be used to model the Composites industry performance, The analysis was shared with the cl ient who further shortlisted the indicators that best fit their business requirements. Machine Leaming and Time series analysis were used in building models for forecasting. Several",
     "• models (single indicator and multi-indicator models) were built and were evaluated to select efficient models that had good accuracy. Sales forecasts with accompanying confidence intervals (to account for the uncertainty in forward forecasts) were built. • Throughout the solution building process, domain expertise, client's business knowledge was leveraged to validate and supplement meaningful insights and comprehension. The analysis included comprehensive visualizations and insights that were in alignment to the client's requirements."
@@ -387,7 +387,7 @@
    "heading": "The Value",
    "paragraphs": [
     "The direct impact of the solutions created by Soothsayer Analytics include: Supplementing the client's internal efforts for data driven decision making by collating data in a systematic, logical, and an unbiased manner • Identification and validation of key economic factors that approximate the cash flows of the business Provided the client's executive board with insights (formalistic evidence backed by statistical",
-    "• principles) that muld inform decision making, strategy, provide growth and revenue forecasts to shareholders",
+    "• principles) that would inform decision making, strategy, provide growth and revenue forecasts to shareholders",
     "Built a comprehensible narrative of the client's complex business — economic indicators, revenues, forecasts etc. The forecasting models built illustrate the trajectory of the company's performance, growth and serve as a crucial communication tool for investments. This will help attract investors and induce growth (for expansion initiatives, acquisitions, augment portfolios in new or underdeveloped geographies etc.) • Identification of economic indicators that influence the Materials sector or industry at large,",
     "With the increase in globalization, mobilized supply chajns, integration of economies, external macroeconomic factors continue to impact businesses now more than ever. The revenue forecasting framework developed by Soothsayer Analytics for this project is replicable not just to the Materials sector companies but also to subsectors such as building and construction, transportation, consumer goods, energy, and industrial markets, The solutions can be customized and contextualized depending on the specific needs of each company,"
    ]
@@ -412,7 +412,7 @@
   {
    "heading": "The Solution",
    "paragraphs": [
-    "Automated demand forecasting of raw materials at plants for the next six months was done. This gave the buyers a deep understanding of each plant's requirements. A.I. based price predictions were provided. The unit prices of raw materials changed from time to time because the suppliers often charged based on commodity index prices using pre-negotiated formulae. Therefore, Soothsayer predicted the raw material unit prices for the next six months—to buy when it was cheaper. This also gave insights to the buyer about these indices. It is to be noted that predicting the trend of indices is more crucial than accurately predicting point in time values. AI optimization on top was the third aspect that took into consideration demand forecasts, price forecasts, and various real-world constraints",
+    "Automated demand forecasting of raw materials at plants for the next six months was done. This gave the buyers a deep understanding of each plant's requirements. A.I. based price predictions were provided. The unit prices of raw materials changed from time to time because the suppliers often charged based on commodity index prices using pre-negotiated formulas. Therefore, Soothsayer predicted the raw material unit prices for the next six months—to buy when it was cheaper. This also gave insights to the buyer about these indices. It is to be noted that predicting the trend of indices is more crucial than accurately predicting point in time values. AI optimization on top was the third aspect that took into consideration demand forecasts, price forecasts, and various real-world constraints",
     "(such as the plant's inventory capacity, supplier's lead time, safety stocks) to provide the buyer with a cost-savings ordering schedule."
    ]
   },
@@ -519,7 +519,7 @@
    "heading": "The Background",
    "paragraphs": [
     "The utility provides a hotline where consumers can call in emergencies. In the call center, they take some notes about the call and then put in a work request for a technician to investigate the cause of the call. The primary data source about what happened during the investigation is a technician note, which is entered on a tablet and records what was found on the site. The client had approximately a half million of these technician entered notes.",
-    "They were confident that interesting patterns existed in the notes, but they didn't have the tools necessary to extract that information in a useable format.",
+    "They were confident that interesting patterns existed in the notes, but they didn't have the tools necessary to extract that information in a usable format.",
     "They were interested in both identifying topics that they knew occurred in the data and in methods for identifying new topics in a data-driven manner."
    ]
   },
@@ -555,7 +555,7 @@
   {
    "heading": "The Solution",
    "paragraphs": [
-    "The key information in the PDF documents were stored in different formats, i.e. some information was in free text format, while other information was stored in a table. Because different extraction tools excel at obtaining data from disparate formats, Soothsayer used a oombination of Natural Language Processing techniques (e.g. Convolution Neural Networks & Regular Expressions/Regex) to automatically extract the information from the varied formatting in the PDF documents.",
+    "The key information in the PDF documents were stored in different formats, i.e. some information was in free text format, while other information was stored in a table. Because different extraction tools excel at obtaining data from disparate formats, Soothsayer used a combination of Natural Language Processing techniques (e.g. Convolution Neural Networks & Regular Expressions/Regex) to automatically extract the information from the varied formatting in the PDF documents.",
     "Soothsayer created a multi-pronged approach to this task, meaning the larger task was approached by tackling a set of smaller tasks. The information from the PDF documents needed to be parsed into a more appropriate format for analysis, so Soothsayer first built a solution in Python that loads the PDFs, parses the content, and prepares it for the annotation and modeling processes. The supervised leaming algorithms Soothsayer used require the data to be annotated, so next partially",
     "Soothsayer annotated data set was constructed. Soothsayer then worked with the client to develop a lexicon of important mrds in the text in order to help the algorithms selæt the relevant information from the text. With the lexicon and annotated data set, we developed a set of complementary models to automatically extract the information from the client's PDF documents and present it in an intuitive, structured format."
    ]
@@ -563,7 +563,7 @@
   {
    "heading": "The Value",
    "paragraphs": [
-    "The number of PDF documents in the client's library increases every year, making the need for automatic text extraction that much more vital to their business endeavors. In this engagement, developed an automated tool that extracts specific information from the client's library of PDF documents and puts it into structured format with •90% accuracy. Previously, scientists muld have to manually rummage through a huge corpora of PDFs in order to find the relevant information. With our solution, scientists and non-technical users can directly query for relevant information, This saves labor time for high value resources while opening opportunities for other systems to automatically query the information."
+    "The number of PDF documents in the client's library increases every year, making the need for automatic text extraction that much more vital to their business endeavors. In this engagement, developed an automated tool that extracts specific information from the client's library of PDF documents and puts it into structured format with •90% accuracy. Previously, scientists would have to manually rummage through a huge corpora of PDFs in order to find the relevant information. With our solution, scientists and non-technical users can directly query for relevant information, This saves labor time for high value resources while opening opportunities for other systems to automatically query the information."
    ]
   }
  ],

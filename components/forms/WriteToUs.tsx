@@ -48,7 +48,7 @@ export function WriteToUs({ className, label = "Prefer to write to us?", source 
             </button>
           </div>
           <div className="overflow-y-auto overscroll-contain px-5 py-5 sm:px-8 sm:py-6">
-            <LeadForm form="Services enquiry" variant="write" topic={source} submitLabel="Send" bare />
+            <LeadForm form="Services inquiry" variant="write" topic={source} submitLabel="Send" bare />
           </div>
         </div>
       </dialog>

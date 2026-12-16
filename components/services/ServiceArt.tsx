@@ -156,7 +156,7 @@ function Leadership() {
   const loop = useLoop();
   const team: [number, number][] = [[180, 330], [230, 360], [280, 340], [330, 360], [380, 330]];
   return (
-    <Frame id="ld" label="An organisation chart with one empty AI seat filled part time by a fractional leader backed by a delivery team">
+    <Frame id="ld" label="An organization chart with one empty AI seat filled part time by a fractional leader backed by a delivery team">
       <g stroke={DIM} strokeWidth="2" fill="none" strokeLinecap="round">
         <path d="M280 96V128M130 128H430M130 128V148M430 128V148M280 128V148" />
       </g>
@@ -204,7 +204,7 @@ function Caio() {
     { x: 122, y: 218, icon: <path d="M-10 9V-1M-3 9V-8M4 9V1M11 9V-5" /> },
   ];
   return (
-    <Frame id="ca" label="A shield at the centre of four responsibilities: roadmap, governance, vendor decisions and value tracking">
+    <Frame id="ca" label="A shield at the center of four responsibilities: roadmap, governance, vendor decisions and value tracking">
       <motion.circle cx="280" cy="218" r="146" fill="none" stroke={DIM} strokeDasharray="4 8" {...loop({ rotate: 360 }, { duration: 50, ease: "linear" })} />
       {[0, 1, 2].map((i) => (
         <motion.circle key={i} cx="280" cy="218" r="82" fill="none" stroke={i === 0 ? CY : BR} strokeOpacity={1 - i * 0.28} strokeWidth="6" strokeLinecap="round"
@@ -355,7 +355,7 @@ function Capability() {
   const counts = [1, 2, 3, 4];
   const T = 7;
   return (
-    <Frame id="cb" label="A staircase of AI maturity climbed by a growing team towards a flag at the top">
+    <Frame id="cb" label="A staircase of AI maturity climbed by a growing team toward a flag at the top">
       {tops.map((t, i) => (
         <g key={i}>
           <motion.rect x={56 + i * 112} y={t} width="108" height={372 - t} rx="9" stroke={LINE} style={BOTTOM}

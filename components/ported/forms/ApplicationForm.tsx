@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { Announcement, Consent, Failure, Field, Honeypot, Sent, SubmitButton } from "./parts";
+import { Turnstile } from "@/components/forms/Turnstile";
 import { useSiteForm, type Messages } from "./useSiteForm";
 
 const MESSAGES: Messages = {
@@ -57,6 +58,7 @@ export function ApplicationForm({ jobTitle }: { jobTitle: string }) {
       <Honeypot />
       <Announcement text={announcement} />
       <Consent id={`${id}consent`} error={errors.consent} />
+      <Turnstile failed={status === "failed"} className="fx-wide" />
       <Failure status={status} reason={reason} />
       <div className="fx-wide fx-send"><SubmitButton status={status}>Send application</SubmitButton></div>
     </form>
