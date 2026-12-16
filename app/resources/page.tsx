@@ -13,6 +13,8 @@ import { LINKS } from "@/data/links";
 import { getArticleList, getCaseStudyList } from "@/lib/content";
 import { formatDate } from "@/lib/content/format";
 import { pageAt } from "@/lib/content/pages";
+import { featuredCases } from "@/lib/featured-cases";
+import { featuredVideos } from "@/lib/featured-videos";
 import "../ported.css";
 import "../../components/ported/content/content.css";
 import "./resources.css";
@@ -42,12 +44,12 @@ const videoTabs = (pageAt("/videos")?.sections as unknown as { tabs?: { label: s
 const episodes = (pageAt("/podcasts")?.sections as unknown as { videos?: Video[] }[] | undefined)?.find((s) => s.videos)?.videos ?? [];
 
 export default async function ResourcesPage() {
-  const [cases, blog, media] = await Promise.all([getCaseStudyList(), getArticleList("blogPost"), getArticleList("mediaArticle")]);
+  const [cases, blog, media, featured] = await Promise.all([getCaseStudyList(), getArticleList("blogPost"), getArticleList("mediaArticle"), featuredCases()]);
   const newest = (list: typeof blog) => [...list].sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
   const blogNew = newest(blog);
   const mediaNew = newest(media);
   const web = WEBINARS[0];
-  const lead = [...cases].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).find((c) => c.cover) ?? cases[0];
+  const lead = cases.find((c) => c.slug === featured[0]?.slug) ?? cases[0];
 
   const tiles: Tile[] = [
     {
@@ -137,7 +139,47 @@ export default async function ResourcesPage() {
 
         <Divider to="mist" />
 
-        <section className="s s-mist" aria-labelledby="rs-new">
+        <section className="s s-mist" aria-label="Featured case studies" id="featured-case-studies">
+          <div className="wrap">
+            <Head title="Featured case studies" />
+            <ul className="art-grid rs-cases">
+              {featured.map((c) => (
+                <li key={c.slug}>
+                  <Link href={c.href} prefetch={false}>
+                    <span className="art-pic">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {c.image && <img src={c.image} alt="" loading="lazy" style={c.focus ? { objectPosition: c.focus } : undefined} />}
+                    </span>
+                    <span className="art-date">{c.meta}</span>
+                    <h3>{c.title}</h3>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="s s-mist rs-after" aria-label="Featured videos" id="featured-videos">
+          <div className="wrap">
+            <Head title="Featured videos" />
+            <ul className="art-grid rs-cases">
+              {featuredVideos().map((v) => (
+                <li key={v.title}>
+                  <Link href={v.href} prefetch={false}>
+                    <span className="art-pic">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {v.image && <img src={v.image} alt="" loading="lazy" />}
+                    </span>
+                    <span className="art-date">{v.meta}</span>
+                    <h3>{v.title}</h3>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="s s-mist rs-after" aria-labelledby="rs-new">
           <div className="wrap">
             <Head title="Latest from the blog and newsroom" />
             <ul className="art-grid">

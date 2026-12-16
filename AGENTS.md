@@ -11,6 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Rule: case studies on the home page, "AI in Action"
 
 - The "All" tab shows one case study, one podcast, one short and one video, then a single More circle to /resources (`SAMPLE` in `components/ActionRail.tsx`). The Case studies, Podcasts, Shorts and Videos tabs each show four, then their own circle.
-- The four are, in this order (the client's; do not reorder or swap them unasked): Demand and Price Prediction for Raw Materials; Ship from Store Optimization; AI Based Inventory Optimization; MRO Spare Parts Deduplication.
+- The four are, in this order (the client's, 16 December 2026; do not reorder or swap them unasked): AI-Powered Document Processing for Finance Operations; AI Driven Demand and Price Prediction for Raw Materials for a Global Chemical Manufacturer; AI Based Inventory Optimization for an Animal Health Distribution Company; Deep Learning Vision Based Quality Inspection for a Leading Appliance Manufacturer. The same four are the thumbnails under "Featured case studies" on /resources.
 - A newly added case study takes first place automatically: give it an `order` above 57 in `content/caseStudies.json`. The others move down one and the fourth is no longer shown. Of several new ones, the highest `order` comes first.
-- Code: `components/AIInAction.tsx` (`PICKED_UP_TO`) and `components/ActionRail.tsx` (`SHOWN`).
+- The Videos tab and "Featured videos" on /resources show the client's four (16 December 2026), in this order: GenAI Agent to Automate Insurance Claim Processing | AuGENT; Asset Health Intelligence Predictive Maintenance for Industrial; Industrial Grid Stabilization; AI Driven Multivariate Revenue Forecasting for a Very Large Fiberglass Composites Manufacturer. They are picked in `lib/featured-videos.ts`.
+- Code: `lib/featured-cases.ts` (the four, for both pages) and `components/ActionRail.tsx` (`SHOWN`).
