@@ -6,7 +6,7 @@ import { Reveal } from "./ui/Reveal";
 
 /** "Let's Talk" panel: horizon glow with a slow-drifting glyph helix. Other pages pass their own words. */
 export function CTASection({
-  title = CTA.title, label = CTA.cta.label, formName = "Homepage enquiry",
+  title = CTA.title, label = CTA.cta.label, formName = "Homepage inquiry",
 }: { title?: string; label?: string; formName?: string }) {
   return (
     <section id="cta-form" aria-labelledby="cta-title" className="relative bg-coal px-4 py-16 sm:px-6 lg:px-8 lg:py-20">

@@ -836,8 +836,8 @@ const SESSIONS = [
 
 /** The content pages that collect leads, matching the forms on the live site. */
 const PAGE_FORMS: Record<string, LeadFormProps> = {
-  "uae/procurement": { form: "UAE Procurement enquiry" },
-  "uae/soothgpt": { form: "UAE SoothGPT enquiry" },
+  "uae/procurement": { form: "UAE Procurement inquiry" },
+  "uae/soothgpt": { form: "UAE SoothGPT inquiry" },
   "digital-twin-and-genai-a-manager-guide": GUIDE,
   "genai-adoption-strategies-for-leaders": GUIDE,
   "uae/digital-twin-and-genai-a-manager-guide": GUIDE,
@@ -866,7 +866,7 @@ export function FlowPage({ pageKey }: { pageKey: string }) {
   const caseStudy = isCaseKey(pageKey);
   const listed = PAGE_FORMS[pageKey];
   const form: LeadFormProps | undefined = caseStudy
-    ? { form: "Case study enquiry", topic: pageTitle(pageKey) }
+    ? { form: "Case study inquiry", topic: pageTitle(pageKey) }
     : listed && SESSIONS.includes(pageKey)
       ? { ...listed, topic: page.title }
       : listed;

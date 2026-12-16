@@ -20,7 +20,7 @@ export const PHONE = "844-44-SOOTH";
 export const TEL = "+18444476684";
 
 export const CAPABILITIES: readonly Capability[] = [
-  { id: "generative-ai", name: "Generative AI", summary: "Assistants and agents that draft, summarise and answer from your own material.", path: "/generative-ai" },
+  { id: "generative-ai", name: "Generative AI", summary: "Assistants and agents that draft, summarize and answer from your own material.", path: "/generative-ai" },
   { id: "pattern", name: "Pattern recognition", summary: "Algorithms that surface connections hidden in large, messy datasets.", path: "/pattern-recognition" },
   { id: "predictive", name: "Predictive analytics", summary: "Historical data turned into forward estimates you can plan against.", path: "/predictive-analytics" },
   { id: "optimization", name: "Optimization", summary: "The best workable plan when many constraints compete.", path: "/optimization" },

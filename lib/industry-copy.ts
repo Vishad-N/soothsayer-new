@@ -1422,7 +1422,7 @@ export const INDUSTRY_COPY: readonly IndustryCopy[] = [
           "text": "We help underwriters read submissions and certificates and decide from one assembled view of the evidence and the rules."
         },
         {
-          "name": "Broking and distribution",
+          "name": "Brokering and distribution",
           "text": "We help brokers compare quotations across formats, and help carriers understand how their agents and underwriters actually behave."
         }
       ],

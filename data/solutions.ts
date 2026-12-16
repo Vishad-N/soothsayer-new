@@ -379,7 +379,7 @@ export const SOOTHMARKET_PAGE = {
       { icon: "calendar", name: "Scheduled content calendar", flow: ["Campaign date window", "future date and time", "background auto-publish"] },
       { icon: "image", name: "Custom creative publishing", flow: ["PC image or video upload", "AI vision auto-caption", "preview", "publish"] },
       { icon: "spark", name: "AI-customized promotions", flow: ["Generated visual", "natural-language prompt edit", "regenerated post and copy"] },
-      { icon: "mail", name: "Email and enquiry follow-up", flow: ["CRM contacts", "smart audience lists", "AI email drafts", "consent tracking"] },
+      { icon: "mail", name: "Email and inquiry follow-up", flow: ["CRM contacts", "smart audience lists", "AI email drafts", "consent tracking"] },
       { icon: "target", name: "Landing pages and lead capture", flow: ["Published UTM landing page", "tracked social link", "CRM lead scoring"] },
     ],
   },
@@ -591,7 +591,7 @@ export const SOOTHCRM_PAGE = {
     closing: "Every deal moves through clear human accountability, backed by real audit history and zero vendor lock-in.",
   },
   how: {
-    heading: "From first enquiry to accepted delivery.",
+    heading: "From first inquiry to accepted delivery.",
     steps: [
       { icon: "identity", title: "Capture", text: "Record companies, customer contacts, stakeholders and incoming leads with clear ownership and interaction logs." },
       { icon: "human", title: "Validate", text: "Work the lead through qualification and route to an independent Manager, Executive or Administrator for validation." },

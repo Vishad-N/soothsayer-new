@@ -129,7 +129,7 @@ export default function DigitalCompetencyPage() {
           "Our track record includes 100s of successful AI implementations & strategic engagements as well as 10,000+ professionals trained (from the C-suite to Citizen Data Scientists) in over a dozen countries.",
         ]}
       />
-      <ContactBand title="Build the AI & Digital Competency Your Organization Deserves" form={{ form: "Digital Competency enquiry" }} />
+      <ContactBand title="Build the AI & Digital Competency Your Organization Deserves" form={{ form: "Digital Competency inquiry" }} />
     </PageShell>
   );
 }

@@ -204,7 +204,7 @@ export default async function IndustryPage({ params }: Props) {
       </section>
     </div>
 
-    <CTASection title={industry.cta.heading} label={industry.cta.button} formName={`${industry.name} enquiry`} />
+    <CTASection title={industry.cta.heading} label={industry.cta.button} formName={`${industry.name} inquiry`} />
     </PageShell>
   );
 }

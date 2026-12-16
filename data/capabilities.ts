@@ -73,7 +73,7 @@ export const CAPABILITY_PAGES: CapabilityPage[] = [
       {
         title: "Change & Adoption",
         icon: "people",
-        text: "A forecast nobody acts on is worth nothing. We identify who has to work differently, what currently stops them, and what evidence they need before trusting a model over their own judgement. This work runs during strategy. You receive an adoption plan naming the decisions and their owners.",
+        text: "A forecast nobody acts on is worth nothing. We identify who has to work differently, what currently stops them, and what evidence they need before trusting a model over their own judgment. This work runs during strategy. You receive an adoption plan naming the decisions and their owners.",
       },
     ],
     deliver: {
@@ -217,7 +217,7 @@ export const CAPABILITY_PAGES: CapabilityPage[] = [
       },
       {
         q: "When is a knowledge graph worth the effort?",
-        a: "When your questions span relationships across several systems, and when the same part, customer, patient or asset appears under a different identity in each. Below that threshold a well-modelled warehouse is cheaper, and we will say so.",
+        a: "When your questions span relationships across several systems, and when the same part, customer, patient or asset appears under a different identity in each. Below that threshold a well-modeled warehouse is cheaper, and we will say so.",
       },
     ],
     closing: {
@@ -332,11 +332,11 @@ export const CAPABILITY_PAGES: CapabilityPage[] = [
     h1: "Move toward an autonomous enterprise without losing control.",
     subhead:
       "AI agents, multi-agent orchestration and process automation for order entry, insurance claims, shipment exceptions, maintenance work orders and prior authorizations. Built with action logging and a kill switch.",
-    body: "We define which actions the agent takes alone, which need approval, and which it never takes. That boundary sets the architecture. Then we build the tool integrations, the retry behaviour, the escalation path and the action log, because risk and audit will see this system eventually.",
+    body: "We define which actions the agent takes alone, which need approval, and which it never takes. That boundary sets the architecture. Then we build the tool integrations, the retry behavior, the escalation path and the action log, because risk and audit will see this system eventually.",
     cta: "Scope an agent",
     when: [
       "A process runs across four systems and a person is the integration layer",
-      "Work arrives as email, moves through judgement, and ends in an update to the ERP, the claims system or the work order queue",
+      "Work arrives as email, moves through judgment, and ends in an update to the ERP, the claims system or the work order queue",
       "Your RPA bots break on every exception, so the exceptions became someone's full-time job",
       "You want AI to complete the task, not draft a suggestion for someone else to complete",
       "Nobody will approve unattended automation without an audit trail they can defend",
