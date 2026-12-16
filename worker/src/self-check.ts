@@ -76,12 +76,16 @@ assert.match(caseStudyMail("Ada Lovelace", "Ship from Store", "https://x.example
 assert.doesNotMatch(caseStudyMail("Ada", "Ship from Store", "").text, /open it any time/);
 assert.match(careerMail("Ada", "Prompt Engineer").text, /for the Prompt Engineer role at Soothsayer Analytics/);
 assert.match(contactMail("Ada Lovelace").text, /eric@soothsayeranalytics\.com/);
-for (const mail of [contactMail("Ada"), careerMail("Ada", "Prompt Engineer"), caseStudyMail("Ada", "Ship from Store", "https://x.example/a.pdf"), caseStudyMail("Ada", "Ship from Store", "")]) {
+for (const mail of [contactMail("Ada"), caseStudyMail("Ada", "Ship from Store", "https://x.example/a.pdf"), caseStudyMail("Ada", "Ship from Store", "")]) {
   for (const person of ["gaurav", "eric"]) {
     assert.match(mail.text, new RegExp(`${person}@soothsayeranalytics\\.com`));
     assert.match(mail.html ?? "", new RegExp(`mailto:${person}@soothsayeranalytics\\.com\\?subject=Re%3A`));
   }
 }
+const jobReply = careerMail("Ada", "Prompt Engineer");
+assert.match(jobReply.text, /write to Gaurav directly/);
+assert.match(jobReply.html ?? "", /mailto:gaurav@soothsayeranalytics\.com\?subject=Re%3A/);
+assert.doesNotMatch(`${jobReply.text}${jobReply.html}`, /eric/i);
 assert.doesNotMatch(contactMail("<img/src=x>").html ?? "", /<img/);
 const at = new Date("2026-12-16T20:45:00Z");
 assert.match(easternTime(at), /December 16, 2026.*3:45\sPM EST/);
