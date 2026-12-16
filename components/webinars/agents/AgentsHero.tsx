@@ -50,7 +50,7 @@ export function AgentsHero({ crumbs }: { crumbs: Crumb[] }) {
             </div>
 
             <ul aria-label={W.detailsHeading} className={cn(css.rise, "mt-6 grid max-w-[580px] gap-4 sm:grid-cols-[1.15fr_0.8fr_1.05fr] sm:gap-0 sm:divide-x sm:divide-white/15")} style={delay(0.4)}>
-              <Fact title={`Date ${W.date}`} sub={`Time ${W.time}`} icon={<g><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" /></g>} />
+              <Fact title={W.date} sub={`Time ${W.time}`} icon={<g><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" /></g>} />
               <Fact title={W.duration} sub="Duration" icon={<g><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></g>} />
               <Fact title={W.format.split(", ")[0]} sub={upperFirst(W.format.split(", ").slice(1).join(", "))} icon={<g><circle cx="9" cy="8" r="3" /><path d="M3 19c.7-3 3-5 6-5s5.3 2 6 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16.5 14c2.2.2 3.8 1.8 4.5 4" /></g>} />
             </ul>

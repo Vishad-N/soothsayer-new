@@ -22,11 +22,11 @@ import { SITE } from "@/lib/site";
 
 export function WebinarsHubView() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Webinars" }];
-  // the next session has no confirmed date yet, so it is listed from its own file
+  // soonest first; this session is listed from its own file and comes after the others
   const upcoming = [
     { href: BRIEF_WEBINAR.href, title: BRIEF_WEBINAR.title, date: BRIEF_WEBINAR.hubDate },
-    { href: AGENTS_WEBINAR.href, title: AGENTS_WEBINAR.title, date: `Date ${AGENTS_WEBINAR.date}` },
     ...upcomingWebinars().map((w) => ({ href: webinarHref(w.slug), title: w.title, date: w.date })),
+    { href: AGENTS_WEBINAR.href, title: AGENTS_WEBINAR.title, date: AGENTS_WEBINAR.date },
   ];
   const past = pastWebinars();
   const items: ArchiveItem[] = past.map(({ slug, title, date, year, subtitle, hero, cover }) => ({ slug, title, date, year, subtitle, hero, cover }));

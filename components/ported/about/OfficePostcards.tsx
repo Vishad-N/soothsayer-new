@@ -15,13 +15,13 @@ const SKYLINES: Record<string, React.ReactNode> = {
       <path className={s.lit} d="M90 46h3v92h-3zM99 42h3v96h-3zM108 46h3v92h-3zM75 70h3v68h-3zM121 70h3v68h-3z" />
     </>
   ),
-  /* the water tower on the Corniche */
-  "Al-Khobar": (
+  /* Kingdom Centre, with Al Faisaliah's spire beside it */
+  Riyadh: (
     <>
-      <path d="M92 150q6-52-2-78l-26-20q-6-12 8-16h56q14 4 8 16l-26 20q-8 26-2 78z" />
-      <path d="M82 36q18-24 36 0zM98 14h4v12h-4z" />
-      <path d="M38 150q2-32-1-46h5q-2 20 1 46zM40 104q-16-8-24 6 14-4 24-6 -8-18-22-14 14 4 22 14 4-20 20-18-14 6-20 18 16-10 26 4-14-6-26-4zM162 150q2-26-1-38h5q-2 16 1 38zM164 112q-14-7-21 5 12-3 21-5-7-15-19-12 12 4 19 12 4-17 18-15-13 5-18 15 14-8 22 3-12-5-22-3z" opacity=".75" />
-      <path className={s.lit} d="M76 44h6v5h-6zM90 44h6v5h-6zM104 44h6v5h-6zM118 44h6v5h-6z" />
+      <path d="M76 150V12q24 74 48 0v138zM76 12h48v5H76z" />
+      <path d="M150 150L163 40h2l13 110zM163 40V18h2v22z" opacity=".75" />
+      <path d="M18 150V104h20v46zM42 150V88h18v62z" opacity=".55" />
+      <path className={s.lit} d="M85 78h3v60h-3zM98 90h4v48h-4zM112 78h3v60h-3zM163 92h3v46h-3z" />
     </>
   ),
   /* the World Trade Center's two sails and three turbines */
@@ -41,7 +41,7 @@ const SKYLINES: Record<string, React.ReactNode> = {
     </>
   ),
   /* Etihad Towers */
-  "Abu Dhabi": (
+  "Abu Dhabi/Dubai": (
     <>
       <path d="M34 150V72q16 2 18 22v56zM60 150V44q20 4 22 30v76zM90 150V16q22 6 24 40v94zM122 150V52q18 4 20 28v70zM150 150V86q14 2 16 18v46z" />
       <path className={s.lit} d="M42 96h3v42h-3zM69 68h3v70h-3zM100 40h3v98h-3zM131 76h3v62h-3zM157 108h3v30h-3z" />

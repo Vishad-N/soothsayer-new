@@ -4,14 +4,12 @@ import { PageShell } from "@/components/page/PageShell";
 import { Divider } from "@/components/ported/Divider";
 import { LocalTime } from "@/components/ported/LocalTime";
 import { EnquiryForm } from "@/components/ported/contact/EnquiryForm";
-import { OfficeClock } from "@/components/ported/contact/OfficeClock";
 import { OfficeGlobe } from "@/components/ported/contact/OfficeGlobe";
 import { Accordion } from "@/components/ported/ui/Accordion";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Head } from "@/components/ported/ui/Head";
 import { SmartLink } from "@/components/ported/ui/SmartLink";
 import { EMAIL, OFFICES, PHONE, TEL } from "@/lib/data";
-import { OFFICE_PINS } from "@/lib/vx/pins";
 import "../ported.css";
 import "@/components/ported/forms/forms.css";
 import "./contact.css";
@@ -84,14 +82,10 @@ export default function ContactPage() {
       <section className="s s-ink">
         <Backdrop kind="mesh" seed={seed(2)} variant="left" className="vx-left" />
         <div className="wrap">
-          <Head title="Find the office nearest you" lede="Hands on each clock show the local time now." />
-          <figure className="omap" role="img" aria-label="World map marking Detroit (headquarters), Abu Dhabi, Al-Khobar, Manama and Hyderabad">
-            <Backdrop kind="world" seed={seed(3)} variant="offices" className="vx-offices" pins={OFFICE_PINS} />
-          </figure>
+          <Head title="Find the office nearest you" />
           <ul className="offs">
             {OFFICES.map((o) => (
               <li key={o.name}>
-                <OfficeClock timeZone={o.timeZone} />
                 <div>
                   <h3>{o.name}</h3>
                   <span>{o.region}</span>

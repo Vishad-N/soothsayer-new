@@ -116,13 +116,13 @@ export const CLIENTS_EMEA: readonly string[] = [
 ];
 
 export const OFFICES: readonly Office[] = [
-  { name: "Livonia", region: "Michigan, USA (global HQ)", address: "20361 Middlebelt Rd, Livonia, MI 48152", lat: 42.37, lon: -83.35, timeZone: "America/Detroit" },
+  { name: "Detroit", region: "Michigan, USA (global HQ)", address: "20361 Middlebelt Rd, Livonia, MI 48152", lat: 42.37, lon: -83.35, timeZone: "America/Detroit" },
   { name: "Hyderabad", region: "India", address: "2nd Floor, Jyothi Imperial, above South India Shopping Mall, Gachibowli, Hyderabad 500032", lat: 17.44, lon: 78.35, timeZone: "Asia/Kolkata" },
-  { name: "Abu Dhabi", region: "United Arab Emirates", address: "7th and 8th Floors, Tower 3, Mazyad Mall Business Towers, Mohamed Bin Zayed City, PO Box 109806", lat: 24.45, lon: 54.38, timeZone: "Asia/Dubai" },
-  { name: "Al-Khobar", region: "Saudi Arabia", address: "Azizia, P.O. Box 4068, Al-Khobar 31952", lat: 26.22, lon: 50.2, timeZone: "Asia/Riyadh" },
-  { name: "Al-Khor", region: "Qatar", address: "AXIS, P.O. Box 17938, Al-Khor", lat: 25.68, lon: 51.5, timeZone: "Asia/Qatar" },
-  { name: "Salmiya", region: "Kuwait", address: "Salem Mubarak Street, 5th Floor, Office 8, P.O. Box 2240, Salmiya 22023", lat: 29.33, lon: 48.08, timeZone: "Asia/Kuwait" },
+  { name: "Abu Dhabi/Dubai", region: "United Arab Emirates", address: "7th and 8th Floors, Tower 3, Mazyad Mall Business Towers, Mohamed Bin Zayed City, PO Box 109806", lat: 24.45, lon: 54.38, timeZone: "Asia/Dubai" },
   { name: "Bahrain", region: "Kingdom of Bahrain", address: "Office 41, Mandarine Business Suites", lat: 26.22, lon: 50.58, timeZone: "Asia/Bahrain" },
+  { name: "Riyadh", region: "Saudi Arabia", address: "Azizia, P.O. Box 4068, Al-Khobar 31952", lat: 24.71, lon: 46.68, timeZone: "Asia/Riyadh" },
+  { name: "Salmiya", region: "Kuwait", address: "Salem Mubarak Street, 5th Floor, Office 8, P.O. Box 2240, Salmiya 22023", lat: 29.33, lon: 48.08, timeZone: "Asia/Kuwait" },
+  { name: "Al-Khor", region: "Qatar", address: "AXIS, P.O. Box 17938, Al-Khor", lat: 25.68, lon: 51.5, timeZone: "Asia/Qatar" },
 ];
 
 const officeNamed = (name: string) => OFFICES.find((o) => o.name === name)!;
@@ -133,14 +133,14 @@ const officeNamed = (name: string) => OFFICES.find((o) => o.name === name)!;
  */
 export const WORK_OFFICES: readonly Office[] = [
   { name: "Detroit", region: "USA", address: "", lat: 42.33, lon: -83.05, timeZone: "America/Detroit", hq: true },
-  { ...officeNamed("Abu Dhabi"), region: "UAE" },
-  { ...officeNamed("Al-Khobar") },
+  { ...officeNamed("Abu Dhabi/Dubai"), region: "UAE" },
+  { ...officeNamed("Riyadh") },
   { ...officeNamed("Bahrain"), name: "Manama", region: "Bahrain", lat: 26.22, lon: 50.58 },
   { ...officeNamed("Hyderabad"), region: "India" },
 ];
 
 /** Shown only in the "Partner offices" row of the About page. */
-export const PARTNER_OFFICES: readonly Office[] = [officeNamed("Al-Khor"), officeNamed("Salmiya")];
+export const PARTNER_OFFICES: readonly Office[] = [officeNamed("Salmiya"), officeNamed("Al-Khor")];
 
 export const TEAM: readonly TeamMember[] = [
   { name: "Gaurav Agrawal", role: "Chief Executive Officer" },

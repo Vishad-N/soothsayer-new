@@ -2,8 +2,8 @@ import { Earth } from "./Earth";
 
 /* the office a job's location belongs to; offshore jobs belong to none */
 const cityOf = (location: string) =>
-  /michigan|livonia/i.test(location) ? "Livonia"
-  : /abu dhabi|uae/i.test(location) ? "Abu Dhabi"
+  /michigan|livonia/i.test(location) ? "Detroit"
+  : /abu dhabi|uae/i.test(location) ? "Abu Dhabi/Dubai"
   : /hyderabad|india/i.test(location) ? "Hyderabad"
   : null;
 

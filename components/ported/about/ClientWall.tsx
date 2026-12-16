@@ -16,7 +16,6 @@ function Mark({ name }: { name: string }) {
  * and read the full list instead.
  */
 export function ClientWall({ featured, regions }: { featured: readonly string[]; regions: readonly Region[] }) {
-  const total = regions.reduce((n, [, names]) => n + names.length, 0);
   const others = regions.flatMap(([, names]) => names).filter((name) => !featured.includes(name));
   const rows = [0, 1].map((row) => others.filter((_, i) => i % 2 === row));
 
@@ -38,7 +37,7 @@ export function ClientWall({ featured, regions }: { featured: readonly string[];
       </div>
 
       <details className="roster">
-        <summary>Show all {total} companies</summary>
+        <summary>Show all</summary>
         <div className="rolls">
           {regions.map(([title, names]) => (
             <div key={title}>

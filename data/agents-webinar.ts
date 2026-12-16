@@ -1,9 +1,9 @@
 /**
  * "Agents That Click, Call and Buy": the client's copy, verbatim. Do not reword it.
  *
- * The date and time have not been set. When the client confirms them, put them in `date` and `time`
- * and set `startDate` (ISO 8601, with the offset, e.g. "2027-02-10T11:00:00-05:00") so the Event
- * structured data carries it, and add the page to WEBINARS once it becomes a past session.
+ * The date is set; the time has not been. When the client confirms it, put it in `time` and give
+ * `startDate` the time and offset (e.g. "2027-02-15T11:00:00-05:00"), do the same in
+ * worker/src/webinars.ts, and add the page to WEBINARS once it becomes a past session.
  */
 export const AGENTS_WEBINAR = {
   href: "/webinars/agents-that-click-call-and-buy",
@@ -11,9 +11,9 @@ export const AGENTS_WEBINAR = {
   title: "Agents That Click, Call and Buy",
   subtitle: "When AI stops advising and starts acting on your behalf",
 
-  date: "to be confirmed",
+  date: "Monday, February 15, 2027",
   time: "to be confirmed",
-  startDate: null as string | null,
+  startDate: "2027-02-15" as string | null,
   duration: "1 hour",
   format: "Live online, fireside chat",
 

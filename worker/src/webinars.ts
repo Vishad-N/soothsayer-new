@@ -10,8 +10,8 @@ import type { Env } from "./env";
 type Webinar = {
   page: string;
   title: string;
-  /** Left out until the client has set them. */
-  when?: { date: string; time: string };
+  /** `time` is left out until the client has set it. */
+  when: { date: string; time?: string };
   linkVar: "JOIN_LINK_MISSING_AI_BRIEF" | "JOIN_LINK_AGENTS";
 };
 
@@ -25,6 +25,7 @@ const WEBINARS: Webinar[] = [
   {
     page: "/webinars/agents-that-click-call-and-buy",
     title: "Agents That Click, Call and Buy",
+    when: { date: "Monday, February 15, 2027" },
     linkVar: "JOIN_LINK_AGENTS",
   },
 ];
