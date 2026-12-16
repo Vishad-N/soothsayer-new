@@ -41,6 +41,13 @@ jobs:
       - name: Check routes (offline)
         run: python3 scripts/check-routes.py
 
+      - name: Check that next.config.ts imports nothing
+        # an import makes Next use SWC's transformSync, which crashes the build on SiteGround
+        run: |
+          if grep -nE '^import |require\(' next.config.ts | grep -v 'import type'; then
+            echo "next.config.ts may only have 'import type' lines"; exit 1
+          fi
+
       - name: Build
         run: npm run build
 

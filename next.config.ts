@@ -1,5 +1,11 @@
 import type { NextConfig } from "next";
-import { REDIRECTED_HOSTS, SITE } from "./lib/site";
+
+/*
+ * Do not import anything here except types. An import makes Next compile the imported file with SWC's
+ * transformSync, which crashes on SiteGround and stops the deploy. These two repeat lib/site.ts.
+ */
+const SITE = "https://soothsayeranalytics.ai";
+const REDIRECTED_HOSTS = ["www.soothsayeranalytics.ai", "soothsayeranalytics.com", "www.soothsayeranalytics.com"];
 
 /** 301s for the pages the Services section replaces (Services pages content, 11-25-2026). */
 const SERVICE_REDIRECTS: [string, string][] = [
