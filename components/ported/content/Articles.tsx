@@ -10,6 +10,7 @@ import { Divider } from "../Divider";
 import { PageHero } from "./PageHero";
 import { Picture, imageSrc } from "./Picture";
 import { RichText } from "./RichText";
+import { JsonLd, articleLd } from "@/lib/schema";
 import "../../../app/ported.css";
 import "./content.css";
 
@@ -80,6 +81,7 @@ export async function ArticleView({ type, slug }: { type: ArticleType; slug: str
 
   return (
     <PageShell>
+    <JsonLd data={articleLd(type === "blogPost" ? "BlogPosting" : "NewsArticle", kind.base, article)} />
     <div className="sm p-content">
       <PageHero title={article.title} long seed={kind.seed + 37}
         crumbs={[{ label: "Home", href: "/" }, { label: kind.name, href: kind.base }, { label: "Article" }]}

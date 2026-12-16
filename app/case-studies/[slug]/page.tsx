@@ -14,6 +14,7 @@ import { getCaseStudy, getCaseStudyList, getCases } from "@/lib/content";
 import { pageTitle } from "@/lib/content/format";
 import { getCasePreview } from "@/lib/content/previews";
 import { INDUSTRIES, casesIn } from "@/lib/data";
+import { JsonLd, caseStudyLd } from "@/lib/schema";
 import "../../ported.css";
 import "@/components/ported/content/content.css";
 
@@ -45,6 +46,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <PageShell>
+      <JsonLd data={caseStudyLd(study, industry)} />
       <div className="sm p-content">
         <PageHero title={study.title} long seed={2850}
           crumbs={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies" }, { label: "Case study" }]}

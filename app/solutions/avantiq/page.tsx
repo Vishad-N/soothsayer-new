@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import { PageShell } from "@/components/page/PageShell";
+import { JsonLd, productLd } from "@/lib/schema";
 import { ContactBand, Section } from "@/components/page/Shared";
 import { Related, schemaFor } from "@/components/services/ServicePage";
 import { AvantiqHero } from "@/components/solutions/avantiq/Hero";
@@ -28,6 +29,7 @@ export default function AvantiqPage() {
   return (
     <PageShell>
       <div className={`av font-sans ${outfit.variable} ${inter.variable}`}>
+        <JsonLd data={productLd("AvantiQ", P.metaDescription, avantiqHref)} />
         {/* the document has no questions, so only the breadcrumb is described */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(crumbs, [])[0]) }} />
         <AvantiqHero d={P.hero} pieces={false} />

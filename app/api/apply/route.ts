@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { deliver, isEmail, rateLimited, readForm, text } from "@/lib/form-guard";
 import { forwardToWorker } from "@/lib/leads-api";
+import { visitMeta } from "@/lib/visitor-meta";
 
 /**
  * Job applications post here. They are stored by the Cloudflare Worker in LEADS_API_URL.
@@ -39,10 +40,14 @@ export async function POST(req: Request) {
   const limited = rateLimited(req);
   if (limited) return limited;
 
+  const visit = await visitMeta(req, body);
+  const place = [visit.city, visit.region, visit.country].filter(Boolean).join(", ");
   const application: Record<string, string> = {
     _subject: `Job application: ${text(body.jobTitle, 200)}`,
     Form: "Job application",
     Page: text(body.page, 300),
+    ...(visit.ip ? { "IP address": visit.ip } : {}),
+    ...(place ? { "Location (from IP)": place } : {}),
   };
   for (const [name, label] of FIELDS) {
     const value = text(body[name]);
@@ -64,6 +69,10 @@ export async function POST(req: Request) {
     source: text(body.source),
     resumeLink: text(body.resumeLink, 1000),
     additionalDocumentLink: text(body.additionalDocumentLink, 1000),
+    ip: visit.ip,
+    ipCity: visit.city,
+    ipRegion: visit.region,
+    ipCountry: visit.country,
     consent: "yes",
   });
   if (stored) return stored;

@@ -12,7 +12,7 @@ ASSET_ORIGIN = "https://soothsayeranalytics.ai"
 # case-study PDFs come from here until the site is live on the .ai domain
 ASSET_FALLBACK_ORIGIN = "https://gaurava5.sg-host.com"
 MAIL_FROM = "Soothsayer Analytics <info@soothsayeranalytics.com>"
-LEADS_TO = "info@soothsayeranalytics.com"
+LEADS_TO = "info@soothsayeranalytics.com,eric@soothsayeranalytics.com"
 JOBS_TO = "jobs@soothsayeranalytics.com"
 LEADS_CC = ""
 JOBS_CC = "info@soothsayeranalytics.com,gaurav@soothsayeranalytics.com"

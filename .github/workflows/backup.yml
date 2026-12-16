@@ -1,10 +1,13 @@
 name: Backup
 
-# A weekly copy of the whole repository (all branches, tags and history) as one file.
+# Runs by itself after every push to main, production and the worker's branch (d1-production), and
+# once a week. Each run is a copy of the whole repository (all branches, tags and history) as one file.
 # It is test-restored before it is saved. It does not contain anything that is kept outside git:
 # environment variables, videos, or data held by SiteGround or Formspree.
 
 on:
+  push:
+    branches: [main, production, d1-production]
   schedule:
     - cron: "30 20 * * 0" # Sunday 20:30 UTC, Monday 02:00 in India
   workflow_dispatch:

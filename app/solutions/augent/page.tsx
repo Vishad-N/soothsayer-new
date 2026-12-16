@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
+import { JsonLd, productLd } from "@/lib/schema";
 import { ContactBand, Heading, Section } from "@/components/page/Shared";
 import { Related, schemaFor } from "@/components/services/ServicePage";
 import { AugentTheme } from "@/components/solutions/augent/AugentTheme";
@@ -23,6 +24,7 @@ export default function AugentPage() {
   return (
     <AugentTheme>
       <PageShell>
+        <JsonLd data={productLd("AuGENT", P.metaDescription, augentHref)} />
         {/* the document has no questions, so only the breadcrumb is described */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(crumbs, [])[0]) }} />
         <AugentHero d={P} graphics />

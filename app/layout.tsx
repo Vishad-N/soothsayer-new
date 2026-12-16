@@ -6,6 +6,7 @@ import { ContactNode } from "@/components/ContactNode";
 import { PauseOffscreen } from "@/components/ui/PauseOffscreen";
 import "./globals.css";
 import { SITE } from "@/lib/site";
+import { JsonLd, organizationLd } from "@/lib/schema";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -74,30 +75,11 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Soothsayer Analytics",
-  url: SITE,
-  email: "info@soothsayeranalytics.com",
-  telephone: "844-44-76684",
-  sameAs: [
-    "https://www.facebook.com/SoothsayerAnalytics",
-    "https://www.instagram.com/soothsayeranalytics",
-    "https://twitter.com/RealDataScience",
-    "https://www.linkedin.com/company/soothsayer-analytics/",
-    "https://www.youtube.com/@SoothsayerAnalytics",
-  ],
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${interTight.variable} ${generalSans.variable}`}>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
+        <JsonLd data={organizationLd} />
       </head>
       <body>
         <a

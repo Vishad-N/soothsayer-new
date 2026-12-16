@@ -70,7 +70,7 @@ try {
   expect(exported.text.includes("ai-guided-idea-intake-for-a-global-manufacturing-group"), exported);
 
   const sends = await call("/v1/export/sends", { headers: auth });
-  expect(sends.text.includes("skipped") && sends.text.includes("Your Case Study from Soothsayer Analytics"), sends);
+  expect(sends.text.includes("skipped") && sends.text.includes("Your case study: "), sends);
   expect(sends.text.includes("info@soothsayeranalytics.com"), sends);
 
   const bot = await call("/v1/leads", {
@@ -129,7 +129,7 @@ try {
     }),
   });
   expect(application.status === 200, application);
-  await waitFor("Thank You for Your Application!");
+  await waitFor("Thank you for applying to Soothsayer Analytics");
   const applications = await call("/v1/export/applications", { headers: auth });
   expect(applications.text.includes(applicant) && applications.text.includes("https://files.example/resume.pdf"), applications);
 

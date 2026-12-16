@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
+import { JsonLd, productLd } from "@/lib/schema";
 import { ContactBand, Section } from "@/components/page/Shared";
 import { Faqs, Related, schemaFor } from "@/components/services/ServicePage";
 import { SoothmarketHero } from "@/components/solutions/soothmarket/Hero";
@@ -19,6 +20,7 @@ export default function SoothmarketPage() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Solutions", href: "/solutions" }, { name: "SoothMarket" }];
   return (
     <PageShell>
+      <JsonLd data={productLd("SoothMarket", P.metaDescription, soothmarketHref)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(crumbs, P.faqs)) }} />
       <SoothmarketHero />
       <Section edge reveal={false} beforeDark><Why /></Section>

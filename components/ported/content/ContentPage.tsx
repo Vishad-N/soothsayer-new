@@ -22,7 +22,9 @@ import { EnquirySection } from "./EnquirySection";
 import { PageHero } from "./PageHero";
 import { RichText } from "./RichText";
 import { Section } from "./Sections";
+import { VideoLanding } from "../videos/VideoLanding";
 import { robotsFor } from "@/lib/hidden";
+import { JsonLd, videoListLd } from "@/lib/schema";
 import "../../../app/ported.css";
 import "./content.css";
 import "../predictive/predictive.css";
@@ -70,9 +72,12 @@ export async function ContentPage({ path, parent = parentOf(path) }: { path: str
   const genai = path === "/gen-ai-for-business-transformation" ? readGenAi(doc) : null;
   const assistant = path === "/multilingual-virtual-assistant" ? readAssistant(doc) : null;
   const feature = genai ?? assistant;
+  /* the videos page is a landing page of its own, made from the same tabs */
+  const library = path === "/videos" ? doc.sections.find((s) => s.type === "tabs") : undefined;
 
   return (
     <PageShell>
+      {library && <JsonLd data={videoListLd(library.tabs)} />}
       <div className={`sm p-content${legal ? " p-legal" : ""}${predictive ? " p-predictive" : ""}${feature ? " p-feature" : ""}${genai ? " p-genai" : ""}${assistant ? " p-assistant" : ""}`}>
         <PageHero title={doc.title} seed={seed} lede={feature ? feature.lede : lede}
           crumbs={[{ label: "Home", href: "/" }, ...(parent ? [parent] : []), { label: doc.title }]}
@@ -80,9 +85,9 @@ export async function ContentPage({ path, parent = parentOf(path) }: { path: str
           {(predictive || feature) && <div className="ph-actions"><Button href="#enquire" kind="sky">Talk to us</Button></div>}
         </PageHero>
 
-        <Divider to="white" />
+        {!library && <Divider to="white" />}
 
-        {assistant ? <AssistantSections data={assistant} /> : genai ? <GenAiSections data={genai} /> : legal ? (
+        {library ? <VideoLanding tabs={library.tabs} /> : assistant ? <AssistantSections data={assistant} /> : genai ? <GenAiSections data={genai} /> : legal ? (
           <section className="s s-white">
             <div className="wrap">
               {doc.sections.map((s) => (s.type === "text" ? <RichText key={s.blocks[0]?._key} blocks={s.blocks} className="pc-read" /> : null))}

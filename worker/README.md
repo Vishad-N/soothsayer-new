@@ -55,9 +55,9 @@ curl "$url/health" -H "Authorization: Bearer $secret"
 
 A check without the secret only says the worker is up. It does not touch the database.
 
-Mail is sent with [Resend](https://resend.com). Verify the domain and add the DNS records Resend shows, then set `MAIL_FROM` in `wrangler.toml` to an address on that domain. `LEADS_TO` receives case-study and contact mail. `JOBS_TO` receives applications, and `JOBS_CC` (comma-separated) is copied on each one. Set `LEADS_CC` to the leads inbox if you want a copy. Redeploy after changing `wrangler.toml`.
+Mail is sent with [Resend](https://resend.com). Verify the domain and add the DNS records Resend shows, then set `MAIL_FROM` in `wrangler.toml` to an address on that domain. `LEADS_TO` (comma-separated) receives case-study and contact mail. `JOBS_TO` receives applications, and `JOBS_CC` (comma-separated) is copied on each one. The wording of all six emails is in `src/copy.ts`, taken from the client's "Website Form Emails" document. Set `LEADS_CC` to the leads inbox if you want a copy. Redeploy after changing `wrangler.toml`.
 
-`ASSET_ORIGIN` is where the case-study PDFs are publicly served. The worker fetches the PDF for the page the visitor was on and attaches it to the visitor's email. Until the new site is on that domain, point `ASSET_ORIGIN` at the host that already has the files.
+`ASSET_ORIGIN` is where the case-study PDFs are publicly served. The visitor's email links to the PDF for the case study they asked for. Until the new site is on that domain, point `ASSET_ORIGIN` at the host that already has the files.
 
 ## What the site sends
 
