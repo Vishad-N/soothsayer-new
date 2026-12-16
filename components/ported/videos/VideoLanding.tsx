@@ -143,6 +143,12 @@ export function VideoLanding({ tabs }: { tabs: Tabs }) {
     browse.current?.scrollIntoView({ block: "start" });
   };
 
+  /* a link can open the page on one tab, such as /videos?tab=shorts */
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("tab");
+    if (id && tabs.some((t) => t.id === id)) show(id);
+  }, [tabs]);
+
   /* fewer results make a shorter page: keep them in view when a filter is used from further down */
   useEffect(() => {
     const el = browse.current;

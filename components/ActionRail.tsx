@@ -19,6 +19,8 @@ export type ActionItem = {
   href?: string;
   youtube?: string;
   video?: string;
+  /** where a cropped picture is centred, as a CSS object-position */
+  focus?: string;
 };
 
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -112,7 +114,7 @@ function ItemCard({ item }: { item: ActionItem }) {
       ) : playing && item.video ? (
         <video src={item.video} controls autoPlay playsInline aria-label={item.title} className="absolute inset-0 size-full bg-black" />
       ) : item.image ? (
-        <Image src={item.image} alt="" fill sizes="340px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]" />
+        <Image src={item.image} alt="" fill sizes="340px" style={item.focus ? { objectPosition: item.focus } : undefined} className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]" />
       ) : (
         <DemoCover />
       )}
