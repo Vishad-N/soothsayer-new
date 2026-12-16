@@ -22,9 +22,19 @@ function assetHref(origin: string, pdfPath: string) {
   return new URL(pdfPath, base).href;
 }
 
+/** The PDF from the first origin that has it, with the address it came from. */
+export async function findPdf(origins: (string | undefined)[], pdfPath: string) {
+  for (const origin of origins) {
+    if (!origin) continue;
+    const file = await loadPdf(origin, pdfPath).catch(() => null);
+    if (file) return { file, href: assetHref(origin, pdfPath) };
+  }
+  return null;
+}
+
 async function loadPdf(origin: string, pdfPath: string) {
   const href = assetHref(origin, pdfPath);
-  const res = await fetch(href, { signal: AbortSignal.timeout(15_000) });
+  const res = await fetch(href, { signal: AbortSignal.timeout(10_000) });
   if (!res.ok) return null;
   const buf = await res.arrayBuffer();
   if (buf.byteLength < 5 || buf.byteLength > PDF_CAP) return null;
@@ -82,7 +92,8 @@ async function sendOne(db: Db, env: Env, parent: { leadId?: string; applicationI
 
 export async function mailLead(db: Db, env: Env, id: string, lead: LeadInput) {
   const study = findStudy(STUDIES, lead.page, lead.topic);
-  const pdf = study?.pdf ? await loadPdf(env.ASSET_ORIGIN, study.pdf).catch(() => null) : null;
+  const found = study?.pdf ? await findPdf([env.ASSET_ORIGIN, env.ASSET_FALLBACK_ORIGIN], study.pdf) : null;
+  const pdf = found?.file ?? null;
   const title = study?.title || lead.topic || "our case study";
   const visitor = lead.form.toLowerCase().includes("case study")
     ? caseStudyMail(lead.name, title, Boolean(pdf))
@@ -93,7 +104,7 @@ export async function mailLead(db: Db, env: Env, id: string, lead: LeadInput) {
     ["Page", lead.page],
     ["Topic", lead.topic],
     ["Case study", study?.slug ?? ""],
-    ["PDF", study?.pdf ? assetHref(env.ASSET_ORIGIN, study.pdf) : ""],
+    ["PDF", study?.pdf ? found?.href ?? assetHref(env.ASSET_ORIGIN, study.pdf) : ""],
     ["Name", lead.name],
     ["Email", lead.email],
     ["Company", lead.company],

@@ -7,6 +7,8 @@ export type Env = {
   RESEND_API_KEY: string;
   HASH_SALT: string;
   ASSET_ORIGIN: string;
+  /** Tried for case-study PDFs when ASSET_ORIGIN does not have the file. */
+  ASSET_FALLBACK_ORIGIN?: string;
   MAIL_FROM: string;
   LEADS_TO: string;
   JOBS_TO: string;
