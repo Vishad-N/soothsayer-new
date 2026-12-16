@@ -23,7 +23,8 @@ export type LeadInput = {
   hear: string;
   projects: string;
   comments: string;
-  /** Where and how the form was sent. Coarse by design: no address, no exact position. */
+  /** Where and how the form was sent. The place is looked up from the address by the site. */
+  ip: string;
   referrer: string;
   city: string;
   region: string;
@@ -53,6 +54,11 @@ export type ApplicationInput = {
   source: string;
   resumeLink: string;
   additionalDocumentLink: string;
+  /** The sender's address and the place it points to. city, state and country above are typed in. */
+  ip: string;
+  ipCity: string;
+  ipRegion: string;
+  ipCountry: string;
 };
 
 function httpUrl(value: string) {
@@ -75,6 +81,7 @@ export function readLead(body: Record<string, unknown>): LeadInput | null {
     hear: clip(body.hear),
     projects: clip(body.projects),
     comments: clip(body.comments, 4000),
+    ip: clip(body.ip, 64),
     referrer: clip(body.referrer, 300),
     city: clip(body.city, 100),
     region: clip(body.region, 100),
@@ -111,6 +118,10 @@ export function readApplication(body: Record<string, unknown>): ApplicationInput
     source: clip(body.source),
     resumeLink: clip(body.resumeLink, 1000),
     additionalDocumentLink: clip(body.additionalDocumentLink, 1000),
+    ip: clip(body.ip, 64),
+    ipCity: clip(body.ipCity, 100),
+    ipRegion: clip(body.ipRegion, 100),
+    ipCountry: clip(body.ipCountry, 100),
   };
   if (clip(body.website)) return null;
   const required = [app.jobTitle, app.firstName, app.lastName, app.phone, app.city, app.state, app.country, app.recentJobTitle, app.source];

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { PageShell } from "@/components/page/PageShell";
+import { JsonLd, productLd } from "@/lib/schema";
 import { ContactBand, Section } from "@/components/page/Shared";
 import { Related, schemaFor } from "@/components/services/ServicePage";
 import { ArcFoliosTheme } from "@/components/solutions/arcfolios/brand";
@@ -25,6 +26,7 @@ export default function ArcFoliosPage() {
   return (
     <ArcFoliosTheme className={`${jakarta.variable} ${inter.variable}`}>
       <PageShell>
+        <JsonLd data={productLd("ArcFolios", P.metaDescription, arcfoliosHref)} />
         {/* the document has no questions, so only the breadcrumb is described */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(crumbs, [])[0]) }} />
         <ArcFoliosHero />

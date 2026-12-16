@@ -240,6 +240,11 @@
   overflow: visible;
   overflow-x: clip;
 }
+/* the library opens the page: clear the fixed header */
+:where(.p-case-studies) .s.s-mist#library { padding-top: 144px; }
+@media (min-width: 1024px) {
+  :where(.p-case-studies) .s.s-mist#library { padding-top: 168px; }
+}
 :where(.p-case-studies) #count {
   font-weight: 700;
   margin: 10px 0 14px;
@@ -413,4 +418,8 @@
   :where(.p-case-studies) .hresults em { display: none; }
   :where(.p-case-studies) .hresults li a { grid-template-columns: minmax(0, 1fr) auto; }
 }
+}
+/* this page opens on a light section, so the white menu keeps its dark ground before any scrolling (unlayered, to beat the header's bg-transparent) */
+body:has(.p-case-studies) header.fixed {
+  background-color: var(--color-abyss, #061a21);
 }

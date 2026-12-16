@@ -53,6 +53,14 @@ create table if not exists applications (
   created_at timestamptz not null default now()
 );
 
+alter table applications add column if not exists ip text;
+
+alter table applications add column if not exists ip_city text;
+
+alter table applications add column if not exists ip_region text;
+
+alter table applications add column if not exists ip_country text;
+
 create index if not exists applications_rate_ip on applications (ip_hash, created_at desc);
 
 create index if not exists applications_rate_email on applications (email_hash, created_at desc);

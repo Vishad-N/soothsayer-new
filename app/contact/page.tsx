@@ -5,6 +5,7 @@ import { Divider } from "@/components/ported/Divider";
 import { LocalTime } from "@/components/ported/LocalTime";
 import { EnquiryForm } from "@/components/ported/contact/EnquiryForm";
 import { OfficeClock } from "@/components/ported/contact/OfficeClock";
+import { OfficeGlobe } from "@/components/ported/contact/OfficeGlobe";
 import { Accordion } from "@/components/ported/ui/Accordion";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Head } from "@/components/ported/ui/Head";
@@ -25,14 +26,16 @@ export const metadata: Metadata = {
 const seed = (n: number) => n * 37 + 914;
 
 const PARTNERS = [
-  { name: "Axis Inspection", note: "(Saudi Arabia, Qatar)", phone: "+966 13 890 3019", email: "info@axis-inspection.com" },
   { name: "Soothsayer Mazrui AI", note: "(UAE joint venture with Mazrui Energy Services)", phone: "+971 2 513 9000", email: "info@mazruiinternational.ae" },
+  { name: "uData", note: "(Bahrain)", phone: "+973 17111091", email: "info@udatabh.com" },
+  { name: "Axis Inspection", note: "(Saudi Arabia, Qatar)", phone: "+966 13 890 3019", email: "info@axis-inspection.com" },
 ];
 
-/* Direct contacts: each card is a mailto link. */
-const PEOPLE: { name: string; role: string; email: string }[] = [
-  { name: "Gaurav Agrawal", role: "CEO", email: "gaurav@soothsayeranalytics.com" },
-  { name: "Eric", role: "", email: "eric@soothsayeranalytics.com" },
+/* The three ways to reach the company, shown beside the headline. Icons are 24px line paths. */
+const REACH = [
+  { href: `tel:${TEL}`, label: "Call us", value: <>{PHONE}</>, note: "844-447-6684", icon: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.1 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z" },
+  { href: `mailto:${EMAIL}`, label: "Email us", value: <>{EMAIL}</>, note: "General enquiries", icon: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7" },
+  { href: "mailto:info_ME@SoothsayerAnalytics.com", label: "Middle East", value: <>info_ME@<wbr />SoothsayerAnalytics.com</>, note: "Regional enquiries", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20" },
 ];
 
 const ROUTES = [
@@ -47,24 +50,24 @@ export default function ContactPage() {
     <PageShell>
     <div className="sm p-contact">
       <section className="hero h-con s-steel">
-        <Backdrop kind="foresight" seed={seed(0)} className="vx-hero" />
+        <OfficeGlobe />
         <div className="wrap">
           <h1>Tell us what you want to predict, explain or improve</h1>
-          <div className="direct">
-            <a href={`tel:${TEL}`}><span>Call us</span><strong>{PHONE}</strong><em>844-447-6684</em></a>
-            <a href={`mailto:${EMAIL}`}><span>Email us</span><strong className="long">{EMAIL}</strong><em>General enquiries</em></a>
-            <a href="mailto:info_ME@SoothsayerAnalytics.com"><span>Middle East</span><strong className="long">info_ME@<wbr />SoothsayerAnalytics.com</strong><em>Regional enquiries</em></a>
-          </div>
-          <p className="direct-label">Or reach our leadership directly</p>
-          <div className="direct people">
-            {PEOPLE.map((p) => (
-              <a key={p.name} href={p.email ? `mailto:${p.email}` : undefined}>
-                <span>Email</span>
-                <strong className="long">{p.name}</strong>
-                {p.role && <em>{p.role}</em>}
-              </a>
+          <ul className="reach">
+            {REACH.map((r) => (
+              <li key={r.label}>
+                <a href={r.href}>
+                  <svg className="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={r.icon} /></svg>
+                  <span className="txt">
+                    <span className="label">{r.label}</span>
+                    <strong>{r.value}</strong>
+                    <span className="note">{r.note}</span>
+                  </span>
+                  <ArrowIcon />
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

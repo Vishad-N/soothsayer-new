@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { STUDIES, findStudy } from "./catalog";
-import { careerMail, caseStudyMail } from "./copy";
+import { careerMail, caseStudyMail, contactMail, easternTime, teamCareerMail, teamContactMail } from "./copy";
 import { schemaStatements } from "./db";
 import worker from "./index";
 import { overLimit, readApplication, readLead } from "./validate";
@@ -70,14 +70,29 @@ const study = findStudy(STUDIES, "/case-studies/ai-guided-idea-intake-for-a-glob
 assert.equal(study?.slug, "ai-guided-idea-intake-for-a-global-manufacturing-group");
 assert.equal(findStudy(STUDIES, "/not-a-study", study?.title ?? "")?.slug, study?.slug);
 
-assert.match(caseStudyMail("Ada", "Ship from Store", true).text, /The case study PDF is attached/);
-assert.match(caseStudyMail("Ada", "Ship from Store", false).text, /download button/);
-assert.match(careerMail("Ada", "Lovelace", "Prompt Engineer").text, /role of Prompt Engineer/);
+assert.equal(caseStudyMail("Ada Lovelace", "Ship from Store", "https://x.example/a.pdf").subject, "Your case study: Ship from Store");
+assert.match(caseStudyMail("Ada Lovelace", "Ship from Store", "https://x.example/a.pdf").text, /^Hi Ada,\n[\s\S]*open it any time here:\n\nhttps:\/\/x\.example\/a\.pdf\n/);
+assert.doesNotMatch(caseStudyMail("Ada", "Ship from Store", "").text, /open it any time/);
+assert.match(careerMail("Ada", "Prompt Engineer").text, /for the Prompt Engineer role at Soothsayer Analytics/);
+assert.match(contactMail("Ada Lovelace").text, /eric@soothsayeranalytics\.com/);
+for (const mail of [contactMail("Ada"), careerMail("Ada", "Prompt Engineer"), caseStudyMail("Ada", "Ship from Store", "https://x.example/a.pdf"), caseStudyMail("Ada", "Ship from Store", "")]) {
+  for (const person of ["gaurav", "eric"]) {
+    assert.match(mail.text, new RegExp(`${person}@soothsayeranalytics\\.com`));
+    assert.match(mail.html ?? "", new RegExp(`mailto:${person}@soothsayeranalytics\\.com\\?subject=Re%3A`));
+  }
+}
+assert.doesNotMatch(contactMail("<img/src=x>").html ?? "", /<img/);
+const at = new Date("2026-12-16T20:45:00Z");
+assert.match(easternTime(at), /December 16, 2026.*3:45\sPM EST/);
+assert.match(teamCareerMail(application, at).text, /^Message: Not provided$/m);
+const teamContact = teamContactMail({ ...lead, form: "Contact page enquiry", comments: "<b>hi</b>" }, "", at);
+assert.match(teamContact.text, /^Page submitted from: Not provided$/m);
+assert.match(teamContact.html ?? "", /&lt;b&gt;hi&lt;\/b&gt;/);
 assert.equal(overLimit(4, 4), false);
 assert.equal(overLimit(5, 1), true);
 
 const statements = schemaStatements();
-assert.equal(statements.length, 11);
+assert.equal(statements.length, 15);
 assert.match(statements[0], /^create table if not exists leads/);
 
 const clip = { size: 10, httpEtag: '"v1"', writeHttpMetadata() {} };

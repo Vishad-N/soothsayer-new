@@ -21,3 +21,6 @@ EXTERNAL_MEDIA_AUDIT.md
 # editor history and scratch files
 .history/
 abc.txt
+
+# MaxMind GeoLite2 database, downloaded at build time
+/.geoip/

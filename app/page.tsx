@@ -12,11 +12,13 @@ import { AIInAction } from "@/components/AIInAction";
 import { CustomerStories } from "@/components/CustomerStories";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
+import { JsonLd, websiteLd } from "@/lib/schema";
 
 /** Section order follows the Figma frame top to bottom. */
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={websiteLd} />
       <Navbar />
       <main id="main">
         <Hero />

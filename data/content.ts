@@ -56,11 +56,11 @@ export const NAV: (NavGroup | NavItem)[] = [
     href: "/solutions",
     items: shown([
       { label: "ArcFolios", href: "/solutions/arcfolios" },
-      { label: "AvantiQ", href: "/solutions/avantiq" },
       { label: "AuGENT™", href: LINKS.augent },
-      { label: "SoothMarket", href: "/solutions/soothmarket" },
+      { label: "AvantiQ", href: "/solutions/avantiq" },
       { label: "PrismAI", href: "/solutions/prismai" },
       { label: "SoothCRM", href: "/solutions/soothcrm" },
+      { label: "SoothMarket", href: "/solutions/soothmarket" },
       { label: "ESG Analytics", href: LINKS.esgAnalytics },
     ]),
   },

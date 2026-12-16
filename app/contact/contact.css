@@ -1,14 +1,66 @@
 @layer legacy {
 /* Styles for this page only: every selector is limited to .p-contact without adding specificity. */
 :where(.p-contact) .h-con {
-  padding-bottom: 64px;
+  padding-bottom: 80px;
   color: #fff;
   overflow: hidden;
 }
+:where(.p-contact) .h-con > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 468px);
+  gap: 48px 72px;
+  align-items: center;
+}
 :where(.p-contact) .h-con h1 {
-  font-size: clamp(34px,4.4vw,62px);
-  max-width: 22ch;
-  margin: 16px 0 34px;
+  font-size: clamp(38px, 4.6vw, 66px);
+  line-height: 1.06;
+  max-width: 14ch;
+  margin: 0;
+  min-width: 0;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* the hero: night ground, the office globe behind, and the contact panel as glass over it */
+:where(.p-contact) .hero.h-con.s-steel {
+  --surf: #051c24;
+  --depth-core: #051c24;
+  background-color: #051c24;
+  background-image:
+    radial-gradient(60% 80% at 12% 30%, rgb(15 85 104 / .42), transparent 70%),
+    linear-gradient(165deg, #04151b 0%, #062630 55%, #051c24 100%);
+}
+:where(.p-contact) .h-con .globe {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  font-family: var(--body);
+}
+:where(.p-contact) .h-con .reach {
+  background: rgb(4 25 32 / .58);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / .14);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 40px 70px -36px rgb(0 0 0 / .8);
+}
+:where(.p-contact) .h-con .reach li + li::before {
+  border-top-color: rgb(255 255 255 / .12);
+}
+:where(.p-contact) .h-con .reach .ico {
+  background: rgb(0 180 216 / .14);
+  color: #7fe3f5;
+}
+:where(.p-contact) .h-con .reach a:hover,
+:where(.p-contact) .h-con .reach a:focus-visible {
+  background: rgb(255 255 255 / .1);
+}
+@media (max-width: 1023px) {
+  :where(.p-contact) .h-con .globe {
+    opacity: .5;
+  }
 }
 :where(.p-contact) #enquiry {
   background: #fff;
@@ -91,64 +143,101 @@
   font-size: 15px;
   color: var(--muted)!important;
 }
-:where(.p-contact) .direct {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
-}
-:where(.p-contact) .direct a {
-  background: var(--mist);
-  /* the cards now sit in the dark hero, which sets white text */
-  color: var(--text);
-  border-radius: 24px;
-  padding: 30px;
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+:where(.p-contact) .reach {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
   min-width: 0;
-  transition: background .25s,color .25s,translate .45s var(--spring);
+  background: var(--mist);
+  color: var(--text);
+  border-radius: 28px;
+  box-shadow: 0 40px 64px -40px rgb(6 26 32 / .75);
 }
-:where(.p-contact) .direct a[href]:hover {
+:where(.p-contact) .reach li + li {
+  position: relative;
+}
+:where(.p-contact) .reach li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 80px;
+  right: 20px;
+  border-top: 1px solid var(--line);
+}
+:where(.p-contact) .reach a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  gap: 16px;
+  align-items: center;
+  padding: 20px 16px;
+  border-radius: 20px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+:where(.p-contact) .reach a:hover,
+:where(.p-contact) .reach a:focus-visible {
   background: var(--ink);
   color: #fff;
-  translate: 0 -6px;
 }
-:where(.p-contact) .direct span {
-  font-weight: 700;
+:where(.p-contact) .reach a:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: -3px;
+}
+:where(.p-contact) .reach .ico {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 12px;
+  background: #fff;
   color: var(--steel);
 }
-:where(.p-contact) .direct a[href]:hover span {
-  color: var(--sky);
+:where(.p-contact) .reach .txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
-:where(.p-contact) .direct strong {
-  font: 600 clamp(26px,3vw,40px)/1.15 var(--display);
+:where(.p-contact) .reach .label,
+:where(.p-contact) .reach .note {
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: .78;
+}
+:where(.p-contact) .reach strong {
+  font: 600 17px/1.35 var(--body);
+  margin: 2px 0;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
-:where(.p-contact) .direct strong.long {
-  font: 700 19px/1.35 var(--body);
+:where(.p-contact) .reach li:first-child strong {
+  font: 600 clamp(24px, 2.4vw, 30px)/1.15 var(--display);
+  margin: 4px 0;
 }
-:where(.p-contact) .direct em {
-  font-style: normal;
-  margin-top: auto;
-  opacity: .75;
+:where(.p-contact) .reach a > svg:last-child {
+  width: 20px;
+  height: 20px;
+  transition: transform .2s ease;
 }
-:where(.p-contact) .direct-label {
-  margin: 36px 0 14px;
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 1px 12px rgb(6 34 42 / .7);
+:where(.p-contact) .reach a:hover > svg:last-child,
+:where(.p-contact) .reach a:focus-visible > svg:last-child {
+  transform: translateX(3px);
 }
-:where(.p-contact) .direct.people {
-  grid-template-columns: repeat(2,1fr);
+@media (max-width: 1023px) {
+  :where(.p-contact) .h-con > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  :where(.p-contact) .h-con h1 {
+    max-width: 20ch;
+  }
+  :where(.p-contact) .reach {
+    max-width: 560px;
+  }
 }
-:where(.p-contact) .direct.people a {
-  padding: 24px 30px;
-}
-@media (max-width:860px) {
-  :where(.p-contact) .direct,
-  :where(.p-contact) .direct.people {
-    grid-template-columns: 1fr;
+@media (prefers-reduced-motion: reduce) {
+  :where(.p-contact) .reach a,
+  :where(.p-contact) .reach a > svg:last-child {
+    transition: none;
   }
 }
 :where(.p-contact) .offs {
@@ -244,14 +333,45 @@
 }
 :where(.p-contact) .partners {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 :where(.p-contact) .partners div {
+  display: flex;
+  flex-direction: column;
   background: #fff;
   border-radius: 20px;
   padding: 30px;
   border-left: 8px solid var(--steel);
+  box-shadow: 0 0 0 0 rgb(6 26 32 / 0);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+:where(.p-contact) .partners div:focus-within {
+  border-left-color: var(--sky);
+  box-shadow: 0 28px 44px -28px rgb(6 26 32 / .45);
+}
+@media (hover: hover) {
+  :where(.p-contact) .partners div:hover {
+    transform: translateY(-4px);
+    border-left-color: var(--sky);
+    box-shadow: 0 28px 44px -28px rgb(6 26 32 / .45);
+  }
+}
+:where(.p-contact) .partners a {
+  transition: color .2s ease;
+}
+:where(.p-contact) .partners a:hover,
+:where(.p-contact) .partners a:focus-visible {
+  color: var(--steel);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.p-contact) .partners div,
+  :where(.p-contact) .partners a {
+    transition: none;
+  }
+  :where(.p-contact) .partners div:hover {
+    transform: none;
+  }
 }
 :where(.p-contact) .partners h3 {
   margin-bottom: 12px;
@@ -264,10 +384,12 @@
   color: #4b5f68;
 }
 :where(.p-contact) .partners p {
-  font-size: 18px;
+  /* contact lines sit level across the cards, however long the name and note are */
+  margin-top: auto;
+  font-size: 17px;
   overflow-wrap: anywhere;
 }
-@media (max-width:640px) {
+@media (max-width:1023px) {
   :where(.p-contact) .partners {
     grid-template-columns: 1fr;
   }
@@ -293,13 +415,6 @@
 }
 
 /* ---------- micro-labels: JetBrains Mono ---------- */
-:where(.p-contact) .direct span,
-:where(.p-contact) .direct em {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
 :where(.p-contact) .offs span {
   font-family: var(--mono);
   font-size: 12.5px;

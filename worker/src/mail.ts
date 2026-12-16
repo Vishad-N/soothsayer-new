@@ -1,42 +1,27 @@
-import { careerMail, caseStudyMail, contactMail, teamLeadText } from "./copy";
+import { careerMail, caseStudyMail, contactMail, teamCareerMail, teamCaseStudyMail, teamContactMail, type Mail } from "./copy";
 import { findStudy, STUDIES } from "./catalog";
 import type { Env } from "./env";
 import type { Db } from "./db";
 import { insertSend } from "./db";
-import type { ApplicationInput, LeadInput } from "./validate";
+import { leadKind, type ApplicationInput, type LeadInput } from "./validate";
 
-const PDF_CAP = 8 * 1024 * 1024;
-
-type Outbound = {
+type Outbound = Mail & {
   role: "team" | "visitor";
   to: string;
   cc?: string;
-  subject: string;
-  text: string;
   replyTo?: string;
-  attachment?: { filename: string; content: string };
 };
 
-function assetHref(origin: string, pdfPath: string) {
+function assetHref(origin: string, path: string) {
   const base = origin.endsWith("/") ? origin : `${origin}/`;
-  return new URL(pdfPath, base).href;
+  return new URL(path, base).href;
 }
 
-async function loadPdf(origin: string, pdfPath: string) {
-  const href = assetHref(origin, pdfPath);
-  const res = await fetch(href, { signal: AbortSignal.timeout(15_000) });
-  if (!res.ok) return null;
-  const buf = await res.arrayBuffer();
-  if (buf.byteLength < 5 || buf.byteLength > PDF_CAP) return null;
-  const head = new TextDecoder().decode(buf.slice(0, 5));
-  if (head !== "%PDF-") return null;
-  const bytes = new Uint8Array(buf);
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 0x2000) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + 0x2000));
-  }
-  const filename = decodeURIComponent(new URL(href).pathname.split("/").pop() || "case-study.pdf");
-  return { filename, content: btoa(binary) };
+/** The full address of the page a form was sent from. Only ever an address on the site itself. */
+function pageHref(origin: string, page: string) {
+  if (!page.startsWith("/")) return "";
+  const url = new URL(assetHref(origin, page));
+  return url.origin === new URL(origin).origin ? url.href : "";
 }
 
 /** A comma-separated list of addresses as the list Resend wants, or nothing. */
@@ -51,12 +36,12 @@ async function postResend(apiKey: string, from: string, message: Outbound) {
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from,
-      to: [message.to],
+      to: addresses(message.to),
       cc: addresses(message.cc),
       subject: message.subject,
       text: message.text,
+      html: message.html,
       reply_to: message.replyTo,
-      attachments: message.attachment ? [message.attachment] : undefined,
     }),
     signal: AbortSignal.timeout(15_000),
   });
@@ -81,82 +66,25 @@ async function sendOne(db: Db, env: Env, parent: { leadId?: string; applicationI
 }
 
 export async function mailLead(db: Db, env: Env, id: string, lead: LeadInput) {
-  const study = findStudy(STUDIES, lead.page, lead.topic);
-  const pdf = study?.pdf ? await loadPdf(env.ASSET_ORIGIN, study.pdf).catch(() => null) : null;
-  const title = study?.title || lead.topic || "our case study";
-  const visitor = lead.form.toLowerCase().includes("case study")
-    ? caseStudyMail(lead.name, title, Boolean(pdf))
-    : contactMail(lead.name);
+  const at = new Date();
+  const page = pageHref(env.ASSET_ORIGIN, lead.page);
+  let team: Mail, visitor: Mail;
+  if (leadKind(lead.form) === "case_study") {
+    const study = findStudy(STUDIES, lead.page, lead.topic);
+    const title = study?.title || lead.topic || "our case study";
+    team = teamCaseStudyMail(lead, title, page, at);
+    visitor = caseStudyMail(lead.name, title, study?.pdf ? assetHref(env.ASSET_ORIGIN, study.pdf) : "");
+  } else {
+    team = teamContactMail(lead, page, at);
+    visitor = contactMail(lead.name);
+  }
   const cc = env.LEADS_CC?.trim() || undefined;
-  const teamText = teamLeadText([
-    ["Form", lead.form],
-    ["Page", lead.page],
-    ["Topic", lead.topic],
-    ["Case study", study?.slug ?? ""],
-    ["PDF", study?.pdf ? assetHref(env.ASSET_ORIGIN, study.pdf) : ""],
-    ["Name", lead.name],
-    ["Email", lead.email],
-    ["Company", lead.company],
-    ["Job title", lead.jobTitle],
-    ["Phone", lead.mobile],
-    ["Industry", lead.industry],
-    ["Goal", lead.goal],
-    ["Maturity", lead.maturity],
-    ["Heard from", lead.hear],
-    ["Projects", lead.projects],
-    ["Comments", lead.comments],
-    ["Location", [lead.city, lead.region, lead.country].filter(Boolean).join(", ")],
-    ["Came from", lead.referrer],
-    ["Device", [lead.device, lead.browser, lead.os].filter(Boolean).join(", ")],
-  ]);
-  await sendOne(db, env, { leadId: id }, {
-    role: "team",
-    to: env.LEADS_TO,
-    cc,
-    subject: `New lead: ${lead.form}${lead.topic ? ` (${lead.topic})` : ""}`,
-    text: teamText,
-    replyTo: lead.email,
-  });
-  await sendOne(db, env, { leadId: id }, {
-    role: "visitor",
-    to: lead.email,
-    subject: visitor.subject,
-    text: visitor.text,
-    attachment: pdf ?? undefined,
-  });
+  await sendOne(db, env, { leadId: id }, { role: "team", to: env.LEADS_TO, cc, ...team, replyTo: lead.email });
+  await sendOne(db, env, { leadId: id }, { role: "visitor", to: lead.email, ...visitor });
 }
 
 export async function mailApplication(db: Db, env: Env, id: string, app: ApplicationInput) {
-  const visitor = careerMail(app.firstName, app.lastName, app.jobTitle);
-  // JOBS_TO gets the application; JOBS_CC (info@ and Gaurav) are told of it too
   const cc = [env.LEADS_CC, env.JOBS_CC].filter(Boolean).join(",") || undefined;
-  const teamText = teamLeadText([
-    ["Job", app.jobTitle],
-    ["Page", app.page],
-    ["Name", `${app.firstName} ${app.lastName}`],
-    ["Email", app.email],
-    ["Phone", app.phone],
-    ["City", app.city],
-    ["State", app.state],
-    ["Country", app.country],
-    ["LinkedIn", app.linkedin],
-    ["Most recent job title", app.recentJobTitle],
-    ["Heard from", app.source],
-    ["Resume", app.resumeLink],
-    ["Additional document", app.additionalDocumentLink],
-  ]);
-  await sendOne(db, env, { applicationId: id }, {
-    role: "team",
-    to: env.JOBS_TO,
-    cc,
-    subject: `Job application: ${app.jobTitle}`,
-    text: teamText,
-    replyTo: app.email,
-  });
-  await sendOne(db, env, { applicationId: id }, {
-    role: "visitor",
-    to: app.email,
-    subject: visitor.subject,
-    text: visitor.text,
-  });
+  await sendOne(db, env, { applicationId: id }, { role: "team", to: env.JOBS_TO, cc, ...teamCareerMail(app, new Date()), replyTo: app.email });
+  await sendOne(db, env, { applicationId: id }, { role: "visitor", to: app.email, ...careerMail(app.firstName, app.jobTitle) });
 }

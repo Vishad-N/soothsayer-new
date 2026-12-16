@@ -15,6 +15,7 @@ import { getArticleList } from "@/lib/content";
 import { getPublishedNews } from "@/lib/news";
 import { ClientWall } from "@/components/ported/about/ClientWall";
 import { Milestones } from "@/components/ported/about/Milestones";
+import { JsonLd, teamLd } from "@/lib/schema";
 import "../ported.css";
 import "./about.css";
 
@@ -54,6 +55,7 @@ export default async function AboutPage() {
   });
   return (
     <PageShell>
+    <JsonLd data={teamLd(TEAM)} />
     <div className="sm p-about">
       <section className="hero h-about s-deep">
         <CtaCity />

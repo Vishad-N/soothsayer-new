@@ -71,6 +71,7 @@ export async function insertLead(db: Db, id: string, kind: string, lead: LeadInp
     projects: lead.projects,
     comments: lead.comments,
     visit: {
+      ip: lead.ip,
       device: lead.device,
       browser: lead.browser,
       os: lead.os,
@@ -105,6 +106,16 @@ export async function insertApplication(db: Db, id: string, app: ApplicationInpu
       ${app.source}, ${app.resumeLink}, ${app.additionalDocumentLink || null}, ${ipHash}, ${emailHash}
     )
   `;
+  // separate from the insert, so an application is still stored if these columns have not been added yet
+  try {
+    await db`
+      update applications
+      set ip = ${app.ip || null}, ip_city = ${app.ipCity || null}, ip_region = ${app.ipRegion || null}, ip_country = ${app.ipCountry || null}
+      where id = ${id}::uuid
+    `;
+  } catch (error) {
+    console.error("[leads] application location", dbCode(error));
+  }
 }
 
 export async function insertSend(db: Db, row: {
@@ -147,7 +158,8 @@ export async function exportCsv(db: Db, which: "leads" | "applications" | "sends
     : which === "applications"
     ? await db<Record<string, unknown>[]>`
         select id, created_at, job_title, page, first_name, last_name, email, phone, city, state, country,
-               linkedin, recent_job_title, source, resume_link, additional_document_link
+               linkedin, recent_job_title, source, resume_link, additional_document_link,
+               ip, ip_city, ip_region, ip_country
         from applications order by created_at desc limit 5000
       `
     : await db<Record<string, unknown>[]>`
@@ -157,7 +169,7 @@ export async function exportCsv(db: Db, which: "leads" | "applications" | "sends
   const header = rows[0] ? Object.keys(rows[0]) : which === "leads"
     ? ["id", "created_at", "kind", "form", "page", "referrer", "city", "region", "country", "topic", "name", "email", "company", "phone", "job_title", "case_study_slug", "payload"]
     : which === "applications"
-    ? ["id", "created_at", "job_title", "page", "first_name", "last_name", "email", "phone", "city", "state", "country", "linkedin", "recent_job_title", "source", "resume_link", "additional_document_link"]
+    ? ["id", "created_at", "job_title", "page", "first_name", "last_name", "email", "phone", "city", "state", "country", "linkedin", "recent_job_title", "source", "resume_link", "additional_document_link", "ip", "ip_city", "ip_region", "ip_country"]
     : ["id", "created_at", "lead_id", "application_id", "role", "to_address", "subject", "status", "provider_id", "error"];
   const lines = [header.join(",")];
   for (const row of rows) lines.push(header.map((key) => csvCell(row[key])).join(","));

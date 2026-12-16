@@ -11,10 +11,10 @@ rules = [{ type = "Text", globs = ["**/*.sql"], fallthrough = false }]
 [vars]
 ASSET_ORIGIN = "https://soothsayeranalytics.ai"
 MAIL_FROM = "Soothsayer Analytics <info@soothsayeranalytics.com>"
-LEADS_TO = "info@soothsayeranalytics.com"
+LEADS_TO = "info@soothsayeranalytics.com,eric@soothsayeranalytics.com"
 JOBS_TO = "jobs@soothsayeranalytics.com"
 LEADS_CC = ""
-JOBS_CC = "info@soothsayeranalytics.com,gaurav@soothsayeranalytics.com"
+JOBS_CC = ""
 
 # The site's videos. Create it once: npx wrangler r2 bucket create soothsayer-videos
 [[r2_buckets]]

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page/PageShell";
+import { JsonLd, productLd } from "@/lib/schema";
 import { ContactBand, Section } from "@/components/page/Shared";
 import { Faqs, Related, schemaFor } from "@/components/services/ServicePage";
 import { PrismaiHero } from "@/components/solutions/prismai/Hero";
@@ -19,6 +20,7 @@ export default function PrismaiPage() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Solutions", href: "/solutions" }, { name: "PrismAI" }];
   return (
     <PageShell>
+      <JsonLd data={productLd("PrismAI", P.metaDescription, prismaiHref)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(crumbs, P.faqs)) }} />
       <PrismaiHero />
       <Section edge reveal={false} beforeDark><Why /></Section>

@@ -77,6 +77,22 @@ function MoreCircle({ kind, href }: { kind: Kind | "all"; href: string }) {
   );
 }
 
+/** Scrolls the row of cards, for a mouse with no sideways scroll. */
+function SlideButton({ back = false, disabled, onClick }: { back?: boolean; disabled: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={back ? "Previous cards" : "Next cards"}
+      aria-controls="action-rail"
+      disabled={disabled}
+      onClick={onClick}
+      className="grid size-11 place-items-center rounded-full border border-line bg-white text-[#0f5568] shadow-card transition-[transform,background-color,border-color,color,opacity] duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)] enabled:hover:border-[#0f5568] enabled:hover:bg-[#0f5568] enabled:hover:text-white enabled:active:scale-[0.97] disabled:cursor-default disabled:opacity-35 disabled:shadow-none"
+    >
+      <ArrowRight className={cn("size-[18px]", back && "rotate-180")} />
+    </button>
+  );
+}
+
 /** Media loads only after the visitor presses play. */
 function ItemCard({ item }: { item: ActionItem }) {
   const [playing, setPlaying] = useState(false);
@@ -165,6 +181,30 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
     ref.current?.scrollTo({ left: 0 });
   }, [filter]);
 
+  // where the row can still go, for the two slide buttons
+  const [edge, setEdge] = useState({ back: false, forward: false });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => {
+      const back = el.scrollLeft > 8, forward = el.scrollLeft + el.clientWidth < el.scrollWidth - 8;
+      setEdge((was) => (was.back === back && was.forward === forward ? was : { back, forward }));
+    };
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const size = new ResizeObserver(read);
+    size.observe(el);
+    // changing the filter changes the cards without resizing the row
+    const cards = new MutationObserver(read);
+    cards.observe(el, { childList: true });
+    return () => {
+      el.removeEventListener("scroll", read);
+      size.disconnect();
+      cards.disconnect();
+    };
+  }, []);
+  const slide = (dir: 1 | -1) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.75, behavior: reduce ? "auto" : "smooth" });
+
   return (
     <section id="ai-in-action" aria-labelledby="action-title" className="relative overflow-x-clip bg-mist pb-20 pt-20 lg:pb-36 lg:pt-24 xl:pb-44">
       <SignalEdge color="var(--color-mist)" />
@@ -174,7 +214,8 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
           <p className="mt-4 max-w-[600px] text-base leading-[1.65] text-ink-soft lg:text-[15px]">{body}</p>
         </Reveal>
 
-        <div role="group" aria-label="Filter by type" className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        <div className="mt-8 flex items-center justify-between gap-6">
+        <div role="group" aria-label="Filter by type" className="no-scrollbar -mx-4 flex min-w-0 flex-1 gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
           {(["all", ...ORDER] as const).map((f) => {
             const on = f === filter;
             return (
@@ -199,9 +240,17 @@ export function ActionRail({ title, body, items, sources }: { title: string; bod
             );
           })}
         </div>
+        {(edge.back || edge.forward) && (
+          <div className="hidden shrink-0 gap-2 md:flex">
+            <SlideButton back disabled={!edge.back} onClick={() => slide(-1)} />
+            <SlideButton disabled={!edge.forward} onClick={() => slide(1)} />
+          </div>
+        )}
+        </div>
 
         <ul
           ref={ref}
+          id="action-rail"
           aria-label={filter === "all" ? "A case study, a podcast, a short and a video" : KINDS[filter].many}
           tabIndex={0}
           className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-pl-4 gap-4 overflow-x-auto px-4 pb-6 pt-1.5 sm:mx-0 sm:scroll-pl-0 sm:px-0 xl:-mr-[calc((100vw-1240px)/2)] xl:pr-[calc((100vw-1240px)/2)]"

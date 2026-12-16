@@ -49,7 +49,8 @@ export async function POST(req: Request) {
     Form: form,
     ...(topic ? { Topic: topic } : {}),
     Page: visit.page,
-    ...(place ? { Location: place } : {}),
+    ...(visit.ip ? { "IP address": visit.ip } : {}),
+    ...(place ? { "Location (from IP)": place } : {}),
     ...(visit.referrer ? { Referrer: visit.referrer } : {}),
   };
   for (const [key, label] of Object.entries(FIELDS)) {

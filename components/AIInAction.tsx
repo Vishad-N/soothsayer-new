@@ -34,9 +34,10 @@ async function caseItems(): Promise<ActionItem[]> {
 }
 
 const demos: ActionItem[] = [
-  { id: "augent", title: "Procurement with AuGENT", meta: "Product demo", video: videoUrl(`${VIDEO_PATH}augent/Procurement-AuGENT.mp4`) },
-  { id: "demand", title: "Demand and Price Prediction Using Artificial Intelligence", meta: "Solution demo", video: videoUrl(`${VIDEO_PATH}Demand%20and%20Price%20Prediction%20Using%20Artificial%20Intelligence_1080p.mp4`) },
-  { id: "savings", title: "Digitally Enabled Savings Tracker for Procurement", meta: "Solution demo", video: videoUrl(`${VIDEO_PATH}Digitally%20Enabled%20Savings%20Tracker%20for%20Procurement_1080p.mp4`) },
+  { id: "augent", image: "/images/videos/augent.webp", title: "Procurement with AuGENT", meta: "Product demo", video: videoUrl(`${VIDEO_PATH}augent/Procurement-AuGENT.mp4`) },
+  { id: "demand", image: "/images/videos/demand.webp", title: "Demand and Price Prediction Using Artificial Intelligence", meta: "Solution demo", video: videoUrl(`${VIDEO_PATH}Demand%20and%20Price%20Prediction%20Using%20Artificial%20Intelligence_1080p.mp4`) },
+  { id: "savings", image: "/images/videos/savings.webp", title: "Digitally Enabled Savings Tracker for Procurement", meta: "Solution demo", video: videoUrl(`${VIDEO_PATH}Digitally%20Enabled%20Savings%20Tracker%20for%20Procurement_1080p.mp4`) },
+  { id: "mro", image: "/images/videos/mro.webp", title: "MRO Spare Parts Deduplication via AI & Natural Language Processing", meta: "Solution demo", video: videoUrl(`${VIDEO_PATH}MRO%20Spare%20Parts%20Deduplication%20via%20AI%20&%20Natural%20Language%20Processing.mp4`) },
 ].map((d) => ({ ...d, kind: "demo" }));
 
 const podcasts: ActionItem[] = PODCASTS.episodes.map((e) => ({

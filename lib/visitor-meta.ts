@@ -1,14 +1,15 @@
+import { join } from "node:path";
+import { open, type CityResponse, type Reader } from "maxmind";
 import { clientIp, text } from "./form-guard";
 
 /**
- * What can be learned about a visitor's submission without storing anything personal beyond what they
- * typed: the page, how they reached it, a coarse place (city, region, country) and the kind of device.
- * The visitor's address is never kept: the worker stores only a salted hash, for the abuse limit.
+ * What is recorded with a form submission besides what the visitor typed: their IP address, the city,
+ * region and country it points to, the page, how they reached it and the kind of device.
  *
- * The place comes from the host's own location headers (Vercel and Cloudflare set them). A host that
- * sets none, such as SiteGround, can name a lookup service in GEOIP_LOOKUP_URL, with {ip} where the
- * address goes (for example https://ipwho.is/{ip}). That sends the address to that service, so it is
- * off until someone sets it, and the privacy policy should say so.
+ * The place comes from the host's own location headers where it sets them (Vercel, Cloudflare). On a
+ * host that sets none, such as SiteGround, it is looked up in the GeoLite2 City database that
+ * scripts/fetch-geoip.mjs downloads at build time, so the address is not sent to anyone. Failing
+ * that, GEOIP_LOOKUP_URL can name a lookup service, with {ip} where the address goes.
  */
 export type VisitMeta = Record<string, string>;
 
@@ -25,10 +26,39 @@ const header = (req: Request, name: string) => {
 const isPublicIp = (ip: string) =>
   Boolean(ip) && ip !== "unknown" && !/^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|::1$|fc|fd|fe80)/i.test(ip);
 
+/**
+ * The address to record. Behind a proxy the connection's own address is the proxy's, so this takes
+ * the first public one the proxy headers name.
+ */
+function visitorIp(req: Request) {
+  const named = [req.headers.get("x-real-ip"), ...(req.headers.get("x-forwarded-for")?.split(",") ?? [])]
+    .map((v) => (v ?? "").trim().replace(/^::ffff:/i, "").replace(/^(\d+\.\d+\.\d+\.\d+):\d+$/, "$1"))
+    .filter(Boolean);
+  const ip = named.find(isPublicIp) ?? named[0] ?? clientIp(req);
+  return ip === "unknown" ? "" : ip.slice(0, 64);
+}
+
+let database: Promise<Reader<CityResponse> | null> | undefined;
+const openDatabase = () =>
+  (database ??= open<CityResponse>(process.env.GEOIP_DB_PATH || join(process.cwd(), ".geoip", "GeoLite2-City.mmdb")).catch(() => null));
+
 async function lookupPlace(ip: string): Promise<{ city: string; region: string; country: string }> {
   const template = process.env.GEOIP_LOOKUP_URL;
   const none = { city: "", region: "", country: "" };
-  if (!template || !isPublicIp(ip)) return none;
+  if (!isPublicIp(ip)) return none;
+  try {
+    const found = (await openDatabase())?.get(ip);
+    if (found) {
+      return {
+        city: found.city?.names.en ?? "",
+        region: found.subdivisions?.[0]?.names.en ?? "",
+        country: found.country?.names.en ?? "",
+      };
+    }
+  } catch {
+    /* not an address the database can read */
+  }
+  if (!template) return none;
   try {
     const res = await fetch(template.replace("{ip}", encodeURIComponent(ip)), { signal: AbortSignal.timeout(2500), headers: { Accept: "application/json" } });
     if (!res.ok) return none;
@@ -63,7 +93,7 @@ function campaign(page: string) {
 }
 
 export async function visitMeta(req: Request, body: Record<string, unknown>): Promise<VisitMeta> {
-  const ip = clientIp(req);
+  const ip = visitorIp(req);
   const fromHost = {
     city: header(req, "x-vercel-ip-city") || header(req, "cf-ipcity"),
     region: header(req, "x-vercel-ip-country-region") || header(req, "cf-region-code") || header(req, "cf-region"),
@@ -72,6 +102,7 @@ export async function visitMeta(req: Request, body: Record<string, unknown>): Pr
   const place = fromHost.city || fromHost.country ? fromHost : await lookupPlace(ip);
   const page = text(body.page, 300);
   return {
+    ip,
     page,
     referrer: text(body.referrer, 300),
     language: text(body.language, 35) || text(req.headers.get("accept-language")?.split(",")[0], 35),
