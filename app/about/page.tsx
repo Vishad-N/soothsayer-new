@@ -5,11 +5,14 @@ import { LinkButton } from "@/components/ui/Button";
 import { ContactBand } from "@/components/page/Shared";
 import { CtaCity } from "@/components/ported/CtaCity";
 import { Divider } from "@/components/ported/Divider";
+import { Testimonials } from "@/components/Testimonials";
+import { PeopleTabs } from "@/components/ported/about/PeopleTabs";
 import { AboutHero } from "@/components/ported/about/AboutHero";
 import { Button } from "@/components/ported/ui/Button";
 import { Head } from "@/components/ported/ui/Head";
 import { SmartLink } from "@/components/ported/ui/SmartLink";
 import { CLIENTS, CLIENTS_AMERICAS, CLIENTS_EMEA, PARTNER_OFFICES, TEAM, WORK_OFFICES } from "@/lib/data";
+import { ABOUT_TESTIMONIALS, ADVISORS, MENTORS, PARTNERS } from "@/data/about";
 import { getArticleList } from "@/lib/content";
 import { getPublishedNews } from "@/lib/news";
 import { ClientWall } from "@/components/ported/about/ClientWall";
@@ -89,15 +92,46 @@ export default async function AboutPage() {
 
       <Divider to="mist" />
 
-      <section className="s s-mist grid-bg">
+      <section className="s s-mist grid-bg" id="people">
         <Backdrop kind="grid" seed={seed(2)} />
         <div className="wrap">
-          <Head title="Core team" lede="The people accountable for our direction and science." />
-          <ul className="team">
-            {TEAM.map((m, i) => (
-              <li key={m.name}><Avatar name={m.name} index={i} /><h3>{m.name}</h3><p>{m.role}</p></li>
-            ))}
-          </ul>
+          <PeopleTabs tabs={[
+            { label: "Core team", panel: (
+              <>
+                <Head title="Core team" lede="The people accountable for our direction and science." />
+                <ul className="team">
+                  {TEAM.map((m, i) => (
+                    <li key={m.name}><Avatar name={m.name} index={i} /><h3>{m.name}</h3><p>{m.role}</p></li>
+                  ))}
+                </ul>
+              </>
+            ) },
+            { label: "Mentors & Advisors", panel: (
+              <>
+                <Head title="Mentors and advisors" />
+                {([["Mentors", MENTORS], ["Advisors", ADVISORS]] as const).map(([group, people]) => (
+                  <div key={group} className="circle">
+                    <h3>{group}</h3>
+                    <ul>
+                      {people.map((person) => {
+                        const parts = person.name.replace("Dr. ", "").split(/\s+/);
+                        return (
+                          <li key={person.name}>
+                            {person.photo
+                              // eslint-disable-next-line @next/next/no-img-element
+                              ? <img src={person.photo} alt="" width={56} height={56} />
+                              : <i aria-hidden="true">{parts[0][0] + parts[parts.length - 1][0]}</i>}
+                            <span>{person.name}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </>
+            ) },
+            { label: "Testimonials", panel: <Testimonials bare title="Let our clients do the talking" items={ABOUT_TESTIMONIALS} /> },
+          ]} />
         </div>
       </section>
 
@@ -108,6 +142,22 @@ export default async function AboutPage() {
         <div className="wrap">
           <Head title="Companies we helped" lede="Across the Americas, Europe, the Middle East and Africa." />
           <ClientWall featured={CLIENTS} regions={ROLLS} />
+        </div>
+      </section>
+
+      <Divider to="mist" />
+
+      <section className="s s-mist dots-bg" id="partners">
+        <div className="wrap">
+          <Head title="Our partners" />
+          <ul className="partner-logos">
+            {PARTNERS.map(([name, file]) => (
+              <li key={name}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/images/about/partners/${file}`} alt={name} width={200} height={120} loading="lazy" />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
