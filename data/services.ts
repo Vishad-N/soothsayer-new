@@ -261,7 +261,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     faqs: [
       { q: "Why does it take at least 12 weeks?", a: "Getting data access and security approvals, building on real data and measuring results in real use each take time. Shorter pilots usually show that a demo works, not that the business benefits. More complex use cases can take longer, and we agree the timeline in the first weeks." },
       { q: "Which use cases suit a Proof of Value?", a: "Ones with a clear business owner, a measurable baseline and data you can give us access to. Document processing, forecasting, agent-assisted workflows and knowledge assistants are common examples." },
-      { q: "Will the work be thrown away afterwards?", a: "We build on the architecture we would use in production, so most of what we build carries forward if the result is positive." },
+      { q: "Will the work be thrown away afterward?", a: "We build on the architecture we would use in production, so most of what we build carries forward if the result is positive." },
       { q: "What if the results fall short?", a: "You get the measured results and the reasons. Sometimes the fix is data, sometimes scope, and sometimes the right call is to stop. Either way, the decision rests on evidence." },
       { q: "Does our data leave our environment?", a: "No. We deploy in your cloud tenancy and model calls route through your own endpoints." },
     ],
@@ -329,7 +329,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     art: "embedded",
     metaTitle: "Embedded AI Engineering Teams | Soothsayer Analytics",
     metaDescription:
-      "AI engineers and data scientists who work inside your teams to build, ship and improve AI systems on your data and cloud.",
+      "AI engineers and AI scientists who work inside your teams to build, ship and improve AI systems on your data and cloud.",
     h1: "AI engineers who work inside your business.",
     subhead: "A cross-functional Soothsayer team that joins your business and technology teams to build, ship and improve AI systems on your data and cloud.",
     body: "AI systems often struggle after the demo, when they meet messy data, undocumented workflows and real users. Our engineers sit close to the people doing the work, learn the process first-hand and ship in short cycles. Your team learns alongside them, so the capability stays when we step back.",

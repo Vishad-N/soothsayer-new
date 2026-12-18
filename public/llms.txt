@@ -1,0 +1,23 @@
+# Soothsayer Analytics
+
+> Bespoke AI solutions that turn complex challenges into better business decisions. Strategy, generative and agentic AI, LLMOps, and responsible AI governance.
+
+## Company
+
+- [Home](https://soothsayeranalytics.com/): Enterprise AI from strategy to production
+- [About us](https://soothsayeranalytics.com/about): An AI company working since 2014, with its headquarters in Detroit
+- [Careers](https://soothsayeranalytics.com/careers): Open AI, data and engineering roles in Michigan, India, Abu Dhabi and offshore
+- [Contact us](https://soothsayeranalytics.com/contact): Talk to Soothsayer Analytics about AI consulting, AuGENT, training or careers
+
+## Services and solutions
+
+- [AI consulting services](https://soothsayeranalytics.com/services): AI strategy and roadmaps, proof of value, pilot to production, embedded engineering teams, AI enablement, fractional AI leadership and managed AI services
+- [Enterprise AI solutions and platforms](https://soothsayeranalytics.com/solutions): AuGENT agentic AI platform, AvantiQ for building AI agents, PrismAI for cybersecurity, SoothMarket, SoothCRM and ESG Analytics
+- [AuGENT](https://soothsayeranalytics.com/solutions/augent): Enterprise agentic AI platform: one governed, multi-tenant, multi-LLM foundation for agents, document automation and analytics, in your infrastructure
+- [Industries we serve](https://soothsayeranalytics.com/industries): AI for manufacturing, energy, retail, finance, insurance and healthcare
+
+## Resources
+
+- [Case studies](https://soothsayeranalytics.com/case-studies): AI case studies across manufacturing, retail, insurance, energy and healthcare
+- [Resources](https://soothsayeranalytics.com/resources): Case studies, webinars, articles, news, videos and podcasts, in one place
+- [Videos](https://soothsayeranalytics.com/videos): Videos on AI driven projects from various industries

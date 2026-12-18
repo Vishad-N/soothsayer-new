@@ -221,7 +221,7 @@
        {
         "_type": "span",
         "_key": "k1",
-        "text": "With the help of Artificial Intelligence, we find intriguing patterns and details that impact your company's performance in multiple ways. Advanced quantitative methods can analyze thousands of variables, and their complex relationships, to extract the essence of high dimensional raw data into condensed and easy to understand insights. These reliable data-driven insights enable you to make the right decisions and plans for your business to move towards the desired goals with increased efficiency.",
+        "text": "With the help of Artificial Intelligence, we find intriguing patterns and details that impact your company's performance in multiple ways. Advanced quantitative methods can analyze thousands of variables, and their complex relationships, to extract the essence of high dimensional raw data into condensed and easy to understand insights. These reliable data-driven insights enable you to make the right decisions and plans for your business to move toward the desired goals with increased efficiency.",
         "marks": []
        }
       ]
@@ -313,7 +313,7 @@
        {
         "_type": "span",
         "_key": "k1",
-        "text": "Data Science can be used for a variety of purposes such as predicting which customers will have the highest lifetime value; when assets will fail; and which investments will result in the most ROI. These are business-critical problems where sophisticated algorithms can be leveraged to support or contradict intuition and shape future success.",
+        "text": "AI can be used for a variety of purposes such as predicting which customers will have the highest lifetime value; when assets will fail; and which investments will result in the most ROI. These are business-critical problems where sophisticated algorithms can be leveraged to support or contradict intuition and shape future success.",
         "marks": []
        }
       ]
@@ -509,7 +509,7 @@
  {
   "path": "/text-analytics-nlp",
   "title": "Text Analytics & Natural Language Processing",
-  "seoTitle": "Natural Language Processing Data Science | Soothsayer Analytics",
+  "seoTitle": "Natural Language Processing AI | Soothsayer Analytics",
   "seoDescription": "Most companies have a lot of text data with untapped value. Natural Language Processing helps you interpret this text like a human – but at a much greater scale.",
   "sections": [
    {
@@ -552,7 +552,7 @@
       "_type": "image",
       "_key": "k3",
       "src": "/public/home/assets/img/solutions-images/text-analytics.webp",
-      "alt": "natural language processing data science",
+      "alt": "natural language processing AI",
       "width": 2234,
       "height": 1180
      }
@@ -1126,7 +1126,7 @@
        {
         "_type": "span",
         "_key": "k1",
-        "text": "When asked the difference between competitors and himself the legendary hockey player, Wayne Gretzky, responded, “I skate to where the puck is going to be, not where it has been.” That is what truly innovative companies seek today. They want to gear towards where the industry is going to go, while competitors are still focused on where it has been.",
+        "text": "When asked the difference between competitors and himself the legendary hockey player, Wayne Gretzky, responded, “I skate to where the puck is going to be, not where it has been.” That is what truly innovative companies seek today. They want to gear toward where the industry is going to go, while competitors are still focused on where it has been.",
         "marks": []
        }
       ]
@@ -1520,7 +1520,7 @@
        {
         "_type": "span",
         "_key": "k7",
-        "text": "This is an intensive, one-week program designed to help working professionals and STEM grads become proficient in the most disruptive technologies ever developed in Data Science. You will learn to apply Deep Neural Networks towards a variety of problems and how to ensure that what you build is fully leveraged by your company.",
+        "text": "This is an intensive, one-week program designed to help working professionals and STEM grads become proficient in the most disruptive technologies ever developed in Data Science. You will learn to apply Deep Neural Networks toward a variety of problems and how to ensure that what you build is fully leveraged by your company.",
         "marks": []
        }
       ]
@@ -1655,7 +1655,7 @@
        {
         "_type": "span",
         "_key": "ke",
-        "text": " Bachelor’s or higher with knowledge in Python or any other programming language. Recent graduates with major in the STEM (Maths, Physics, Statistics, Chemistry, Economics, Industrial or Computer Science Engineering or equivalent) with a basic knowledge of any programming languages like Python, Java, R, C#, etc.",
+        "text": " Bachelor’s or higher with knowledge in Python or any other programming language. Recent graduates with major in the STEM (Math, Physics, Statistics, Chemistry, Economics, Industrial or Computer Science Engineering or equivalent) with a basic knowledge of any programming languages like Python, Java, R, C#, etc.",
         "marks": []
        }
       ]
@@ -1981,7 +1981,7 @@
        {
         "_type": "span",
         "_key": "k9",
-        "text": "This is not just computing averages and drawing lines – you will work with bleeding edge advancements in Artificial Intelligence & Big Data and apply them towards solving real world problems. Deep Learning? Yep. Spectral Methods? Of Course. Spark & Hadoop? Those too.",
+        "text": "This is not just computing averages and drawing lines – you will work with bleeding edge advancements in Artificial Intelligence & Big Data and apply them toward solving real world problems. Deep Learning? Yep. Spectral Methods? Of Course. Spark & Hadoop? Those too.",
         "marks": []
        }
       ]
@@ -2437,7 +2437,7 @@
        {
         "_type": "span",
         "_key": "kx",
-        "text": "What is the difference between Blockchains and Distributed Ledger Technology? Which one should you be focussing on?",
+        "text": "What is the difference between Blockchains and Distributed Ledger Technology? Which one should you be focusing on?",
         "marks": []
        }
       ],
@@ -3037,8 +3037,8 @@
  {
   "path": "/solutions",
   "title": "ESG Analytics",
-  "seoTitle": "AI & Data Science Solutions for Businesses | Soothsayer Analytics",
-  "seoDescription": "Discover AI, data science, and ESG solutions with Soothsayer Analytics. Enhance business performance through predictive analytics and customizable dashboards.",
+  "seoTitle": "AI & ESG Analytics Solutions for Businesses | Soothsayer Analytics",
+  "seoDescription": "Discover AI and ESG solutions with Soothsayer Analytics. Enhance business performance through predictive analytics and customizable dashboards.",
   "sections": [
    {
     "type": "text",
@@ -3113,7 +3113,7 @@
         "_type": "image",
         "_key": "k5",
         "src": "/public/home/assets/img/solutions-images/Updated-Gif-1.webp",
-        "alt": "Kids Read Now logo",
+        "alt": "Prodigii ESG performance scores as Social, Environment and Governance trend charts",
         "width": 486,
         "height": 336
        }
@@ -3156,7 +3156,7 @@
         "_type": "image",
         "_key": "k5",
         "src": "/public/home/assets/img/solutions-images/Updated-Gif-2.webp",
-        "alt": "Kids Read Now logo",
+        "alt": "Comparing ESG performance with selected peers, with Governance scores by year",
         "width": 486,
         "height": 336
        }
@@ -3199,7 +3199,7 @@
         "_type": "image",
         "_key": "k5",
         "src": "/public/home/assets/img/solutions-images/Updated-Gif-3.webp",
-        "alt": "Kids Read Now logo",
+        "alt": "High impact GICs table listing threat areas such as air quality and GHG emissions with score changes",
         "width": 486,
         "height": 336
        }
@@ -3803,7 +3803,7 @@
       "_type": "image",
       "_key": "k3",
       "src": "/public/home/assets/img/Image.webp",
-      "alt": "Kids Read Now logo",
+      "alt": "A man in conversation with an AI humanoid, with speech bubbles of text between them",
       "width": 486,
       "height": 336
      },
@@ -3825,7 +3825,7 @@
       "_type": "image",
       "_key": "k6",
       "src": "/public/home/assets/img/Image%20(1).webp",
-      "alt": "Kids Read Now logo",
+      "alt": "A technician holding a tablet beside robotic arms working on an engine part",
       "width": 486,
       "height": 336
      },
@@ -3847,7 +3847,7 @@
       "_type": "image",
       "_key": "k9",
       "src": "/public/home/assets/img/Image%20(2).webp",
-      "alt": "Kids Read Now logo",
+      "alt": "Colleagues reviewing an AI neural network graphic on a computer screen",
       "width": 486,
       "height": 336
      },
@@ -4251,7 +4251,7 @@
          {
           "_type": "span",
           "_key": "k9",
-          "text": "No dependency on writing SQL code or excel formulae",
+          "text": "No dependency on writing SQL code or excel formulas",
           "marks": []
          }
         ],
@@ -5785,7 +5785,7 @@
        {
         "kind": "youtube",
         "id": "WgSClcUP8F4",
-        "title": "Predictive Modelling to Increase Plant Efficiency for a Large Manufacturer",
+        "title": "Predictive Modeling to Increase Plant Efficiency for a Large Manufacturer",
         "date": "April 3, 2022",
         "thumb": {
          "src": "/public/home/assets/videos/video-thumbnails/predictive-modelling-to-increase-plant-efficiency-for-a-large-manufacturer.webp",
@@ -5918,7 +5918,7 @@
        {
         "kind": "youtube",
         "id": "QvdOjZAmGE8",
-        "title": "QnA 3/3 | AI Driven Digital Transfomation in Manufacturing",
+        "title": "QnA 3/3 | AI Driven Digital Transformation in Manufacturing",
         "date": ""
        },
        {
@@ -6070,11 +6070,12 @@
   "path": "/podcasts",
   "title": "SoothSight Podcast",
   "seoTitle": "SoothSight Podcasts | Soothsayer Analytics",
-  "seoDescription": "Explore the world of data science with SoothSight Podcasts by Soothsayer Analytics. Get the insights of the latest trends, and best practices in data science.",
+  "seoDescription": "Explore the world of AI with SoothSight Podcasts by Soothsayer Analytics. Get the insights of the latest trends, and best practices in AI.",
   "sections": [
    {
     "type": "videos",
-    "blocks": [
+    "blocks": [],
+    "after": [
      {
       "_type": "block",
       "_key": "k2",
@@ -6093,15 +6094,9 @@
     "videos": [
      {
       "kind": "youtube",
-      "id": "0pNAnJvon20",
-      "title": "From Missiles to Models - Responsible AI with Dr. Murthy Kolluru | SoothSight S2E4 | Soothsayer",
-      "date": "April 15, 2025"
-     },
-     {
-      "kind": "youtube",
-      "id": "4puZzRESSp8",
-      "title": "Climate Uncertainty & Risk with Dr. Judith Curry | SoothSight S2E3 | Soothsayer Analytics",
-      "date": "April 4, 2025"
+      "id": "i9s4V7prMOA",
+      "title": "AI in Chemical Manufacturing with Dr Lloyd Colegrove Part 1/4",
+      "date": "July 25, 2023"
      },
      {
       "kind": "youtube",
@@ -6111,21 +6106,27 @@
      },
      {
       "kind": "youtube",
-      "id": "krfml0ePDzU",
-      "title": "AI, Personalized Learning, and the Future of Work | SoothSight S2 #1",
-      "date": "July 11, 2024"
-     },
-     {
-      "kind": "youtube",
       "id": "esevuq0zR4M",
       "title": "AI’s Impact & The Regulatory Response | SoothSight",
       "date": "Nov 16, 2023"
      },
      {
       "kind": "youtube",
-      "id": "RSIpfbiC8Ug",
-      "title": "Sports Analytics: Beyond the Box Score (2/2) w/ Paul Bessire",
-      "date": "Nov 8, 2023"
+      "id": "krfml0ePDzU",
+      "title": "AI, Personalized Learning, and the Future of Work | SoothSight S2 #1",
+      "date": "July 11, 2024"
+     },
+     {
+      "kind": "youtube",
+      "id": "0pNAnJvon20",
+      "title": "From Missiles to Models - Responsible AI with Dr. Murthy Kolluru | SoothSight S2E4 | Soothsayer",
+      "date": "April 15, 2025"
+     },
+     {
+      "kind": "youtube",
+      "id": "4puZzRESSp8",
+      "title": "Climate Uncertainty & Risk with Dr. Judith Curry | SoothSight S2E3 | Soothsayer Analytics",
+      "date": "April 4, 2025"
      },
      {
       "kind": "youtube",
@@ -6150,12 +6151,6 @@
       "id": "JdRhA5oKh2U",
       "title": "AI in Chemical Manufacturing with Dr Lloyd Colegrove Part 2/4",
       "date": "Aug 9, 2023"
-     },
-     {
-      "kind": "youtube",
-      "id": "i9s4V7prMOA",
-      "title": "AI in Chemical Manufacturing with Dr Lloyd Colegrove Part 1/4",
-      "date": "July 25, 2023"
      },
      {
       "kind": "youtube",
@@ -6980,7 +6975,7 @@
        {
         "_type": "span",
         "_key": "kj",
-        "text": "REFUND POLICY (online payment made to avail Soothsayer Analytics LLC’s services):\nALL SALES ARE FINAL. WE HAVE THE RIGHT TO DENY ANY REQUEST FOR REFUNDS FOR COURSES THAT YOU HAVE PURCHASED REGARDLESS OF THE BASIS FOR THE REFUND REQUEST. YOU MAY ELECT TO DISCONTINUE YOUR ENROLLMENT IN ANY COURSE AT ANY TIME. HOWEVER SUCH DISENROLLMENT DOES NOT ENTITLE YOU TO A REFUND OF ENTIRE TUITION OR OTHER FEES PAID TOWARDS THE COURSE. REFUNDS WILL BE MADE IN THE FOLLOWING CASES:",
+        "text": "REFUND POLICY (online payment made to avail Soothsayer Analytics LLC’s services):\nALL SALES ARE FINAL. WE HAVE THE RIGHT TO DENY ANY REQUEST FOR REFUNDS FOR COURSES THAT YOU HAVE PURCHASED REGARDLESS OF THE BASIS FOR THE REFUND REQUEST. YOU MAY ELECT TO DISCONTINUE YOUR ENROLLMENT IN ANY COURSE AT ANY TIME. HOWEVER SUCH DISENROLLMENT DOES NOT ENTITLE YOU TO A REFUND OF ENTIRE TUITION OR OTHER FEES PAID TOWARD THE COURSE. REFUNDS WILL BE MADE IN THE FOLLOWING CASES:",
         "marks": []
        }
       ]
@@ -6994,7 +6989,7 @@
        {
         "_type": "span",
         "_key": "kl",
-        "text": "ANY TUITION OR OTHER FEES PAID TOWARDS THE COURSE AND ANY REFUNDS WILL BE MADE AT THE SOLE DISCRETION OF SOOTHSAYER ANALYTICS LLC.",
+        "text": "ANY TUITION OR OTHER FEES PAID TOWARD THE COURSE AND ANY REFUNDS WILL BE MADE AT THE SOLE DISCRETION OF SOOTHSAYER ANALYTICS LLC.",
         "marks": []
        }
       ]
@@ -7027,7 +7022,7 @@
        {
         "_key": "kr",
         "cells": [
-         "NO REFUND IF YOU ELECT TO DISCONTINUE YOUR ENROLMENT < 30 DAYS FROM THE COURSE START DATE",
+         "NO REFUND IF YOU ELECT TO DISCONTINUE YOUR ENROLLMENT < 30 DAYS FROM THE COURSE START DATE",
          ""
         ]
        }
@@ -8117,7 +8112,7 @@
        {
         "_type": "link",
         "_key": "k4w",
-        "href": "mailto:info@SoothsayerAnaltics.com"
+        "href": "mailto:info@SoothsayerAnalytics.com"
        }
       ],
       "children": [
@@ -8132,7 +8127,7 @@
        {
         "_type": "span",
         "_key": "k4y",
-        "text": "info@SoothsayerAnaltics.com",
+        "text": "info@SoothsayerAnalytics.com",
         "marks": [
          "k4w",
          "strong"
@@ -8307,8 +8302,8 @@
  {
   "path": "/employee-referral-program",
   "title": "Employee Referral Program",
-  "seoTitle": "Data Science Consultants | Soothsayer Analytics",
-  "seoDescription": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions.",
+  "seoTitle": "Employee Referral Program | Soothsayer Analytics",
+  "seoDescription": "How the Soothsayer Analytics employee referral program works, including the positions that are eligible for referral.",
   "sections": [
    {
     "type": "text",

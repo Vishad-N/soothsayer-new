@@ -65,6 +65,7 @@
 
 /* ---------- page parts ---------- */
 :where(.p-content) .pc-intro { margin-bottom: 40px; }
+:where(.p-content) .pc-outro { margin-top: 40px; }
 :where(.p-content) .pc-split { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 32px 64px; align-items: start; }
 :where(.p-content) .pc-flip > figure { order: -1; }
 :where(.p-content) .pc-split > figure { margin: 0; display: grid; gap: 16px; }

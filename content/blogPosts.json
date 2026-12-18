@@ -546,8 +546,8 @@
     ]
    }
   ],
-  "seoTitle": "Data Science Consultants | Soothsayer Analytics",
-  "seoDescription": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions.",
+  "seoTitle": "Closing the AI Gap in Manufacturing | Soothsayer Analytics",
+  "seoDescription": "Why so many manufacturing AI projects never reach deployment, and why structure, mindset and human partnership now matter more than models.",
   "excerpt": "Why structure, mindset, and human partnership now matter more than models"
  },
  {
@@ -689,7 +689,7 @@
      {
       "_type": "span",
       "_key": "kh",
-      "text": "There are many canned products for analytics, however, there has been an ongoing shift towards open source solutions. Relevant policies and governance are now well-established, so this should no longer be a business concern. The benefits of this approach include no licensing fees, access to more algorithms, and access to the latest and greatest packages being developed by researchers and professors. Actively encourage your teams to explore open source options such as R and Python. These provide the benefits mentioned above and can provide all the functionality, if not more, than out-of-the-box tools.",
+      "text": "There are many canned products for analytics, however, there has been an ongoing shift toward open source solutions. Relevant policies and governance are now well-established, so this should no longer be a business concern. The benefits of this approach include no licensing fees, access to more algorithms, and access to the latest and greatest packages being developed by researchers and professors. Actively encourage your teams to explore open source options such as R and Python. These provide the benefits mentioned above and can provide all the functionality, if not more, than out-of-the-box tools.",
       "marks": []
      }
     ]
@@ -865,7 +865,7 @@
      {
       "_type": "span",
       "_key": "k15",
-      "text": "Once a fully vetted solution has been developed, it is important to report the results and insights gained from the project. This should include necessary documentation including assumptions behind the models and modelling process as well as practical guidelines on how to run and manage the model.",
+      "text": "Once a fully vetted solution has been developed, it is important to report the results and insights gained from the project. This should include necessary documentation including assumptions behind the models and modeling process as well as practical guidelines on how to run and manage the model.",
       "marks": []
      }
     ]
@@ -1072,7 +1072,7 @@
      {
       "_type": "span",
       "_key": "k9",
-      "text": "For example, a logistics company may want to minimize the distance traveled by vehicles and maximize on-time delivery, so the objective function would be the total travel time. Constraints might include: the number of vehicles available, the delivery schedule, the storage capacity of a vehicle, etc. There may be several possible routes that can be generated, and each will have a varying degree of optimality with respect to the objective function. Each possible route constitutes a solution, and the collection of routes is the solution space. Optimization algorithms work towards navigating possible solution spaces in an iterative process to arrive at a best possible solution.",
+      "text": "For example, a logistics company may want to minimize the distance traveled by vehicles and maximize on-time delivery, so the objective function would be the total travel time. Constraints might include: the number of vehicles available, the delivery schedule, the storage capacity of a vehicle, etc. There may be several possible routes that can be generated, and each will have a varying degree of optimality with respect to the objective function. Each possible route constitutes a solution, and the collection of routes is the solution space. Optimization algorithms work toward navigating possible solution spaces in an iterative process to arrive at a best possible solution.",
       "marks": []
      }
     ]
@@ -1218,7 +1218,7 @@
      {
       "_type": "span",
       "_key": "kt",
-      "text": "This can be visualized in terms of climbing the mountain. Note that in the iterative process of Simulated Annealing, the new solution may be better or worse than the previous solution. An interesting feature of Simulated Annealing is that it accepts a less optimal solution probabilistically, with the probability proportional to the temperature variable ‘T’. One should ask, “why would we want to accept a worse solution at all?” This is to effectively avoid getting stuck in local optimum. Again, the mountain climbing analogy helps here. If you reach a plateau during your climb, you will have to descend for a while before ascending again. This is similar to the difference between the green path and the blue path in the image above. For the green path to reach the highest possible point, it has to go towards the red peak and then move back down. Moving back down is an example of accepting a less optimal solution because it is a smaller value, since the goal of the algorithm is to find the most optimal solution. Similarly, Simulated Annealing avoids the local optimum by allowing solutions to get worse before they get better, thus avoiding the trap of local optimums. Simulated Annealing optimization converges and approaches the final solution when the value of ‘T’ is sufficiently low, and when further perturbations cease to result in better solutions.",
+      "text": "This can be visualized in terms of climbing the mountain. Note that in the iterative process of Simulated Annealing, the new solution may be better or worse than the previous solution. An interesting feature of Simulated Annealing is that it accepts a less optimal solution probabilistically, with the probability proportional to the temperature variable ‘T’. One should ask, “why would we want to accept a worse solution at all?” This is to effectively avoid getting stuck in local optimum. Again, the mountain climbing analogy helps here. If you reach a plateau during your climb, you will have to descend for a while before ascending again. This is similar to the difference between the green path and the blue path in the image above. For the green path to reach the highest possible point, it has to go toward the red peak and then move back down. Moving back down is an example of accepting a less optimal solution because it is a smaller value, since the goal of the algorithm is to find the most optimal solution. Similarly, Simulated Annealing avoids the local optimum by allowing solutions to get worse before they get better, thus avoiding the trap of local optimums. Simulated Annealing optimization converges and approaches the final solution when the value of ‘T’ is sufficiently low, and when further perturbations cease to result in better solutions.",
       "marks": []
      }
     ]
@@ -1340,9 +1340,9 @@
     ]
    }
   ],
-  "seoTitle": "Building an Analytics Center of Excellence | Soothsayer Analytics",
-  "seoDescription": "Understand how AI and ML processes can help your organization reach its goals. Learn what data scientists do, and how they use AI to analyze a company's data.",
-  "excerpt": "Most business problems faced by a modern enterprise can be represented in terms of optimizatio..."
+  "seoTitle": "AI Optimization Demystified | Soothsayer Analytics",
+  "seoDescription": "How business problems, from maximizing profit and customer satisfaction to minimizing waste and churn, can be framed and solved as optimization problems.",
+  "excerpt": "Most business problems faced by a modern enterprise can be represented in terms of optimization..."
  },
  {
   "slug": "spectral-clustering-how-math-is-redefining-decision-making",
@@ -2062,8 +2062,8 @@
     ]
    }
   ],
-  "seoTitle": "12 Questions Before Embarking On A Data Science Journey | Soothsayer Analytics",
-  "seoDescription": "All companies will have questions before embarking on a Data Science journey. Here are 12 such questions and responses that will help you decide if A.I. is the right path for you.",
+  "seoTitle": "12 Questions Before Embarking On An AI Journey | Soothsayer Analytics",
+  "seoDescription": "All companies will have questions before embarking on an AI journey. Here are 12 such questions and responses that will help you decide if A.I. is the right path for you.",
   "excerpt": "As the advanced and connected technologies of Industry 4.0 make their way into our daily opera..."
  },
  {
@@ -2115,7 +2115,7 @@
      {
       "_type": "span",
       "_key": "k5",
-      "text": "Today’s supply chains are far more complicated than those of the past. Companies are transitioning from having one customer-facing distribution center, which is also connected to its suppliers, towards having multiple levels. This involves having customer-facing distribution centers that are connected to regional distribution centers, which are in turn connected to suppliers.",
+      "text": "Today’s supply chains are far more complicated than those of the past. Companies are transitioning from having one customer-facing distribution center, which is also connected to its suppliers, toward having multiple levels. This involves having customer-facing distribution centers that are connected to regional distribution centers, which are in turn connected to suppliers.",
       "marks": []
      }
     ]
@@ -2129,7 +2129,7 @@
      {
       "_type": "span",
       "_key": "k7",
-      "text": "Traditionally, each node of the supply chain is locally-optimized, meaning they maintain their own safety stock to protect themselves against fluctuations in lead times and demand. This is a very risky situation. Having excess inventory removes capital that can be allocated towards other things. Moreover, excess inventory takes up limited warehouse space and can become obsolete, both of which drive up costs. When each facility attempts to optimize its own decisions without taking other parts of the supply chain into consideration, the entire supply chain ends up having high inventory levels and low returns.",
+      "text": "Traditionally, each node of the supply chain is locally-optimized, meaning they maintain their own safety stock to protect themselves against fluctuations in lead times and demand. This is a very risky situation. Having excess inventory removes capital that can be allocated toward other things. Moreover, excess inventory takes up limited warehouse space and can become obsolete, both of which drive up costs. When each facility attempts to optimize its own decisions without taking other parts of the supply chain into consideration, the entire supply chain ends up having high inventory levels and low returns.",
       "marks": []
      }
     ]
@@ -2416,7 +2416,7 @@
      {
       "_type": "span",
       "_key": "kn",
-      "text": "When a sample is run through a FNN in back propagation, the error is calculated, and then the weight vectors on the output layer are adjusted to reduce this error. These adjusted weight vectors are then propagated backwards through the network, so that all the weight vectors of previous layers can also be modified. This has to take place several times on the training data to achieve the desired accuracy. The adjustment of the weights is carried out using stochastic gradient descent:",
+      "text": "When a sample is run through a FNN in back propagation, the error is calculated, and then the weight vectors on the output layer are adjusted to reduce this error. These adjusted weight vectors are then propagated backward through the network, so that all the weight vectors of previous layers can also be modified. This has to take place several times on the training data to achieve the desired accuracy. The adjustment of the weights is carried out using stochastic gradient descent:",
       "marks": []
      }
     ]

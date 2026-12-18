@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import { LINKS } from "@/data/links";
+import { WEBINAR_TWINS } from "@/data/webinar-twins";
 import { cn } from "@/lib/cn";
 import { PageShell } from "../page/PageShell";
 import { ContactBand } from "../page/Shared";
@@ -836,8 +837,8 @@ const SESSIONS = [
 
 /** The content pages that collect leads, matching the forms on the live site. */
 const PAGE_FORMS: Record<string, LeadFormProps> = {
-  "uae/procurement": { form: "UAE Procurement enquiry" },
-  "uae/soothgpt": { form: "UAE SoothGPT enquiry" },
+  "uae/procurement": { form: "UAE Procurement inquiry" },
+  "uae/soothgpt": { form: "UAE SoothGPT inquiry" },
   "digital-twin-and-genai-a-manager-guide": GUIDE,
   "genai-adoption-strategies-for-leaders": GUIDE,
   "uae/digital-twin-and-genai-a-manager-guide": GUIDE,
@@ -849,11 +850,12 @@ export function flowMetadata(key: string, path: string): Metadata {
   const p = getPage(key);
   const firstP = p.blocks.find((b) => b.k === "p" && blockText(b).length > 60);
   const description = p.description?.trim() || (firstP ? blockText(firstP).slice(0, 160) : undefined);
+  const canonical = WEBINAR_TWINS[path] ?? path;
   return {
     title: { absolute: p.title },
     description,
-    alternates: { canonical: path },
-    openGraph: { title: p.title, description, url: path, images: [p.og ?? "/opengraph-image.jpg"] },
+    alternates: { canonical },
+    openGraph: { title: p.title, description, url: canonical, images: [p.og ?? "/opengraph-image.jpg"] },
     twitter: { title: p.title, description, images: [p.og ?? "/opengraph-image.jpg"] },
   };
 }
@@ -866,7 +868,7 @@ export function FlowPage({ pageKey }: { pageKey: string }) {
   const caseStudy = isCaseKey(pageKey);
   const listed = PAGE_FORMS[pageKey];
   const form: LeadFormProps | undefined = caseStudy
-    ? { form: "Case study enquiry", topic: pageTitle(pageKey) }
+    ? { form: "Case study inquiry", topic: pageTitle(pageKey) }
     : listed && SESSIONS.includes(pageKey)
       ? { ...listed, topic: page.title }
       : listed;

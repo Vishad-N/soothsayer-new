@@ -15,7 +15,7 @@ import "../../../app/ported.css";
 import "./content.css";
 
 export const KINDS = {
-  blogPost: { base: "/blog", name: "Blog", seed: 2600, intro: "Notes on data science and AI from our team.", description: "Articles on data science, machine learning and AI from Soothsayer Analytics." },
+  blogPost: { base: "/blog", name: "Blog", seed: 2600, intro: "Notes on AI from our team.", description: "Articles on AI and machine learning from Soothsayer Analytics." },
   mediaArticle: { base: "/media", name: "Media", seed: 2711, intro: "Announcements, partnerships and events.", description: "News, partnerships and announcements from Soothsayer Analytics." },
 } as const;
 

@@ -11,7 +11,7 @@
     },
     {
      "title": "Our Vision",
-     "text": "We envision AI that is trusted, scalable, and embedded into how organisations operate, decide, and grow."
+     "text": "We envision AI that is trusted, scalable, and embedded into how organizations operate, decide, and grow."
     }
    ],
    "about": {
@@ -556,7 +556,7 @@
     }
    ],
    "demos": {
-    "eyebrow": "Knowledge Centre",
+    "eyebrow": "Knowledge Center",
     "title": "AI in Action",
     "text": "Explore how Soothsayer applies AI in the real world through case studies, demos, podcasts, webinars, and conversations with industry experts.",
     "tabs": [
@@ -791,7 +791,7 @@
    "featured": {
     "title": "Scaling Intelligent Defect Detection for Automated Lens Inspection",
     "category": "Auto Encoders",
-    "date": "20th May, 2025",
+    "date": "May 20, 2025",
     "image": "/images/cdn/6a44ab1e0001c21c3147e7f7_Frame-1597884179-1.webp"
    },
    "tabs": [
@@ -1463,7 +1463,7 @@
      "href": "/soothsayer-new/industries-inner"
     },
     {
-     "title": "Heathcare",
+     "title": "Healthcare",
      "text": "With lives on the line, healthcare providers need the ability to both analyze tremendous amounts of data and make it actionable at the individual patient level...",
      "image": "/images/cdn/6a5eff74c79728b9ccba803d_Healthcare.webp",
      "cta": "Know More",
@@ -1649,7 +1649,7 @@
      "text": "Embed accountability, transparency, and responsible decision-making into every stage of AI development.",
      "points": [
       "Data quality and bias awareness",
-      "Human-centred AI systems",
+      "Human-centered AI systems",
       "Responsible AI frameworks",
       "Risk and failure management",
       "Clear ownership and oversight",
@@ -1665,7 +1665,7 @@
      "points": [
       "AI opportunity assessment",
       "Target architecture",
-      "Use case prioritisation",
+      "Use case prioritization",
       "Implementation roadmaps",
       "AI readiness assessment",
       "AI governance models"
@@ -1832,7 +1832,7 @@
        },
        {
         "value": "Smarter resource allocation",
-        "text": "Use AI to optimise processes, capacity, and enterprise resources."
+        "text": "Use AI to optimize processes, capacity, and enterprise resources."
        }
       ]
      },
@@ -1933,7 +1933,7 @@
      {
       "icon": "/images/cdn/6a44ab1e0001c21c3147e7e9_Research.svg",
       "title": "Research & Development",
-      "text": "Explore and develop advanced AI capabilities across generative AI, agentic systems, computer vision, forecasting, and optimisation."
+      "text": "Explore and develop advanced AI capabilities across generative AI, agentic systems, computer vision, forecasting, and optimization."
      },
      {
       "icon": "/images/cdn/6a4b9a820d2969ea83289fea_Corporate-Training.webp",
@@ -1955,7 +1955,7 @@
     "cta": "See AuGENT in Action"
    },
    "demos": {
-    "eyebrow": "Knowledge Centre",
+    "eyebrow": "Knowledge Center",
     "title": "AI in Action",
     "text": "Explore how Soothsayer applies AI in the real world through case studies, demos, podcasts, webinars, and conversations with industry experts.",
     "tabs": [

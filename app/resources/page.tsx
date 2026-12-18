@@ -54,7 +54,7 @@ export default async function ResourcesPage() {
   const tiles: Tile[] = [
     {
       id: "case-studies", name: "Case Studies", href: LINKS.caseStudies, size: "lead", count: `${cases.length} case studies`,
-      text: `Browse ${cases.length} AI and data science case studies across manufacturing, retail, insurance, energy and healthcare.`,
+      text: `Browse ${cases.length} AI case studies across manufacturing, retail, insurance, energy and healthcare.`,
       latest: { title: lead.listTitle || lead.title, image: lead.cover },
     },
     {
@@ -80,7 +80,7 @@ export default async function ResourcesPage() {
     },
     {
       id: "podcast", name: "Podcast", href: LINKS.podcasts, size: "plain",
-      text: "Explore the world of data science with SoothSight Podcasts by Soothsayer Analytics.",
+      text: "Explore the world of AI with SoothSight Podcasts by Soothsayer Analytics.",
       count: `${episodes.length} episodes`,
       latest: episodes[0] && { title: episodes[0].title.split(" | ")[0], meta: formatDate(episodes[0].date) ?? episodes[0].date },
     },

@@ -1,7 +1,8 @@
 /**
  * The six form emails, from the client's document "Soothsayer Website Form Emails" (15 December 2026).
- * Each form sends one to the visitor and one to the team. Visitor emails end with contact cards: both
- * people, except the reply to a job application, which has Gaurav's alone.
+ * Each form sends one to the visitor and one to the team. The three visitor emails are word for word
+ * the document's, with nothing added: no banner, cards, buttons or extra lines. Do not change their
+ * text or add to them unless the client's document changes.
  *
  * A field left blank shows "Not provided" in a team email and is left out of a visitor email.
  */
@@ -63,7 +64,7 @@ function visitorMail(subject: string, first: string, paragraphs: string[], link?
       "",
       ...people.flatMap((person) => [person.name, person.role, person.email, ""]),
       "Soothsayer Analytics",
-      "www.soothsayeranalytics.ai",
+      "www.soothsayeranalytics.com",
     ].join("\n"),
     html: [
       `<div style="background:#eef4f6;padding:24px 10px;font-family:Arial,Helvetica,sans-serif">`,
@@ -77,32 +78,80 @@ function visitorMail(subject: string, first: string, paragraphs: string[], link?
       p(escape(reach)),
       `</td></tr>`,
       `<tr><td align="center" style="padding:4px 16px 12px;text-align:center;font-size:0">${people.map((person) => card(person, subject)).join("")}</td></tr>`,
-      `<tr><td style="padding:8px 26px 26px;font-size:13.5px;line-height:1.6;color:#50666f">Best regards,<br>The Soothsayer Analytics Team<br><a href="https://www.soothsayeranalytics.ai" style="color:#00657d">www.soothsayeranalytics.ai</a></td></tr>`,
+      `<tr><td style="padding:8px 26px 26px;font-size:13.5px;line-height:1.6;color:#50666f">Best regards,<br>The Soothsayer Analytics Team<br><a href="https://www.soothsayeranalytics.com" style="color:#00657d">www.soothsayeranalytics.com</a></td></tr>`,
       `</table>`,
       `</div>`,
     ].join(""),
   };
 }
 
+/**
+ * One of the client's visitor emails, as plain text and as HTML with the same words and line breaks.
+ * Each block is a paragraph of the document; addresses and links in it are made clickable.
+ */
+function letter(subject: string, first: string, blocks: string[][], link = ""): Mail {
+  const all = [...(first ? [[`Hi ${first},`]] : []), ...blocks];
+  const anchor = (href: string, label: string) => `<a href="${escape(href)}">${escape(label)}</a>`;
+  const line = (value: string) => {
+    if (link && value === link) return anchor(link, link);
+    if (value === SITE_LINE) return anchor(`https://${SITE_LINE}`, SITE_LINE);
+    if (PEOPLE.some((person) => person.email === value)) return anchor(`mailto:${value}`, value);
+    return escape(value);
+  };
+  return {
+    subject,
+    text: all.map((block) => block.join("\n")).join("\n\n"),
+    html: [
+      `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1f2328">`,
+      ...all.map((block) => `<p style="margin:0 0 16px">${block.map(line).join("<br>")}</p>`),
+      `</div>`,
+    ].join(""),
+  };
+}
+
+const SITE_LINE = "www.soothsayeranalytics.com";
+const TEAM_SIGN_OFF = ["Best regards,", "The Soothsayer Analytics Team", SITE_LINE];
+
 export function careerMail(first: string, position: string): Mail {
-  return visitorMail("Thank you for applying to Soothsayer Analytics", first, [
-    `Thank you for applying for the ${position} role at Soothsayer Analytics. We have received your application, and a member of our team will be in touch soon.`,
-  ], undefined, PEOPLE.slice(0, 1));
+  return letter("Thank you for applying to Soothsayer Analytics", first, [
+    [`Thank you for applying for the ${position} role at Soothsayer Analytics. We have received your application, and a member of our team will be in touch soon.`],
+    TEAM_SIGN_OFF,
+  ]);
 }
 
 export function contactMail(name: string): Mail {
-  return visitorMail("Thank you for contacting Soothsayer Analytics", firstOf(name), [
-    "Thank you for reaching out. We have received your message, and a member of our team will be in touch soon.",
+  return letter("Thank you for contacting Soothsayer Analytics", firstOf(name), [
+    ["Thank you for reaching out. We have received your message, and a member of our team will be in touch soon."],
+    [REACH],
+    ["Best regards,"],
+    ...PEOPLE.map((person) => [person.name, person.role, person.email]),
+    ["Soothsayer Analytics", SITE_LINE],
   ]);
 }
 
 export function caseStudyMail(name: string, title: string, link: string): Mail {
-  return visitorMail(oneLine(`Your case study: ${title}`), firstOf(name), [
+  return letter(oneLine(`Your case study: ${title}`), firstOf(name), [
+    // with no file to link to, the sentence that introduces the link is left out with it
+    ...(link
+      ? [[`Thank you for downloading our case study, ${title}. You can open it any time here:`], [link]]
+      : [[`Thank you for downloading our case study, ${title}.`]]),
+    ["If it raises a question about your own business, reply to this email and a member of our team will be in touch."],
+    TEAM_SIGN_OFF,
+  ], link);
+}
+
+/** The confirmation a visitor gets for registering for an upcoming webinar. */
+export function webinarMail(name: string, webinar: { title: string; when: { date: string; time?: string }; link: string }): Mail {
+  const { title, when, link } = webinar;
+  const booked = when.time
+    ? `Thank you for registering for our webinar, ${title}. Your place is confirmed for ${when.date} at ${when.time}, live online.`
+    : `Thank you for registering for our webinar, ${title}. Your place is confirmed for ${when.date}, live online. We will email you the time as soon as it is set.`;
+  return visitorMail(oneLine(`You're registered: ${title}`), firstOf(name), [
+    link ? `${booked} Join on the day with this link:` : booked,
     link
-      ? `Thank you for downloading our case study, ${title}. You can open it any time here:`
-      : `Thank you for downloading our case study, ${title}.`,
-    "If it raises a question about your own business, reply to this email and a member of our team will be in touch.",
-  ], link ? { label: "Open the case study", href: link } : undefined);
+      ? "Please keep this email, so you have the link to hand when the webinar starts."
+      : "We will email you the join link before the webinar.",
+  ], link ? { label: "Join the webinar", href: link } : undefined);
 }
 
 /** A team email: one opening line, then the Field / Value table, as HTML and as plain text. */

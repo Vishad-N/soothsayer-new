@@ -226,7 +226,7 @@ const ART: Record<string, () => string> = {
     return o.join("");
   },
   /* quotations in different formats set side by side */
-  "Broking and distribution"() {
+  "Brokering and distribution"() {
     const r = generator("broker-quotes"), o: string[] = [];
     for (let c = 0; c < 3; c++) {
       const x = 30 + c * 94, best = c === 1;

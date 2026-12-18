@@ -35,7 +35,7 @@ export default async function DraftPage({ params }: Props) {
     <PageShell>
       <View />
       {/* the contact page leads with its own form */}
-      {slug !== "contact" && <ContactBand title={DRAFTS.cta} form={{ form: "New site draft enquiry" }} />}
+      {slug !== "contact" && <ContactBand title={DRAFTS.cta} form={{ form: "New site draft inquiry" }} />}
     </PageShell>
   );
 }

@@ -5,6 +5,7 @@ import { FORM } from "@/data/webinars";
 import { LINKS } from "@/data/links";
 import { cn } from "@/lib/cn";
 import { Chevron } from "../ui/Icons";
+import { TOKEN_FIELD, Turnstile, turnstileToken } from "./Turnstile";
 
 type Status = "idle" | "sending" | "done" | "error";
 type Required = "name" | "email" | "company" | "jobTitle" | "mobile" | "industry" | "goal" | "consent";
@@ -73,7 +74,7 @@ export function LeadForm({ form, variant = "contact", topic, heading, submitLabe
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, form, topic, page: window.location.pathname }),
+        body: JSON.stringify({ ...data, [TOKEN_FIELD]: await turnstileToken(el), form, topic, page: window.location.pathname }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("done");
@@ -181,6 +182,8 @@ export function LeadForm({ form, variant = "contact", topic, heading, submitLabe
         </label>
         {error("consent")}
       </div>
+
+      <Turnstile failed={status === "error"} className="mt-4 empty:hidden" />
 
       <div className="mt-7 flex flex-wrap items-center gap-4">
         <button

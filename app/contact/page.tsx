@@ -4,14 +4,12 @@ import { PageShell } from "@/components/page/PageShell";
 import { Divider } from "@/components/ported/Divider";
 import { LocalTime } from "@/components/ported/LocalTime";
 import { EnquiryForm } from "@/components/ported/contact/EnquiryForm";
-import { OfficeClock } from "@/components/ported/contact/OfficeClock";
 import { OfficeGlobe } from "@/components/ported/contact/OfficeGlobe";
 import { Accordion } from "@/components/ported/ui/Accordion";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Head } from "@/components/ported/ui/Head";
 import { SmartLink } from "@/components/ported/ui/SmartLink";
 import { EMAIL, OFFICES, PHONE, TEL } from "@/lib/data";
-import { OFFICE_PINS } from "@/lib/vx/pins";
 import "../ported.css";
 import "@/components/ported/forms/forms.css";
 import "./contact.css";
@@ -34,8 +32,8 @@ const PARTNERS = [
 /* The three ways to reach the company, shown beside the headline. Icons are 24px line paths. */
 const REACH = [
   { href: `tel:${TEL}`, label: "Call us", value: <>{PHONE}</>, note: "844-447-6684", icon: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.1 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z" },
-  { href: `mailto:${EMAIL}`, label: "Email us", value: <>{EMAIL}</>, note: "General enquiries", icon: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7" },
-  { href: "mailto:info_ME@SoothsayerAnalytics.com", label: "Middle East", value: <>info_ME@<wbr />SoothsayerAnalytics.com</>, note: "Regional enquiries", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20" },
+  { href: `mailto:${EMAIL}`, label: "Email us", value: <>{EMAIL}</>, note: "General inquiries", icon: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7" },
+  { href: "mailto:info_ME@SoothsayerAnalytics.com", label: "Middle East", value: <>info_ME@<wbr />SoothsayerAnalytics.com</>, note: "Regional inquiries", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20" },
 ];
 
 const ROUTES = [
@@ -84,14 +82,10 @@ export default function ContactPage() {
       <section className="s s-ink">
         <Backdrop kind="mesh" seed={seed(2)} variant="left" className="vx-left" />
         <div className="wrap">
-          <Head title="Find the office nearest you" lede="Hands on each clock show the local time now." />
-          <figure className="omap" role="img" aria-label="World map marking Detroit (headquarters), Abu Dhabi, Al-Khobar, Manama and Hyderabad">
-            <Backdrop kind="world" seed={seed(3)} variant="offices" className="vx-offices" pins={OFFICE_PINS} />
-          </figure>
+          <Head title="Find the office nearest you" />
           <ul className="offs">
             {OFFICES.map((o) => (
               <li key={o.name}>
-                <OfficeClock timeZone={o.timeZone} />
                 <div>
                   <h3>{o.name}</h3>
                   <span>{o.region}</span>

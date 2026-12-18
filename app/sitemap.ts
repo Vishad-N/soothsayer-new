@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { CAPABILITY_PAGES, capabilityHref } from "@/data/capabilities";
 import { SERVICE_PAGES, serviceHref } from "@/data/services";
 import { WEBINARS, webinarHref } from "@/data/webinars";
+import { WEBINAR_TWINS } from "@/data/webinar-twins";
+import { AGENTS_WEBINAR } from "@/data/agents-webinar";
+import { BRIEF_WEBINAR } from "@/data/brief-webinar";
 import sitePages from "@/data/site-pages.json";
 import caseStudies from "@/content/caseStudies.json";
 import blogPosts from "@/content/blogPosts.json";
@@ -25,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CAPABILITY_PAGES.map((p) => capabilityHref(p.slug)),
     ...SERVICE_PAGES.map((p) => serviceHref(p.slug)),
     ...WEBINARS.map((w) => webinarHref(w.slug)),
+    AGENTS_WEBINAR.href,
+    BRIEF_WEBINAR.href,
     "/case-studies",
     ...caseStudies.map((c) => `/case-studies/${c.slug}`),
     "/blog",
@@ -47,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...mediaArticles.map((a) => [`/media/${a.slug}`, a.publishedAt] as const),
   ]);
   return [...paths]
-    .filter((p) => !isHidden(p))
+    .filter((p) => !isHidden(p) && !(p in WEBINAR_TWINS))
     .sort()
     .map((p) => ({ url: `${SITE}${p === "/" ? "" : p}`, ...(dated.get(p) ? { lastModified: dated.get(p) } : {}) }));
 }

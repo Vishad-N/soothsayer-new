@@ -135,9 +135,23 @@
   }
 }
 :where(.p-about) .team {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
+}
+:where(.p-about) .team li {
+  flex: 0 0 calc((100% - 40px) / 3);
+  transition: translate .45s var(--spring), rotate .45s var(--spring), box-shadow .3s;
+}
+/* a small playful tilt that alternates, straightening on hover */
+:where(.p-about) .team li:hover {
+  translate: 0 -6px;
+  rotate: -1.2deg;
+  box-shadow: 0 18px 36px rgba(12,38,49,.12);
+}
+:where(.p-about) .team li:nth-child(even):hover {
+  rotate: 1.2deg;
 }
 :where(.p-about) .team li {
   background: #fff;
@@ -155,15 +169,15 @@
   place-items: center;
   margin-bottom: 20px;
 }
-:where(.p-about) .team li:nth-child(2) .av {
+:where(.p-about) .team li:nth-child(5n+2) .av {
   background: var(--steel);
   color: #cbe9ee;
 }
-:where(.p-about) .team li:nth-child(3) .av {
+:where(.p-about) .team li:nth-child(5n+3) .av {
   background: var(--sky);
   color: var(--text);
 }
-:where(.p-about) .team li:nth-child(4) .av {
+:where(.p-about) .team li:nth-child(5n+4) .av {
   background: var(--deep);
   color: var(--ice);
 }
@@ -198,13 +212,194 @@
   font-size: 15.5px;
 }
 @media (max-width:900px) {
-  :where(.p-about) .team {
-    grid-template-columns: 1fr 1fr;
+  :where(.p-about) .team li {
+    flex-basis: calc((100% - 20px) / 2);
   }
 }
 @media (max-width:500px) {
-  :where(.p-about) .team {
-    grid-template-columns: 1fr;
+  :where(.p-about) .team li {
+    flex-basis: 100%;
+  }
+}
+/* core team and mentors & advisors: one window, with a switch that slides between them */
+:where(.p-about) .ptabs-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n),1fr);
+  width: min(660px,100%);
+  margin: 0 auto 40px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #dbe7ec;
+  box-shadow: 0 8px 24px rgba(12,38,49,.06);
+}
+:where(.p-about) .ptabs-pill {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / var(--n));
+  border-radius: 999px;
+  background: var(--ink);
+  translate: calc(var(--i) * 100%) 0;
+  transition: translate .45s cubic-bezier(.32,.72,0,1);
+}
+:where(.p-about) .ptabs-switch button {
+  position: relative;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15.5px;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: color .3s;
+}
+:where(.p-about) .ptabs-switch button[aria-selected=true] {
+  color: #fff;
+}
+/* a little room round the track, so hover borders and shadows are not clipped */
+:where(.p-about) .ptabs-window {
+  overflow: hidden;
+  margin: 0 -6px;
+  transition: height .45s cubic-bezier(.32,.72,0,1);
+}
+:where(.p-about) .ptabs-track {
+  display: flex;
+  align-items: flex-start;
+  translate: calc(var(--i) * -100%) 0;
+  transition: translate .55s cubic-bezier(.32,.72,0,1);
+}
+:where(.p-about) .ptabs-panel {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 0 6px 6px;
+}
+@media (max-width:580px) {
+  :where(.p-about) .ptabs-switch button {
+    padding: 8px 4px;
+    font-size: 13.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.p-about) :is(.ptabs-pill,.ptabs-window,.ptabs-track) {
+    transition: none;
+  }
+}
+/* mentors and advisors: lighter than the core team's cards, so the team stays first */
+:where(.p-about) .circle + .circle {
+  margin-top: 48px;
+}
+:where(.p-about) .circle h3 {
+  font-size: 22px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #dbe7ec;
+}
+:where(.p-about) .circle ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(250px,100%),1fr));
+  gap: 12px;
+}
+:where(.p-about) .circle li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 10px 14px 10px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid transparent;
+  transition: border-color .2s, background-color .2s;
+}
+/* names pop in one after another when the tab opens */
+:where(.p-about) .circle li {
+  animation: pop .5s var(--spring) backwards;
+  animation-delay: calc(var(--k, 0) * 45ms);
+}
+@keyframes pop {
+  from { opacity: 0; scale: .9; translate: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.p-about) .circle li { animation: none; }
+  :where(.p-about) .team li { transition: none; }
+}
+:where(.p-about) .circle li:hover {
+  background: #fff;
+  border-color: var(--sky);
+}
+:where(.p-about) .circle :is(img,i) {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex: none;
+}
+:where(.p-about) .circle img {
+  object-fit: cover;
+}
+:where(.p-about) .circle i {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: #fff;
+  font: 600 17px var(--display);
+  font-style: normal;
+  letter-spacing: .02em;
+}
+:where(.p-about) .circle span {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+/* partner logos, on white because most are drawn for it */
+:where(.p-about) .partner-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+:where(.p-about) .partner-logos li {
+  flex: 0 0 calc((100% - 4 * 16px) / 5);
+  background: #fff;
+  border: 1px solid #dbe7ec;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  transition: translate .25s, box-shadow .25s;
+}
+:where(.p-about) .partner-logos li:hover {
+  translate: 0 -3px;
+  box-shadow: 0 10px 24px rgba(12,38,49,.10);
+}
+:where(.p-about) .partner-logos img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  object-fit: contain;
+  /* the logo files have a gray hairline around them */
+  clip-path: inset(3px);
+}
+@media (max-width:900px) {
+  :where(.p-about) .partner-logos li {
+    flex-basis: calc((100% - 2 * 16px) / 3);
+  }
+}
+@media (max-width:580px) {
+  :where(.p-about) .partner-logos {
+    gap: 12px;
+  }
+  :where(.p-about) .partner-logos li {
+    flex-basis: calc((100% - 12px) / 2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.p-about) .partner-logos li {
+    transition: none;
   }
 }
 :where(.p-about) .offices {

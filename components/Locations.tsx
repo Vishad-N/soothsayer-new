@@ -28,8 +28,8 @@ const FLAG_SIZES = { us: [38, 20], sa: [30, 20], bh: [100, 60], ae: [40, 20], in
 type Place = { name: string; flag: keyof typeof FLAG_SIZES; lat: number; lon: number; side: "left" | "right" | "top"; label: [number, number]; leader?: boolean; under?: boolean };
 const PLACES: Place[] = [
   { name: "Detroit, USA (HQ)", flag: "us", lat: 42.33, lon: -83.05, side: "right", label: [18, -18] },
-  { name: "Abu Dhabi, UAE", flag: "ae", lat: 24.45, lon: 54.38, side: "right", label: [18, -18] },
-  { name: "Al-Khobar, Saudi Arabia", flag: "sa", lat: 26.2172, lon: 50.1971, side: "left", label: [-30, 26], leader: true },
+  { name: "Abu Dhabi/Dubai, UAE", flag: "ae", lat: 24.45, lon: 54.38, side: "right", label: [18, -18] },
+  { name: "Riyadh, Saudi Arabia", flag: "sa", lat: 24.7136, lon: 46.6753, side: "left", label: [-30, 26], leader: true },
   { name: "Manama, Bahrain", flag: "bh", lat: 26.2285, lon: 50.586, side: "top", label: [0, -54], leader: true },
   { name: "Hyderabad, India", flag: "in", lat: 17.39, lon: 78.49, side: "right", label: [18, -18], under: true },
 ];

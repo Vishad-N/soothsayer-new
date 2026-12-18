@@ -129,7 +129,7 @@ export const QA = {
   title: "Quick Answers. Real Insights.",
   clips: [
     { id: "yuOgOePEEqg", q: "How does AI go from predicting words to completing entire workflows?", thumb: "/images/webinars/clip-q1.webp" },
-    { id: "dPZbsJv0IyU", q: "How do you decide between a massive AI model and a specialised one?", thumb: "/images/webinars/clip-q2.webp" },
+    { id: "dPZbsJv0IyU", q: "How do you decide between a massive AI model and a specialized one?", thumb: "/images/webinars/clip-q2.webp" },
     { id: "5yumBwZlCZA", q: "Why do all four generations of AI exist side by side today?", thumb: "/images/webinars/clip-q3.webp" },
     { id: "4w0jllQmm8E", q: "Are you using the right type of AI for your problem?", thumb: "/images/webinars/clip-q4.webp" },
     { id: "5FVWiJzO_mQ", q: "Why 95% of project fail?", thumb: "/images/webinars/clip-q5.webp" },

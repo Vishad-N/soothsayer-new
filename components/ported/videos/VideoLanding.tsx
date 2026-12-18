@@ -16,7 +16,13 @@ const TOPICS: [string, RegExp][] = [
   ["Energy & utilities", /energy|\bgrid\b|electricity|\boil\b|utilit|renewable|environmental|\besg\b|adipec/i],
   ["Manufacturing", /manufactur|maintenance|asset health|inspection|defect|quality|straighten|\bplant\b|vehicle|auto ?glass|aftermarket|material development/i],
 ];
-const OTHER = "GenAI & data science";
+const OTHER = "GenAI & machine learning";
+
+/* Places in the "Latest" list that always show one chosen video, by position from 0. */
+const PINNED: Record<number, string> = {
+  1: "GenAI Agent to Automate Insurance Claim Processing | AuGENT",
+  3: "Industrial Grid Stabilization",
+};
 
 interface Entry { key: string; video: VideoItem; tab: string; label: string; topic: string; time: number }
 
@@ -124,10 +130,16 @@ export function VideoLanding({ tabs }: { tabs: Tabs }) {
     time: Date.parse(video.date) || 0,
   }))), [tabs]);
 
-  /* the newest video of each kind that has dates, newest first */
-  const latest = useMemo(() => tabs
-    .flatMap((t) => all.filter((e) => e.tab === t.id && e.time).sort((a, b) => b.time - a.time).slice(0, 1))
-    .sort((a, b) => b.time - a.time), [all, tabs]);
+  /* the newest video of each kind that has dates, newest first, except the places in PINNED */
+  const latest = useMemo(() => {
+    const pinned = Object.values(PINNED);
+    const list = tabs
+      .flatMap((t) => all.filter((e) => e.tab === t.id && e.time).sort((a, b) => b.time - a.time).slice(0, 1))
+      .sort((a, b) => b.time - a.time);
+    return list
+      .map((e, i) => all.find((x) => x.video.title === PINNED[i]) ?? e)
+      .filter((e, i) => PINNED[i] === e.video.title || !pinned.includes(e.video.title));
+  }, [all, tabs]);
 
   const [picked, setPicked] = useState(0);
   const [started, setStarted] = useState(false);

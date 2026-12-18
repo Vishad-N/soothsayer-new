@@ -86,7 +86,7 @@ export const isGroup = (n: NavGroup | NavItem): n is NavGroup => "items" in n;
 export const HERO = {
   eyebrow: "A new perspective on enterprise AI",
   title: "Enterprise AI built to move from strategy to production.",
-  body: "Bespoke AI, GenAI and data science solutions that turn complex challenges into better business decisions.",
+  body: "Bespoke AI and GenAI solutions that turn complex challenges into better business decisions.",
   cta: { label: "Explore Our Services", href: "/services" },
   // Bottom ticker. Each entry links to the page that covers it.
   pillars: [
@@ -111,7 +111,7 @@ export type Step = {
 
 export const STRATEGY = {
   title: "Enterprise AI. From Strategy to Scale.",
-  body: "Five delivery stages, with responsible AI at the centre of all of them, from the first use case through to production at scale.",
+  body: "Five delivery stages, with responsible AI at the center of all of them, from the first use case through to production at scale.",
   footnote:
     "End-to-end partner for your enterprise AI journey, from ideation to implementation and continuous value realization.",
   steps: [
@@ -192,7 +192,7 @@ export const EXPERTISE = {
       body: "Embed accountability, transparency, and responsible decision-making into every stage of AI development",
       points: [
         { icon: "data", label: "Data quality and bias awareness" },
-        { icon: "people", label: "Human-centred AI systems" },
+        { icon: "people", label: "Human-centered AI systems" },
         { icon: "framework", label: "Responsible AI frameworks" },
         { icon: "risk", label: "Risk and failure management" },
         { icon: "owner", label: "Clear ownership and oversight" },
@@ -272,7 +272,7 @@ export const IMPACT = {
       items: [
         { icon: "dollar", title: "$14M+", body: "Annual cost savings from a single enterprise document processing deployment." },
         { icon: "hand", title: "Less manual work", body: "Automate repetitive processes while reducing operational overhead." },
-        { icon: "sliders", title: "Smarter resource allocation", body: "Use AI to optimise processes, capacity, and enterprise resources." },
+        { icon: "sliders", title: "Smarter resource allocation", body: "Use AI to optimize processes, capacity, and enterprise resources." },
       ],
     },
     {
@@ -288,7 +288,7 @@ export const IMPACT = {
       items: [
         { icon: "check", title: "99%", body: "Extraction accuracy in production document processing." },
         { icon: "chip", title: "Agentic workflows", body: "AI agents that collaborate to execute business processes end-to-end." },
-        { icon: "users", title: "Human in the loop", body: "Review and approval steps where judgement matters most." },
+        { icon: "users", title: "Human in the loop", body: "Review and approval steps where judgment matters most." },
       ],
     },
     {
@@ -442,7 +442,7 @@ export const CTA = {
 
 export const FOOTER = {
   blurb:
-    "Soothsayer Analytics builds bespoke AI and data science solutions that help enterprises explain the unknown, predict the future, and optimize their business.",
+    "Soothsayer Analytics builds bespoke AI solutions that help enterprises explain the unknown, predict the future, and optimize their business.",
   columns: [
     {
       title: "Services",
@@ -483,6 +483,7 @@ export const FOOTER = {
       title: "Company",
       links: [
         { label: "About", href: LINKS.about },
+        { label: "Responsible AI", href: LINKS.responsibleAI },
         { label: "Contact Us", href: LINKS.contact },
         { label: "Career", href: LINKS.careers },
         { label: "Privacy Policy", href: LINKS.privacy },

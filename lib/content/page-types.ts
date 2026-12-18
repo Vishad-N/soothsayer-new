@@ -9,7 +9,7 @@ export type VideoItem =
 export type PageSection =
   | { type: "text"; blocks: Block[] }
   | { type: "cases"; heading: string; slugs: string[] }
-  | { type: "videos"; blocks: Block[]; videos: VideoItem[] }
+  | { type: "videos"; blocks: Block[]; videos: VideoItem[]; /** Set below the videos instead of above them. */ after?: Block[] }
   | { type: "tabs"; intro: Block[]; tabs: { id: string; label: string; blocks: Block[]; videos: VideoItem[] }[] }
   | { type: "quotes"; heading: string; quotes: { who: string; text: string }[] }
   | { type: "stats"; stats: { value: string; label: string }[] };

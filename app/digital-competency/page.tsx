@@ -125,11 +125,11 @@ export default function DigitalCompetencyPage() {
       <GlobalPresence
         title="Our Global Presence"
         paras={[
-          "Soothsayer delivers advanced Digital & Data Science solutions to Fortune 1000, Global 2000, and Mid-Market enterprises.",
-          "Our track record includes 100s of successful AI implementations & strategic engagements as well as 10,000+ professionals trained (from the C-suite to Citizen Data Scientists) in over a dozen countries.",
+          "Soothsayer delivers advanced Digital & AI solutions to Fortune 1000, Global 2000, and Mid-Market enterprises.",
+          "Our track record includes 100s of successful AI implementations & strategic engagements as well as 25,000+ professionals trained (from the C-suite to Citizen Data Scientists) in over a dozen countries.",
         ]}
       />
-      <ContactBand title="Build the AI & Digital Competency Your Organization Deserves" form={{ form: "Digital Competency enquiry" }} />
+      <ContactBand title="Build the AI & Digital Competency Your Organization Deserves" form={{ form: "Digital Competency inquiry" }} />
     </PageShell>
   );
 }

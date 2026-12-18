@@ -10,6 +10,7 @@ import { ApplicationForm } from "@/components/ported/forms/ApplicationForm";
 import { Button } from "@/components/ported/ui/Button";
 import { getJob, getOpenJobs } from "@/lib/content";
 import { pageTitle } from "@/lib/content/format";
+import { JsonLd, jobPostingLd } from "@/lib/schema";
 import "../../ported.css";
 import "@/components/ported/content/content.css";
 import "@/components/ported/forms/forms.css";
@@ -34,10 +35,12 @@ export default async function JobPage({ params }: Props) {
   /* a temporary redirect: the job may be opened again at the same address */
   if (!job.isOpen) redirect("/careers");
 
+  const posting = jobPostingLd(job);
   const facts: [string, string][] = [["Location", job.location], ["Experience", job.experience], ["Working hours", job.workType]];
 
   return (
     <PageShell>
+    {posting && <JsonLd data={posting} />}
     <div className="sm p-content">
       <PageHero title={job.title} long seed={2961} backdrop={<CareerBackdrop location={job.location} />}
         crumbs={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers" }, { label: "Job" }]}>
