@@ -45,7 +45,7 @@ export function AgentsWebinarView() {
       location: { "@type": "VirtualLocation", url },
       image: `${SITE}/opengraph-image.jpg`,
       organizer,
-      performer: { "@type": "Person", name: W.speaker.name, jobTitle: "Advisor", worksFor: organizer },
+      performer: { "@type": "Person", name: W.speaker.name, jobTitle: "Advisor", worksFor: organizer, description: W.speaker.bio },
       audience: W.who.items.map((a) => ({ "@type": "Audience", audienceType: a.title })),
     },
   ];

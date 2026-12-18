@@ -78,11 +78,11 @@ assert.doesNotMatch(caseStudyMail("Ada", "Ship from Store", "").text, /open it a
 assert.match(careerMail("Ada", "Prompt Engineer").text, /for the Prompt Engineer role at Soothsayer Analytics/);
 assert.match(contactMail("Ada Lovelace").text, /eric@soothsayeranalytics\.com/);
 // the visitor emails are the client's document, word for word, with nothing added
-const sign = "Best regards,\nThe Soothsayer Analytics Team\nwww.soothsayeranalytics.com";
+const sign = "Best regards,\nThe Soothsayer Analytics Team\nwww.soothsayeranalytics.ai";
 assert.equal(careerMail("Ada", "Prompt Engineer").text,
   `Hi Ada,\n\nThank you for applying for the Prompt Engineer role at Soothsayer Analytics. We have received your application, and a member of our team will be in touch soon.\n\n${sign}`);
 assert.equal(contactMail("Ada Lovelace").text,
-  "Hi Ada,\n\nThank you for reaching out. We have received your message, and a member of our team will be in touch soon.\n\nIf you would like to reach us sooner, write to either of us directly.\n\nBest regards,\n\nGaurav Agrawal\nChief Executive Officer\ngaurav@soothsayeranalytics.com\n\nEric Christopher\nAI Strategy and Growth Lead\neric@soothsayeranalytics.com\n\nSoothsayer Analytics\nwww.soothsayeranalytics.com");
+  "Hi Ada,\n\nThank you for reaching out. We have received your message, and a member of our team will be in touch soon.\n\nIf you would like to reach us sooner, write to either of us directly.\n\nBest regards,\n\nGaurav Agrawal\nChief Executive Officer\ngaurav@soothsayeranalytics.com\n\nEric Christopher\nAI Strategy and Growth Lead\neric@soothsayeranalytics.com\n\nSoothsayer Analytics\nwww.soothsayeranalytics.ai");
 assert.equal(caseStudyMail("Ada", "Ship from Store", "https://x.example/a.pdf").text,
   `Hi Ada,\n\nThank you for downloading our case study, Ship from Store. You can open it any time here:\n\nhttps://x.example/a.pdf\n\nIf it raises a question about your own business, reply to this email and a member of our team will be in touch.\n\n${sign}`);
 for (const mail of [careerMail("Ada", "Prompt Engineer"), contactMail("Ada"), caseStudyMail("Ada", "Ship from Store", "https://x.example/a.pdf")]) {
