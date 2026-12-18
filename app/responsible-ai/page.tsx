@@ -178,7 +178,7 @@ export default function ResponsibleAIPage() {
       <GlobalPresence
         tone="light"
         title="Our global presence"
-        paras={["Soothsayer Analytics has a global presence, providing advanced Data Science & AI solutions to Fortune 1000 & Global 2000 companies in over a dozen countries."]}
+        paras={["Soothsayer Analytics has a global presence, providing advanced AI solutions to Fortune 1000 & Global 2000 companies in over a dozen countries."]}
       />
       <ContactBand title="Schedule a consultation" form={{ form: "Responsible AI inquiry" }} />
     </PageShell>

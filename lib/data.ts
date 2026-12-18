@@ -143,12 +143,13 @@ export const WORK_OFFICES: readonly Office[] = [
 export const PARTNER_OFFICES: readonly Office[] = [officeNamed("Salmiya"), officeNamed("Al-Khor")];
 
 export const TEAM: readonly TeamMember[] = [
-  { name: "Gaurav Agrawal", role: "Chief Executive Officer" },
   { name: "Ritu Agrawal", role: "President" },
+  { name: "Gaurav Agrawal", role: "Chief Executive Officer" },
   { name: "Akshay Deshpande", role: "Senior Director, Artificial Intelligence" },
   { name: "Shravan Adapa", role: "Director of AI" },
   { name: "Anuradha Sharma", role: "AI Strategy" },
   { name: "Anuj Bhargava", role: "Director of Data Science and Advanced Analytics" },
+  { name: "Srikanth Bojja", role: "HR Manager" },
 ];
 
 export const TRAINING: readonly TitledPath[] = [

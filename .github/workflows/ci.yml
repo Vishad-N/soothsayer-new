@@ -59,14 +59,17 @@ jobs:
       - name: Check every old address
         run: python3 scripts/check-routes.py --base http://localhost:3000
 
-      - name: Check that the .com and www hosts redirect to the .ai domain
+      - name: Check that the www hosts redirect
+        # REDIRECT_AI_TO_COM is not set here, so .ai still serves the site itself
         run: |
-          for host in soothsayeranalytics.com www.soothsayeranalytics.com www.soothsayeranalytics.ai; do
-            out=$(curl --silent -o /dev/null -w '%{http_code} %{redirect_url}' -H "Host: $host" http://localhost:3000/about?x=1)
-            echo "$host -> $out"
-            case "$out" in "308 https://soothsayeranalytics.ai/about?x=1"|"301 https://soothsayeranalytics.ai/about?x=1") ;; *) exit 1;; esac
-          done
-          grep -q 'https://soothsayeranalytics.ai/sitemap.xml' <(curl --silent http://localhost:3000/robots.txt)
+          expect() {
+            out=$(curl --silent -o /dev/null -w '%{http_code} %{redirect_url}' -H "Host: $1" http://localhost:3000/about?x=1)
+            echo "$1 -> $out"
+            test "$out" = "308 $2/about?x=1"
+          }
+          expect www.soothsayeranalytics.com https://soothsayeranalytics.com
+          expect www.soothsayeranalytics.ai https://soothsayeranalytics.ai
+          grep -q 'https://soothsayeranalytics.com/sitemap.xml' <(curl --silent http://localhost:3000/robots.txt)
 
       - name: Check every link
         run: node scripts/check-links.mjs http://localhost:3000

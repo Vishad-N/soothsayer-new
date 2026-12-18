@@ -86,7 +86,7 @@ export const isGroup = (n: NavGroup | NavItem): n is NavGroup => "items" in n;
 export const HERO = {
   eyebrow: "A new perspective on enterprise AI",
   title: "Enterprise AI built to move from strategy to production.",
-  body: "Bespoke AI, GenAI and data science solutions that turn complex challenges into better business decisions.",
+  body: "Bespoke AI and GenAI solutions that turn complex challenges into better business decisions.",
   cta: { label: "Explore Our Services", href: "/services" },
   // Bottom ticker. Each entry links to the page that covers it.
   pillars: [
@@ -442,7 +442,7 @@ export const CTA = {
 
 export const FOOTER = {
   blurb:
-    "Soothsayer Analytics builds bespoke AI and data science solutions that help enterprises explain the unknown, predict the future, and optimize their business.",
+    "Soothsayer Analytics builds bespoke AI solutions that help enterprises explain the unknown, predict the future, and optimize their business.",
   columns: [
     {
       title: "Services",
@@ -483,6 +483,7 @@ export const FOOTER = {
       title: "Company",
       links: [
         { label: "About", href: LINKS.about },
+        { label: "Responsible AI", href: LINKS.responsibleAI },
         { label: "Contact Us", href: LINKS.contact },
         { label: "Career", href: LINKS.careers },
         { label: "Privacy Policy", href: LINKS.privacy },

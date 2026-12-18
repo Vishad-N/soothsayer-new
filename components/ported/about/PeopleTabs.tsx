@@ -3,12 +3,28 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 
 /** Groups of people side by side in one window, with a switch that slides between them. */
-export function PeopleTabs({ tabs }: { tabs: { label: string; panel: ReactNode }[] }) {
+export function PeopleTabs({ tabs, anchor }: { /** The id of the whole block, so a link can land on it. */ anchor?: string; tabs: { label: string; panel: ReactNode; /** An address like /about#testimonials opens this group. */ hash?: string }[] }) {
   const id = useId();
   const [active, setActive] = useState(0);
   const [height, setHeight] = useState<number>();
   const panels = useRef<(HTMLDivElement | null)[]>([]);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const root = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef(tabs);
+
+  /* a link to /about#testimonials opens that group and brings it into view */
+  useEffect(() => {
+    const hashes = tabsRef.current.map((tab) => tab.hash);
+    const open = () => {
+      const at = hashes.findIndex((h) => h && h === window.location.hash.slice(1));
+      if (at < 0) return;
+      setActive(at);
+      window.setTimeout(() => root.current?.scrollIntoView({ block: "start", behavior: "smooth" }), 150);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
 
   /* the window takes the height of the group on show */
   useEffect(() => {
@@ -29,7 +45,7 @@ export function PeopleTabs({ tabs }: { tabs: { label: string; panel: ReactNode }
   };
 
   return (
-    <div className="ptabs" style={{ "--i": active, "--n": tabs.length } as CSSProperties}>
+    <div className="ptabs" id={anchor} ref={root} style={{ "--i": active, "--n": tabs.length } as CSSProperties}>
       <div className="ptabs-switch" role="tablist" onKeyDown={onKey}>
         <span className="ptabs-pill" aria-hidden="true" />
         {tabs.map((tab, i) => (

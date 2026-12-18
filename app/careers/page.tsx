@@ -47,7 +47,7 @@ export default async function CareersPage() {
             <div className="car-top">
               <div>
                 <h1>Now boarding: build AI that ships</h1>
-                <p className="lede">Open roles in data science, engineering and delivery. Choose a location and the board updates.</p>
+                <p className="lede">Open roles in AI, engineering and delivery. Choose a location and the board updates.</p>
                 <LocationFilter />
               </div>
               <BoardEarth />

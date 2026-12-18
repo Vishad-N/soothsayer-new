@@ -7,13 +7,9 @@ const photo = (file: string) => `/images/about/people/${file}.png`;
 
 export const MENTORS: readonly Person[] = [
   { name: "Dr. Anand Jayaraman", photo: photo("anand-jayaraman") },
-  { name: "Dr. Anand Narasimhamurthy" },
-  { name: "Dr. Gnana Bharathy", photo: photo("gnana-bharathy") },
   { name: "Dr. Haritima Chauhan" },
-  { name: "Dr. Manoj Duse" },
-  { name: "Dr. Ravi Sankar" },
+  { name: "Dr. Ravi Shankar" },
   { name: "Dr. Srinivasa Varadharajan" },
-  { name: "Dr. Thejus R Kartha" },
   { name: "Dr. Venkat Sunkad" },
 ];
 

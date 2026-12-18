@@ -329,7 +329,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     art: "embedded",
     metaTitle: "Embedded AI Engineering Teams | Soothsayer Analytics",
     metaDescription:
-      "AI engineers and data scientists who work inside your teams to build, ship and improve AI systems on your data and cloud.",
+      "AI engineers and AI scientists who work inside your teams to build, ship and improve AI systems on your data and cloud.",
     h1: "AI engineers who work inside your business.",
     subhead: "A cross-functional Soothsayer team that joins your business and technology teams to build, ship and improve AI systems on your data and cloud.",
     body: "AI systems often struggle after the demo, when they meet messy data, undocumented workflows and real users. Our engineers sit close to the people doing the work, learn the process first-hand and ship in short cycles. Your team learns alongside them, so the capability stays when we step back.",

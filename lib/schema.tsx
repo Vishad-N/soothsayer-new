@@ -3,13 +3,16 @@
  * from what the pages already say or show; nothing is made up to fill a field.
  */
 import type { PageSection, VideoItem } from "./content/page-types";
-import type { ArticleDoc, CaseStudyDoc } from "./content/types";
+import type { ArticleDoc, CaseStudyDoc, JobDoc } from "./content/types";
 import { SITE } from "./site";
 import { videoUrl } from "./video";
 
 export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
+
+/** Search engines are given "AI" where an older title says "Data Science"; the page itself keeps its wording. */
+const asAI = (text: string) => text.replace(/\ba data science/gi, "an AI").replace(/data science/gi, "AI");
 
 const context = "https://schema.org";
 const absolute = (url: string) => new URL(url, SITE).href;
@@ -22,7 +25,7 @@ export const organizationLd = {
   "@context": context,
   ...publisher,
   alternateName: "Soothsayer",
-  description: "Bespoke AI and data science solutions that turn complex challenges into better business decisions. Strategy, generative and agentic AI, LLMOps, and responsible AI governance.",
+  description: "Bespoke AI solutions that turn complex challenges into better business decisions. Strategy, generative and agentic AI, LLMOps, and responsible AI governance.",
   foundingDate: "2014",
   address: { "@type": "PostalAddress", streetAddress: "20361 Middlebelt Rd", addressLocality: "Livonia", addressRegion: "MI", postalCode: "48152", addressCountry: "US" },
   email: "info@soothsayeranalytics.com",
@@ -52,14 +55,50 @@ export function articleLd(type: "BlogPosting" | "NewsArticle", base: string, art
   return {
     "@context": context,
     "@type": type,
-    headline: article.title,
+    headline: asAI(article.title),
     url,
     mainEntityOfPage: url,
-    ...(description ? { description } : {}),
+    ...(description ? { description: asAI(description) } : {}),
     ...(article.cover ? { image: absolute(article.cover.src) } : {}),
     ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
     author: article.author ? { "@type": "Person", name: article.author } : company,
     publisher,
+  };
+}
+
+/** Where each location in content/jobs.json is, for job listings. A place not listed here gets no markup. */
+const JOB_PLACES: Record<string, object> = {
+  "Livonia, Michigan": { jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Livonia", addressRegion: "MI", addressCountry: "US" } } },
+  Hyderabad: { jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" } } },
+  India: { jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressCountry: "IN" } } },
+  "India (Remote)": { jobLocationType: "TELECOMMUTE", applicantLocationRequirements: { "@type": "Country", name: "India" } },
+  "Abu Dhabi, UAE": { jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Abu Dhabi", addressCountry: "AE" } } },
+};
+
+/** Google's job listings need a real posting date, so this is null until the job has one. */
+export function jobPostingLd(job: JobDoc) {
+  const place = JOB_PLACES[job.location];
+  if (!job.isOpen || !job.datePosted || !place) return null;
+  const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const description = (job.body as { children?: { text?: string }[] }[])
+    .map((block) => (block.children ?? []).map((span) => span.text ?? "").join("").trim())
+    .filter(Boolean)
+    .map((text) => `<p>${escape(text)}</p>`)
+    .join("");
+  if (!description) return null;
+  const type = /intern/i.test(job.workType) ? "INTERN" : /part/i.test(job.workType) ? ["FULL_TIME", "PART_TIME"] : "FULL_TIME";
+  return {
+    "@context": context,
+    "@type": "JobPosting",
+    title: job.title,
+    description,
+    url: absolute(`/careers/${job.slug}`),
+    datePosted: job.datePosted,
+    ...(job.validThrough ? { validThrough: job.validThrough } : {}),
+    employmentType: type,
+    hiringOrganization: publisher,
+    directApply: true,
+    ...place,
   };
 }
 
@@ -71,6 +110,7 @@ export function caseStudyLd(study: CaseStudyDoc, industry: string) {
     headline: study.title,
     url,
     mainEntityOfPage: url,
+    ...(study.seoDescription || study.summary ? { description: study.seoDescription || study.summary } : {}),
     articleSection: "Case studies",
     about: industry,
     ...(study.cover ? { image: absolute(study.cover.src) } : {}),
@@ -96,8 +136,8 @@ function videoLd(video: VideoItem) {
   if (!thumbnail) return null;
   return {
     "@type": "VideoObject",
-    name: video.title,
-    description: video.title,
+    name: asAI(video.title),
+    description: asAI(video.title),
     uploadDate,
     thumbnailUrl: absolute(thumbnail),
     ...(video.kind === "youtube"
@@ -134,6 +174,6 @@ export function productLd(name: string, description: string, path: string) {
 export function teamLd(team: readonly { name: string; role: string }[]) {
   return {
     "@context": context,
-    "@graph": team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role, worksFor: { "@id": ORG_ID } })),
+    "@graph": team.map((m) => ({ "@type": "Person", name: m.name, ...(/data science/i.test(m.role) ? {} : { jobTitle: m.role }), worksFor: { "@id": ORG_ID } })),
   };
 }

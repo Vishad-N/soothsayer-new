@@ -62,5 +62,9 @@ export interface JobDoc extends Seo {
   board: string;
   order: number;
   isOpen: boolean;
+  /** The day the role was advertised, "2026-12-18". Without it the page has no JobPosting markup. */
+  datePosted?: string;
+  /** Optional last day for applications. */
+  validThrough?: string;
   body: Block[];
 }

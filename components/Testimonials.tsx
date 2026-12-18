@@ -4,7 +4,7 @@ import { useState } from "react";
 import { TESTIMONIALS, type Testimonial } from "@/data/content";
 import { cn } from "@/lib/cn";
 import { ArrowButton } from "./ui/Button";
-import { Quote } from "./ui/Icons";
+import { ArrowRight, Quote } from "./ui/Icons";
 import { Reveal } from "./ui/Reveal";
 import { useCarousel } from "./ui/useCarousel";
 
@@ -59,7 +59,7 @@ function Card({ t, inGrid }: { t: Testimonial; inGrid: boolean }) {
  * and `bare`, which leaves out the section's background and spacing so it can sit inside another section, and shows
  * the cards in two rows (six at a time on desktop), with the arrows moving on to the next six.
  */
-export function Testimonials({ title = "Why they love working with us", items = TESTIMONIALS, bare = false }: { title?: string; items?: readonly Testimonial[]; bare?: boolean }) {
+export function Testimonials({ title = "Why they love working with us", items = TESTIMONIALS, bare = false, more, lede }: { title?: string; /** One line under the title. */ lede?: string; items?: readonly Testimonial[]; bare?: boolean; /** A last slide after the quotes, with a button to the rest of them. */ more?: { label: string; href: string } }) {
   const { ref, atStart, atEnd, prev, next } = useCarousel<HTMLDivElement>(bare);
   return (
     <section
@@ -68,7 +68,10 @@ export function Testimonials({ title = "Why they love working with us", items = 
     >
       <div className={bare ? undefined : "container-page"}>
         <Reveal className="flex items-end justify-between gap-6">
-          <h2 id="testimonials-title" className="h-section">{title}</h2>
+          <div>
+            <h2 id="testimonials-title" className="h-section">{title}</h2>
+            {lede && <p className="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-[#43606b]">{lede}</p>}
+          </div>
           <div className="hidden shrink-0 gap-2 sm:flex">
             <ArrowButton dir="prev" label="Previous testimonial" onClick={prev} disabled={atStart} />
             <ArrowButton dir="next" label="Next testimonial" onClick={next} disabled={atEnd} />
@@ -85,6 +88,22 @@ export function Testimonials({ title = "Why they love working with us", items = 
             : "-mx-4 flex scroll-pl-4 px-4 sm:mx-0 sm:scroll-pl-0 sm:px-0")}
         >
           {(bare ? inRows(items) : items).map((t) => <Card key={t.quote} t={t} inGrid={bare} />)}
+          {more && !bare && (
+            <a
+              data-card
+              href={more.href}
+              className="group relative isolate flex w-[86vw] max-w-[400px] shrink-0 snap-start flex-col items-center justify-center gap-6 overflow-hidden rounded-[10px] bg-[linear-gradient(135deg,#0d2530,#0e5262)] p-6 text-white shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:w-[400px]"
+            >
+              <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 -z-10 size-72 rounded-full border border-brand-300/20" />
+              <span aria-hidden className="pointer-events-none absolute -right-12 -top-12 -z-10 size-48 rounded-full border border-brand-300/25" />
+              <span aria-hidden className="pointer-events-none absolute -bottom-28 -left-20 -z-10 size-72 rounded-full border border-brand-300/15" />
+              <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_45%,rgb(0_180_216/0.28),transparent_60%)]" />
+              <span className="grid size-[72px] place-items-center rounded-full bg-brand text-white shadow-[0_10px_30px_-6px_rgb(0_180_216/0.7)] transition-[transform,background-color] duration-300 group-hover:scale-105 group-hover:bg-brand-300 group-hover:text-coal">
+                <ArrowRight className="size-7 transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+              <span className="font-display text-[22px] font-semibold tracking-tight">{more.label}</span>
+            </a>
+          )}
         </div>
 
         <div className="mt-2 flex gap-2 sm:hidden">

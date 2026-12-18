@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Backdrop } from "@/components/ported/Backdrop";
 import { PageShell } from "@/components/page/PageShell";
@@ -21,10 +22,24 @@ import { JsonLd, teamLd } from "@/lib/schema";
 import "../ported.css";
 import "./about.css";
 
+/* the client's one-liners for each group of people (December 2026) */
+const LINES = {
+  core: "The people who lead our strategy, our science and every engagement we deliver.",
+  mentors: "Scientists and academics who sharpen our methods and challenge our thinking.",
+  advisors: "Industry leaders who guide our direction in the markets and industries we serve.",
+  clients: "Enterprises across the Americas, Europe, the Middle East and Africa that trust us to put AI to work.",
+  partners: "Technology, academic and industry partners who extend what we can deliver for our clients.",
+  testimonials: "What our clients say about working with us, in their own words.",
+} as const;
+
+const DESCRIPTION = "An AI company working since 2014, with its headquarters in Detroit. Meet our core team, mentors and advisors, the enterprises that trust us, our partners and what clients say about working with us.";
+
 export const metadata: Metadata = {
   title: { absolute: "About us | Soothsayer Analytics" },
   alternates: { canonical: "/about" },
-  description: "An AI and data science company working since 2014, with its headquarters in Detroit.",
+  description: DESCRIPTION,
+  openGraph: { title: "About us | Soothsayer Analytics", description: DESCRIPTION, url: "/about", type: "website" },
+  twitter: { card: "summary_large_image", title: "About us | Soothsayer Analytics", description: DESCRIPTION },
 };
 
 /* seeds for the moving backgrounds, in the order they appear on the page */
@@ -95,28 +110,28 @@ export default async function AboutPage() {
       <section className="s s-mist grid-bg" id="people">
         <Backdrop kind="grid" seed={seed(2)} />
         <div className="wrap">
-          <PeopleTabs tabs={[
+          <PeopleTabs anchor="testimonials" tabs={[
             { label: "Core team", panel: (
               <>
-                <Head title="Core team" lede="The people accountable for our direction and science." />
+                <Head title="Core team" lede={LINES.core} />
                 <ul className="team">
                   {TEAM.map((m, i) => (
-                    <li key={m.name}><Avatar name={m.name} index={i} /><h3>{m.name}</h3><p>{m.role}</p></li>
+                    <li key={m.name} style={{ "--k": i } as CSSProperties}><Avatar name={m.name} index={i} /><h3>{m.name}</h3><p>{m.role}</p></li>
                   ))}
                 </ul>
               </>
             ) },
-            { label: "Mentors & Advisors", panel: (
-              <>
-                <Head title="Mentors and advisors" />
-                {([["Mentors", MENTORS], ["Advisors", ADVISORS]] as const).map(([group, people]) => (
-                  <div key={group} className="circle">
-                    <h3>{group}</h3>
+            ...([["Mentors", "mentors", MENTORS], ["Advisors", "advisors", ADVISORS]] as const).map(([group, key, people]) => ({
+              label: group,
+              panel: (
+                <>
+                  <Head title={group} lede={LINES[key]} />
+                  <div className="circle">
                     <ul>
-                      {people.map((person) => {
+                      {people.map((person, i) => {
                         const parts = person.name.replace("Dr. ", "").split(/\s+/);
                         return (
-                          <li key={person.name}>
+                          <li key={person.name} style={{ "--k": i } as CSSProperties}>
                             {person.photo
                               // eslint-disable-next-line @next/next/no-img-element
                               ? <img src={person.photo} alt="" width={56} height={56} />
@@ -127,10 +142,10 @@ export default async function AboutPage() {
                       })}
                     </ul>
                   </div>
-                ))}
-              </>
-            ) },
-            { label: "Testimonials", panel: <Testimonials bare title="Let our clients do the talking" items={ABOUT_TESTIMONIALS} /> },
+                </>
+              ),
+            })),
+            { label: "Testimonials", hash: "testimonials", panel: <Testimonials bare title="Let our clients do the talking" lede={LINES.testimonials} items={ABOUT_TESTIMONIALS} /> },
           ]} />
         </div>
       </section>
@@ -140,7 +155,7 @@ export default async function AboutPage() {
       <section className="s s-steel" id="clients">
         <Backdrop kind="rings" seed={seed(3)} variant="center" className="vx-center" />
         <div className="wrap">
-          <Head title="Companies we helped" lede="Across the Americas, Europe, the Middle East and Africa." />
+          <Head title="Companies we helped" lede={LINES.clients} />
           <ClientWall featured={CLIENTS} regions={ROLLS} />
         </div>
       </section>
@@ -149,7 +164,7 @@ export default async function AboutPage() {
 
       <section className="s s-mist dots-bg" id="partners">
         <div className="wrap">
-          <Head title="Our partners" />
+          <Head title="Our partners" lede={LINES.partners} />
           <ul className="partner-logos">
             {PARTNERS.map(([name, file]) => (
               <li key={name}>
