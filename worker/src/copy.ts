@@ -63,7 +63,7 @@ function visitorMail(subject: string, first: string, paragraphs: string[], link?
       "",
       ...people.flatMap((person) => [person.name, person.role, person.email, ""]),
       "Soothsayer Analytics",
-      "www.soothsayeranalytics.ai",
+      "www.soothsayeranalytics.com",
     ].join("\n"),
     html: [
       `<div style="background:#eef4f6;padding:24px 10px;font-family:Arial,Helvetica,sans-serif">`,
@@ -77,7 +77,7 @@ function visitorMail(subject: string, first: string, paragraphs: string[], link?
       p(escape(reach)),
       `</td></tr>`,
       `<tr><td align="center" style="padding:4px 16px 12px;text-align:center;font-size:0">${people.map((person) => card(person, subject)).join("")}</td></tr>`,
-      `<tr><td style="padding:8px 26px 26px;font-size:13.5px;line-height:1.6;color:#50666f">Best regards,<br>The Soothsayer Analytics Team<br><a href="https://www.soothsayeranalytics.ai" style="color:#00657d">www.soothsayeranalytics.ai</a></td></tr>`,
+      `<tr><td style="padding:8px 26px 26px;font-size:13.5px;line-height:1.6;color:#50666f">Best regards,<br>The Soothsayer Analytics Team<br><a href="https://www.soothsayeranalytics.com" style="color:#00657d">www.soothsayeranalytics.com</a></td></tr>`,
       `</table>`,
       `</div>`,
     ].join(""),
