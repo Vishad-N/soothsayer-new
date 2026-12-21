@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FocusEvent, type FormEvent, type ChangeEvent } from "react";
+import { TOKEN_FIELD, turnstileToken } from "@/components/forms/Turnstile";
 
 export type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 export type Status = "idle" | "sending" | "sent" | "failed";
@@ -116,10 +117,11 @@ export function useSiteForm(endpoint: string, payload: (data: Record<string, str
     sending.current = true;
     setStatus("sending");
     try {
+      const token = await turnstileToken(element);
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload(data), ...visitFields() }),
+        body: JSON.stringify({ ...payload(data), ...visitFields(), [TOKEN_FIELD]: token }),
         signal: AbortSignal.timeout(30_000),
       });
       if (res.ok) {

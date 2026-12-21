@@ -30,7 +30,7 @@ function route(a: V, b: V): V[] {
   });
 }
 
-const LABELLED = new Set(["Detroit", "Abu Dhabi", "Hyderabad"]);
+const LABELLED = new Set(["Detroit", "Abu Dhabi/Dubai", "Hyderabad"]);
 const TILT = 24 * RAD;
 
 export function OfficeGlobe() {

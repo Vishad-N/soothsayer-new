@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "@/lib/stage";
 
 const STAGES = [
   { name: "Data engineering", text: "Ingest, store and prepare structured and unstructured data for machine learning, in the cloud or on premise.", result: "Usable, governed datasets" },
-  { name: "Modelling", text: "Build machine learning models that improve in performance over time with limited human intervention.", result: "Tested, measurable models" },
+  { name: "Modeling", text: "Build machine learning models that improve in performance over time with limited human intervention.", result: "Tested, measurable models" },
   { name: "Application", text: "Develop the dashboard or interface that lets end users put the AI to work.", result: "A tool people open daily" },
   { name: "MLOps", text: "Deploy to production, then manage and maintain the models as conditions change.", result: "A system that stays accurate" },
 ];

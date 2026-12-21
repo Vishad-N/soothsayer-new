@@ -90,7 +90,7 @@ export default async function CareersPage() {
           <div>
             <h2>Teaching is part of the company</h2>
             <p>We have trained more than 25,000 leaders and professionals, and we mentor client teams as we build with them.</p>
-            <Button href="/services">See training programmes</Button>
+            <Button href="/services">See training programs</Button>
           </div>
           <svg viewBox="0 0 520 300" aria-hidden="true">
             {Array.from({ length: 6 }, (_, i) => (

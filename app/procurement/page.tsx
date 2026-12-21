@@ -393,7 +393,7 @@ export default function ProcurementPage() {
           "Soothsayer delivers advanced Digital & Data Science solutions to Fortune 1000, Global 2000, and Mid-Market enterprises. Our track record includes 100s of successful AI implementations & strategic engagements as well as 10,000+ professionals trained (from the C-suite to Citizen Data Scientists) in over a dozen countries.",
         ]}
       />
-      <ContactBand title="Ready to redefine procurement with AI" text="Let us map your top opportunities and design quick wins that land in weeks." form={{ form: "Procurement enquiry" }} />
+      <ContactBand title="Ready to redefine procurement with AI" text="Let us map your top opportunities and design quick wins that land in weeks." form={{ form: "Procurement inquiry" }} />
     </PageShell>
   );
 }

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { STUDIES, findStudy } from "./catalog";
-import { careerMail, caseStudyMail, contactMail, easternTime, teamCareerMail, teamContactMail } from "./copy";
+import { careerMail, caseStudyMail, contactMail, easternTime, teamCareerMail, teamContactMail, webinarMail } from "./copy";
+import { findRegistration } from "./webinars";
 import { schemaStatements } from "./db";
 import worker from "./index";
 import { findPdf } from "./mail";
@@ -77,16 +78,17 @@ assert.match(caseStudyMail("Ada Lovelace", "Ship from Store", "https://x.example
 assert.doesNotMatch(caseStudyMail("Ada", "Ship from Store", "").text, /open it any time/);
 assert.match(careerMail("Ada", "Prompt Engineer").text, /for the Prompt Engineer role at Soothsayer Analytics/);
 assert.match(contactMail("Ada Lovelace").text, /eric@soothsayeranalytics\.com/);
-for (const mail of [contactMail("Ada"), caseStudyMail("Ada", "Ship from Store", "https://x.example/a.pdf"), caseStudyMail("Ada", "Ship from Store", "")]) {
-  for (const person of ["gaurav", "eric"]) {
-    assert.match(mail.text, new RegExp(`${person}@soothsayeranalytics\\.com`));
-    assert.match(mail.html ?? "", new RegExp(`mailto:${person}@soothsayeranalytics\\.com\\?subject=Re%3A`));
-  }
+// the visitor emails are the client's document, word for word, with nothing added
+const sign = "Best regards,\nThe Soothsayer Analytics Team\nwww.soothsayeranalytics.ai";
+assert.equal(careerMail("Ada", "Prompt Engineer").text,
+  `Hi Ada,\n\nThank you for applying for the Prompt Engineer role at Soothsayer Analytics. We have received your application, and a member of our team will be in touch soon.\n\n${sign}`);
+assert.equal(contactMail("Ada Lovelace").text,
+  "Hi Ada,\n\nThank you for reaching out. We have received your message, and a member of our team will be in touch soon.\n\nIf you would like to reach us sooner, write to either of us directly.\n\nBest regards,\n\nGaurav Agrawal\nChief Executive Officer\ngaurav@soothsayeranalytics.com\n\nEric Christopher\nAI Strategy and Growth Lead\neric@soothsayeranalytics.com\n\nSoothsayer Analytics\nwww.soothsayeranalytics.ai");
+assert.equal(caseStudyMail("Ada", "Ship from Store", "https://x.example/a.pdf").text,
+  `Hi Ada,\n\nThank you for downloading our case study, Ship from Store. You can open it any time here:\n\nhttps://x.example/a.pdf\n\nIf it raises a question about your own business, reply to this email and a member of our team will be in touch.\n\n${sign}`);
+for (const mail of [careerMail("Ada", "Prompt Engineer"), contactMail("Ada"), caseStudyMail("Ada", "Ship from Store", "https://x.example/a.pdf")]) {
+  assert.doesNotMatch(mail.html ?? "", /<table|subject=|Email Gaurav|Open the case study/);
 }
-const jobReply = careerMail("Ada", "Prompt Engineer");
-assert.match(jobReply.text, /write to Gaurav directly/);
-assert.match(jobReply.html ?? "", /mailto:gaurav@soothsayeranalytics\.com\?subject=Re%3A/);
-assert.doesNotMatch(`${jobReply.text}${jobReply.html}`, /eric/i);
 assert.doesNotMatch(contactMail("<img/src=x>").html ?? "", /<img/);
 const at = new Date("2026-12-16T20:45:00Z");
 assert.match(easternTime(at), /December 16, 2026.*3:45\sPM EST/);
@@ -94,6 +96,19 @@ assert.match(teamCareerMail(application, at).text, /^Message: Not provided$/m);
 const teamContact = teamContactMail({ ...lead, form: "Contact page enquiry", comments: "<b>hi</b>" }, "", at);
 assert.match(teamContact.text, /^Page submitted from: Not provided$/m);
 assert.match(teamContact.html ?? "", /&lt;b&gt;hi&lt;\/b&gt;/);
+const briefPage = "/webinars/the-missing-ai-brief";
+const joinEnv = { JOIN_LINK_MISSING_AI_BRIEF: "https://meet.example/brief" };
+const withLink = webinarMail("Ada Lovelace", findRegistration("Webinar registration", briefPage, joinEnv)!);
+assert.match(withLink.subject, /^You're registered: The missing AI brief/);
+assert.match(withLink.text, /Wednesday, January 27, 2027 at 10:00 am EST[\s\S]*\n\nhttps:\/\/meet\.example\/brief\n/);
+assert.match(withLink.html ?? "", /href="https:\/\/meet\.example\/brief"[^>]*>Join the webinar</);
+const noLink = webinarMail("Ada", findRegistration("Webinar registration", `${briefPage}/`, {})!);
+assert.match(noLink.text, /We will email you the join link before the webinar/);
+assert.doesNotMatch(noLink.text, /with this link/);
+assert.equal(findRegistration("Webinar registration", briefPage, { JOIN_LINK_MISSING_AI_BRIEF: "javascript:alert(1)" })?.link, "");
+assert.match(webinarMail("Ada", findRegistration("Webinar registration", "/webinars/agents-that-click-call-and-buy", joinEnv)!).text, /confirmed for Monday, February 15, 2027, live online\. We will email you the time as soon as it is set/);
+assert.equal(findRegistration("Webinar presentation request", briefPage, joinEnv), null);
+assert.equal(findRegistration("Webinar registration", "/webinars/some-other", joinEnv), null);
 assert.equal(overLimit(4, 4), false);
 assert.equal(overLimit(5, 1), true);
 

@@ -347,7 +347,7 @@ function Automation() {
           ))}
         </g>
         <Label x={306} y={310} weight={600} fill={INK}>Human in the loop</Label>
-        <Label x={306} y={326} size={10.5}>Review where judgement matters most</Label>
+        <Label x={306} y={326} size={10.5}>Review where judgment matters most</Label>
         <Pill x={450} y={242} text="Approve" w={62} fill={TEAL} d={1.2} />
         <Pill x={450} y={272} text="Escalate" w={62} fill="#e7f7fb" color={TEAL} d={1.4} />
       </Card>

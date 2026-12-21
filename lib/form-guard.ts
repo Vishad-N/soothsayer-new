@@ -59,6 +59,31 @@ export function rateLimited(req: Request) {
   return NextResponse.json({ error: "too_many" }, { status: 429, headers: { "Retry-After": String(WINDOW / 1000) } });
 }
 
+/**
+ * Cloudflare Turnstile. One response when the visitor's token is missing or not accepted, otherwise
+ * null. Off unless both keys are set, so a half-finished setup cannot block every form.
+ */
+export async function captchaFailed(req: Request, body: Record<string, unknown>) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret || !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) return null;
+  const token = text(body["cf-turnstile-response"], 4096);
+  if (!token) return NextResponse.json({ error: "captcha" }, { status: 403 });
+  const ip = clientIp(req);
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: new URLSearchParams({ secret, response: token, ...(ip === "unknown" ? {} : { remoteip: ip }) }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new Error(`siteverify ${res.status}`);
+    const result = (await res.json()) as { success?: boolean };
+    return result.success ? null : NextResponse.json({ error: "captcha" }, { status: 403 });
+  } catch (e) {
+    console.error("[captcha] could not verify:", e);
+    return NextResponse.json({ error: "captcha_unavailable" }, { status: 503 });
+  }
+}
+
 export async function deliver(_req: Request, endpoint: string | undefined, fields: Record<string, string>, tag: string) {
   if (!endpoint) {
     console.warn(`[${tag}] no Formspree endpoint is set; the form was not delivered.`);

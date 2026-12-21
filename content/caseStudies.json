@@ -882,7 +882,7 @@
      {
       "_type": "span",
       "_key": "k3",
-      "text": "Our client is a leading global producer of premium seamless pipes for the oil and gas industry. Seamless pipe production involves multiple stages of continuous and discrete processing. The melting stage generates billets which are solid round tubes. The rolling process takes these tubes and goes through a sequential process of piercing, milling, heat treatment, and stretch reduction to generate ‘mother’ tubes. These tubes are then cut into pieces and sent to the finishing facility. The lead end (or the front of the tube) suffers from a defect called ‘fish mouth’, which impacts ovality. This leads to threading defects towards the end of the process known as Black Threads. Black Threads leads to wastage and additional costs in re-processing pipes.",
+      "text": "Our client is a leading global producer of premium seamless pipes for the oil and gas industry. Seamless pipe production involves multiple stages of continuous and discrete processing. The melting stage generates billets which are solid round tubes. The rolling process takes these tubes and goes through a sequential process of piercing, milling, heat treatment, and stretch reduction to generate ‘mother’ tubes. These tubes are then cut into pieces and sent to the finishing facility. The lead end (or the front of the tube) suffers from a defect called ‘fish mouth’, which impacts ovality. This leads to threading defects toward the end of the process known as Black Threads. Black Threads leads to wastage and additional costs in re-processing pipes.",
       "marks": []
      }
     ]
@@ -943,7 +943,7 @@
      {
       "_type": "span",
       "_key": "k3",
-      "text": "The client is a multinational chemical manufacturing company and a global market leader of petrochemicals such as ethylene, ethylene glycol, and other olefins. Ethylene forms the building block of the petrochemical industry and serves as the feedstock for various products in other industries. Global ethylene production was forecasted to be 165 million metric tonnes in 2020 and is forecasted to grow to 207 million metric tonnes in 2022-2025 (source: Global News Wire). To meet dynamic global demand, industry players are increasing the production capacity of their ethylene plants and are making huge investments.",
+      "text": "The client is a multinational chemical manufacturing company and a global market leader of petrochemicals such as ethylene, ethylene glycol, and other olefins. Ethylene forms the building block of the petrochemical industry and serves as the feedstock for various products in other industries. Global ethylene production was forecasted to be 165 million metric tons in 2020 and is forecasted to grow to 207 million metric tons in 2022-2025 (source: Global News Wire). To meet dynamic global demand, industry players are increasing the production capacity of their ethylene plants and are making huge investments.",
       "marks": []
      }
     ]
@@ -1197,7 +1197,7 @@
   "listTitle": "MRO Spare Parts Deduplication for a Multinational Chemical Manufacturer",
   "industry": "mfg",
   "order": 24,
-  "summary": "The client is a multinational chemical manufacturing company that has more than one million MRO spare parts in its warehouse. It was using an enterprise-wide inventory management solution (MDRM) to manage the catalogue…",
+  "summary": "The client is a multinational chemical manufacturing company that has more than one million MRO spare parts in its warehouse. It was using an enterprise-wide inventory management solution (MDRM) to manage the catalog…",
   "body": [
    {
     "_type": "block",
@@ -1222,7 +1222,7 @@
      {
       "_type": "span",
       "_key": "k3",
-      "text": "The client is a multinational chemical manufacturing company that has more than one million MRO spare parts in its warehouse. It was using an enterprise-wide inventory management solution (MDRM) to manage the catalogue, but an ineffective in-built search functionality led to the creation of duplicate items in the catalogue as the material engineers would create new purchase requisitions upon unsuccessful search. The existing solution separately provided a rule-based mechanism to identify these duplicates/similar parts to keep the catalogue accurate but the false positive rate was quite high. The material engineers on average approved less than 1% of the recommendations upon review. Over time, the lack of visibility into duplicate items and ineffective detection resulted in the accumulation of unused inventory items, high inventory levels and suboptimal utilization of Capex. It also resulted in inefficient sourcing of parts and price deviations for similar parts. Lastly, the client had to bear the risk of plant shutdown in times of urgency due to a lack of ability to find correct substitutable or similar spare parts.",
+      "text": "The client is a multinational chemical manufacturing company that has more than one million MRO spare parts in its warehouse. It was using an enterprise-wide inventory management solution (MDRM) to manage the catalog, but an ineffective in-built search functionality led to the creation of duplicate items in the catalog as the material engineers would create new purchase requisitions upon unsuccessful search. The existing solution separately provided a rule-based mechanism to identify these duplicates/similar parts to keep the catalog accurate but the false positive rate was quite high. The material engineers on average approved less than 1% of the recommendations upon review. Over time, the lack of visibility into duplicate items and ineffective detection resulted in the accumulation of unused inventory items, high inventory levels and suboptimal utilization of Capex. It also resulted in inefficient sourcing of parts and price deviations for similar parts. Lastly, the client had to bear the risk of plant shutdown in times of urgency due to a lack of ability to find correct substitutable or similar spare parts.",
       "marks": []
      }
     ]
@@ -2222,7 +2222,7 @@
      {
       "_type": "span",
       "_key": "k3",
-      "text": "The utility provides a hotline where consumers can call in emergencies. In the call center, they take some notes about the call and then put in a work request for a technician to investigate the cause of the call. The primary data source about what happened during the investigation is a technician note, which is entered on a tablet and records what was found on the site. The client had approximately a half million of these technician entered notes. They were confident that interesting patterns existed in the notes, but they didn’t have the tools necessary to extract that information in a useable format. They were interested in both identifying topics that they knew occurred in the data and in methods for identifying new topics in a data-driven manner.",
+      "text": "The utility provides a hotline where consumers can call in emergencies. In the call center, they take some notes about the call and then put in a work request for a technician to investigate the cause of the call. The primary data source about what happened during the investigation is a technician note, which is entered on a tablet and records what was found on the site. The client had approximately a half million of these technician entered notes. They were confident that interesting patterns existed in the notes, but they didn’t have the tools necessary to extract that information in a usable format. They were interested in both identifying topics that they knew occurred in the data and in methods for identifying new topics in a data-driven manner.",
       "marks": []
      }
     ]

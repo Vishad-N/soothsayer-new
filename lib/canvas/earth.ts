@@ -48,7 +48,7 @@ function dots() {
 }
 
 const office = (name: string) => OFFICES.find((o) => o.name === name)!;
-const HUBS = ["Livonia", "Hyderabad", "Abu Dhabi"];
+const HUBS = ["Detroit", "Hyderabad", "Abu Dhabi/Dubai"];
 
 export function createEarth(canvas: HTMLCanvasElement, first: string | null) {
   const reduce = prefersReducedMotion();
@@ -109,7 +109,7 @@ export function createEarth(canvas: HTMLCanvasElement, first: string | null) {
     const names = city && !HUBS.includes(city) ? [city, ...HUBS] : HUBS;
     const routes = city
       ? names.filter((n) => n !== city).map((n) => [n, city!])
-      : [["Livonia", "Hyderabad"], ["Livonia", "Abu Dhabi"], ["Abu Dhabi", "Hyderabad"]];
+      : [["Detroit", "Hyderabad"], ["Detroit", "Abu Dhabi/Dubai"], ["Abu Dhabi/Dubai", "Hyderabad"]];
     /* anything lifted off the surface still shows past the edge, even from behind */
     const seen = ([x, y, z]: Vector) => z > 0 || Math.hypot(x - cx, y - cy) > R;
     routes.forEach(([from, to], n) => {

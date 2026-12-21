@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { deliver, isEmail, rateLimited, readForm, text } from "@/lib/form-guard";
+import { captchaFailed, deliver, isEmail, rateLimited, readForm, text } from "@/lib/form-guard";
 import { forwardToWorker } from "@/lib/leads-api";
 import { visitMeta } from "@/lib/visitor-meta";
 
@@ -39,6 +39,8 @@ export async function POST(req: Request) {
   if (!valid) return NextResponse.json({ error: "invalid" }, { status: 422 });
   const limited = rateLimited(req);
   if (limited) return limited;
+  const refused = await captchaFailed(req, body);
+  if (refused) return refused;
 
   const visit = await visitMeta(req, body);
   const place = [visit.city, visit.region, visit.country].filter(Boolean).join(", ");

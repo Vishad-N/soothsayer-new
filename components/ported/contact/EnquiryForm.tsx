@@ -1,6 +1,7 @@
 "use client";
 
 import { Announcement, Consent, Failure, Honeypot, Sent, SubmitButton, errorProps } from "../forms/parts";
+import { Turnstile } from "@/components/forms/Turnstile";
 import { useSiteForm, type Messages } from "../forms/useSiteForm";
 
 const TOPICS = ["a bespoke AI solution", "the AuGENT platform", "an AI strategy and roadmap", "training for our team", "a case study", "something else"];
@@ -26,7 +27,7 @@ export function EnquiryForm() {
   if (status === "sent") {
     return (
       <div id="enquiry" className="fx">
-        <Sent title="Your enquiry has been sent">
+        <Sent title="Your inquiry has been sent">
           <p>Thank you. We will reply to the email address you gave.</p>
         </Sent>
       </div>
@@ -43,7 +44,7 @@ export function EnquiryForm() {
   const problems = ORDER.filter((name) => errors[name] && name !== "consent");
 
   return (
-    <form id="enquiry" className="fx" aria-label="Enquiry" {...formProps}>
+    <form id="enquiry" className="fx" aria-label="Inquiry" {...formProps}>
       <p className="letter">
         Hello, my name is {blank("name", "Your name (required)", { placeholder: "your name", autoComplete: "name", required: true })}{" "}
         and I work at {blank("company", "Company (required)", { placeholder: "company", autoComplete: "organization", required: true })}{" "}
@@ -65,10 +66,11 @@ export function EnquiryForm() {
       <Honeypot />
       <Announcement text={announcement} />
       <Consent id="c-consent" error={errors.consent} />
+      <Turnstile failed={status === "failed"} />
       <Failure status={status} reason={reason} />
       <div className="row">
-        <SubmitButton status={status}>Send enquiry</SubmitButton>
-        <p id="status" role="status">{status === "sending" ? "Sending your enquiry." : "Fields in the letter are required, except your title."}</p>
+        <SubmitButton status={status}>Send inquiry</SubmitButton>
+        <p id="status" role="status">{status === "sending" ? "Sending your inquiry." : "Fields in the letter are required, except your title."}</p>
       </div>
     </form>
   );

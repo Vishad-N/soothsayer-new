@@ -44,7 +44,7 @@ export function EnquirySection({ from, asks }: { from: string; asks?: boolean })
           <p className="mt-5 max-w-[46ch] text-lg leading-[1.6] text-white/80">Tell us what you want to predict, explain or improve.</p>
           {extra}
         </div>
-        <LeadForm form={`${from} enquiry`} topic={from} submitLabel="Send enquiry" />
+        <LeadForm form={`${from} inquiry`} topic={from} submitLabel="Send inquiry" />
       </div>
     </section>
   );

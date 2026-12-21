@@ -20,7 +20,7 @@ import "./bespoke-ai.css";
 
 export const metadata: Metadata = {
   title: "Bespoke AI solutions",
-  description: "Custom end-to-end AI: data engineering, modelling, application development and MLOps across cloud and on-premise.",
+  description: "Custom end-to-end AI: data engineering, modeling, application development and MLOps across cloud and on-premise.",
   alternates: { canonical: "/bespoke-ai" },
   ...robotsFor("/bespoke-ai"),
 };
@@ -32,7 +32,7 @@ const seed = (n: number) => n * 37 + 1217;
 const DETAIL: Record<string, { uses: string[]; cases: string[] }> = {
   "generative-ai": { uses: ["Enterprise assistants grounded in your documents", "Information extraction with fine-tuned language models", "Multilingual chat for customers and staff"], cases: ["enterprise-chat-gpt", "fine-tuned-llm", "multilingual-legal"] },
   pattern: { uses: ["Customer and agent segmentation", "Duplicate and fraudulent claim detection", "Churn and cluster analysis"], cases: ["customer-segmentation-for-an-mro", "detecting-duplicate", "patient-clustering"] },
-  predictive: { uses: ["Demand and revenue forecasting", "Energy and raw material price prediction", "Claim expense modelling"], cases: ["electricity-and-gas", "item-demand", "multivariate-revenue"] },
+  predictive: { uses: ["Demand and revenue forecasting", "Energy and raw material price prediction", "Claim expense modeling"], cases: ["electricity-and-gas", "item-demand", "multivariate-revenue"] },
   optimization: { uses: ["Inventory and ship-from-store planning", "Vehicle scheduling and routing", "Process settings for plants and furnaces"], cases: ["vehicle-scheduling", "ship-from-store", "inventory-optimization"] },
   unstructured: { uses: ["Plant and technician report analysis", "Invoice and sales order processing", "Resume and cover letter screening"], cases: ["unstructured-report", "ai-powered-invoice", "cognitive-automation"] },
   nlp: { uses: ["Sentiment mined from customer email", "Meaning from emergency call notes", "Measurement of text data quality"], cases: ["mining-emails", "technician-notes", "confounding-characteristics"] },
