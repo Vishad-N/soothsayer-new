@@ -21,7 +21,7 @@ import "./careers.css";
 export const metadata: Metadata = {
   title: { absolute: "Careers | Soothsayer Analytics" },
   alternates: { canonical: "/careers" },
-  description: "Open AI, data and engineering roles in Michigan, India, Abu Dhabi and offshore.",
+  description: "Open AI, data and engineering roles in Hyderabad, India.",
 };
 
 /* seeds for the moving backgrounds, in the order they appear on the page */
@@ -109,7 +109,7 @@ export default async function CareersPage() {
         <div className="wrap facts">
           <div><h3>Equal opportunity</h3><p>Soothsayer Analytics is an Equal Opportunity Employer and an E-Verify company.</p></div>
           <div><h3>Refer someone</h3><p>Know a strong candidate? Use the <SmartLink href="/employee-referral-program">employee referral program</SmartLink>.</p></div>
-          <div><h3>Interns and early careers</h3><p>The board includes an AI internship in Hyderabad and early-career roles in Michigan.</p></div>
+          <div><h3>Interns and early careers</h3><p>The board includes an AI internship and early-career roles in Hyderabad.</p></div>
         </div>
       </section>
     </div>

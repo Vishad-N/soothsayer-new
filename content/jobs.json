@@ -8,7 +8,7 @@
   "workType": "Full-time",
   "board": "PROMPT ENGINEER",
   "order": 1,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -535,7 +535,7 @@
   "workType": "Full Time",
   "board": "DATA SCIENTIST",
   "order": 2,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -2326,7 +2326,7 @@
   "workType": "Full Time",
   "board": "DATA ENGINEER",
   "order": 5,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -3105,7 +3105,7 @@
   "workType": "Full Time",
   "board": "DATA ENGINEER",
   "order": 6,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -7955,7 +7955,7 @@
   "workType": "Full-Time",
   "board": "GEN AI LLM ENGINEER",
   "order": 14,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -8352,7 +8352,7 @@
   "workType": "Full-Time/Part-time",
   "board": "SR AZURE FULL STACK",
   "order": 15,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -8607,7 +8607,7 @@
   "workType": "Full-Time/Part-time",
   "board": "SR AZURE FRONT END",
   "order": 16,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -8812,7 +8812,7 @@
   "workType": "Full-Time/Part-time",
   "board": "SR AZURE DEVOPS",
   "order": 17,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -9035,7 +9035,7 @@
   "workType": "Full Time",
   "board": "PROPOSAL WRITER",
   "order": 18,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -9554,7 +9554,7 @@
   "workType": "Full Time",
   "board": "AI SALES REP",
   "order": 19,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -10049,7 +10049,7 @@
   "workType": "Full Time",
   "board": "SR POWER BI DEVELOPER",
   "order": 20,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
@@ -10310,7 +10310,7 @@
   "workType": "Full Time",
   "board": "BIG DATA ARCHITECT",
   "order": 21,
-  "isOpen": true,
+  "isOpen": false,
   "body": [
    {
     "_type": "block",
