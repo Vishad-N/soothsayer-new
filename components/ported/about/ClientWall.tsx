@@ -41,7 +41,7 @@ export function ClientWall({ featured, regions }: { featured: readonly string[];
         <div className="rolls">
           {regions.map(([title, names]) => (
             <div key={title}>
-              <h3>{title}, {names.length}</h3>
+              <h3>{title}</h3>
               <ul>{names.map((name) => <li key={name}>{name}</li>)}</ul>
             </div>
           ))}

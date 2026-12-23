@@ -4,9 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Drives a native horizontal scroll-snap track. Arrows scroll by one card;
- * swipe and trackpad scrolling work on their own.
+ * swipe and trackpad scrolling work on their own. With `byPage`, arrows scroll by the width of the track.
  */
-export function useCarousel<T extends HTMLElement>() {
+export function useCarousel<T extends HTMLElement>(byPage = false) {
   const ref = useRef<T>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -35,7 +35,7 @@ export function useCarousel<T extends HTMLElement>() {
     if (!el) return;
     const card = el.querySelector<HTMLElement>("[data-card]");
     const gap = parseFloat(getComputedStyle(el).columnGap || "0") || 0;
-    const by = card ? card.offsetWidth + gap : el.clientWidth * 0.8;
+    const by = byPage ? el.clientWidth + gap : card ? card.offsetWidth + gap : el.clientWidth * 0.8;
     el.scrollBy({ left: by * dir, behavior: "smooth" });
   };
 

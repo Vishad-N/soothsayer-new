@@ -30,7 +30,7 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const TITLE = "Soothsayer Analytics | Enterprise AI from Strategy to Production";
 const DESCRIPTION =
-  "Bespoke AI and data science solutions that turn complex challenges into better business decisions. Strategy, generative and agentic AI, LLMOps, and responsible AI governance.";
+  "Bespoke AI solutions that turn complex challenges into better business decisions. Strategy, generative and agentic AI, LLMOps, and responsible AI governance.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -41,7 +41,6 @@ export const metadata: Metadata = {
     "AI consulting",
     "generative AI",
     "agentic AI",
-    "data science consulting",
     "responsible AI",
     "AuGENT",
     "intelligent document processing",

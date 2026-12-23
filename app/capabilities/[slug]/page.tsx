@@ -18,7 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return {};
   const url = capabilityHref(page.slug);
   return {
-    title: page.metaTitle,
+    // most metaTitles already end in the brand, so the layout's title template must not add it again
+    title: { absolute: page.metaTitle.includes("Soothsayer Analytics") ? page.metaTitle : `${page.metaTitle} | Soothsayer Analytics` },
     description: page.metaDescription,
     alternates: { canonical: url },
     twitter: { title: page.metaTitle, description: page.metaDescription },

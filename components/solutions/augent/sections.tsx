@@ -73,9 +73,11 @@ function StackDiagram({ shared, play, seen }: { shared: boolean; play: boolean; 
           <path d="M337 52v12M347 52v12" stroke={DEEP} strokeWidth="3.600" strokeLinecap="round" />
         </motion.g>
       )}
-      <defs>
-        <linearGradient id="why-base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6d2c87" /><stop offset="1" stopColor="#2e013c" /></linearGradient>
-      </defs>
+      {shared && (
+        <defs>
+          <linearGradient id="why-base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6d2c87" /><stop offset="1" stopColor="#2e013c" /></linearGradient>
+        </defs>
+      )}
     </svg>
   );
 }

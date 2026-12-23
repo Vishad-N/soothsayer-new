@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import { LINKS } from "@/data/links";
+import { WEBINAR_TWINS } from "@/data/webinar-twins";
 import { cn } from "@/lib/cn";
 import { PageShell } from "../page/PageShell";
 import { ContactBand } from "../page/Shared";
@@ -849,11 +850,12 @@ export function flowMetadata(key: string, path: string): Metadata {
   const p = getPage(key);
   const firstP = p.blocks.find((b) => b.k === "p" && blockText(b).length > 60);
   const description = p.description?.trim() || (firstP ? blockText(firstP).slice(0, 160) : undefined);
+  const canonical = WEBINAR_TWINS[path] ?? path;
   return {
     title: { absolute: p.title },
     description,
-    alternates: { canonical: path },
-    openGraph: { title: p.title, description, url: path, images: [p.og ?? "/opengraph-image.jpg"] },
+    alternates: { canonical },
+    openGraph: { title: p.title, description, url: canonical, images: [p.og ?? "/opengraph-image.jpg"] },
     twitter: { title: p.title, description, images: [p.og ?? "/opengraph-image.jpg"] },
   };
 }

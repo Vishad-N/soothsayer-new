@@ -16,7 +16,7 @@ const TOPICS: [string, RegExp][] = [
   ["Energy & utilities", /energy|\bgrid\b|electricity|\boil\b|utilit|renewable|environmental|\besg\b|adipec/i],
   ["Manufacturing", /manufactur|maintenance|asset health|inspection|defect|quality|straighten|\bplant\b|vehicle|auto ?glass|aftermarket|material development/i],
 ];
-const OTHER = "GenAI & data science";
+const OTHER = "GenAI & machine learning";
 
 /* Places in the "Latest" list that always show one chosen video, by position from 0. */
 const PINNED: Record<number, string> = {

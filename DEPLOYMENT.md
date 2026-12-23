@@ -83,6 +83,29 @@ Keep a copy of these values in a password manager. They are not in git or in the
 Page addresses in the sitemap, canonical tags and link previews are fixed to
 `https://soothsayeranalytics.ai` (the address is set once, in `lib/site.ts`), so link previews are only correct after the domain is connected.
 
+## Moving the site to soothsayeranalytics.com
+
+The code has `https://soothsayeranalytics.com` as the main address. Do these in order; the section
+after this one describes the earlier `.ai` launch.
+
+1. In SiteGround, add `soothsayeranalytics.com` and `www.soothsayeranalytics.com` to the Node.js project
+   that serves `.ai`. Ask support if the screen only offers to replace the primary domain: `.ai` must
+   stay attached.
+2. Back up the old `.com` site's files. Screenshot every DNS record of `.com` (its DNS is at SiteGround).
+3. Release this code, **without** `REDIRECT_AI_TO_COM` set. `.ai` keeps working as it does now.
+4. In the `.com` DNS zone, change only the `@` A record from `132.148.130.26` to the project's IP
+   (`www` is a CNAME to `@` and follows it). Do not touch MX, SPF, DKIM or other records: email is on Microsoft 365.
+5. Install the SSL certificate for both `.com` names. Check that `https://soothsayeranalytics.com` shows
+   the new site, `https://www.soothsayeranalytics.com` goes to it, and a test lead form arrives. If Turnstile
+   is in use, add `soothsayeranalytics.com` to the widget's hostnames in Cloudflare first.
+6. Only then add the environment variable `REDIRECT_AI_TO_COM=1` and redeploy. `.ai` now 308s to `.com`.
+7. In Google Search Console use Change of Address from `.ai` to `.com`, and submit
+   `https://soothsayeranalytics.com/sitemap.xml` there and in Bing Webmaster Tools.
+8. Deploy the worker from `d1-production` with `ASSET_ORIGIN = "https://soothsayeranalytics.com"` and the
+   `.com` sign-off in its emails.
+
+To go back before step 6: put the `@` A record back to `132.148.130.26`.
+
 ## Connecting the domain
 
 Current public DNS (checked 1 December 2026):

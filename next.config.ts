@@ -4,8 +4,18 @@ import type { NextConfig } from "next";
  * Do not import anything here except types. An import makes Next compile the imported file with SWC's
  * transformSync, which crashes on SiteGround and stops the deploy. These two repeat lib/site.ts.
  */
-const SITE = "https://soothsayeranalytics.ai";
-const REDIRECTED_HOSTS = ["www.soothsayeranalytics.ai", "soothsayeranalytics.com", "www.soothsayeranalytics.com"];
+const SITE = "https://soothsayeranalytics.com";
+/**
+ * Where each other host is sent. .ai keeps serving the site until REDIRECT_AI_TO_COM=1 is set for the
+ * build: turn that on only after .com shows this site over HTTPS, or .ai visitors land on whatever
+ * .com is serving, and browsers remember a permanent redirect.
+ */
+const AI_TARGET = process.env.REDIRECT_AI_TO_COM === "1" ? SITE : "https://soothsayeranalytics.ai";
+const HOST_REDIRECTS: [string, string][] = [
+  ["www.soothsayeranalytics.com", SITE],
+  ["www.soothsayeranalytics.ai", AI_TARGET],
+  ...(AI_TARGET === SITE ? [["soothsayeranalytics.ai", SITE] as [string, string]] : []),
+];
 
 /** 301s for the pages the Services section replaces (Services pages content, 11-25-2026). */
 const SERVICE_REDIRECTS: [string, string][] = [
@@ -97,12 +107,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // one address for the site: https://soothsayeranalytics.ai, without www.
-      // The .com domain and every www host send visitors (and search engines) here.
-      ...REDIRECTED_HOSTS.map((value) => ({
+      // one address for the site: https://soothsayeranalytics.com, without www.
+      ...HOST_REDIRECTS.map(([value, to]) => ({
         source: "/:path*",
         has: [{ type: "host" as const, value }],
-        destination: `${SITE}/:path*`,
+        destination: `${to}/:path*`,
         permanent: true,
       })),
       ...OLD_PRESS.map(([title, slug]) => ({ source: `/media/${encodeURIComponent(title)}`, destination: `/media/${slug}`, statusCode: 301 })),

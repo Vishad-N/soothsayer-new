@@ -13,7 +13,7 @@ import "./case-studies.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Case studies | Soothsayer Analytics";
-  const description = `Browse ${(await getCases()).length} AI and data science case studies across manufacturing, retail, insurance, energy and healthcare.`;
+  const description = "Browse AI case studies across manufacturing, retail, insurance, energy and healthcare.";
   return { title: { absolute: title }, description, alternates: { canonical: "/case-studies" } };
 }
 
@@ -31,7 +31,7 @@ export default async function CaseStudiesPage() {
           <div className="wrap">
             <div className="head">
               <h1 className="h-section">Our Case Studies</h1>
-              <p>{cases.length} projects across {new Set(cases.map((c) => c.industry)).size} industries.</p>
+              <p>Real problems solved with AI, across the industries we serve.</p>
             </div>
             <Library />
           </div>

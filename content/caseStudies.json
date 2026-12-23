@@ -5,7 +5,7 @@
   "listTitle": "AI-Guided Idea Intake for a Global Manufacturing Group",
   "industry": "cross",
   "order": 1,
-  "summary": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions.",
+  "summary": "How Soothsayer Analytics helped a global manufacturing group use AI to guide employees from a first thought to a well-reasoned, consistently structured improvement idea.",
   "body": [],
   "cover": {
    "src": "/public/home/assets/case-studies-images/AI-Guided-Idea-Intake-for-a-Global-Manufacturing-Group.webp",
@@ -14,8 +14,8 @@
    "alt": ""
   },
   "pdf": "/public/home/assets/documents/Ai-guided-idea-intake.pdf",
-  "seoTitle": "Data Science Consultants | Soothsayer Analytics",
-  "seoDescription": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions."
+  "seoTitle": "",
+  "seoDescription": "How Soothsayer Analytics helped a global manufacturing group use AI to guide employees from a first thought to a well-reasoned, consistently structured improvement idea."
  },
  {
   "slug": "ai-powered-invoice-processing-for-a-large-manufacturing-group",
@@ -24,7 +24,7 @@
   "industry": "cross",
   "capability": "unstructured",
   "order": 2,
-  "summary": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions.",
+  "summary": "How Soothsayer Analytics helped a global manufacturing group automate the processing of vendor invoices and other accounts payable documents with AI.",
   "body": [],
   "cover": {
    "src": "/public/home/assets/case-studies-images/AI-Powered-Invoice-Processing-for-a-Global-Manufacturing-Group.webp",
@@ -33,8 +33,8 @@
    "alt": ""
   },
   "pdf": "/public/home/assets/documents/AI-powered-invoice-processing.pdf",
-  "seoTitle": "Data Science Consultants | Soothsayer Analytics",
-  "seoDescription": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions."
+  "seoTitle": "",
+  "seoDescription": "How Soothsayer Analytics helped a global manufacturing group automate the processing of vendor invoices and other accounts payable documents with AI."
  },
  {
   "slug": "ai-powered-sales-order-processing-for-a-large-manufacturing-group",
@@ -42,7 +42,7 @@
   "listTitle": "AI-Powered Sales Order Processing for a Large Manufacturing Group",
   "industry": "cross",
   "order": 3,
-  "summary": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions.",
+  "summary": "How Soothsayer Analytics helped a large manufacturing group use AI to capture customer purchase orders from email attachments, ready for the order desk to review.",
   "body": [],
   "cover": {
    "src": "/public/home/assets/case-studies-images/AI-Powered-Sales-Order-Processing-for-a-Large-Manufacturing-Group.webp",
@@ -51,8 +51,8 @@
    "alt": ""
   },
   "pdf": "/public/home/assets/documents/ai-powered-purchase-order.pdf",
-  "seoTitle": "Data Science Consultants | Soothsayer Analytics",
-  "seoDescription": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions."
+  "seoTitle": "",
+  "seoDescription": "How Soothsayer Analytics helped a large manufacturing group use AI to capture customer purchase orders from email attachments, ready for the order desk to review."
  },
  {
   "slug": "ai-powered-document-processing-for-finance-operations",
@@ -1140,8 +1140,8 @@
    "alt": ""
   },
   "pdf": "/public/home/assets/documents/Building-Foundational-Cloud-Capabilities-and-Explaining-Customer-Behaviors-for-a-Large-Furniture-Manufacturer.pdf",
-  "seoTitle": "Data Science Consultants | Soothsayer Analytics",
-  "seoDescription": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions."
+  "seoTitle": "",
+  "seoDescription": "How Soothsayer Analytics helped a furniture retailer build a central cloud repository of customer data and dashboards on customer lapse and next-buy behavior."
  },
  {
   "slug": "investigating-the-nature-and-measuring-the-degree-of-presence-of-confounding-characteristics-of-text-data",
@@ -1188,8 +1188,8 @@
    "alt": ""
   },
   "pdf": "/public/home/assets/documents/Investigating-the-nature-and-measuring-the-degree-of-presence-of-confounding-characteristics-of-text-data.pdf",
-  "seoTitle": "Data Science Consultants | Soothsayer Analytics",
-  "seoDescription": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions."
+  "seoTitle": "",
+  "seoDescription": "Original research with a large business data aggregator on identifying, characterizing and quantifying what makes text hard for machines to comprehend."
  },
  {
   "slug": "mro-spare-parts-deduplication-for-a-multinational-chemical-manufacturer",
@@ -2425,8 +2425,8 @@
    "alt": ""
   },
   "pdf": "/public/home/assets/documents/Ship-from-Store-Optimization-for-a-Leading-Retailer.pdf",
-  "seoTitle": "Data Analytics for Loss Reduction and Yield Optimization",
-  "seoDescription": "Here’s the case study about how Soothsayer Analytics helped with data analytics to reduce loss and optimize yield case for a large ductile iron pipe manufacturer"
+  "seoTitle": "Ship from Store Optimization for a Leading Retailer | Soothsayer Analytics",
+  "seoDescription": "How Soothsayer Analytics helped one of the largest clothing retailers in the U.S. build an optimization solution that picks the best store to fulfill each online order."
  },
  {
   "slug": "data-analytics-to-reduce-loss-and-optimize-yieldcase-for-a-large-ductile-iron-pipe-manufacturer",

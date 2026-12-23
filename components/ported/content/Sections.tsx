@@ -100,6 +100,7 @@ export function Section({ section, index, cases, path }: { section: PageSection;
             {section.blocks.length > 0 && <RichText blocks={section.blocks} className="pc-intro" />}
             {!section.blocks.some(isHeading) && <h2 className="sr">Videos</h2>}
             <VideoGrid videos={section.videos} />
+            {section.after && section.after.length > 0 && <RichText blocks={section.after} className="pc-outro" />}
           </div>
         </section>
       );

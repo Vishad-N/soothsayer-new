@@ -313,7 +313,7 @@
        {
         "_type": "span",
         "_key": "k1",
-        "text": "Data Science can be used for a variety of purposes such as predicting which customers will have the highest lifetime value; when assets will fail; and which investments will result in the most ROI. These are business-critical problems where sophisticated algorithms can be leveraged to support or contradict intuition and shape future success.",
+        "text": "AI can be used for a variety of purposes such as predicting which customers will have the highest lifetime value; when assets will fail; and which investments will result in the most ROI. These are business-critical problems where sophisticated algorithms can be leveraged to support or contradict intuition and shape future success.",
         "marks": []
        }
       ]
@@ -509,7 +509,7 @@
  {
   "path": "/text-analytics-nlp",
   "title": "Text Analytics & Natural Language Processing",
-  "seoTitle": "Natural Language Processing Data Science | Soothsayer Analytics",
+  "seoTitle": "Natural Language Processing AI | Soothsayer Analytics",
   "seoDescription": "Most companies have a lot of text data with untapped value. Natural Language Processing helps you interpret this text like a human – but at a much greater scale.",
   "sections": [
    {
@@ -552,7 +552,7 @@
       "_type": "image",
       "_key": "k3",
       "src": "/public/home/assets/img/solutions-images/text-analytics.webp",
-      "alt": "natural language processing data science",
+      "alt": "natural language processing AI",
       "width": 2234,
       "height": 1180
      }
@@ -3037,8 +3037,8 @@
  {
   "path": "/solutions",
   "title": "ESG Analytics",
-  "seoTitle": "AI & Data Science Solutions for Businesses | Soothsayer Analytics",
-  "seoDescription": "Discover AI, data science, and ESG solutions with Soothsayer Analytics. Enhance business performance through predictive analytics and customizable dashboards.",
+  "seoTitle": "AI & ESG Analytics Solutions for Businesses | Soothsayer Analytics",
+  "seoDescription": "Discover AI and ESG solutions with Soothsayer Analytics. Enhance business performance through predictive analytics and customizable dashboards.",
   "sections": [
    {
     "type": "text",
@@ -3113,7 +3113,7 @@
         "_type": "image",
         "_key": "k5",
         "src": "/public/home/assets/img/solutions-images/Updated-Gif-1.webp",
-        "alt": "Kids Read Now logo",
+        "alt": "Prodigii ESG performance scores as Social, Environment and Governance trend charts",
         "width": 486,
         "height": 336
        }
@@ -3156,7 +3156,7 @@
         "_type": "image",
         "_key": "k5",
         "src": "/public/home/assets/img/solutions-images/Updated-Gif-2.webp",
-        "alt": "Kids Read Now logo",
+        "alt": "Comparing ESG performance with selected peers, with Governance scores by year",
         "width": 486,
         "height": 336
        }
@@ -3199,7 +3199,7 @@
         "_type": "image",
         "_key": "k5",
         "src": "/public/home/assets/img/solutions-images/Updated-Gif-3.webp",
-        "alt": "Kids Read Now logo",
+        "alt": "High impact GICs table listing threat areas such as air quality and GHG emissions with score changes",
         "width": 486,
         "height": 336
        }
@@ -3803,7 +3803,7 @@
       "_type": "image",
       "_key": "k3",
       "src": "/public/home/assets/img/Image.webp",
-      "alt": "Kids Read Now logo",
+      "alt": "A man in conversation with an AI humanoid, with speech bubbles of text between them",
       "width": 486,
       "height": 336
      },
@@ -3825,7 +3825,7 @@
       "_type": "image",
       "_key": "k6",
       "src": "/public/home/assets/img/Image%20(1).webp",
-      "alt": "Kids Read Now logo",
+      "alt": "A technician holding a tablet beside robotic arms working on an engine part",
       "width": 486,
       "height": 336
      },
@@ -3847,7 +3847,7 @@
       "_type": "image",
       "_key": "k9",
       "src": "/public/home/assets/img/Image%20(2).webp",
-      "alt": "Kids Read Now logo",
+      "alt": "Colleagues reviewing an AI neural network graphic on a computer screen",
       "width": 486,
       "height": 336
      },
@@ -6070,11 +6070,12 @@
   "path": "/podcasts",
   "title": "SoothSight Podcast",
   "seoTitle": "SoothSight Podcasts | Soothsayer Analytics",
-  "seoDescription": "Explore the world of data science with SoothSight Podcasts by Soothsayer Analytics. Get the insights of the latest trends, and best practices in data science.",
+  "seoDescription": "Explore the world of AI with SoothSight Podcasts by Soothsayer Analytics. Get the insights of the latest trends, and best practices in AI.",
   "sections": [
    {
     "type": "videos",
-    "blocks": [
+    "blocks": [],
+    "after": [
      {
       "_type": "block",
       "_key": "k2",
@@ -6093,15 +6094,9 @@
     "videos": [
      {
       "kind": "youtube",
-      "id": "0pNAnJvon20",
-      "title": "From Missiles to Models - Responsible AI with Dr. Murthy Kolluru | SoothSight S2E4 | Soothsayer",
-      "date": "April 15, 2025"
-     },
-     {
-      "kind": "youtube",
-      "id": "4puZzRESSp8",
-      "title": "Climate Uncertainty & Risk with Dr. Judith Curry | SoothSight S2E3 | Soothsayer Analytics",
-      "date": "April 4, 2025"
+      "id": "i9s4V7prMOA",
+      "title": "AI in Chemical Manufacturing with Dr Lloyd Colegrove Part 1/4",
+      "date": "July 25, 2023"
      },
      {
       "kind": "youtube",
@@ -6111,21 +6106,27 @@
      },
      {
       "kind": "youtube",
-      "id": "krfml0ePDzU",
-      "title": "AI, Personalized Learning, and the Future of Work | SoothSight S2 #1",
-      "date": "July 11, 2024"
-     },
-     {
-      "kind": "youtube",
       "id": "esevuq0zR4M",
       "title": "AI’s Impact & The Regulatory Response | SoothSight",
       "date": "Nov 16, 2023"
      },
      {
       "kind": "youtube",
-      "id": "RSIpfbiC8Ug",
-      "title": "Sports Analytics: Beyond the Box Score (2/2) w/ Paul Bessire",
-      "date": "Nov 8, 2023"
+      "id": "krfml0ePDzU",
+      "title": "AI, Personalized Learning, and the Future of Work | SoothSight S2 #1",
+      "date": "July 11, 2024"
+     },
+     {
+      "kind": "youtube",
+      "id": "0pNAnJvon20",
+      "title": "From Missiles to Models - Responsible AI with Dr. Murthy Kolluru | SoothSight S2E4 | Soothsayer",
+      "date": "April 15, 2025"
+     },
+     {
+      "kind": "youtube",
+      "id": "4puZzRESSp8",
+      "title": "Climate Uncertainty & Risk with Dr. Judith Curry | SoothSight S2E3 | Soothsayer Analytics",
+      "date": "April 4, 2025"
      },
      {
       "kind": "youtube",
@@ -6150,12 +6151,6 @@
       "id": "JdRhA5oKh2U",
       "title": "AI in Chemical Manufacturing with Dr Lloyd Colegrove Part 2/4",
       "date": "Aug 9, 2023"
-     },
-     {
-      "kind": "youtube",
-      "id": "i9s4V7prMOA",
-      "title": "AI in Chemical Manufacturing with Dr Lloyd Colegrove Part 1/4",
-      "date": "July 25, 2023"
      },
      {
       "kind": "youtube",
@@ -8307,8 +8302,8 @@
  {
   "path": "/employee-referral-program",
   "title": "Employee Referral Program",
-  "seoTitle": "Data Science Consultants | Soothsayer Analytics",
-  "seoDescription": "Soothsayer Analytics is a Data Science consulting firm specialized in the design, development, and deployment of end-to-end Machine Learning solutions.",
+  "seoTitle": "Employee Referral Program | Soothsayer Analytics",
+  "seoDescription": "How the Soothsayer Analytics employee referral program works, including the positions that are eligible for referral.",
   "sections": [
    {
     "type": "text",

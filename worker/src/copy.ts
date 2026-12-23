@@ -109,7 +109,7 @@ function letter(subject: string, first: string, blocks: string[][], link = ""): 
   };
 }
 
-const SITE_LINE = "www.soothsayeranalytics.ai";
+const SITE_LINE = "www.soothsayeranalytics.com";
 const TEAM_SIGN_OFF = ["Best regards,", "The Soothsayer Analytics Team", SITE_LINE];
 
 export function careerMail(first: string, position: string): Mail {

@@ -1,0 +1,54 @@
+diff --git a/worker/schema.sql b/worker/schema.sql
+index 16869fa..615516a 100644
+--- a/worker/schema.sql
++++ b/worker/schema.sql
+@@ -53,6 +53,14 @@ create table if not exists applications (
+   created_at text not null default (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+ );
+ 
++alter table applications add column ip text;
++
++alter table applications add column ip_city text;
++
++alter table applications add column ip_region text;
++
++alter table applications add column ip_country text;
++
+ create index if not exists applications_rate_ip on applications (ip_hash, created_at desc);
+ 
+ create index if not exists applications_rate_email on applications (email_hash, created_at desc);
+diff --git a/worker/src/db.ts b/worker/src/db.ts
+index f99a6ed..45c820a 100644
+--- a/worker/src/db.ts
++++ b/worker/src/db.ts
+@@ -70,6 +70,7 @@ export async function insertLead(db: Db, id: string, kind: string, lead: LeadInp
+     projects: lead.projects,
+     comments: lead.comments,
+     visit: {
++      ip: lead.ip,
+       device: lead.device,
+       browser: lead.browser,
+       os: lead.os,
+@@ -104,6 +105,13 @@ export async function insertApplication(db: Db, id: string, app: ApplicationInpu
+     app.phone, app.city, app.state, app.country, app.linkedin, app.recentJobTitle,
+     app.source, app.resumeLink, app.additionalDocumentLink || null, ipHash, emailHash,
+   ).run();
++  // separate from the insert, so an application is still stored if these columns have not been added yet
++  try {
++    await db.prepare("update applications set ip = ?2, ip_city = ?3, ip_region = ?4, ip_country = ?5 where id = ?1")
++      .bind(id, app.ip || null, app.ipCity || null, app.ipRegion || null, app.ipCountry || null).run();
++  } catch (error) {
++    console.error("[leads] application location", dbCode(error));
++  }
+ }
+ 
+ export async function insertSend(db: Db, row: {
+@@ -136,7 +144,7 @@ function csvCell(value: unknown) {
+ 
+ const EXPORTS = {
+   leads: ["leads", ["id", "created_at", "kind", "form", "page", "referrer", "city", "region", "country", "topic", "name", "email", "company", "phone", "job_title", "case_study_slug", "payload"]],
+-  applications: ["applications", ["id", "created_at", "job_title", "page", "first_name", "last_name", "email", "phone", "city", "state", "country", "linkedin", "recent_job_title", "source", "resume_link", "additional_document_link"]],
++  applications: ["applications", ["id", "created_at", "job_title", "page", "first_name", "last_name", "email", "phone", "city", "state", "country", "linkedin", "recent_job_title", "source", "resume_link", "additional_document_link", "ip", "ip_city", "ip_region", "ip_country"]],
+   sends: ["email_sends", ["id", "created_at", "lead_id", "application_id", "role", "to_address", "subject", "status", "provider_id", "error"]],
+ } as const;
+ 

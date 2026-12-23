@@ -15,3 +15,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - A newly added case study takes first place automatically: give it an `order` above 57 in `content/caseStudies.json`. The others move down one and the fourth is no longer shown. Of several new ones, the highest `order` comes first.
 - The Videos tab and "Featured videos" on /resources show the client's four (16 December 2026), in this order: GenAI Agent to Automate Insurance Claim Processing | AuGENT; Asset Health Intelligence Predictive Maintenance for Industrial; Industrial Grid Stabilization; AI Driven Multivariate Revenue Forecasting for a Very Large Fiberglass Composites Manufacturer. They are picked in `lib/featured-videos.ts`.
 - Code: `lib/featured-cases.ts` (the four, for both pages) and `components/ActionRail.tsx` (`SHOWN`).
+
+## Rule: metadata follows content
+
+- When the visible content of a page changes (headline, intro line, body, a count, a list, a section), update that same page's metadata in the same change: title, meta description, Open Graph and Twitter text, and any structured data (JSON-LD) that repeats it. Do not leave the old wording in any of them.
+- Where the content and the metadata can come from one source, use that source instead of typing the text twice. Pages built from `content/*.json`, `data/*` or a component get their metadata from `generateMetadata` or `metadata` in the page's `page.tsx` (or `flowMetadata` in `components/flow/Flow.tsx`); change both together.
+- A change to a page's metadata alone is also a copy change: it needs the client's order like any other (see the golden rule).
+- Check it: rebuild, then read the page's `<title>`, `description`, `og:` and `twitter:` tags and its JSON-LD from `.next/server/app/<path>.html` and confirm none contradicts what the page now says.
+- Numbers: the client does not want counts of case studies, projects or industries shown on the case studies page. Do not add them to its text, its filters or its metadata.
+
+## Rule: testimonials on the home page and /podcasts order
+
+- The home page shows only the first four of `TESTIMONIALS` (`data/content.ts`), then a last slide with a "More" button to `/about#testimonials`, which opens the Testimonials tab of the people block on the About page. The full list stays in the data file. Code: `app/page.tsx`, `components/Testimonials.tsx` (`more`), `components/ported/about/PeopleTabs.tsx` (`hash`, `anchor`).
+- `/podcasts` lists the client's four featured episodes first (AI in Chemical Manufacturing Part 1, AI in Forecasting Procurement and S&OP, AI's Impact & The Regulatory Response, AI Personalized Learning and the Future of Work), then the rest in their old order; the archive disclaimer sits below the list (`after` in the videos section of `content/pages.json`).

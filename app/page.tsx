@@ -8,6 +8,7 @@ import { ImpactStats } from "@/components/ImpactStats";
 import { BusinessImpact } from "@/components/BusinessImpact";
 import { AuGENT } from "@/components/AuGENT";
 import { Testimonials } from "@/components/Testimonials";
+import { TESTIMONIALS } from "@/data/content";
 import { AIInAction } from "@/components/AIInAction";
 import { CustomerStories } from "@/components/CustomerStories";
 import { CTASection } from "@/components/CTASection";
@@ -29,7 +30,7 @@ export default function HomePage() {
         <ImpactStats />
         <BusinessImpact />
         <AuGENT />
-        <Testimonials />
+        <Testimonials items={TESTIMONIALS.slice(0, 4)} more={{ label: "More", href: "/about#testimonials" }} />
         <AIInAction />
         <CustomerStories />
         <CTASection />
