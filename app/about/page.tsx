@@ -193,7 +193,7 @@ export default async function AboutPage() {
       <section className="s s-ink">
         <Backdrop kind="world" seed={seed(4)} className="vx-floor" />
         <div className="wrap">
-          <Head title="Where we work" />
+          <Head title="Our Locations" />
           <ul className="offices">
             {WORK_OFFICES.map((o) => (
               <li key={o.name}><h3>{o.name}</h3><span>{o.hq ? `${o.region} (Headquarters)` : o.region}</span>{o.address && <address>{o.address}</address>}</li>

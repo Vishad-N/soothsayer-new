@@ -128,7 +128,7 @@ export const OFFICES: readonly Office[] = [
 const officeNamed = (name: string) => OFFICES.find((o) => o.name === name)!;
 
 /**
- * The one list of places for the About page (hero, "Where we work") and the footer's map: cities, in this order.
+ * The one list of places for the About page (hero, "Our Locations") and the footer's map: cities, in this order.
  * The Contact page keeps its own full list above, with the headquarters street address.
  */
 export const WORK_OFFICES: readonly Office[] = [
