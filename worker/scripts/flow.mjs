@@ -108,30 +108,31 @@ try {
   expect(contact.status === 200, contact);
 
   const applicant = `alan.${Date.now()}@example.com`;
-  const application = await call("/v1/applications", {
+  const linkOnly = await call("/v1/applications", {
     method: "POST",
     headers: { ...auth, "content-type": "application/json", "x-visitor-ip": "203.0.113.12" },
-    body: JSON.stringify({
-      jobTitle: "Prompt Engineer",
-      firstName: "Alan",
-      lastName: "Turing",
-      email: applicant,
-      phone: "15557654",
-      city: "London",
-      state: "London",
-      country: "UK",
-      linkedin: "https://www.linkedin.com/in/alan",
-      recentJobTitle: "Researcher",
-      source: "Site",
-      resumeLink: "https://files.example/resume.pdf",
-      consent: "yes",
-      page: "/careers/prompt-engineer-michigan",
-    }),
+    body: JSON.stringify({ resumeLink: "https://files.example/resume.pdf", consent: "yes" }),
   });
+  expect(linkOnly.status === 400, linkOnly);
+  const application = await apply({
+    jobTitle: "Prompt Engineer",
+    firstName: "Alan",
+    lastName: "Turing",
+    email: applicant,
+    phone: "15557654",
+    city: "London",
+    state: "London",
+    country: "UK",
+    linkedin: "https://www.linkedin.com/in/alan",
+    recentJobTitle: "Researcher",
+    source: "Site",
+    consent: "yes",
+    page: "/careers/prompt-engineer-michigan",
+  }, "%PDF-1.4 resume", "203.0.113.12");
   expect(application.status === 200, application);
   await waitFor("Thank you for applying to Soothsayer Analytics");
   const applications = await call("/v1/export/applications", { headers: auth });
-  expect(applications.text.includes(applicant) && applications.text.includes("https://files.example/resume.pdf"), applications);
+  expect(applications.text.includes(applicant) && applications.text.includes("/resume.pdf") && !applications.text.includes("https://files.example"), applications);
 
   expect(/"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z"/.test(exported.text), exported);
   const formula = await call("/v1/leads", {
@@ -142,6 +143,20 @@ try {
   expect(formula.status === 200, formula);
   const after = await call("/v1/export/leads", { headers: auth });
   expect(after.text.includes(`"'=1+1"`) && after.text.includes('"Quo""te"') && after.text.includes("it's; drop table leads;--"), after);
+
+  const withFiles = `files.${Date.now()}@example.com`;
+  const upload = (resume) => apply({ jobTitle: "Prompt Engineer", firstName: "Joan", lastName: "Clarke", email: withFiles, phone: "15557654", city: "London", state: "London", country: "UK", linkedin: "https://www.linkedin.com/in/joan", recentJobTitle: "Researcher", source: "Site", consent: "yes" }, resume, "203.0.113.14");
+  const noResume = await upload(null);
+  expect(noResume.status === 422, noResume);
+  const notPdf = await upload("MZ");
+  expect(notPdf.status === 422, notPdf);
+  const uploaded = await upload("%PDF-1.4 resume".padEnd(2_900_000));
+  expect(uploaded.status === 200, uploaded);
+  const stored = await call("/v1/export/applications", { headers: auth });
+  const row = stored.text.split("\r\n").find((line) => line.includes(withFiles)) ?? "";
+  expect(/applications\/[0-9a-f-]{36}\/resume\.pdf/.test(row) && /applications\/[0-9a-f-]{36}\/cover-letter\.pdf/.test(row), row);
+  const open = await call(`/${/applications\/[0-9a-f-]{36}\/resume\.pdf/.exec(row)[0]}`);
+  expect(open.status === 401, open);
 
   const flood = `flood.${Date.now()}@example.com`;
   for (let i = 0; i < 5; i++) {
@@ -187,6 +202,21 @@ function expect(condition, detail) {
     console.error(detail);
     throw new Error("flow failed");
   }
+}
+
+/** An application as the site sends it: a form with the PDFs in it. */
+async function apply(fields, resume, ip) {
+  const form = new FormData();
+  for (const [name, value] of Object.entries(fields)) form.set(name, value);
+  if (resume) form.set("resume", new File([resume], "cv.pdf", { type: "application/pdf" }));
+  form.set("coverLetter", new File(["%PDF-1.4 letter"], "letter.pdf", { type: "application/pdf" }));
+  // wrangler's fetch does not know Node's own FormData, so send the encoded bytes
+  const packed = new Response(form);
+  return call("/v1/applications", {
+    method: "POST",
+    headers: { authorization: `Bearer ${secret}`, "x-visitor-ip": ip, "content-type": packed.headers.get("content-type") },
+    body: await packed.arrayBuffer(),
+  });
 }
 
 async function call(path, init = {}) {

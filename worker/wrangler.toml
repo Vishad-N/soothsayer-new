@@ -6,12 +6,19 @@ compatibility_flags = ["nodejs_compat"]
 
 rules = [{ type = "Text", globs = ["**/*.sql"], fallthrough = false }]
 
+# Saved logs in the dashboard. Kept here so a deploy doesn't switch them off.
+[observability.logs]
+enabled = true
+invocation_logs = true
+
 # Public routing. Secrets are NOT here: LEADS_API_SECRET, RESEND_API_KEY, HASH_SALT.
 [vars]
 ASSET_ORIGIN = "https://soothsayeranalytics.com"
 # case-study PDFs come from here until the site is live on the .ai domain
 ASSET_FALLBACK_ORIGIN = "https://gaurava5.sg-host.com"
 MAIL_FROM = "Soothsayer Analytics <info@soothsayeranalytics.com>"
+# the confirmation a candidate gets comes from here
+JOBS_FROM = "Soothsayer Analytics <jobs@soothsayeranalytics.com>"
 LEADS_TO = "info@soothsayeranalytics.com,eric@soothsayeranalytics.com"
 JOBS_TO = "jobs@soothsayeranalytics.com"
 LEADS_CC = ""
@@ -21,6 +28,12 @@ JOBS_CC = ""
 [[r2_buckets]]
 binding = "VIDEOS"
 bucket_name = "soothsayer-videos"
+
+# Resumes and cover letters. Private: keep public access off, the worker never serves it.
+# Create it once: npx wrangler r2 bucket create soothsayer-applications
+[[r2_buckets]]
+binding = "APPLICATIONS"
+bucket_name = "soothsayer-applications"
 
 # Leads and applications. Create the tables once:
 # npx wrangler d1 execute soothsayer-leads --remote --file schema.sql

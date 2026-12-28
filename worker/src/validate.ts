@@ -52,8 +52,9 @@ export type ApplicationInput = {
   linkedin: string;
   recentJobTitle: string;
   source: string;
-  resumeLink: string;
-  additionalDocumentLink: string;
+  /** Where the uploaded PDFs are in the APPLICATIONS bucket. Set by the worker, never read from the form. */
+  resumeKey: string;
+  coverLetterKey: string;
   /** The sender's address and the place it points to. city, state and country above are typed in. */
   ip: string;
   ipCity: string;
@@ -116,8 +117,8 @@ export function readApplication(body: Record<string, unknown>): ApplicationInput
     linkedin: clip(body.linkedin, 1000),
     recentJobTitle: clip(body.recentJobTitle),
     source: clip(body.source),
-    resumeLink: clip(body.resumeLink, 1000),
-    additionalDocumentLink: clip(body.additionalDocumentLink, 1000),
+    resumeKey: "",
+    coverLetterKey: "",
     ip: clip(body.ip, 64),
     ipCity: clip(body.ipCity, 100),
     ipRegion: clip(body.ipRegion, 100),
@@ -125,9 +126,7 @@ export function readApplication(body: Record<string, unknown>): ApplicationInput
   };
   if (clip(body.website)) return null;
   const required = [app.jobTitle, app.firstName, app.lastName, app.phone, app.city, app.state, app.country, app.recentJobTitle, app.source];
-  const links = [app.resumeLink, app.linkedin];
-  const extraOk = !app.additionalDocumentLink || httpUrl(app.additionalDocumentLink);
-  const ok = body.consent === "yes" && isEmail(app.email) && required.every(Boolean) && links.every(httpUrl) && extraOk;
+  const ok = body.consent === "yes" && isEmail(app.email) && required.every(Boolean) && httpUrl(app.linkedin);
   return ok ? app : null;
 }
 
