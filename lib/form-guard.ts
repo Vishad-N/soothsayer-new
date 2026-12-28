@@ -35,12 +35,17 @@ function foreignOrigin(req: Request) {
   }
 }
 
-/** The request body, or the answer to give instead. */
+/** Two PDFs and the fields. Vercel, which hosts the demo, refuses anything over 4.5 MB itself. */
+const UPLOAD_CAP = 5 * 1024 * 1024;
+
+/** The request body, or the answer to give instead. A form with files is read too: its files stay File objects. */
 export async function readForm(req: Request): Promise<Record<string, unknown> | Response> {
   if (foreignOrigin(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   let body: Record<string, unknown>;
+  const multipart = req.headers.get("content-type")?.startsWith("multipart/form-data");
+  if (multipart && Number(req.headers.get("content-length")) > UPLOAD_CAP) return NextResponse.json({ error: "too_large" }, { status: 413 });
   try {
-    body = (await req.json()) ?? {};
+    body = multipart ? Object.fromEntries(await req.formData()) : (await req.json()) ?? {};
   } catch {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
