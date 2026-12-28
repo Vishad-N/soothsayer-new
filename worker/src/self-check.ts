@@ -4,7 +4,8 @@ import { careerMail, caseStudyMail, contactMail, easternTime, teamCareerMail, te
 import { findRegistration } from "./webinars";
 import { schemaStatements } from "./db";
 import worker from "./index";
-import { findPdf } from "./mail";
+import { readFiles } from "./files";
+import { applicationMessages, findPdf, postResend } from "./mail";
 import { overLimit, readApplication, readLead } from "./validate";
 
 const ctx = { waitUntil() {}, passThroughOnException() {}, props: {} };
@@ -64,10 +65,11 @@ assert.equal(contact, null);
 const application = readApplication({
   jobTitle: "Engineer", firstName: "Ada", lastName: "Lovelace", email: "ada@example.com", phone: "15551212",
   city: "London", state: "London", country: "UK", linkedin: "https://www.linkedin.com/in/ada",
-  recentJobTitle: "Mathematician", source: "Site", resumeLink: "https://files.example/resume.pdf", consent: "yes",
+  recentJobTitle: "Mathematician", source: "Site", consent: "yes",
 });
 assert.ok(application);
-assert.equal(readApplication({ ...application, resumeLink: "not-a-url", consent: "yes" }), null);
+assert.equal(readApplication({ ...application, linkedin: "not-a-url", consent: "yes" }), null);
+assert.equal(readApplication({ ...application, resumeLink: "https://files.example/resume.pdf", consent: "yes" })?.resumeKey, "");
 
 const study = findStudy(STUDIES, "/case-studies/ai-guided-idea-intake-for-a-global-manufacturing-group", "Wrong title");
 assert.equal(study?.slug, "ai-guided-idea-intake-for-a-global-manufacturing-group");
@@ -92,7 +94,7 @@ for (const mail of [careerMail("Ada", "Prompt Engineer"), contactMail("Ada"), ca
 assert.doesNotMatch(contactMail("<img/src=x>").html ?? "", /<img/);
 const at = new Date("2026-12-16T20:45:00Z");
 assert.match(easternTime(at), /December 16, 2026.*3:45\sPM EST/);
-assert.match(teamCareerMail(application, at).text, /^Message: Not provided$/m);
+assert.match(teamCareerMail(application, at, []).text, /^Message: Not provided$/m);
 const teamContact = teamContactMail({ ...lead, form: "Contact page enquiry", comments: "<b>hi</b>" }, "", at);
 assert.match(teamContact.text, /^Page submitted from: Not provided$/m);
 assert.match(teamContact.html ?? "", /&lt;b&gt;hi&lt;\/b&gt;/);
@@ -130,6 +132,32 @@ assert.equal((await call("/wix/a%20b.mp4", { headers: { range: "bytes=10-" } }, 
 assert.equal((await call("/wix/none.mp4", {}, videoEnv)).status, 404);
 assert.equal((await call("/private/a.mp4", {}, videoEnv)).status, 503);
 
+// an application with files: read, attached to the team's email, and the candidate's comes from the jobs address
+const pdf = (name: string, text = "%PDF-1.4 test") => new File([text], name, { type: "application/pdf" });
+const upload = (parts: Record<string, File>) => {
+  const form = new FormData();
+  for (const [name, file] of Object.entries(parts)) form.set(name, file);
+  return readFiles(form, "id1", "Zoë O'Neil");
+};
+const files = (await upload({ resume: pdf("cv.pdf"), coverLetter: pdf("cl.pdf", "%PDF-1.4 letter") }))!;
+assert.deepEqual(files.map((f) => [f.key, f.filename]), [
+  ["applications/id1/resume.pdf", "Zoe-O-Neil-Resume.pdf"],
+  ["applications/id1/cover-letter.pdf", "Zoe-O-Neil-Cover-Letter.pdf"],
+]);
+assert.equal(await upload({ resume: pdf("cv.pdf", "MZ not a pdf") }), null);
+assert.equal(await upload({ resume: pdf("cv.pdf", "%PDF-".padEnd(3 * 1024 * 1024 + 1)) }), null);
+assert.equal(await upload({ resume: pdf("cv.pdf"), coverLetter: pdf("cl.pdf", "%PDF-".padEnd(1024 * 1024 + 1)) }), null);
+assert.deepEqual(await upload({}), []);
+const mailEnv = { ...configured, JOBS_FROM: "Soothsayer Analytics <jobs@example.com>" } as unknown as Parameters<typeof applicationMessages>[0];
+const [teamMessage, candidateMessage] = applicationMessages(mailEnv, application, files, at);
+assert.equal(teamMessage.to, "jobs@example.com");
+assert.deepEqual(teamMessage.attachments?.map((a) => atob(a.content)), ["%PDF-1.4 test", "%PDF-1.4 letter"]);
+assert.match(teamMessage.text, /^Resume: Attached: Zoe-O-Neil-Resume\.pdf\nCover letter: Attached: Zoe-O-Neil-Cover-Letter\.pdf$/m);
+assert.equal(candidateMessage.from, "Soothsayer Analytics <jobs@example.com>");
+assert.equal(candidateMessage.to, "ada@example.com");
+assert.equal(candidateMessage.attachments, undefined);
+assert.doesNotMatch(teamMessage.text, /https?:.*(resume|cover)/i);
+
 // case-study PDFs: the main origin first, the fallback only when it has no file
 const realFetch = globalThis.fetch;
 const pdfFrom = async (has: string[]) => {
@@ -139,6 +167,10 @@ const pdfFrom = async (has: string[]) => {
 assert.equal(await pdfFrom(["main.test", "spare.test"]), "https://main.test/a.pdf");
 assert.equal(await pdfFrom(["spare.test"]), "https://spare.test/a.pdf");
 assert.equal(await pdfFrom([]), null);
+let posted: { from?: string; attachments?: { filename: string }[] } = {};
+globalThis.fetch = (async (_: unknown, init: RequestInit) => { posted = JSON.parse(String(init.body)); return Response.json({ id: "m1" }); }) as unknown as typeof fetch;
+await postResend("key", teamMessage.from || configured.MAIL_FROM, teamMessage);
+assert.deepEqual(posted.attachments?.map((a) => a.filename), ["Zoe-O-Neil-Resume.pdf", "Zoe-O-Neil-Cover-Letter.pdf"]);
 globalThis.fetch = realFetch;
 
 console.log("worker checks passed");
