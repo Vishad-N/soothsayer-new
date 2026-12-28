@@ -82,7 +82,21 @@ Export, with the same secret:
 - `GET /v1/export/applications`
 - `GET /v1/export/sends` (mail outcomes: sent, failed, or skipped)
 
-Career resumes stay links, as the current form collects them. File upload is not part of this worker.
+## Resumes and cover letters
+
+An application is posted as `multipart/form-data` with the PDFs in `resume` (required, 3 MB) and `coverLetter` (optional, 1 MB). They are kept in the private R2 bucket `soothsayer-applications` under `applications/<id>/`, and attached to the email to `JOBS_TO`. The `resume_link` and `additional_document_link` columns hold the bucket keys. Links are not accepted, so release this worker together with the site version that uploads files. Create the bucket before the first deploy, and leave public access off:
+
+```powershell
+npx wrangler r2 bucket create soothsayer-applications
+```
+
+If the email to `JOBS_TO` failed, the files are still in the bucket:
+
+```powershell
+npx wrangler r2 object get soothsayer-applications/applications/<id>/resume.pdf --remote --file resume.pdf
+```
+
+The candidate's confirmation is sent from `JOBS_FROM`.
 
 ## Local
 

@@ -103,7 +103,7 @@ export async function insertApplication(db: Db, id: string, app: ApplicationInpu
     ) values (
       ${id}::uuid, ${app.jobTitle}, ${app.page || null}, ${app.firstName}, ${app.lastName}, ${app.email},
       ${app.phone}, ${app.city}, ${app.state}, ${app.country}, ${app.linkedin}, ${app.recentJobTitle},
-      ${app.source}, ${app.resumeLink}, ${app.additionalDocumentLink || null}, ${ipHash}, ${emailHash}
+      ${app.source}, ${app.resumeKey}, ${app.coverLetterKey || null}, ${ipHash}, ${emailHash}
     )
   `;
   // separate from the insert, so an application is still stored if these columns have not been added yet

@@ -11,7 +11,12 @@ export type Messages = Record<string, string>;
 /* the browser checks the format; these check what it lets through */
 function problem(el: Control, message: string): string | undefined {
   if (el instanceof HTMLInputElement && el.type === "checkbox") return el.required && !el.checked ? message : undefined;
-  const value = el.type === "file" ? el.value : el.value.trim();
+  if (el instanceof HTMLInputElement && el.type === "file") {
+    const file = el.files?.[0];
+    if (!file) return el.required ? message : undefined;
+    return /\.pdf$/i.test(file.name) && file.size > 0 && file.size <= Number(el.dataset.maxBytes ?? Infinity) ? undefined : message;
+  }
+  const value = el.value.trim();
   if (el.required && !value) return message;
   if (!value) return undefined;
   if (el.type === "tel" && value.replace(/\D/g, "").length < 7) return message;
@@ -88,6 +93,8 @@ export function useSiteForm(endpoint: string, payload: (data: Record<string, str
     const el = e.target as unknown as Control;
     if (!messages[el.name]) return;
     edited.current.add(el.name);
+    /* a file is chosen in one go, so say at once if it cannot be sent */
+    if (el.type === "file") return void check(el);
     /* while typing, only ever take an error away */
     if (errors[el.name] && !problem(el, messages[el.name])) check(el);
   };
@@ -112,17 +119,31 @@ export function useSiteForm(endpoint: string, payload: (data: Record<string, str
       return;
     }
 
-    const data = Object.fromEntries(new FormData(element).entries()) as Record<string, string>;
+    const data: Record<string, string> = {};
+    const files: [string, File][] = [];
+    for (const [name, value] of new FormData(element)) {
+      if (typeof value === "string") data[name] = value;
+      else if (value.size) files.push([name, value]);
+    }
 
     sending.current = true;
     setStatus("sending");
     try {
       const token = await turnstileToken(element);
+      const fields = { ...payload(data), ...visitFields(), [TOKEN_FIELD]: token };
+      let body: string | FormData = JSON.stringify(fields);
+      if (files.length) {
+        body = new FormData();
+        for (const [name, value] of Object.entries(fields)) body.set(name, value ?? "");
+        for (const [name, file] of files) body.set(name, file);
+      }
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload(data), ...visitFields(), [TOKEN_FIELD]: token }),
-        signal: AbortSignal.timeout(30_000),
+        /* the browser writes the type of a form itself, with its boundary */
+        headers: files.length ? undefined : { "Content-Type": "application/json" },
+        body,
+        /* files on a slow phone connection need longer */
+        signal: AbortSignal.timeout(files.length ? 120_000 : 30_000),
       });
       if (res.ok) {
         setStatus("sent");

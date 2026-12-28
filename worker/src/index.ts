@@ -1,6 +1,7 @@
 import { STUDIES, findStudy } from "./catalog";
 import { dbCode, endDb, exportCsv, insertApplication, insertLead, isMissingTable, migrate, openDb, ping, rateCounts } from "./db";
 import type { Env } from "./env";
+import { readFiles, removeFiles, storeFiles } from "./files";
 import { bearer, json, safeEqual, sha256 } from "./http";
 import { mailApplication, mailLead } from "./mail";
 import { leadKind, overLimit, readApplication, readLead } from "./validate";
@@ -63,21 +64,49 @@ async function acceptLead(request: Request, env: Env, ctx: ExecutionContext) {
   });
 }
 
+/** An application comes as a form with the PDFs in it. Links to files are not taken. */
 async function acceptApplication(request: Request, env: Env, ctx: ExecutionContext) {
-  const body = await readBody(request);
-  if (body instanceof Response) return body;
+  const form = await readMultipart(request);
+  if (form instanceof Response) return form;
+  const body = Object.fromEntries(form) as Record<string, unknown>;
   if (typeof body.website === "string" && body.website.trim()) return json({ ok: true });
   const application = readApplication(body);
-  if (!application) return json({ error: "invalid" }, 422);
+  const id = crypto.randomUUID();
+  const files = application && await readFiles(form, id, `${application.firstName} ${application.lastName}`);
+  const resume = files?.find((file) => file.field === "resume");
+  if (!application || !files || !resume) return json({ error: "invalid" }, 422);
+  application.resumeKey = resume.key;
+  application.coverLetterKey = files.find((file) => file.field === "coverLetter")?.key ?? "";
   const ipHash = await sha256(env.HASH_SALT, request.headers.get("x-visitor-ip")?.slice(0, 100) || "unknown");
   const emailHash = await sha256(env.HASH_SALT, application.email);
-  const id = crypto.randomUUID();
   return withDb(env, ctx, async (db) => {
     const counts = await rateCounts(db, ipHash, emailHash);
     if (overLimit(counts.byIp, counts.byEmail)) return json({ error: "too_many" }, 429, { "Retry-After": "600" });
-    await insertApplication(db, id, application, ipHash, emailHash);
-    return defer(ctx, db, () => mailApplication(db, env, id, application));
+    try {
+      await storeFiles(env, files);
+    } catch (error) {
+      console.error("[leads] files", error instanceof Error ? error.message : "unknown");
+      return json({ error: "delivery_failed" }, 502);
+    }
+    try {
+      await insertApplication(db, id, application, ipHash, emailHash);
+    } catch (error) {
+      await removeFiles(env, files).catch(() => undefined);
+      throw error;
+    }
+    return defer(ctx, db, () => mailApplication(db, env, id, application, files));
   });
+}
+
+const FORM_CAP = 5 * 1024 * 1024;
+
+async function readMultipart(request: Request): Promise<FormData | Response> {
+  if (Number(request.headers.get("content-length")) > FORM_CAP) return json({ error: "too_large" }, 413);
+  try {
+    return await request.formData();
+  } catch {
+    return json({ error: "bad_request" }, 400);
+  }
 }
 
 async function readBody(request: Request): Promise<Record<string, unknown> | Response> {

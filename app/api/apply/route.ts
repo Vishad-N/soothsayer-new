@@ -1,41 +1,42 @@
 import { NextResponse } from "next/server";
-import { captchaFailed, deliver, isEmail, rateLimited, readForm, text } from "@/lib/form-guard";
+import { captchaFailed, isEmail, rateLimited, readForm, text } from "@/lib/form-guard";
 import { forwardToWorker } from "@/lib/leads-api";
 import { visitMeta } from "@/lib/visitor-meta";
 
 /**
- * Job applications post here. They are stored by the Cloudflare Worker in LEADS_API_URL.
- * With no worker configured they go to FORMSPREE_CAREERS_ENDPOINT, or FORMSPREE_ENDPOINT.
+ * Job applications post here as a form with the resume and cover letter in it. The Cloudflare Worker in
+ * LEADS_API_URL stores them and emails them. Without it the form reports a failure: Formspree cannot
+ * take the files, and an application must not arrive without its resume.
  */
 export const runtime = "nodejs";
 
-/** Field name in the request, the label it gets in Formspree, and whether it must be filled in. */
-const FIELDS: [name: string, label: string, required: boolean][] = [
-  ["jobTitle", "Job", true],
-  ["firstName", "First name", true],
-  ["lastName", "Last name", true],
-  ["email", "email", true], // Formspree uses this exact key as the reply-to address
-  ["phone", "Phone", true],
-  ["city", "City", true],
-  ["state", "State or region", true],
-  ["country", "Country", true],
-  ["resumeLink", "Resume link", true],
-  ["additionalDocumentLink", "Additional document link", false],
-  ["linkedin", "LinkedIn profile link", true],
-  ["recentJobTitle", "Most recent job title", true],
-  ["source", "How they heard about this job", true],
+/** The text fields. All of them must be filled in. */
+const FIELDS = [
+  "jobTitle", "firstName", "lastName", "email", "phone", "city", "state", "country",
+  "linkedin", "recentJobTitle", "source",
 ];
-const LINKS_ONLY = ["resumeLink", "additionalDocumentLink", "linkedin"];
+/** The PDFs and their size caps, the same as in ApplicationForm and in worker/src/files.ts. */
+const FILES = [
+  { name: "resume", cap: 3 * 1024 * 1024, required: true },
+  { name: "coverLetter", cap: 1024 * 1024, required: false },
+];
+
+/** The file in a field, null when there is none, or "invalid" when it is not a PDF of an allowed size. */
+async function pdfIn(value: unknown, cap: number): Promise<File | null | "invalid"> {
+  if (!(value instanceof File) || (!value.size && !value.name)) return null;
+  if (value.size > cap) return "invalid";
+  // some programs write a few bytes before the header, and PDF readers allow it
+  return (await value.slice(0, 1024).text()).includes("%PDF-") ? value : "invalid";
+}
 
 export async function POST(req: Request) {
   const body = await readForm(req);
   if (body instanceof Response) return body;
 
-  const valid = body.consent === "yes" && isEmail(text(body.email)) && FIELDS.every(([name, , required]) => {
-    const value = text(body[name]);
-    if (!value) return !required;
-    return !LINKS_ONLY.includes(name) || /^https?:\/\//i.test(value);
-  });
+  const files = await Promise.all(FILES.map(async ({ name, cap, required }) => ({ name, required, file: await pdfIn(body[name], cap) })));
+  const valid = body.consent === "yes" && isEmail(text(body.email)) && FIELDS.every((name) => text(body[name]))
+    && /^https?:\/\//i.test(text(body.linkedin))
+    && files.every(({ file, required }) => file !== "invalid" && (file || !required));
   if (!valid) return NextResponse.json({ error: "invalid" }, { status: 422 });
   const limited = rateLimited(req);
   if (limited) return limited;
@@ -43,20 +44,8 @@ export async function POST(req: Request) {
   if (refused) return refused;
 
   const visit = await visitMeta(req, body);
-  const place = [visit.city, visit.region, visit.country].filter(Boolean).join(", ");
-  const application: Record<string, string> = {
-    _subject: `Job application: ${text(body.jobTitle, 200)}`,
-    Form: "Job application",
-    Page: text(body.page, 300),
-    ...(visit.ip ? { "IP address": visit.ip } : {}),
-    ...(place ? { "Location (from IP)": place } : {}),
-  };
-  for (const [name, label] of FIELDS) {
-    const value = text(body[name]);
-    if (value) application[label] = value;
-  }
-
-  const stored = await forwardToWorker(req, "/v1/applications", {
+  const application = new FormData();
+  for (const [name, value] of Object.entries({
     jobTitle: text(body.jobTitle, 200),
     page: text(body.page, 300),
     firstName: text(body.firstName),
@@ -69,15 +58,16 @@ export async function POST(req: Request) {
     linkedin: text(body.linkedin, 1000),
     recentJobTitle: text(body.recentJobTitle),
     source: text(body.source),
-    resumeLink: text(body.resumeLink, 1000),
-    additionalDocumentLink: text(body.additionalDocumentLink, 1000),
     ip: visit.ip,
     ipCity: visit.city,
     ipRegion: visit.region,
     ipCountry: visit.country,
     consent: "yes",
-  });
-  if (stored) return stored;
+  })) application.set(name, value);
+  for (const { name, file } of files) if (file instanceof File) application.set(name, file);
 
-  return deliver(req, process.env.FORMSPREE_CAREERS_ENDPOINT || process.env.FORMSPREE_ENDPOINT, application, "apply");
+  const stored = await forwardToWorker(req, "/v1/applications", application);
+  if (stored) return stored;
+  console.warn("[apply] LEADS_API_URL and LEADS_API_SECRET are not set; the application was not delivered.");
+  return NextResponse.json({ error: "not_configured" }, { status: 503 });
 }

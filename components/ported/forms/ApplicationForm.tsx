@@ -13,8 +13,8 @@ const MESSAGES: Messages = {
   city: "Enter your city.",
   state: "Enter your state or region.",
   country: "Enter your country.",
-  resumeLink: "Enter a full link to your resume, starting with https://.",
-  additionalDocumentLink: "Enter a full link starting with https://, or leave this empty.",
+  resume: "Attach your resume as a PDF of 3 MB or less.",
+  coverLetter: "Attach your cover letter as a PDF of 1 MB or less, or leave this empty.",
   linkedin: "Enter the full address of your LinkedIn profile, starting with https://.",
   recentJobTitle: "Enter your most recent job title.",
   source: "Tell us how you heard about this job.",
@@ -40,7 +40,7 @@ export function ApplicationForm({ jobTitle }: { jobTitle: string }) {
     <form className="fx fx-grid" aria-label={`Apply for ${jobTitle}`} {...formProps}>
       <p className="fx-wide fx-note">
         Fields marked * are required.{" "}
-        This form cannot take file uploads. Put your resume in a cloud drive, set the link so anyone who has it can view it, and paste the link below.
+        Attach your resume and cover letter as PDF files.
       </p>
       <Field {...field("firstName")} span="third" label="First name" autoComplete="given-name" required />
       <Field {...field("lastName")} span="third" label="Last name" autoComplete="family-name" required />
@@ -49,9 +49,9 @@ export function ApplicationForm({ jobTitle }: { jobTitle: string }) {
       <Field {...field("city")} span="third" label="City" autoComplete="address-level2" required />
       <Field {...field("state")} span="third" label="State or region" autoComplete="address-level1" required />
       <Field {...field("country")} span="third" label="Country" autoComplete="country-name" required />
-      <Field {...field("resumeLink")} label="Resume link" type="url" inputMode="url" spellCheck={false} span="two-thirds" required maxLength={1000} />
-      <Field {...field("additionalDocumentLink")} label="Additional document link" type="url" inputMode="url" spellCheck={false} maxLength={1000} />
-      <Field {...field("linkedin")} label="LinkedIn profile link" type="url" inputMode="url" autoComplete="url" spellCheck={false} required maxLength={1000} />
+      <Field {...field("linkedin")} span="two-thirds" label="LinkedIn profile link" type="url" inputMode="url" autoComplete="url" spellCheck={false} required maxLength={1000} />
+      <Field {...field("resume")} label="Resume" hint="PDF, up to 3 MB" type="file" accept=".pdf,application/pdf" data-max-bytes={3 * 1024 * 1024} required />
+      <Field {...field("coverLetter")} label="Cover letter" hint="PDF, up to 1 MB" type="file" accept=".pdf,application/pdf" data-max-bytes={1024 * 1024} />
       <Field {...field("recentJobTitle")} label="Most recent job title" autoComplete="organization-title" required />
       <Field {...field("source")} label="How did you hear about this job?" required />
       <input type="hidden" name="jobTitle" value={jobTitle} />

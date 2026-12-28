@@ -6,6 +6,7 @@
  *
  * A field left blank shows "Not provided" in a team email and is left out of a visitor email.
  */
+import type { ApplicationFile } from "./files";
 import type { ApplicationInput, LeadInput } from "./validate";
 
 export type Mail = { subject: string; text: string; html?: string };
@@ -187,7 +188,11 @@ export function easternTime(at: Date) {
   }).format(at);
 }
 
-export function teamCareerMail(app: ApplicationInput, at: Date): Mail {
+export function teamCareerMail(app: ApplicationInput, at: Date, files: ApplicationFile[]): Mail {
+  const attached = (field: ApplicationFile["field"]) => {
+    const file = files.find((f) => f.field === field);
+    return file ? `Attached: ${file.filename}` : "";
+  };
   const name = `${app.firstName} ${app.lastName}`.trim();
   return teamMail(`New job application: ${app.jobTitle}, ${name}`, "A new application was submitted through the Careers page.", [
     ["Name", name],
@@ -196,9 +201,10 @@ export function teamCareerMail(app: ApplicationInput, at: Date): Mail {
     ["Position", app.jobTitle],
     ["Location", [app.city, app.state, app.country].filter(Boolean).join(", ")],
     ["LinkedIn", app.linkedin],
-    // the form has no cover note field, and takes the resume as a link rather than a file
+    // the form has no message field
     ["Message", ""],
-    ["Resume", app.resumeLink],
+    ["Resume", attached("resume")],
+    ["Cover letter", attached("coverLetter")],
     ...origin(app.ip, app.ipCity, app.ipRegion, app.ipCountry),
     ["Submitted", easternTime(at)],
   ]);
