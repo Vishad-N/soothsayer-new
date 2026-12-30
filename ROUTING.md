@@ -23,6 +23,7 @@ is the video files (see `lib/video.ts`).
 | Other | `/digital-twin-and-genai-a-manager-guide`, `/genai-adoption-strategies-for-leaders`, `/digital-competency`, `/procurement`, `/responsible-ai`, `/soothgpt` | `app/` |
 | Search engines | `/robots.txt`, `/sitemap.xml` | `app/robots.ts`, `app/sitemap.ts` (the sitemap lists every page under `app/` plus the data-driven ones) |
 | Forms | `POST /api/lead` | `app/api/lead/route.ts`, `components/forms/LeadForm.tsx` |
+| Admin | `/admin/registrations` (password, not linked, not indexed), `/api/admin/*` | `app/admin/`, `app/api/admin/`, `lib/admin-session.ts`, `lib/registrations.ts` |
 
 ## Hidden pages
 

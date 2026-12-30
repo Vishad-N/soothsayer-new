@@ -102,6 +102,16 @@ const nextConfig: NextConfig = {
     ];
     return [
       { source: "/:path*", headers: security },
+      // The admin pages show visitors' details: not indexed, not cached, no address passed to other sites.
+      // Not "no-referrer": browsers then send "Origin: null" with the sign-in form, which is refused.
+      {
+        source: "/admin/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Referrer-Policy", value: "same-origin" },
+        ],
+      },
       ...["/images/:path*", "/favicon/:path*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value }] })),
     ];
   },

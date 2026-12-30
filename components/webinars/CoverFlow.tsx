@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { webinarHref } from "@/data/webinars";
+import type { CoverMotif } from "@/data/webinars";
 import { ArrowRight } from "../ui/Icons";
+import { CoverArt } from "./WebinarCover";
 
-export type FlowItem = { slug: string; title: string; date: string; hero: string };
+/** A card shows the session's image, or its drawn cover where there is none. */
+export type FlowItem = { href: string; title: string; date: string } & ({ hero: string } | { cover: CoverMotif });
 
 const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 
@@ -52,7 +54,7 @@ export function CoverFlow({ items }: { items: FlowItem[] }) {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Latest webinars"
+      aria-label="Upcoming and recent webinars"
       className="relative mx-auto w-full max-w-[600px] select-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => { setPaused(false); unlean(); }}
@@ -99,8 +101,13 @@ export function CoverFlow({ items }: { items: FlowItem[] }) {
               };
               const cover = (
                 <>
-                  <div className="relative aspect-video">
-                    <Image src={w.hero} alt="" fill sizes="(min-width: 1024px) 340px, 60vw" priority={i < 3} className="object-cover" draggable={false} />
+                  {/* decorative: the link or button around it already carries the title */}
+                  <div aria-hidden className="relative aspect-video">
+                    {"hero" in w ? (
+                      <Image src={w.hero} alt="" fill sizes="(min-width: 1024px) 340px, 60vw" priority={i < 3} className="object-cover" draggable={false} />
+                    ) : (
+                      <CoverArt motif={w.cover} />
+                    )}
                     {/* sheen sweeps across the front card only */}
                     {o === 0 && <span aria-hidden className="cf-sheen pointer-events-none absolute inset-0" />}
                     {a > 0 && <span aria-hidden className="absolute inset-0 bg-abyss/45" />}
@@ -110,8 +117,8 @@ export function CoverFlow({ items }: { items: FlowItem[] }) {
               const base = "absolute left-[17%] top-[6%] block w-[66%] overflow-hidden rounded-[14px] border bg-deep shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] will-change-transform";
               return o === 0 ? (
                 <Link
-                  key={w.slug}
-                  href={webinarHref(w.slug)}
+                  key={w.href}
+                  href={w.href}
                   aria-label={`${w.title}, ${w.date}`}
                   draggable={false}
                   onClick={(e) => { if (moved.current) e.preventDefault(); }}
@@ -122,7 +129,7 @@ export function CoverFlow({ items }: { items: FlowItem[] }) {
                 </Link>
               ) : (
                 <button
-                  key={w.slug}
+                  key={w.href}
                   type="button"
                   tabIndex={-1}
                   aria-label={`Show ${w.title}`}
@@ -152,9 +159,9 @@ export function CoverFlow({ items }: { items: FlowItem[] }) {
 
       {/* caption for the card in front; the key re-runs the fade on change */}
       <div className="relative mt-1 text-center" aria-live="polite">
-        <div key={cur.slug} className="cf-caption">
+        <div key={cur.href} className="cf-caption">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-brand-300">{cur.date}</p>
-          <Link href={webinarHref(cur.slug)} className="group mx-auto mt-1.5 inline-flex max-w-[460px] items-start justify-center gap-2 text-[17px] font-medium leading-snug text-white hover:text-brand-100">
+          <Link href={cur.href} className="group mx-auto mt-1.5 inline-flex max-w-[460px] items-start justify-center gap-2 text-[17px] font-medium leading-snug text-white hover:text-brand-100">
             <span>{cur.title}</span>
             <ArrowRight className="mt-[5px] size-4 shrink-0 text-brand-300 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
@@ -165,7 +172,7 @@ export function CoverFlow({ items }: { items: FlowItem[] }) {
         <div className="flex items-center gap-1" role="tablist" aria-label="Choose webinar">
           {items.map((w, i) => (
             <button
-              key={w.slug}
+              key={w.href}
               type="button"
               role="tab"
               aria-selected={i === active}
