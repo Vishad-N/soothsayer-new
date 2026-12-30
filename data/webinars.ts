@@ -8,7 +8,7 @@ import raw from "./webinars.json";
 
 export type Speaker = { name: string; roles: string[]; bio: string[] };
 export type Item = { title: string; text: string };
-export type CoverMotif = "radar" | "stack" | "ascent";
+export type CoverMotif = "radar" | "stack" | "ascent" | "brief" | "agent";
 
 export type Webinar = {
   slug: string;
@@ -81,7 +81,7 @@ export const getWebinar = (slug: string) => WEBINARS.find((w) => w.slug === slug
 export const webinarHref = (slug: string) => `/webinars/${slug}`;
 export const YEARS = [...new Set(WEBINARS.map((w) => w.year))].sort((a, b) => b - a);
 
-/** Sessions still ahead of today (none right now: the calendar shows its empty state). */
+/** Sessions in webinars.json still ahead of now. /webinars lists what is ahead from upcoming-webinars.ts. */
 export const upcomingWebinars = (now = Date.now()) => WEBINARS.filter((w) => w.timeMs >= now).reverse();
 export const pastWebinars = (now = Date.now()) => WEBINARS.filter((w) => w.timeMs < now);
 

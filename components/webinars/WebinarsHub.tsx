@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LINKS } from "@/data/links";
-import { AGENTS_WEBINAR } from "@/data/agents-webinar";
-import { BRIEF_WEBINAR } from "@/data/brief-webinar";
-import { ADVISORY, HUB, WEBINARS, YEARS, pastWebinars, upcomingWebinars, webinarHref } from "@/data/webinars";
+import { upcomingSessions } from "@/data/upcoming-webinars";
+import { ADVISORY, HUB, WEBINARS, YEARS, pastWebinars, webinarHref } from "@/data/webinars";
 import { PageShell } from "../page/PageShell";
 import { ContactBand, Heading, Section } from "../page/Shared";
 import { Breadcrumb } from "../services/ServicePage";
@@ -12,7 +11,7 @@ import { CountUp } from "../ui/CountUp";
 import { ArrowRight } from "../ui/Icons";
 import { KeycapButton } from "../ui/KeycapButton";
 import { Reveal } from "../ui/Reveal";
-import { CoverFlow } from "./CoverFlow";
+import { CoverFlow, type FlowItem } from "./CoverFlow";
 import { ArchiveGrid, type ArchiveItem } from "./ArchiveGrid";
 import { CalendarArt } from "./CalendarArt";
 import { QuickAnswers } from "./QuickAnswers";
@@ -22,13 +21,17 @@ import { SITE } from "@/lib/site";
 
 export function WebinarsHubView() {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Webinars" }];
-  // soonest first; this session is listed from its own file and comes after the others
-  const upcoming = [
-    { href: BRIEF_WEBINAR.href, title: BRIEF_WEBINAR.title, date: BRIEF_WEBINAR.hubDate },
-    ...upcomingWebinars().map((w) => ({ href: webinarHref(w.slug), title: w.title, date: w.date })),
-    { href: AGENTS_WEBINAR.href, title: AGENTS_WEBINAR.title, date: AGENTS_WEBINAR.date },
-  ];
-  const past = pastWebinars();
+  const now = Date.now();
+  const upcoming = upcomingSessions(now);
+  const past = pastWebinars(now);
+  // the carousel: what is ahead, then the latest past sessions that have a picture
+  const flow: FlowItem[] = [
+    ...upcoming.map(({ href, title, date, hero, cover }) => (hero ? { href, title, date, hero } : { href, title, date, cover })),
+    ...past.flatMap(({ slug, title, date, hero }) => {
+      const href = webinarHref(slug);
+      return hero && !upcoming.some((u) => u.href === href) ? [{ href, title, date, hero }] : [];
+    }),
+  ].slice(0, 6);
   const items: ArchiveItem[] = past.map(({ slug, title, date, year, subtitle, hero, cover }) => ({ slug, title, date, year, subtitle, hero, cover }));
   const jsonLd = {
     "@context": "https://schema.org",
@@ -75,7 +78,7 @@ export function WebinarsHubView() {
                 </dl>
               </Reveal>
             </div>
-            <Reveal delay={0.2} y={24}><CoverFlow items={WEBINARS.filter((w): w is typeof w & { hero: string } => !!w.hero).slice(0, 6).map(({ slug, title, date, hero }) => ({ slug, title, date, hero }))} /></Reveal>
+            <Reveal delay={0.2} y={24}><CoverFlow items={flow} /></Reveal>
           </div>
         </div>
       </section>

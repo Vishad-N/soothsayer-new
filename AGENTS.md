@@ -28,3 +28,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - The home page shows only the first four of `TESTIMONIALS` (`data/content.ts`), then a last slide with a "More" button to `/about#testimonials`, which opens the Testimonials tab of the people block on the About page. The full list stays in the data file. Code: `app/page.tsx`, `components/Testimonials.tsx` (`more`), `components/ported/about/PeopleTabs.tsx` (`hash`, `anchor`).
 - `/podcasts` lists the client's four featured episodes first (AI in Chemical Manufacturing Part 1, AI in Forecasting Procurement and S&OP, AI's Impact & The Regulatory Response, AI Personalized Learning and the Future of Work), then the rest in their old order; the archive disclaimer sits below the list (`after` in the videos section of `content/pages.json`).
+
+## Rule: upcoming webinars
+
+- The hero carousel and the calendar on `/webinars` come from `data/upcoming-webinars.ts`, soonest first; a session stays until the end of its day in US Eastern time.
+- Dates are written "Day, Month Date, Year" (e.g. "Wednesday, February 17, 2027").
+- A date change is also made in `worker/src/webinars.ts` and its check in `worker/src/self-check.ts`.

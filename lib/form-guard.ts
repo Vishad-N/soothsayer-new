@@ -24,7 +24,7 @@ function tooMany(ip: string) {
 }
 
 /** Browsers send Origin on every POST; another website's page is refused. */
-function foreignOrigin(req: Request) {
+export function foreignOrigin(req: Request) {
   const origin = req.headers.get("origin");
   if (!origin) return false;
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
@@ -58,9 +58,9 @@ export function clientIp(req: Request) {
   return req.headers.get("x-real-ip") ?? (req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown");
 }
 
-/** One response when this visitor is over the limit, after counting the attempt. */
-export function rateLimited(req: Request) {
-  if (!tooMany(clientIp(req))) return null;
+/** One response when this visitor is over the limit, after counting the attempt. `bucket` keeps one kind of attempt apart from another. */
+export function rateLimited(req: Request, bucket = "") {
+  if (!tooMany(bucket + clientIp(req))) return null;
   return NextResponse.json({ error: "too_many" }, { status: 429, headers: { "Retry-After": String(WINDOW / 1000) } });
 }
 

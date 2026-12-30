@@ -197,7 +197,7 @@ export function BriefWebinarView() {
         </div>
       </Section>
 
-      <RegisterBar heroId="brief-hero" title={W.titleLead.replace(/:$/, "")} meta={`${W.hubDate}, ${W.time}`} href="#register" label={REGISTER} />
+      <RegisterBar heroId="brief-hero" title={W.titleLead.replace(/:$/, "")} meta={`${W.date}, ${W.time}`} href="#register" label={REGISTER} />
     </PageShell>
   );
 }
