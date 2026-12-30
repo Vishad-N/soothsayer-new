@@ -3082,5 +3082,52 @@
   "pdf": "/public/home/assets/documents/Demethanizer_Optimization_for_an_Olefin_Plant_through_Real-Time_Monitoring_and_Predictive_Analytics.pdf",
   "seoTitle": "Optimizing Olefin Plant Demethanizers with Real-Time Data",
   "seoDescription": "Discover how real-time monitoring and predictive analytics optimize demethanizer performance in olefin plants, enhancing efficiency and reducing costs."
+ },
+ {
+  "slug": "ai-driven-supplier-management-for-a-global-petrochemicals-manufacturer",
+  "title": "AI-Driven Supplier Management for a Global Petrochemicals Manufacturer",
+  "listTitle": "AI-Driven Supplier Management for a Global Petrochemicals Manufacturer",
+  "industry": "mfg",
+  "order": 58,
+  "summary": "The client buys hundreds of thousands of maintenance, repair and operations (MRO) materials and issues well over 100,000 purchase orders a year. For each one, a buyer has to decide whether to buy now, who should bid…",
+  "body": [
+   {
+    "_type": "block",
+    "_key": "k2",
+    "style": "h4",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k1",
+      "text": "THE BACKGROUND",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k4",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k3",
+      "text": "The client buys hundreds of thousands of maintenance, repair and operations (MRO) materials and issues well over 100,000 purchase orders a year. For each one, a buyer has to decide whether to buy now, who should bid, what price to pursue and how to negotiate. The history that answers those questions was tracked by hand.",
+      "marks": []
+     }
+    ]
+   }
+  ],
+  "cover": {
+   "src": "/public/home/assets/case-studies-images/AI-Driven-Supplier-Management-for-a-Global-Petrochemicals-Manufacturer.webp",
+   "width": 374,
+   "height": 540,
+   "alt": ""
+  },
+  "pdf": "/public/home/assets/documents/AI-Driven-Supplier-Management-for-a-Global-Petrochemicals-Manufacturer.pdf",
+  "seoTitle": "AI-Driven Supplier Management for MRO Buying | Soothsayer Analytics",
+  "seoDescription": "See how one AI application helps a global petrochemicals manufacturer time MRO purchases, rank suppliers, set target prices and negotiate from evidence."
  }
 ]

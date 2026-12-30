@@ -17,11 +17,16 @@ const PICKED: { slug: string; image?: string; focus?: string }[] = [
   { slug: "deep-learning-vision-based-quality-inspection-for-a-leading-appliance-manufacturer", focus: "50% 12%" },
 ];
 
+/* wide artwork for studies that come first by themselves; without it their cover is cropped in the middle */
+const WIDE: Record<string, string> = {
+  "ai-driven-supplier-management-for-a-global-petrochemicals-manufacturer": "/public/home/assets/case-studies-images/AI-Driven-Supplier-Management-for-a-Global-Petrochemicals-Manufacturer-wide.webp",
+};
+
 export type FeaturedCase = { slug: string; href: string; title: string; meta: string; image?: string; focus?: string };
 
 export async function featuredCases(): Promise<FeaturedCase[]> {
   const all = await getCaseStudyList();
-  const added = all.filter((c) => c.order > PICKED_UP_TO).sort((a, b) => b.order - a.order).map((c) => ({ slug: c.slug }));
+  const added = all.filter((c) => c.order > PICKED_UP_TO).sort((a, b) => b.order - a.order).map((c) => ({ slug: c.slug, image: WIDE[c.slug] }));
   return [...added, ...PICKED]
     .flatMap((pick: (typeof PICKED)[number]) => {
       const c = all.find((x) => x.slug === pick.slug);
