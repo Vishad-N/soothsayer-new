@@ -1,6 +1,6 @@
 /**
- * "The missing AI brief": the client's copy, verbatim from "The Missing AI Brief_DetailsForWebinarv2.docx".
- * Do not reword it.
+ * "The missing AI brief": the client's copy, verbatim from "The Missing AI Brief_DetailsForWebinarv2.docx",
+ * except the abstract's first paragraph, which is the client's later text (December 2026). Do not reword it.
  *
  * To add the presenter's photo: put it in public/images/webinars/ and set `speaker.photo` to its path,
  * e.g. "/images/webinars/anuradha-sharma.jpg". The placeholder goes away by itself. A portrait crop
@@ -15,7 +15,6 @@ export const BRIEF_WEBINAR = {
   subtitle: "From business ambition to buildable AI",
 
   date: "Wednesday, January 27, 2027",
-  hubDate: "January 27, 2027",
   time: "10:00 am EST",
   startDate: "2027-01-27T10:00:00-05:00",
   format: "Live online",
@@ -23,7 +22,7 @@ export const BRIEF_WEBINAR = {
   abstract: {
     heading: "Abstract",
     paras: [
-      "Most AI initiatives begin with an ambition to improve forecasts, automate decisions or deploy intelligent agents but not a clear definition of the business decision or workflow the solution must improve. The gaps emerge later as changing requirements, scope expansion, delivery delays and disappointing adoption.",
+      "Most AI initiatives start with an ambition, not a clear definition of the decision or workflow to improve. The gap surfaces later as shifting requirements, scope creep, delays and weak adoption.",
       "This webinar explores what leaders should clarify before development begins: the problem and decision owner, available data, output reliability, workflow integration and measures of success. Using practical examples from predictive analytics, Generative AI and Agentic AI, it shows how a concise AI brief can align business and technical teams, reduce delivery risk and turn promising ideas into buildable solutions.",
     ],
   },

@@ -25,7 +25,7 @@ const WEBINARS: Webinar[] = [
   {
     page: "/webinars/agents-that-click-call-and-buy",
     title: "Agents That Click, Call and Buy",
-    when: { date: "Monday, February 15, 2027" },
+    when: { date: "Wednesday, February 17, 2027" },
     linkVar: "JOIN_LINK_AGENTS",
   },
 ];

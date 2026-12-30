@@ -2,7 +2,7 @@
  * "Agents That Click, Call and Buy": the client's copy, verbatim. Do not reword it.
  *
  * The date is set; the time has not been. When the client confirms it, put it in `time` and give
- * `startDate` the time and offset (e.g. "2027-02-15T11:00:00-05:00"), do the same in
+ * `startDate` the time and offset (e.g. "2027-02-17T11:00:00-05:00"), do the same in
  * worker/src/webinars.ts, and add the page to WEBINARS once it becomes a past session.
  */
 export const AGENTS_WEBINAR = {
@@ -11,9 +11,9 @@ export const AGENTS_WEBINAR = {
   title: "Agents That Click, Call and Buy",
   subtitle: "When AI stops advising and starts acting on your behalf",
 
-  date: "Monday, February 15, 2027",
+  date: "Wednesday, February 17, 2027",
   time: "to be confirmed",
-  startDate: "2027-02-15" as string | null,
+  startDate: "2027-02-17" as string | null,
   duration: "1 hour",
   format: "Live online, fireside chat",
 

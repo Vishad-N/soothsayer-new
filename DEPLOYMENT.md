@@ -62,6 +62,7 @@ Cloud. SiteGround's pages have not all agreed on this, so confirm your plan show
 | `FORMSPREE_ENDPOINT` | Until the worker is live | `https://formspree.io/f/<your id>` |
 | `LEADS_API_URL` | With the worker | `https://soothsayer-leads.<account>.workers.dev` |
 | `LEADS_API_SECRET` | With the worker | Same secret as the worker's `LEADS_API_SECRET` |
+| `ADMIN_PASSWORD` | For `/admin/registrations` | Long random password, at least 12 characters. Needs the worker |
 | `NEXT_PUBLIC_GTM_ID` | Optional | Google Tag Manager id |
 | `NEXT_PUBLIC_GA_ID` | Optional | Google Analytics id |
 | `BUILD_CPUS` | Only if needed | `1` (see Troubleshooting) |

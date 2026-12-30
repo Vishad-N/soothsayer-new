@@ -107,7 +107,7 @@ const noLink = webinarMail("Ada", findRegistration("Webinar registration", `${br
 assert.match(noLink.text, /We will email you the join link before the webinar/);
 assert.doesNotMatch(noLink.text, /with this link/);
 assert.equal(findRegistration("Webinar registration", briefPage, { JOIN_LINK_MISSING_AI_BRIEF: "javascript:alert(1)" })?.link, "");
-assert.match(webinarMail("Ada", findRegistration("Webinar registration", "/webinars/agents-that-click-call-and-buy", joinEnv)!).text, /confirmed for Monday, February 15, 2027, live online\. We will email you the time as soon as it is set/);
+assert.match(webinarMail("Ada", findRegistration("Webinar registration", "/webinars/agents-that-click-call-and-buy", joinEnv)!).text, /confirmed for Wednesday, February 17, 2027, live online\. We will email you the time as soon as it is set/);
 assert.equal(findRegistration("Webinar presentation request", briefPage, joinEnv), null);
 assert.equal(findRegistration("Webinar registration", "/webinars/some-other", joinEnv), null);
 assert.equal(overLimit(4, 4), false);
