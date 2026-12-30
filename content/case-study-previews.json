@@ -980,5 +980,52 @@
     "In summary, this AI/ML solution optimizes Demethanizer operation by harnessing real-time monitoring and forecasting to improve efficiency, capacity, and safety."
    ]
   }
+ ],
+ "ai-driven-supplier-management-for-a-global-petrochemicals-manufacturer": [
+  {
+   "heading": "The Background",
+   "paragraphs": [
+    "The client buys hundreds of thousands of maintenance, repair and operations (MRO) materials and issues well over 100,000 purchase orders a year. For each one, a buyer has to decide whether to buy now, who should bid, what price to pursue and how to negotiate. The history that answers those questions was tracked by hand."
+   ]
+  },
+  {
+   "heading": "Problem Statement",
+   "paragraphs": [
+    "Lost leverage. Plants requested the same material separately, without pooling the volume.",
+    "Premature purchases. Requisitions went to market before the material was needed, or while another plant held stock.",
+    "Uneven negotiation. Preparation depended on what each buyer had time to find.",
+    "Supplier concentration. Orders gravitated to the same vendors, which lengthened delivery times."
+   ]
+  },
+  {
+   "heading": "The Solution",
+   "paragraphs": [
+    "Demand. A Bayesian evidence model scores how likely each plant is to use each material in the next 12 months, with the expected quantity and value.",
+    "Timing. Eight classification models work in sequence on each open requisition. They recommend buying now, holding for two weeks, a quarter or a year, or transferring stock from another plant. Critical materials with no stock always go straight to purchase. Matching requests are bundled across requisitions, plants and open bids, so buyers negotiate on combined volume.",
+    "Suppliers. A weighted Bayesian network ranks suppliers on delivery, quality, price and buying leverage. Buyers get a shortlist of up to 20, each segmented as strategic, leverage, bottleneck or commodity.",
+    "Price. Time series price forecasts, the last price paid and the live bid combine into one target price, shown with the savings available if it is met.",
+    "Negotiation. Buyers run up to three rounds with all bidders, where they previously pursued only the lowest. The application lists the strengths to use and the concerns each supplier is likely to raise, then drafts the email. The buyer reviews and sends it.",
+    "Contracts. Dashboards surface materials that suit a contract, based on criticality, lead time, price variation and spend. Buyers source, bid and negotiate those contracts in the same application.",
+    "Global rollout. Four regional purchasing organizations use the same solution, each with its own data and currency. Requisition and bid data refresh every two hours."
+   ]
+  },
+  {
+   "heading": "The Value",
+   "paragraphs": [
+    "A stronger price position. Pooled volume, target prices and competition among all bidders give buyers more to negotiate with.",
+    "Fewer premature purchases. Hold and transfer recommendations keep cash out of stock the business does not need yet.",
+    "Better supplier choices. Ranking on evidence opens orders to capable suppliers beyond the familiar few.",
+    "Decisions buyers can trust. Every recommendation opens to the evidence behind it, and the buyer makes the final call."
+   ]
+  },
+  {
+   "heading": "What Changed",
+   "paragraphs": [
+    "Lost leverage: Matching requests are bundled, so buyers negotiate on combined volume",
+    "Premature purchases: Hold and transfer recommendations on each open requisition",
+    "Uneven negotiation: Strengths, likely concerns and a drafted email for each supplier",
+    "Supplier concentration: A shortlist of up to 20 suppliers, ranked on evidence"
+   ]
+  }
  ]
 }
