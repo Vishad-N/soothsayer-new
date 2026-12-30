@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { createContext, useContext } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { CoverMotif, Webinar } from "@/data/webinars";
 import { cn } from "@/lib/cn";
@@ -17,10 +18,14 @@ const PALE = "#d9f5fb";
 const DEEP = "#0b2f38";
 const SMOOTH = [0.45, 0, 0.25, 1] as const;
 
+/** Set where the cover is a small picture in a tool page and should not keep moving. */
+const Still = createContext(false);
+
 function useLoop() {
   const reduce = useReducedMotion();
+  const still = useContext(Still);
   return (animate: Record<string, unknown>, transition: Record<string, unknown> = {}): object =>
-    reduce ? {} : { animate, transition: { repeat: Infinity, ease: SMOOTH, ...transition } };
+    reduce || still ? {} : { animate, transition: { repeat: Infinity, ease: SMOOTH, ...transition } };
 }
 
 /** With no `label` the drawing is decorative. */
@@ -228,9 +233,9 @@ function Agent() {
 const COVERS: Record<CoverMotif, () => React.ReactElement> = { radar: Radar, stack: StackCover, ascent: Ascent, brief: Brief, agent: Agent };
 
 /** The designed cover on its own, to fill a positioned 16:9 box. */
-export function CoverArt({ motif }: { motif: CoverMotif }) {
+export function CoverArt({ motif, still = false }: { motif: CoverMotif; still?: boolean }) {
   const Cover = COVERS[motif];
-  return <Cover />;
+  return <Still.Provider value={still}><Cover /></Still.Provider>;
 }
 
 /** A 16:9 frame holding the cover image or the designed cover. `priority` is for the hero image only. */
