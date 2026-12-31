@@ -9,7 +9,8 @@ import { BRIEF_WEBINAR as W } from "@/data/brief-webinar";
 import { cn } from "@/lib/cn";
 import { JsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
-import { LocalTime, Tangle } from "./Interactions";
+import { TimeZonePicker } from "../TimeZonePicker";
+import { Tangle } from "./Interactions";
 import { Audience } from "./Audience";
 import { BriefFlow } from "./BriefFlow";
 import { Mesh } from "./Mesh";
@@ -104,9 +105,9 @@ export function BriefWebinarView() {
                   <div className="min-w-0 px-4 py-3.5 sm:px-5">
                     <p className="text-[15px] font-medium text-white sm:text-[16px]">{W.date}</p>
                     <p className="mt-1 text-[15px] text-white/75">{W.time}, {W.format.toLowerCase()}</p>
-                    <LocalTime iso={W.startDate} className="mt-1 text-[13px] text-brand-100" />
                   </div>
                 </div>
+                <TimeZonePicker iso={W.startDate} className="mt-4 max-w-[540px]" />
               </Reveal>
               <Reveal delay={0.2} className="mt-7">
                 <a href="#register" className="group inline-flex min-h-[58px] w-full items-center justify-center gap-4 rounded-[14px] bg-brand px-9 text-[17px] font-semibold text-on-brand shadow-[0_0_38px_-8px_var(--color-brand)] transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-brand-300 hover:shadow-[0_0_50px_-6px_var(--color-brand)] active:translate-y-0 active:scale-[0.98] sm:w-auto">
@@ -184,14 +185,17 @@ export function BriefWebinarView() {
           <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <h2 className="font-display text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[42px]">{W.closing.heading}</h2>
             <p className="mt-6 text-lg leading-[1.7] text-white/80 sm:text-xl">{W.closing.text}</p>
-            <dl className="mt-9 divide-y divide-white/10 rounded-[16px] border border-brand-300/25 bg-abyss px-6 py-2 sm:px-7">
-              {FACTS.map((f) => (
-                <div key={f.label} className="flex items-baseline justify-between gap-6 py-3">
-                  <dt className="text-[14px] text-white/60">{f.label}</dt>
-                  <dd className="text-right text-[16px] font-medium text-white">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-9 rounded-[16px] border border-brand-300/25 bg-abyss px-6 pb-5 pt-2 sm:px-7">
+              <dl className="divide-y divide-white/10">
+                {FACTS.map((f) => (
+                  <div key={f.label} className="flex items-baseline justify-between gap-6 py-3">
+                    <dt className="text-[14px] text-white/60">{f.label}</dt>
+                    <dd className="text-right text-[16px] font-medium text-white">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <TimeZonePicker iso={W.startDate} className="border-t border-white/10 pt-4" />
+            </div>
           </div>
           <LeadForm form="Webinar registration" topic={W.title} heading={REGISTER} submitLabel="Register" />
         </div>
