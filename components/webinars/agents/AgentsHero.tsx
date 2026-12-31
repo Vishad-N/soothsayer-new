@@ -2,6 +2,7 @@ import { Breadcrumb, type Crumb } from "../../services/ServicePage";
 import { AGENTS_WEBINAR as W } from "@/data/agents-webinar";
 import { cn } from "@/lib/cn";
 import { Circuit } from "../Circuit";
+import { TimeZonePicker } from "../TimeZonePicker";
 import { HeroRibbon } from "./HeroRibbon";
 import { WorkflowDemo } from "./WorkflowDemo";
 import css from "./Hero.module.css";
@@ -54,6 +55,7 @@ export function AgentsHero({ crumbs }: { crumbs: Crumb[] }) {
               <Fact title={W.duration} sub="Duration" icon={<g><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></g>} />
               <Fact title={W.format.split(", ")[0]} sub={upperFirst(W.format.split(", ").slice(1).join(", "))} icon={<g><circle cx="9" cy="8" r="3" /><path d="M3 19c.7-3 3-5 6-5s5.3 2 6 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16.5 14c2.2.2 3.8 1.8 4.5 4" /></g>} />
             </ul>
+            {W.startDate && <div className={css.rise} style={delay(0.45)}><TimeZonePicker iso={W.startDate} className="mt-6 max-w-[580px]" /></div>}
 
             <div className={cn(css.rise, "mt-8")} style={delay(0.5)}>
               <a
