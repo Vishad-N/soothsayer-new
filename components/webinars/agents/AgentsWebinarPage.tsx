@@ -6,6 +6,7 @@ import { Reveal } from "../../ui/Reveal";
 import { AGENTS_WEBINAR as W } from "@/data/agents-webinar";
 import { JsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
+import { TimeZonePicker } from "../TimeZonePicker";
 import { RegisterBar, ScrollWords, TakeawayRoute } from "./Interactions";
 import { Audience } from "./Audience";
 import { AgentsHero } from "./AgentsHero";
@@ -118,6 +119,7 @@ export function AgentsWebinarView() {
                   </div>
                 ))}
               </dl>
+              {W.startDate && <TimeZonePicker iso={W.startDate} className="border-t border-white/10 pt-4" />}
             </div>
           </div>
           <LeadForm form="Webinar registration" topic={W.title} heading={REGISTER} submitLabel="Register" />

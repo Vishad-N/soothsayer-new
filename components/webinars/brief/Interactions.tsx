@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * Interactive parts of "The missing AI brief" below the hero: the tangle that a brief straightens out,
- * and the start time in the visitor's own time zone. Nothing is sent or stored.
+ * Interactive parts of "The missing AI brief" below the hero: the tangle that a brief straightens out.
+ * Nothing is sent or stored.
  */
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /* Four threads from the ambition to the solution. Both sets use the same commands, so they morph. */
@@ -108,18 +108,4 @@ export function Tangle() {
       </div>
     </div>
   );
-}
-
-const never = () => () => {};
-function localStart(iso: string) {
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  if (["America/New_York", "America/Detroit", "America/Toronto"].includes(zone)) return "";
-  return new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(iso));
-}
-
-/** The start time where the visitor is. Empty on the server, and for visitors already on Eastern time. */
-export function LocalTime({ iso, className }: { iso: string; className?: string }) {
-  const text = useSyncExternalStore(never, () => localStart(iso), () => "");
-  if (!text) return null;
-  return <p className={className}>Your time: {text}</p>;
 }
